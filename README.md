@@ -16,9 +16,9 @@ Código principal do protótipo: [prototype/index.html](prototype/index.html).
 
 Consulte [docs/MEDIA_LIBRARY_GOOGLE_DRIVE.md](docs/MEDIA_LIBRARY_GOOGLE_DRIVE.md) para as regras de uso da biblioteca e [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md) para passar o contexto à próxima IA.
 
-## Atualização visual — F1 (casca do galpão)
+## Atualização visual — Build 0.4 (estande de treinamento)
 
-A versão 0.3 atualiza a casca do galpão para 28 × 52 m e inclui paredes de alvenaria e chapa corrugada, cobertura industrial, claraboias, luminárias quentes e poeira procedural. A lógica de combate e os quatro bots foram preservados. As zonas detalhadas, postos de tiro, alvos e HUD de treinamento ainda não foram implementados.
+A build 0.4 mantém o galpão industrial de 28 × 52 m e acrescenta uma divisória baixa de tijolo com tampo de madeira: o jogador se movimenta na faixa frontal, enquanto os quatro bonecos-alvo ficam do outro lado. Eles são estáticos, não perseguem e não atiram no jogador. O protótipo permite que o jogador dispare para desativar os alvos. O rifle em primeira pessoa agora tem mira holográfica e detalhes procedurais; os controles touch ganharam ícones e apresentação visual própria.
 
 O plano das fases F1–F6 está em [docs/PLANO_ESTANDE_TREINAMENTO.md](docs/PLANO_ESTANDE_TREINAMENTO.md).
 

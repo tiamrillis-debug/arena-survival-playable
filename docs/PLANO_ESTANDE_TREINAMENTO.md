@@ -1,13 +1,13 @@
 # Plano — Estande de Treinamento (Mapa 001)
 
 **Data:** 13/12/2026  
-**Status:** F1 autorizada e implementada; fases F2–F6 aguardam revisão após teste no link público.
+**Status:** Build 0.4 implementa a divisória, quatro bonecos fixos não hostis, rifle com mira holográfica e revisão visual dos controles touch. A pista completa e o teste em aparelho Android continuam pendentes; Chromium headless e emulação touch horizontal foram verificados sem exceções: a mureta bloqueia a passagem e os botões de disparo/recarga funcionam. Android físico pendente.
 
 ![Planta do estande](img/planta_mapa001.png)
 
 ## Objetivo
 
-Transformar o protótipo atual (galpão 40 × 40 m com caixotes e 4 bots) em um **estande de treinamento industrial** inspirado na composição dos vídeos de referência do Drive: galpão longo de tijolo e metal, linha de tiro com três postos, pista com marcações de distância, alvos de papel, discos suspensos, placa de precisão, containers, passarela técnica e iluminação quente com claraboias frias.
+Evoluir o protótipo do galpão industrial para um **estande de treinamento dividido em duas áreas** inspirado na composição dos vídeos de referência do Drive: galpão longo de tijolo e metal, linha de tiro com três postos, pista com marcações de distância, alvos de papel, discos suspensos, placa de precisão, containers, passarela técnica e iluminação quente com claraboias frias.
 
 Tudo é original: geometria, texturas procedurais, modelos, HUD e sons são criados para o ARENA. Nenhum arquivo do jogo de referência é usado.
 
@@ -16,7 +16,7 @@ Tudo é original: geometria, texturas procedurais, modelos, HUD e sons são cria
 | Zona | Conteúdo |
 |---|---|
 | A · Preparação | spawn, armazém de armas, bancada |
-| B · Linha de tiro | muro de tijolo 1,1 m, 3 postos com bancada e sacos de areia |
+| B · Linha de tiro | divisória/mureta de tijolo com tampo de madeira; bonecos de treino do outro lado |
 | C · Pista central | marcações de 5/10/25/40 m, coberturas, faixas amarelas |
 | D · Baia de precisão | placa Ø1,8 m, monitor CRT, alvos móveis, mesa de munição |
 | E · Trilho de alvos | 5 discos a 3,2 m, oscilando lateralmente |
@@ -30,7 +30,7 @@ Tudo é original: geometria, texturas procedurais, modelos, HUD e sons são cria
 - Marcadores de acerto, decalques, som de impacto e monitor CRT com a última região atingida.
 - Munição infinita ativável; recarga e troca para faca funcionando.
 - Ao final: painel com pontos, precisão, acertos por tipo e melhor combo.
-- O modo Combate atual (bots) continua disponível em um seletor na tela inicial.
+- Na build 0.4, os quatro bonecos são alvos estáticos: não perseguem, não atacam e não disparam no jogador. Um modo de combate separado não está implementado neste protótipo.
 
 ## Visual
 
@@ -40,12 +40,12 @@ Tudo é original: geometria, texturas procedurais, modelos, HUD e sons são cria
 
 ## Arma e HUD
 
-- Rifle estilo AK com mira holográfica e magnifier; ADS com FOV 78° → 55°, recuo com padrão, recarga em dois tempos e faca.
-- HUD com bússola no topo, cronômetro, postura, munição/modo, indicador circular de pontuação e botões touch.
+- Rifle original de primeira pessoa com mira holográfica quadrada, trilhos, carregador, coronha e detalhes procedurais. ADS, magnifier e faca continuam planejados, não implementados.
+- A interface atual mostra estande, contagem de alvos e munição. No celular, os controles têm joystick circular e botões com ícones de disparo, corrida e recarga; bússola, cronômetro e ADS touch seguem planejados.
 
 ## Fases
 
-**F1 concluída no protótipo web:** casca 28 × 52 m, base de tijolo, chapa corrugada, teto/treliças, claraboias, luzes e poeira procedural. A versão publicada preserva os 4 bots e o combate. As próximas fases descritas abaixo ainda não foram implementadas.
+**Build 0.4 implementada no código:** casca industrial, divisória baixa, quatro bonecos estáticos não hostis, arma com mira holográfica e controles touch com novos ícones. Postos, marcações, variedade adicional de alvos e teste em aparelho ainda não foram validados.
 
 
 | Fase | Entrega |
@@ -57,7 +57,7 @@ Tudo é original: geometria, texturas procedurais, modelos, HUD e sons são cria
 | F5 | HUD completo e layout mobile |
 | F6 | Som, otimização, testes em celular e publicação |
 
-Cada fase é um commit próprio, com screenshot de validação e registro em `docs/AI_HANDOFF.md`.
+As próximas entregas devem ter commit próprio e registro em `docs/AI_HANDOFF.md`; o critério de aceite inclui testar a faixa do jogador, a divisória e os botões em tela touch.
 
 ## Orçamento de desempenho
 
@@ -65,4 +65,4 @@ Cada fase é um commit próprio, com screenshot de validação e registro em `do
 
 ## Próximo passo
 
-Aguardar confirmação do plano para iniciar a F1 (casca do galpão) na branch `feature/estande-treinamento`.
+Próximo passo: validar a build publicada em desktop e celular, e avançar na pista de treino sem reintroduzir NPCs hostis neste estande.
