@@ -2,7 +2,7 @@ name: Deploy playable prototype to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [principal]
     paths:
       - 'prototype/**'
       - '.github/workflows/deploy-prototype.yml'
