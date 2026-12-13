@@ -7,7 +7,7 @@ Protótipo independente de navegador em Three.js para validar combate FPS e a pr
 Abra `index.html` em Chrome, Edge ou Firefox com acesso à internet para carregar Three.js. Clique em **Iniciar combate**.
 
 - Computador: WASD mover, Shift correr, mouse olhar, clique esquerdo disparar, R recarregar.
-- Celular: gire para a horizontal, use o joystick virtual à esquerda, arraste o lado direito para olhar e os botões à direita.
+- Celular: gire para a horizontal, use o joystick virtual à esquerda (para cima avança; para baixo recua), arraste o lado direito para olhar e os botões à direita.
 
 ## Implementado na versão 0.3
 
