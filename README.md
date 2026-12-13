@@ -16,6 +16,10 @@ Código principal do protótipo: [prototype/index.html](prototype/index.html).
 
 Consulte [docs/MEDIA_LIBRARY_GOOGLE_DRIVE.md](docs/MEDIA_LIBRARY_GOOGLE_DRIVE.md) para as regras de uso da biblioteca e [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md) para passar o contexto à próxima IA.
 
+## Próxima etapa planejada
+
+O estande de treinamento será reconstruído com base nos vídeos de referência: galpão industrial de 28 × 52 m, linha de tiro com três postos, pista com distâncias, alvos de papel, discos suspensos, placa de precisão e HUD completo. Planta, fases e critérios de aceite estão em [docs/PLANO_ESTANDE_TREINAMENTO.md](docs/PLANO_ESTANDE_TREINAMENTO.md).
+
 ## Diretrizes de continuidade
 
 - Antes de alterar o jogo, consultar o código e a documentação atual deste repositório.

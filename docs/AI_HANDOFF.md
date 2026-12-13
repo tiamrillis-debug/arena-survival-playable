@@ -12,6 +12,12 @@ A IA que continuará o desenvolvimento já tem o **conector do Google Drive cone
 
 Instruções completas: [MEDIA_LIBRARY_GOOGLE_DRIVE.md](MEDIA_LIBRARY_GOOGLE_DRIVE.md).
 
+## Estado — 13/12/2026
+
+O plano visual do estande de treinamento (Mapa 001) foi documentado em [PLANO_ESTANDE_TREINAMENTO.md](PLANO_ESTANDE_TREINAMENTO.md), com planta baixa em `docs/img/planta_mapa001.png`. Ele descreve o galpão de 28 × 52 m, as seis zonas, os alvos, o HUD e as fases F1–F6 de implementação.
+
+O plano **aguarda confirmação do responsável**. O protótipo em `prototype/index.html` ainda é a versão de combate (galpão 40 × 40 m com 4 bots) e não foi alterado.
+
 ## Antes de cada tarefa
 
 1. Ler este documento e o README.
