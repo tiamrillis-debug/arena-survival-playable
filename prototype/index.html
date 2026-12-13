@@ -114,9 +114,10 @@ function animate(){requestAnimationFrame(animate);if(!renderer)return;const dt=M
 function resize(){if(!camera||!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}
 addEventListener('resize',resize);addEventListener('orientationchange',resize);
 addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyR')reload()});addEventListener('keyup',e=>keys[e.code]=false);
-rendererInit();
+$('startBtn').addEventListener('click',()=>{if(!renderer||!clock){$('startBtn').textContent='ERRO AO CARREGAR';$('startBtn').disabled=true;return}start()});
+try{rendererInit()}catch(error){console.error('Falha ao iniciar ARENA SURVIVAL:',error);$('startBtn').textContent='ERRO AO CARREGAR';$('startBtn').disabled=true;$('startBtn').title='O navegador não conseguiu inicializar o motor 3D. Recarregue a página ou tente outro navegador.'}
 function rendererInit(){buildWorld();clock=new THREE.Clock();resetBots();animate()}
-$('startBtn').addEventListener('click',start);$('restart').addEventListener('click',reset);
+$('restart').addEventListener('click',reset);
 renderer.domElement.addEventListener('click',()=>{if(started&&matchMedia('(pointer:fine)').matches&&!document.pointerLockElement)renderer.domElement.requestPointerLock?.()});
 addEventListener('mousemove',e=>{if(started&&document.pointerLockElement===renderer.domElement){player.yaw-=e.movementX*.0022;player.pitch=clamp(player.pitch-e.movementY*.0022,-1.15,1.15)}});
 addEventListener('mousedown',e=>{if(e.button===0&&started&&document.pointerLockElement===renderer.domElement)shoot()});
