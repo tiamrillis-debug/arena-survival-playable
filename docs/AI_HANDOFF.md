@@ -16,7 +16,7 @@ Instruções completas: [MEDIA_LIBRARY_GOOGLE_DRIVE.md](MEDIA_LIBRARY_GOOGLE_DRI
 
 O plano visual do estande de treinamento (Mapa 001) foi documentado em [PLANO_ESTANDE_TREINAMENTO.md](PLANO_ESTANDE_TREINAMENTO.md), com planta baixa em `docs/img/planta_mapa001.png`. Ele descreve o galpão de 28 × 52 m, as seis zonas, os alvos, o HUD e as fases F1–F6 de implementação.
 
-O plano **aguarda confirmação do responsável**. O protótipo em `prototype/index.html` ainda é a versão de combate (galpão 40 × 40 m com 4 bots) e não foi alterado.
+O responsável autorizou a F1. **F1 foi implementada** em `prototype/index.html` (galpão 28 × 52 m, paredes de tijolo e chapa, teto/treliças, claraboias, iluminação e poeira procedural). Os 4 bots e a lógica de combate foram preservados. F2–F6 continuam pendentes de revisão do responsável após testar esta etapa. Teste desktop no navegador interno iniciou sem erro; Android físico ainda não foi testado.
 
 ## Antes de cada tarefa
 

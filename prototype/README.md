@@ -1,25 +1,25 @@
-# Arena Survival — Protótipo jogável 0.1
+# Arena Survival — Protótipo jogável 0.3
 
-Este é um protótipo independente de navegador para validar a primeira experiência FPS. Foi feito sem dependências externas.
+Protótipo independente de navegador em Three.js para validar combate FPS e a primeira etapa visual do Mapa 001. Depende do módulo Three.js carregado via CDN.
 
 ## Executar
 
-Abra `index.html` em Chrome, Edge ou Firefox. Clique em **Entrar no treinamento**.
+Abra `index.html` em Chrome, Edge ou Firefox com acesso à internet para carregar Three.js. Clique em **Iniciar combate**.
 
 - Computador: WASD mover, Shift correr, mouse olhar, clique esquerdo disparar, R recarregar.
-- Celular: joystick virtual à esquerda, arrastar a área de jogo para olhar, botões Atirar/Correr/Recarregar à direita.
+- Celular: gire para a horizontal, use o joystick virtual à esquerda, arraste o lado direito para olhar e os botões à direita.
 
-## O que está implementado
+## Implementado na versão 0.3
 
-- Câmera em primeira pessoa com raycasting 2.5D.
-- Galpão simplificado com obstáculos.
-- Movimento com colisão, caminhada e corrida.
-- Arma provisória, munição e recarga temporizada.
-- Seis alvos estáticos, detecção simples de acerto e placar.
-- Controles touchscreen básicos.
+- Galpão industrial de blockout com paredes de tijolo e chapa metálica corrugada, dimensões propostas 28 × 52 m.
+- Teto escuro, treliças, faixas de claraboia, iluminação industrial quente e poeira procedural.
+- Movimento FPS, colisão com limites, arma provisória, disparo e recarga.
+- Quatro bots com patrulha e resposta de combate; vida e munição no HUD.
+
+## Próximas etapas
+
+Linha de tiro, postos, marcações de distância, coberturas e alvos ainda não fazem parte desta versão. Consulte [PLANO_ESTANDE_TREINAMENTO.md](../docs/PLANO_ESTANDE_TREINAMENTO.md).
 
 ## Limitações
 
-Não é Unreal Engine, não é build Android nativa e não comprova desempenho/compatibilidade final em dispositivos. O mapa e a arma são representações temporárias. Não há animações completas, áudio, inventário, IA, salvamento ou multiplayer.
-
-Esta versão é um primeiro teste funcional, não a versão final do Mapa 001.
+Ainda não é Unreal Engine, APK Android ou mapa final. O teste foi feito em navegador desktop; desempenho e controles em aparelho Android real não foram validados. Os modelos e materiais são blockout procedural original.

@@ -1,7 +1,7 @@
 # Plano — Estande de Treinamento (Mapa 001)
 
 **Data:** 13/12/2026  
-**Status:** aguardando confirmação do responsável antes de alterar o protótipo.
+**Status:** F1 autorizada e implementada; fases F2–F6 aguardam revisão após teste no link público.
 
 ![Planta do estande](img/planta_mapa001.png)
 
@@ -44,6 +44,9 @@ Tudo é original: geometria, texturas procedurais, modelos, HUD e sons são cria
 - HUD com bússola no topo, cronômetro, postura, munição/modo, indicador circular de pontuação e botões touch.
 
 ## Fases
+
+**F1 concluída no protótipo web:** casca 28 × 52 m, base de tijolo, chapa corrugada, teto/treliças, claraboias, luzes e poeira procedural. A versão publicada preserva os 4 bots e o combate. As próximas fases descritas abaixo ainda não foram implementadas.
+
 
 | Fase | Entrega |
 |---|---|
