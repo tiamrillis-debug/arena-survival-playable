@@ -1,3 +1,10 @@
+## 1.15.1 — 14/12/2026
+
+### P05 — captura do joystick invalidada ao liberar controles
+
+- `releaseHeldControls()` agora invalida `stickId`, evitando que um `pointermove` atrasado reative o deslocamento depois de blur, menu, loot ou troca de tela.
+- O validador reproduzível verifica a invalidação da captura junto com o reset do vetor e do gesto de câmera.
+
 ## 1.15.0 — 14/12/2026
 
 ### P05 — controle touch sem estado residual
