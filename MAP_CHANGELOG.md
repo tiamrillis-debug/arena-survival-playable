@@ -1,3 +1,11 @@
+## 1.22.0 — 14/12/2026
+
+### P12 — auditoria de escopo e segurança do espelho
+
+- Adicionado `scripts/validate-repository-scope.mjs` aos dois repositórios.
+- O script verifica arquivos sensíveis rastreados, artefatos essenciais e, no público, impede a exposição de `docs/PLANOS` privados.
+- P12 permanece PARCIAL: não existe checkout Unreal/Android nem toolchain físico neste ambiente.
+
 ## 1.21.0 — 14/12/2026
 
 ### P11 — baseline estática reproduzível
