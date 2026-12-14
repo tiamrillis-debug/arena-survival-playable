@@ -69,13 +69,16 @@ export function createRegionTerrain(root, terrainHeight, toWorld, mats) {
   addLocalLighting(region, localLights, 4640, 5486, 0xb8d4df, .72, 24, terrainHeight, toWorld, propMats);
   region.userData.localLights = localLights;
   region.userData.ambientProps = ambientProps;
+  const ambientVisibility = createAmbientVisibility(ambientProps, localLights);
   region.userData.renderBudget = {
     sectorCellSizeM: 250,
     frustumCulling: true,
     ambientProps: ambientProps.length,
     localLights: localLights.length,
     dynamicLightShadows: false,
-    streaming: 'prepared_not_enabled'
+    ambientCullDistanceM: 420,
+    ambientCullHysteresisM: 60,
+    streaming: 'ambient_distance_culling_only'
   };
 
   // Sector labels are metadata for later streaming and acceptance checks.
@@ -91,7 +94,7 @@ export function createRegionTerrain(root, terrainHeight, toWorld, mats) {
   ].map(([id, minX, minZ, maxX, maxZ, identity]) => ({id, bounds: {minX, minZ, maxX, maxZ}, identity}));
 
   root.add(region);
-  return {root: region, colliders, bounds: REGION, sectors: region.userData.sectors, ambientProps, localLights};
+  return {root: region, colliders, bounds: REGION, sectors: region.userData.sectors, ambientProps, localLights, updateAmbientVisibility: ambientVisibility.update, visibilityTargets: ambientVisibility.targets};
 }
 
 function makePropMaterials() {
@@ -113,7 +116,8 @@ function addBarrierLine(root, props, colliders, x, z, count, rotation, material,
   const spacing = 3.1, rad = rotation * Math.PI / 180, dx = Math.cos(rad) * spacing, dz = Math.sin(rad) * spacing;
   for (let i = 0; i < count; i++) {
     const cx = x + (i - (count - 1) / 2) * dx, cz = z + (i - (count - 1) / 2) * dz, p = toWorld(cx, cz), y = terrainHeight(cx, cz);
-    propMesh(root, props, new THREE.BoxGeometry(2.35, .82, .72), material, new THREE.Vector3(p.x, y + .41, p.z), -rad, 'barreira militar de concreto');
+    const barrier = propMesh(root, props, new THREE.BoxGeometry(2.35, .82, .72), material, new THREE.Vector3(p.x, y + .41, p.z), -rad, 'barreira militar de concreto');
+    barrier.userData.alwaysVisible = true;
     colliders.push({x: p.x, z: p.z, w: 2.5, d: 1.05, region: true, ambient: true});
   }
 }
@@ -156,6 +160,21 @@ function addLocalLighting(root, lights, x, z, color, intensity, distance, terrai
   const glowMat = new THREE.MeshStandardMaterial({color, emissive: color, emissiveIntensity: 2.1, roughness: .35});
   const lamp = new THREE.Mesh(new THREE.SphereGeometry(.16, 10, 8), glowMat); lamp.position.set(.62, 4.12, 0); lamp.frustumCulled = true; pole.add(lamp);
   const light = new THREE.PointLight(color, intensity, distance, 2); light.position.set(.62, 4.08, 0); light.castShadow = false; pole.add(light); lights.push(light);
+}
+
+function createAmbientVisibility(props, lights) {
+  const targets = [];
+  for (const object of props) targets.push({object, x: object.position.x, z: object.position.z});
+  for (const light of lights) { const object = light.parent; targets.push({object, x: object.position.x, z: object.position.z}); }
+  const hideDistance = 420, showDistance = 360, hideDistance2 = hideDistance * hideDistance, showDistance2 = showDistance * showDistance;
+  const update = (playerX, playerZ) => {
+    for (const target of targets) {
+      if (target.object.userData.alwaysVisible) continue;
+      const dx = target.x - playerX, dz = target.z - playerZ, d2 = dx * dx + dz * dz;
+      if (target.object.visible ? d2 > hideDistance2 : d2 < showDistance2) target.object.visible = d2 <= hideDistance2;
+    }
+  };
+  return {targets, update};
 }
 
 function addPatch(root, bounds, material, terrainHeight, toWorld, yOffset, subdivisions) {

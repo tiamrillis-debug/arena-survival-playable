@@ -93,6 +93,18 @@ Essa base mantém o mapa atual e permite que uma futura etapa implemente LOD, at
 
 `node --check` dos módulos, `git diff --check`, verificação do contrato de orçamento e resposta HTTP `200` do módulo passaram. A validação visual e de desempenho em GPU continuam pendentes; o sandbox ainda não fornece contexto WebGL e esta etapa não é declarada como benchmark de dispositivo.
 
+## 1.9.0 — 14/12/2026
+
+### Fase 1 — culling de distância da ambientação
+
+Foi ativado um culling de distância limitado aos objetos decorativos e às luminárias locais. O loop do modo Mapa atualiza esse estado a cada 250 ms: objetos além de 420 m são ocultados e voltam a aparecer abaixo de 360 m, evitando alternância visual na borda. As barreiras militares permanecem sempre visíveis por possuírem colisores de cobertura. Arquitetura, vegetação global, terreno, bots, portas, loot e demais colisores não entram nesse culling.
+
+O orçamento agora declara `ambient_distance_culling_only`, com raio de 420 m e histerese de 60 m. Isso é uma otimização real de renderização, mas ainda não é streaming de setores nem LOD; essas etapas continuam separadas para não criar pop-in ou alterar a navegação sem validação visual.
+
+### Evidência e limite
+
+`node --check` dos módulos, `git diff --check`, validação da ligação entre `mapState.region.updateAmbientVisibility()` e o loop principal, verificação dos parâmetros de distância e respostas HTTP `200` passaram. O comportamento visual do aparecimento/desaparecimento ainda requer navegador com GPU habilitada; o sandbox segue sem contexto WebGL.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
