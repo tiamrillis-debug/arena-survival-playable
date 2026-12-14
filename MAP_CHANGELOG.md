@@ -187,6 +187,8 @@ O HUD mobile recebeu ações touchscreen para abrir a mochila e ativar/desativar
 
 Foram adicionados os perfis gráficos `AUTO`, `BAIXO` e `ALTO`, alternados pela tecla `G` e persistidos no save local. O perfil ajusta pixel ratio e sombras; `AUTO` usa uma escala conservadora em ponteiro touchscreen e uma escala maior em desktop.
 
+O painel de inventário agora oferece `EXPORTAR SAVE` e `IMPORTAR SAVE`. A exportação gera um JSON versionado local; a importação passa pelo normalizador do módulo de save antes de substituir o estado, rejeitando JSON inválido sem apagar o save atual.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
