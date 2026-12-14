@@ -27,12 +27,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Validate prototype
         run: node scripts/validate-prototype.mjs
       - name: Check local save and world data
         run: node scripts/test-local-save.mjs && node scripts/validate-world-data.mjs
       - name: Validate public repository scope
         run: node scripts/validate-repository-scope.mjs
+      - name: Browser smoke test (Chromium headless)
+        env:
+          ARENA_E2E_REPORT: ${{ runner.temp }}/arena-e2e-smoke.json
+        run: node scripts/e2e-browser-smoke.mjs
+      - name: Upload browser smoke report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-e2e-smoke-${{ github.sha }}
+          path: ${{ runner.temp }}/arena-e2e-smoke.json
+          if-no-files-found: ignore
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload prototype

@@ -1,3 +1,12 @@
+## 1.28.0 — 14/12/2026
+
+### P18 — smoke E2E de navegador
+
+- Adicionado smoke test reproduzível sem dependências npm, executado em Chromium headless com viewport 844 × 390 e toque emulado.
+- A cobertura inicial percorre menu, Treinamento, disparo, reset, Mapa e mapa ampliado; o teste foi executado na cópia local e na página publicada sem erros de console.
+- O CI privado e o gate de publicação pública agora guardam o relatório JSON de cada execução. A suíte completa, GPU física e Android seguem pendentes.
+- Nenhuma mecânica ou conteúdo do jogo foi alterado nesta revisão.
+
 ## 1.27.0 — 14/12/2026
 
 ### Corrida automática pelo analógico
