@@ -55,6 +55,7 @@ check(html.includes("$('run').addEventListener('pointerdown',e=>{e.preventDefaul
 check(html.includes('const botMeshes=[],environmentMeshes=[]') && html.includes('intersectObjects([...environmentMeshes,...botMeshes],false)'), 'linha de tiro não considera obstáculos do cenário');
 check(html.includes('function cancelReload()') && html.includes('reloadTimer=setTimeout'), 'recarga não possui cancelamento seguro');
 check(fs.readFileSync(savePath,'utf8').includes('SAVE_BACKUP_KEY'), 'save local não possui backup rotativo');
+check(html.includes('function updatePerformance') && html.includes('renderer?.info?.render?.calls'), 'instrumentação de desempenho não está presente');
 check(html.includes("Math.hypot(player.x-corpse.root.position.x,player.z-corpse.root.position.z)>2"), 'transferência de cadáver não revalida proximidade');
 check(html.includes("if(loot.kind==='ammo')reserve=Math.min(weaponProfile.maxReserve,reserve+loot.amount);else transferLootItem") && !html.includes('transferLootItem(loot.label,loot.amount);reserve='), 'loot ambiental de munição pode duplicar inventário e reserva');
 check(html.includes('id="doorTouch"') && html.includes("$('doorTouch').addEventListener('pointerdown'"), 'portas não possuem ação touch dedicada');

@@ -1,3 +1,11 @@
+## 1.21.0 — 14/12/2026
+
+### P11 — baseline estática reproduzível
+
+- Adicionado `scripts/benchmark-static.mjs`, que registra commit, tamanho dos arquivos principais e volume dos JSON de dados.
+- O validador confirma a instrumentação de FPS e draw calls do painel de desempenho.
+- A baseline não inventa FPS, CPU/GPU ou Android: essas medições continuam pendentes de navegador GPU e dispositivo identificado.
+
 ## 1.20.0 — 14/12/2026
 
 ### P10 — HUD sincronizado após importação
