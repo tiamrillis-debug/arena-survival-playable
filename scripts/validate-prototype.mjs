@@ -49,6 +49,8 @@ check(!html.includes("addDrop(bot,'weapon')") && !html.includes("addDrop(bot,'am
 check(html.includes("if(gameReady&&gameMode==='map')restoreCorpses();"), 'restauração de cadáveres não está conectada ao reset do mapa');
 check(html.includes('#lootPanel{display:none'), 'painel de loot não inicia oculto');
 check(html.includes("if(itemId==='mosin')corpse.bot.rifle.visible=false"), 'saque do Mosin não atualiza a aparência do cadáver');
+check(html.includes("moveX=moveY=0;lookPointer=null"), 'releaseHeldControls não limpa o estado dos controles touch');
+check(html.includes("renderer.domElement.addEventListener('pointercancel'"), 'gesto touch da câmera não trata pointercancel');
 const readme = fs.readFileSync(path.join(prototype, 'README.md'), 'utf8');
 check(!readme.includes('deixam um Mosin e uma caixa de munição'), 'README do protótipo ainda descreve drops antigos');
 check(!readme.includes('criaram dois drops'), 'README do protótipo ainda registra teste de drops antigos');

@@ -1,3 +1,15 @@
+## 1.15.0 — 14/12/2026
+
+### P05 — controle touch sem estado residual
+
+- Ao liberar foco, abrir menus ou cancelar uma interação, o joystick agora retorna ao centro e zera `moveX/moveY`, impedindo movimento residual.
+- O gesto de olhar da câmera agora trata `pointercancel`, além de `pointerup`.
+- O validador reproduzível passou a verificar esses invariantes de input nos dois protótipos.
+
+### Evidência e limite
+
+`node scripts/validate-prototype.mjs`, `node --check prototype/local-save.js`, `git diff --check` e sincronização dos protótipos passaram. A auditoria completa de movimento, colisões, animações, touch real e Android permanece pendente.
+
 ## 1.14.2 — 14/12/2026
 
 ### P04 — auditoria inicial e qualidade reproduzível
