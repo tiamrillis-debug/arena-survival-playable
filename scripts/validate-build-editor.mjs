@@ -1,0 +1,17 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+const root=path.resolve(new URL('.',import.meta.url).pathname,'..');
+const html=fs.readFileSync(path.join(root,'prototype/index.html'),'utf8');
+const failures=[];const check=(ok,msg)=>{if(!ok)failures.push(msg)};
+const module=html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1]||'';
+const tmp=path.join(root,'.build-editor-check.mjs');fs.writeFileSync(tmp,module);
+try{execFileSync(process.execPath,['--check',tmp],{stdio:'pipe'})}catch(e){failures.push('sintaxe do módulo inválida: '+e.stderr?.toString().trim())}finally{fs.rmSync(tmp,{force:true})}
+for(const token of ['BUILD_CATALOG','BUILD_SOCKETS','renderBuildPalette','setBuildPointer','findBuildSnap','buildPlacementValid','createBuildRepository','beginBuildMove','duplicateBuildObject','redoBuildObject','pointercancel'])check(html.includes(token),`ausente: ${token}`);
+check(html.includes("data-build-tool=\"cancel\""),'cancelamento de construção ausente');
+check(html.includes("data-build-tool=\"redo\""),'redo ausente');
+check(html.includes("matchMedia('(pointer:coarse)').matches"),'confirmação mobile sem Pointer Lock');
+check(fs.existsSync(path.join(root,'prototype/build-repository.js')),'repositório de construção ausente');
+if(failures.length){console.error('validate-build-editor: FAIL');failures.forEach(f=>console.error('- '+f));process.exit(1)}
+console.log('validate-build-editor: PASS');

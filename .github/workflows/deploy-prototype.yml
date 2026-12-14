@@ -29,6 +29,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate prototype
         run: node scripts/validate-prototype.mjs
+      - name: Validate build editor
+        run: node scripts/validate-build-editor.mjs
       - name: Check local save and world data
         run: node scripts/test-local-save.mjs && node scripts/validate-world-data.mjs
       - name: Validate public repository scope
