@@ -16,7 +16,7 @@ Abra `http://localhost:8000/prototype/`. No celular, use orientação horizontal
 
 A tela inicial tem dois botões. **Treinamento** mantém o estande com divisória e quatro bots passivos. **Mapa** carrega o blockout procedural da Ilha de Várzea, em escala de 10 × 10 km, com grade de 10 × 10 setores, costa, rio, estradas, vegetação, POIs, minimapa e seis soldados hostis na área inicial.
 
-Os soldados do Mapa têm pontos de vida, patrulham perto do ponto inicial, miram no jogador e disparam em intervalos. Os tiros causam dano. Ao serem eliminados, os soldados deixam um Mosin e uma caixa de munição. Os itens são recolhidos ao se aproximar. Os quatro bots do Treinamento permanecem passivos.
+Os soldados do Mapa têm pontos de vida, patrulham perto do ponto inicial, miram no jogador e disparam em intervalos. Os tiros causam dano. Ao serem eliminados, os soldados permanecem no local como cadáveres persistentes. O inventário é saqueado pela ação LUTEAR a até 2 metros; não há drop automático de bot no chão. Os quatro bots do Treinamento permanecem passivos.
 
 ## Controles
 
@@ -41,7 +41,7 @@ Teste em Chromium headless com SwiftShader, viewport 640 × 360:
 
 - Quatro bots do Treinamento continuaram sem hostilidade; a integridade ficou em 100% após três segundos.
 - No Mapa, seis soldados foram criados como hostis. A integridade caiu de 100% para 86% em sete segundos.
-- Três tiros controlados eliminaram um soldado e criaram dois drops. A coleta elevou a reserva de munição de 20 para 34.
+- A validação estática confirma que o fluxo de morte não chama mais o drop legado e que a restauração, transferência e expiração de cadáveres estão conectadas ao save local. O fluxo interativo completo ainda requer navegador com GPU e teste touch/Android.
 - Nenhum erro JavaScript ou de console foi registrado. `node --check`, validação dos sete JSONs e `git diff --check` passaram.
 
 O teste não mediu desempenho em celular físico. Controles touch em aparelho Android e comparação com o APK original continuam pendentes.

@@ -1,3 +1,16 @@
+## 1.14.2 — 14/12/2026
+
+### P04 — auditoria inicial e qualidade reproduzível
+
+- Corrigida a documentação atual que ainda descrevia drops automáticos, alinhando README privado e protótipo público ao ciclo de cadáveres/LUTEAR.
+- Criado `scripts/validate-prototype.mjs`, sem dependências externas, para validar sintaxe, JSON, morte sem drop, restauração de cadáver, aparência do equipamento e documentação.
+- O workflow de GitHub Pages agora executa o validador antes de publicar o protótipo.
+- Registrado o relatório inicial P04 com matriz de sistemas, backlog priorizado, riscos e limitações reais.
+
+### Evidência e limite
+
+O validador, `node --check` de `local-save.js`, `git diff --check` e sincronização dos protótipos passaram nos dois repositórios. A auditoria funcional completa, GPU interativa, touch e Android continuam pendentes.
+
 ## 1.14.1 — 14/12/2026
 
 ### P03 — integridade do saque e validação final do sandbox

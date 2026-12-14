@@ -1,0 +1,62 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const prototype = path.join(root, 'prototype');
+const htmlPath = path.join(prototype, 'index.html');
+const savePath = path.join(prototype, 'local-save.js');
+const html = fs.readFileSync(htmlPath, 'utf8');
+const failures = [];
+const check = (condition, message) => { if (!condition) failures.push(message); };
+
+const modules = [...html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)];
+check(modules.length > 0, 'index.html precisa conter um módulo JavaScript embutido');
+if (modules.length > 0) {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arena-prototype-'));
+  const modulePath = path.join(tempDir, 'index-module.mjs');
+  fs.writeFileSync(modulePath, modules.at(-1)[1]);
+  try {
+    execFileSync(process.execPath, ['--check', modulePath], {stdio: 'pipe'});
+  } catch (error) {
+    failures.push(`sintaxe do módulo embutido inválida: ${error.stderr?.toString().trim() || error.message}`);
+  } finally {
+    fs.rmSync(tempDir, {recursive: true, force: true});
+  }
+}
+try {
+  execFileSync(process.execPath, ['--check', savePath], {stdio: 'pipe'});
+} catch (error) {
+  failures.push(`sintaxe de local-save.js inválida: ${error.stderr?.toString().trim() || error.message}`);
+}
+
+const jsonRoot = path.join(prototype, 'data');
+if (fs.existsSync(jsonRoot)) {
+  const walk = (directory) => fs.readdirSync(directory, {withFileTypes: true}).flatMap(entry => {
+    const entryPath = path.join(directory, entry.name);
+    return entry.isDirectory() ? walk(entryPath) : entry.name.endsWith('.json') ? [entryPath] : [];
+  });
+  for (const file of walk(jsonRoot)) {
+    try { JSON.parse(fs.readFileSync(file, 'utf8')); }
+    catch (error) { failures.push(`JSON inválido em ${path.relative(root, file)}: ${error.message}`); }
+  }
+}
+
+check(!html.includes("addDrop(bot,'weapon')") && !html.includes("addDrop(bot,'ammo'"), 'fluxo de morte ainda cria drop automático de bot');
+check(html.includes("if(gameReady&&gameMode==='map')restoreCorpses();"), 'restauração de cadáveres não está conectada ao reset do mapa');
+check(html.includes('#lootPanel{display:none'), 'painel de loot não inicia oculto');
+check(html.includes("if(itemId==='mosin')corpse.bot.rifle.visible=false"), 'saque do Mosin não atualiza a aparência do cadáver');
+const readme = fs.readFileSync(path.join(prototype, 'README.md'), 'utf8');
+check(!readme.includes('deixam um Mosin e uma caixa de munição'), 'README do protótipo ainda descreve drops antigos');
+check(!readme.includes('criaram dois drops'), 'README do protótipo ainda registra teste de drops antigos');
+
+if (failures.length) {
+  console.error('validate-prototype: FAIL');
+  for (const failure of failures) console.error(`- ${failure}`);
+  process.exit(1);
+}
+console.log('validate-prototype: PASS');
+console.log(`root: ${root}`);
