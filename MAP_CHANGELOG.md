@@ -185,6 +185,8 @@ Foi adicionado um painel opcional de métricas acionado por `F3`, exibindo FPS e
 
 O HUD mobile recebeu ações touchscreen para abrir a mochila e ativar/desativar o veículo, cobrindo as funções antes disponíveis apenas pelas teclas `I` e `V`. Os controles existentes de movimento, mira, disparo, corrida, recarga, agachamento, pulo e luz permanecem preservados.
 
+Foram adicionados os perfis gráficos `AUTO`, `BAIXO` e `ALTO`, alternados pela tecla `G` e persistidos no save local. O perfil ajusta pixel ratio e sombras; `AUTO` usa uma escala conservadora em ponteiro touchscreen e uma escala maior em desktop.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026

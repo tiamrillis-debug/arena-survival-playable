@@ -4,6 +4,7 @@ const SAVE_VERSION = 1;
 function freshState() {
   return {
     version: SAVE_VERSION,
+    settings: {quality: 'auto'},
     player: {
       inventory: {
         equippedWeapon: 'mosin',
@@ -31,6 +32,7 @@ function normalizeState(value) {
   const inventory = player.inventory || {};
   return {
     version: SAVE_VERSION,
+    settings: {quality: ['auto', 'low', 'high'].includes(value.settings?.quality) ? value.settings.quality : 'auto'},
     player: {
       inventory: {
         equippedWeapon: typeof inventory.equippedWeapon === 'string' ? inventory.equippedWeapon : base.player.inventory.equippedWeapon,
