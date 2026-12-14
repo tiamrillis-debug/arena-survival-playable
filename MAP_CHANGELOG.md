@@ -12,6 +12,19 @@
 
 `node --check`, `git diff --check`, sincronização entre os dois repositórios e respostas HTTP dos assets foram validados. O preview local foi aberto no navegador; a validação visual interativa ficou limitada pela disponibilidade de WebGL/SwiftShader do ambiente de teste, então ainda é recomendável conferir a publicação no navegador com GPU habilitada.
 
+## 1.2.0 — 14/12/2026
+
+### Fase 1 — região integrada de 1 km²: planejamento espacial e terreno
+
+- Criado o manifesto independente `prototype/data/region_1km/region_manifest.json`, com limites exatos de `x 4200–5200` e `z 5340–6340` no sistema original, área de `1.000.000 m²` e grade lógica de 4 × 4 células de 250 m.
+- Criado `prototype/region-terrain.js`, módulo sem dependência de construções que adiciona setores rurais/militares, zonas de grama, solo, lama, cascalho e concreto, eixo viário leste-oeste, conexão norte-sul, estrada agrícola, acesso industrial, drenagem e coberturas baixas.
+- Integrado o módulo em `island-map.js` como sobreposição ao terreno global. O oceano, rio, POIs antigos, modo Treinamento, controles, combate, bots e fallback procedural permanecem preservados.
+- O manifesto da região passou a ser validado durante o carregamento do modo Mapa.
+
+### Evidência e limite
+
+`node --check` dos módulos, validação JSON da área exata, `git diff --check`, carregamento HTTP dos módulos/manifesto e sincronização entre repositório privado e espelho jogável passaram. O navegador abriu o menu, mas o sandbox não criou contexto WebGL (`BindToCurrentSequence failed`); portanto, a validação visual da região ainda requer navegador com GPU habilitada. Construções, interiores, vegetação específica da região e streaming ainda não fazem parte desta etapa.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
