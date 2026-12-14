@@ -1,3 +1,14 @@
+## 1.20.0 — 14/12/2026
+
+### P10 — HUD sincronizado após importação
+
+- Importar um save agora atualiza imediatamente `reserve` e o contador de munição do HUD.
+- O inventário e o estado persistido continuam sendo a mesma fonte; o validador verifica a sincronização.
+
+### Limite
+
+Auditoria visual completa, áudio licenciado, volume, resoluções, orientação, touch real e acessibilidade permanecem pendentes.
+
 ## 1.19.0 — 14/12/2026
 
 ### P09 — interação de porta no touch

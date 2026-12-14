@@ -274,7 +274,7 @@ function blocked(x,z){if(gameMode==='map'){if(Math.abs(x)>4800||Math.abs(z)>4800
 	function applyPersistentWorldState(){const state=localSave.get();for(const loot of mapState?.architecture?.lootSpawns||[]){if(!state.world.collectedLoot.includes(loot.label))continue;loot.collected=true;loot.group.visible=false}}
 
 	function exportSave(){const blob=new Blob([JSON.stringify(localSave.get(),null,2)],{type:'application/json'});const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='arena-survival-save.json';link.click();URL.revokeObjectURL(link.href);say('SAVE EXPORTADO')}
-function importSave(file){const reader=new FileReader();reader.onload=()=>{try{localSave.replace(JSON.parse(reader.result));saveState=localSave.load();renderInventory();say('SAVE IMPORTADO')}catch(error){say('SAVE INVÁLIDO')}};reader.readAsText(file)}
+function importSave(file){const reader=new FileReader();reader.onload=()=>{try{localSave.replace(JSON.parse(reader.result));saveState=localSave.load();reserve=saveState.player.inventory.ammoReserve;$('reserve').textContent=reserve;renderInventory();say('SAVE IMPORTADO')}catch(error){say('SAVE INVÁLIDO')}};reader.readAsText(file)}
 function toggleInventory(){if(!started)return;renderInventory();$('inventoryPanel').classList.toggle('open');setAim(false);releaseHeldControls()}
 function addDrop(bot,kind,amount=0){
  const group=new THREE.Group();const ground=gameMode==='map'&&mapState?mapState.terrainHeight(bot.x+5000,5000-bot.z):0;
