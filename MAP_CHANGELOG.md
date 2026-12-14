@@ -69,6 +69,18 @@ As barreiras receberam colisores individuais no estado `region.colliders`, enqua
 
 `node --check` dos três módulos do mapa, `git diff --check`, validação da área exata da região, verificação das âncoras dentro dos limites de `x 4200–5200` e `z 5340–6340` e respostas HTTP `200` passaram. Como o sandbox continua sem contexto WebGL, a leitura visual dos novos objetos ainda depende de navegador com GPU habilitada e não é declarada concluída nesta etapa.
 
+## 1.7.0 — 14/12/2026
+
+### Fase 1 — iluminação local e atmosfera de segurança
+
+Foram adicionadas três luminárias locais próprias no posto, na área industrial e no setor militar. Cada unidade combina poste simples, braço, material emissivo e `PointLight` com distância limitada. A luz do posto e da indústria usa uma temperatura quente de serviço; a instalação militar usa uma luz fria de vigilância. As sombras dinâmicas dessas luzes permanecem desligadas para preservar o orçamento de dispositivos móveis.
+
+O estado `region.localLights` e `region.userData.localLights` foi exposto para futuras etapas de streaming e controle de qualidade por setor. A iluminação global, os interiores já iluminados, os materiais da arquitetura, o mapa existente e os sistemas de gameplay permanecem intactos.
+
+### Evidência e limite
+
+`node --check` dos módulos, `git diff --check`, verificação de três âncoras dentro dos limites exatos da região e respostas HTTP `200` passaram. Como o sandbox continua sem contexto WebGL, a intensidade visual, o alcance dos halos e a leitura noturna ainda precisam ser conferidos em navegador com GPU habilitada; esta subetapa não é declarada visualmente validada.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026

@@ -56,6 +56,7 @@ export function createRegionTerrain(root, terrainHeight, toWorld, mats) {
   // Fase 1 — ambientação própria: cobertura curta e objetos de leitura por setor.
   const propMats = makePropMaterials();
   const ambientProps = [];
+  const localLights = [];
   addBarrierLine(region, ambientProps, colliders, 4635, 5488, 3, 16, propMats.concrete, terrainHeight, toWorld);
   addBarrierLine(region, ambientProps, colliders, 4760, 5480, 2, -20, propMats.concrete, terrainHeight, toWorld);
   addPalletStack(region, ambientProps, 5015, 5730, 2, propMats.wood, propMats.dark, terrainHeight, toWorld);
@@ -63,6 +64,10 @@ export function createRegionTerrain(root, terrainHeight, toWorld, mats) {
   addBarrelCluster(region, ambientProps, 4442, 5803, propMats.barrel, terrainHeight, toWorld);
   addCrateCluster(region, ambientProps, 4285, 5485, propMats.crate, propMats.dark, terrainHeight, toWorld);
   addScrapPile(region, ambientProps, 4350, 5450, propMats.scrap, terrainHeight, toWorld);
+  addLocalLighting(region, localLights, 4438, 5804, 0xffc27b, 1.15, 22, terrainHeight, toWorld, propMats);
+  addLocalLighting(region, localLights, 5008, 5750, 0xffb56f, .9, 20, terrainHeight, toWorld, propMats);
+  addLocalLighting(region, localLights, 4640, 5486, 0xb8d4df, .72, 24, terrainHeight, toWorld, propMats);
+  region.userData.localLights = localLights;
   region.userData.ambientProps = ambientProps;
 
   // Sector labels are metadata for later streaming and acceptance checks.
@@ -78,7 +83,7 @@ export function createRegionTerrain(root, terrainHeight, toWorld, mats) {
   ].map(([id, minX, minZ, maxX, maxZ, identity]) => ({id, bounds: {minX, minZ, maxX, maxZ}, identity}));
 
   root.add(region);
-  return {root: region, colliders, bounds: REGION, sectors: region.userData.sectors, ambientProps};
+  return {root: region, colliders, bounds: REGION, sectors: region.userData.sectors, ambientProps, localLights};
 }
 
 function makePropMaterials() {
@@ -133,6 +138,16 @@ function addScrapPile(root, props, x, z, material, terrainHeight, toWorld) {
     const dx = (i % 3) * .8, dz = Math.floor(i / 3) * .72, p = toWorld(x + dx, z + dz), y = terrainHeight(x + dx, z + dz), s = .45 + (i % 2) * .18;
     propMesh(root, props, new THREE.DodecahedronGeometry(s, 0), material, new THREE.Vector3(p.x, y + s * .55, p.z), i * .3, 'sucata metálica');
   }
+}
+
+function addLocalLighting(root, lights, x, z, color, intensity, distance, terrainHeight, toWorld, mats) {
+  const p = toWorld(x, z), y = terrainHeight(x, z), pole = new THREE.Group();
+  pole.position.set(p.x, y, p.z); pole.name = 'luminária local — Setor Aurora'; root.add(pole);
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(.07, .11, 4.4, 8), mats.dark); post.position.y = 2.2; post.castShadow = true; pole.add(post);
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(.72, .08, .08), mats.dark); arm.position.set(.28, 4.28, 0); pole.add(arm);
+  const glowMat = new THREE.MeshStandardMaterial({color, emissive: color, emissiveIntensity: 2.1, roughness: .35});
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(.16, 10, 8), glowMat); lamp.position.set(.62, 4.12, 0); pole.add(lamp);
+  const light = new THREE.PointLight(color, intensity, distance, 2); light.position.set(.62, 4.08, 0); light.castShadow = false; pole.add(light); lights.push(light);
 }
 
 function addPatch(root, bounds, material, terrainHeight, toWorld, yOffset, subdivisions) {
