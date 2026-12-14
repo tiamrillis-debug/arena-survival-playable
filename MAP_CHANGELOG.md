@@ -1,3 +1,11 @@
+## 1.24.0 — 14/12/2026
+
+### P16 — autosave controlado
+
+- A camada de save agora oferece `schedulePersist`, `flush`, `dispose` e `lastPersistOk`.
+- O autosave agrupa gravações por debounce e detecta explicitamente storage ausente ou indisponível.
+- Testes cobrem coalescência, flush e falha de storage; migração v1→v2 e integração completa dos eventos continuam pendentes.
+
 ## 1.23.0 — 14/12/2026
 
 ### P13 — validação estrutural do mundo

@@ -61,6 +61,8 @@ function normalizeState(value) {
 
 export function createLocalSave(storage = globalThis.localStorage) {
   let state = freshState();
+  let autosaveTimer = null;
+  let lastPersistOk = true;
   return {
     load() {
       try {
@@ -88,16 +90,32 @@ export function createLocalSave(storage = globalThis.localStorage) {
     },
     persist() {
       try {
+        if (!storage || typeof storage.getItem !== 'function' || typeof storage.setItem !== 'function') throw new Error('storage indisponível');
         const serialized = JSON.stringify(state);
         const previous = storage?.getItem(SAVE_KEY);
         if (previous) storage?.setItem(SAVE_BACKUP_KEY, previous);
-        storage?.setItem(SAVE_KEY, serialized);
+        storage.setItem(SAVE_KEY, serialized);
+        lastPersistOk = true;
         return true;
       } catch (error) {
+        lastPersistOk = false;
         console.warn('[local-save] falha ao salvar estado local', error);
         return false;
       }
     },
+    schedulePersist(delay = 250) {
+      if (autosaveTimer !== null) clearTimeout(autosaveTimer);
+      autosaveTimer = setTimeout(() => { autosaveTimer = null; this.persist(); }, Math.max(0, delay));
+      return true;
+    },
+    flush() {
+      if (autosaveTimer !== null) { clearTimeout(autosaveTimer); autosaveTimer = null; }
+      return this.persist();
+    },
+    dispose() {
+      if (autosaveTimer !== null) { clearTimeout(autosaveTimer); autosaveTimer = null; }
+    },
+    lastPersistOk() { return lastPersistOk; },
     reset() {
       state = freshState();
       try { storage?.removeItem(SAVE_KEY); storage?.removeItem(SAVE_BACKUP_KEY); } catch (error) { console.warn('[local-save] falha ao limpar save', error); }

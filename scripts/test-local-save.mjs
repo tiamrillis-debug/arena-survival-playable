@@ -11,3 +11,6 @@ assert.equal(createLocalSave(storage).load().player.inventory.ammoReserve,37,'ba
 data.set(SAVE_BACKUP_KEY,'{corrompido');
 assert.equal(createLocalSave(storage).load().player.inventory.ammoReserve,20,'fallback novo não foi aplicado');
 console.log('test-local-save: PASS');
+
+const scheduled=createLocalSave(storage); scheduled.load(); scheduled.update(state=>{state.player.inventory.ammoReserve=51}); scheduled.schedulePersist(5); scheduled.schedulePersist(5); assert.equal(scheduled.flush(),true,'flush do autosave falhou'); assert.equal(createLocalSave(storage).load().player.inventory.ammoReserve,51,'autosave não persistiu estado'); scheduled.dispose();
+const unavailable=createLocalSave(null); assert.equal(unavailable.persist(),false,'storage indisponível deveria falhar'); assert.equal(unavailable.lastPersistOk(),false,'falha de persistência não foi registrada');
