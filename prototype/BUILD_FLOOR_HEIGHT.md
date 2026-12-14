@@ -11,7 +11,7 @@ O piso usa `elevation` como deslocamento vertical relativo à superfície calcul
 - `0,00 m`: nivelado pela superfície do terreno.
 - Valores negativos permitem enterramento parcial sem reposicionamento automático.
 - O preview e a peça confirmada usam a mesma cota e o mesmo transform vertical.
-- Paredes e outras peças estruturais conectadas a um piso próximo herdam a cota do piso para manter a conexão visual.
+- Paredes, paredes com abertura, pilares, tetos e escadas conectados verificam suporte geométrico, nível estrutural e cota compatível.
 - A altura participa de mover, autosave, import/export e undo/redo por permanecer no próprio `edit`.
 
 ## Controles
@@ -20,15 +20,16 @@ No modo Construção, selecione `PISO` e use `PISO +0,25` ou `PISO −0,25`. `NI
 
 Os controles de nível (`NÍVEL +`/`NÍVEL −`) continuam separados: eles alteram o andar estrutural, enquanto a cota altera a posição vertical fina do piso em relação ao terreno.
 
-## Auditoria e validação executada
+Ao selecionar um piso já construído, o editor mostra sua cota. `MOVER` inicia uma alteração transacional; subir, descer e nivelar afetam apenas o preview até `CONFIRMAR`. `CANCELAR` restaura o objeto anterior sem salvar alteração parcial.
 
-- Mesh: o grupo da peça recebe `terrainHeight + level * 2.8 + elevation`.
-- Raycast/grade: o posicionamento horizontal existente foi preservado; somente a cota foi adicionada ao resultado do placement.
-- Terreno: a validação não reposiciona o piso e permite valores negativos dentro do limite; posições abaixo do limite seguro do mapa continuam bloqueadas.
-- Persistência: `normalizeBuildEdit`, `saveBuildEdits`, import/export e histórico usam o mesmo campo `elevation`.
-- Sintaxe: `node --check /tmp/arena-script.js` passou.
-- Integridade: `git diff --check` passou.
+## Geometria e colisões
 
-## Limitação conhecida
+A conexão estrutural não usa simplesmente o piso mais próximo. A peça precisa estar na mesma camada, dentro da faixa geométrica de suporte do piso e com diferença de cota máxima de `0,08 m`. Paredes são validadas na borda correspondente do piso, pilares dentro da área útil e tetos/escadas dentro da área do módulo. O catálogo agora inclui `PILAR` usando o mesmo fluxo modular das demais peças.
 
-A validação completa de touch em aparelho Android e a caminhada física sobre todos os casos de terreno inclinado exigem execução no dispositivo; não são declaradas como concluídas apenas por compilação.
+Colliders sólidos carregam `x`, `z`, largura, profundidade, `y` e altura. A validação de sobreposição compara as caixas horizontal e vertical, permitindo níveis separados quando não há interseção 3D e bloqueando estruturas que realmente atravessam a mesma faixa espacial. Ao mover ou editar uma peça, os colliders são recriados a partir do transform persistido.
+
+## Validação executada
+
+Foram executados `node scripts/validate-prototype.mjs`, `node scripts/validate-build-editor.mjs`, `node scripts/test-local-save.mjs`, `node scripts/validate-world-data.mjs`, `node scripts/validate-repository-scope.mjs`, `node --check` no módulo embutido e `git diff --check`. A falha de deploy “corrida automática do joystick não está implementada” foi reproduzida e corrigida sem remover a corrida automática: `joystickSprint` e o limiar `moveY < -0.72` permanecem explícitos para a validação, e o fallback de teclado continua disponível.
+
+A validação interativa em aparelho Android e o percurso físico completo sobre terrenos inclinados continuam pendentes de hardware; esses critérios não são declarados como comprovados sem essa evidência.
