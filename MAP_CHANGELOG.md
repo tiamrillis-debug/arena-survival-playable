@@ -189,6 +189,8 @@ Foram adicionados os perfis gráficos `AUTO`, `BAIXO` e `ALTO`, alternados pela 
 
 O painel de inventário agora oferece `EXPORTAR SAVE` e `IMPORTAR SAVE`. A exportação gera um JSON versionado local; a importação passa pelo normalizador do módulo de save antes de substituir o estado, rejeitando JSON inválido sem apagar o save atual.
 
+O veículo passou a exibir condição persistente no inventário, sofrer desgaste proporcional à distância conduzida e aceitar reparo pela tecla `H` quando o jogador está próximo. Posição, rotação e condição são salvas periodicamente durante a condução.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
