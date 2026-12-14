@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 import {createRegionTerrain} from './region-terrain.js';
+import {createRegionArchitecture} from './region-architecture.js';
 
 // Blockout data remains in the documented southwest-origin, meter-based coordinate system.
 // Convert to the prototype's local convention (north is -Z, camera yaw 0 points north).
@@ -113,9 +114,10 @@ export function createIslandMap(scene, {manifest, pois, sectors, roads}) {
   // Fase 1 — Setor Aurora: módulo independente de 1 km², sobreposto ao mapa global.
   // O terreno distante, POIs existentes e os sistemas do protótipo continuam intactos.
   const regionState = createRegionTerrain(root, terrainHeight, toWorld, mats);
+  const architectureState = createRegionArchitecture(root, terrainHeight, toWorld, mats);
 
   addVegetation(root, terrainHeight, toWorld, pois, mats, 41029);
-  const buildingColliders = [...regionState.colliders];
+  const buildingColliders = [...regionState.colliders, ...architectureState.colliders];
   for (const poi of pois) {
     const x = poi.center.x, z = poi.center.z, p = toWorld(x, z), baseY = terrainHeight(x, z);
     const marker = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 1.2, 16), mats.highlight); marker.position.set(p.x, baseY + .6, p.z); root.add(marker);
@@ -135,7 +137,7 @@ export function createIslandMap(scene, {manifest, pois, sectors, roads}) {
     if (type === 'river_crossing') { const bridge = new THREE.Mesh(new THREE.BoxGeometry(120, .9, 18), mats.concrete); bridge.position.set(p.x, baseY + 5, p.z); bridge.castShadow = true; root.add(bridge); }
   }
   scene.add(root);
-  return {root, terrainHeight, buildingColliders, poiById, sectors, manifest, region: regionState};
+  return {root, terrainHeight, buildingColliders, poiById, sectors, manifest, region: regionState, architecture: architectureState};
 }
 
 function addVegetation(root, terrainHeight, toWorld, pois, mats, seed) {

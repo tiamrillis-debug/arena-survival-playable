@@ -25,6 +25,16 @@
 
 `node --check` dos módulos, validação JSON da área exata, `git diff --check`, carregamento HTTP dos módulos/manifesto e sincronização entre repositório privado e espelho jogável passaram. O navegador abriu o menu, mas o sandbox não criou contexto WebGL (`BindToCurrentSequence failed`); portanto, a validação visual da região ainda requer navegador com GPU habilitada. Construções, interiores, vegetação específica da região e streaming ainda não fazem parte desta etapa.
 
+## 1.3.0 — 14/12/2026
+
+### Fase 1 — primeiro conjunto arquitetônico externo
+
+Foi criado `prototype/region-architecture.js`, um kit modular próprio de blockout jogável para a região. O passe adiciona três fachadas de casas rurais com variação de cor, varanda, beiral, chaminé, janelas e cerca; um posto com loja, cobertura, bombas e oficina; e um galpão industrial com painéis, portas de doca, cobertura, plataforma de carga e depósito técnico. Os elementos possuem colisores externos e ficam conectados às estradas e superfícies do passe anterior.
+
+As fontes licenciadas selecionadas foram registradas em `docs/ASSETS_ARQUITETURA_FASE1.md`: Quaternius Farm Buildings Pack, CC0, para a parte rural, e Kenney City Kit (Industrial), CC0, para a parte industrial. Os packs ainda não foram importados; a geometria atual é explicitamente um blockout original para testar escala, rotas, visibilidade e colisão antes da substituição por modelos detalhados.
+
+O estado desta etapa é **implementado como blockout externo**, não como arte final comercial. Interiores, portas funcionais, janelas utilizáveis, objetos ambientais, LOD e materiais PBR detalhados permanecem pendentes.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
