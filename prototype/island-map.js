@@ -148,9 +148,15 @@ function addVegetation(root, terrainHeight, toWorld, pois, mats, seed) {
     dummy.position.y = y + 10.7; dummy.scale.setScalar(.7 + rng() * .7); dummy.updateMatrix(); treeC.setMatrixAt(count, dummy.matrix); count++;
   }
   treeA.count = treeB.count = treeC.count = count; treeA.instanceMatrix.needsUpdate = treeB.instanceMatrix.needsUpdate = treeC.instanceMatrix.needsUpdate = true; root.add(treeA, treeB, treeC);
-  const grass = new THREE.InstancedMesh(new THREE.ConeGeometry(.045, .65, 3), mats.leavesLight, 2600); count = 0;
-  while (count < 2600) { const x = 180 + rng() * 9640, z = 180 + rng() * 9640, y = terrainHeight(x, z); if (y < 3 || pois.some(p => Math.hypot(x - p.center.x, z - p.center.z) < 180)) continue; const p = toWorld(x, z); dummy.position.set(p.x, y + .24, p.z); dummy.rotation.y = rng() * 6.28; dummy.scale.setScalar(.5 + rng() * 1.4); dummy.updateMatrix(); grass.setMatrixAt(count++, dummy.matrix); }
-  grass.instanceMatrix.needsUpdate = true; root.add(grass);
+  // Campo vivo: rochas parcialmente enterradas e tufos em grupos, não uma camada plana.
+  const rockMat = new THREE.MeshStandardMaterial({color: 0x65675b, roughness: .96, vertexColors: true});
+  const rocks = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), rockMat, 520); count = 0;
+  while (count < 520) { const x = 180 + rng() * 9640, z = 180 + rng() * 9640, y = terrainHeight(x, z); if (y < 3 || pois.some(p => Math.hypot(x - p.center.x, z - p.center.z) < 150)) continue; const p = toWorld(x, z), sx = .18 + rng() * .9; dummy.position.set(p.x, y + sx * .34, p.z); dummy.rotation.set(rng() * .35, rng() * 6.28, rng() * .25); dummy.scale.set(sx, sx * (.55 + rng() * .7), sx * (.75 + rng() * .55)); dummy.updateMatrix(); rocks.setMatrixAt(count++, dummy.matrix); }
+  rocks.instanceMatrix.needsUpdate = true; root.add(rocks);
+
+  const tuftGeo = new THREE.ConeGeometry(.045, .72, 4), lightGrass = new THREE.InstancedMesh(tuftGeo, mats.leavesLight, 8000), darkGrass = new THREE.InstancedMesh(tuftGeo, mats.leaves, 8000), light = [], dark = [];
+  for (let cluster = 0; cluster < 1900; cluster++) { const x = 180 + rng() * 9640, z = 180 + rng() * 9640, y = terrainHeight(x, z); if (y < 3 || pois.some(p => Math.hypot(x - p.center.x, z - p.center.z) < 180)) { cluster--; continue; } const blades = 4 + Math.floor(rng() * 5); for (let j = 0; j < blades; j++) { const bx = x + (rng() - .5) * 4.8, bz = z + (rng() - .5) * 4.8, by = terrainHeight(bx, bz), bp = toWorld(bx, bz); dummy.position.set(bp.x, by + .34, bp.z); dummy.rotation.set((rng() - .5) * .18, rng() * 6.28, (rng() - .5) * .18); const sc = .65 + rng() * 1.2; dummy.scale.set(sc, sc * (.75 + rng() * .55), sc); dummy.updateMatrix(); (rng() > .43 ? light : dark).push(dummy.matrix.clone()); } }
+  lightGrass.count = Math.min(light.length, 8000); darkGrass.count = Math.min(dark.length, 8000); for (let i = 0; i < lightGrass.count; i++) lightGrass.setMatrixAt(i, light[i]); for (let i = 0; i < darkGrass.count; i++) darkGrass.setMatrixAt(i, dark[i]); lightGrass.instanceMatrix.needsUpdate = darkGrass.instanceMatrix.needsUpdate = true; root.add(lightGrass, darkGrass);
 }
 
 function addWindows(root, x, y, z, w, d, h, mats) {
