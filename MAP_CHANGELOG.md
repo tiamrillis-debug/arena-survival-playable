@@ -1,3 +1,10 @@
+## 1.25.0 — 14/12/2026
+
+### P18 — gate automatizado de validação e publicação
+
+- O CI privado e o workflow Pages público passaram a executar os validadores de protótipo, save, mundo e escopo antes da etapa seguinte.
+- O gate não inventa E2E: navegador real, visual, touch, acessibilidade e Android continuam explicitamente pendentes.
+
 ## 1.24.0 — 14/12/2026
 
 ### P16 — autosave controlado

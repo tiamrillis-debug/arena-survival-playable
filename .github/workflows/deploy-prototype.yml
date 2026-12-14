@@ -29,6 +29,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate prototype
         run: node scripts/validate-prototype.mjs
+      - name: Check local save and world data
+        run: node scripts/test-local-save.mjs && node scripts/validate-world-data.mjs
+      - name: Validate public repository scope
+        run: node scripts/validate-repository-scope.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload prototype
