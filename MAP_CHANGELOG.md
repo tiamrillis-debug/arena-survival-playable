@@ -45,6 +45,18 @@ Os colisores foram divididos por perímetro, mantendo as portas livres para circ
 
 O estado é **implementado como interior navegável de blockout**, não como versão final. A validação estática passou; a validação 3D interativa continua pendente porque o navegador sandbox não cria contexto WebGL.
 
+## 1.5.0 — 14/12/2026
+
+### Fase 1 — portas, iluminação e loot ambiental
+
+As construções prioritárias agora expõem portas articuladas em casas, loja, baias da oficina, docas do galpão e depósito técnico. A tecla `E` alterna a porta mais próxima; ao abrir, o colisor correspondente é desativado, permitindo atravessar o vão, e ao fechar ele volta a bloquear a passagem. A conversão dos perímetros foi alinhada ao eixo Z invertido do mapa, mantendo os colisores locais coerentes com a geometria visual.
+
+Foram adicionadas luzes pontuais quentes nos interiores e marcadores de suprimentos ambientais nas casas, posto e galpão. A tecla `E` coleta esses marcadores, soma munição à reserva e oculta o objeto coletado. O estado de interação fica exposto em `architecture` com as listas de `doors`, `lights` e `lootSpawns`, sem alterar o modo Treinamento nem substituir os sistemas de combate e loot dos bots.
+
+### Evidência e limite
+
+`node --check` dos módulos, `git diff --check`, validação dos limites exatos de `1.000.000 m²`, carregamento HTTP dos módulos/manifesto e verificação das ligações de interação passaram. O servidor respondeu `200` para os arquivos da demonstração; a atribuição de vegetação fica em `prototype/assets/vegetation/ATTRIBUTION.md`. A validação visual interativa permanece pendente porque o navegador sandbox continua sem contexto WebGL (`Could not create a WebGL context`), portanto esta etapa não é declarada visualmente validada.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
