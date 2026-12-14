@@ -1,3 +1,11 @@
+## 1.16.1 — 14/12/2026
+
+### P06 — recarga cancelável
+
+- A recarga agora mantém o timer controlado e pode ser cancelada por morte ou reset.
+- O callback também valida que a partida continua ativa antes de aplicar munição, evitando atualização tardia ou duplicação de estado.
+- O validador reproduzível verifica o cancelamento e o caminho de morte.
+
 ## 1.16.0 — 14/12/2026
 
 ### P06 — linha de tiro bloqueada por cenário
