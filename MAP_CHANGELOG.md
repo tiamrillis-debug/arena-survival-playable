@@ -1,3 +1,11 @@
+## 1.29.0 — 14/12/2026
+
+### Correção do modo Construção
+
+- O painel de ferramentas foi movido para o HUD do jogo; antes ele ficava dentro da tela inicial e desaparecia ao entrar no editor.
+- Casas, ruas e cercas agora são posicionadas à frente do jogador, evitando nascer dentro da câmera ou sobre o jogador.
+- O painel ganhou layout responsivo e botão **SAIR** para retornar ao menu.
+
 ## 1.28.0 — 14/12/2026
 
 ### Passe visual da vila rural
