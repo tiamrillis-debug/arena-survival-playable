@@ -81,6 +81,18 @@ O estado `region.localLights` e `region.userData.localLights` foi exposto para f
 
 `node --check` dos módulos, `git diff --check`, verificação de três âncoras dentro dos limites exatos da região e respostas HTTP `200` passaram. Como o sandbox continua sem contexto WebGL, a intensidade visual, o alcance dos halos e a leitura noturna ainda precisam ser conferidos em navegador com GPU habilitada; esta subetapa não é declarada visualmente validada.
 
+## 1.8.0 — 14/12/2026
+
+### Fase 1 — preparação de otimização por setor
+
+Os objetos adicionados na ambientação agora recebem `frustumCulled` explicitamente, e o estado do terreno registra um orçamento inicial de renderização com célula lógica de 250 m, contagem de objetos ambientais, contagem de luzes locais e sombras dinâmicas desativadas. O campo `streaming` permanece deliberadamente como `prepared_not_enabled`: esta etapa prepara os dados, mas não finge que carregamento progressivo já existe.
+
+Essa base mantém o mapa atual e permite que uma futura etapa implemente LOD, ativação por setor e carregamento progressivo com testes de circulação e desempenho. Nenhum objeto foi removido e nenhuma regra de colisão ou gameplay foi alterada.
+
+### Evidência e limite
+
+`node --check` dos módulos, `git diff --check`, verificação do contrato de orçamento e resposta HTTP `200` do módulo passaram. A validação visual e de desempenho em GPU continuam pendentes; o sandbox ainda não fornece contexto WebGL e esta etapa não é declarada como benchmark de dispositivo.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026

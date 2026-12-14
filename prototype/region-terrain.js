@@ -69,6 +69,14 @@ export function createRegionTerrain(root, terrainHeight, toWorld, mats) {
   addLocalLighting(region, localLights, 4640, 5486, 0xb8d4df, .72, 24, terrainHeight, toWorld, propMats);
   region.userData.localLights = localLights;
   region.userData.ambientProps = ambientProps;
+  region.userData.renderBudget = {
+    sectorCellSizeM: 250,
+    frustumCulling: true,
+    ambientProps: ambientProps.length,
+    localLights: localLights.length,
+    dynamicLightShadows: false,
+    streaming: 'prepared_not_enabled'
+  };
 
   // Sector labels are metadata for later streaming and acceptance checks.
   region.userData.sectors = [
@@ -98,7 +106,7 @@ function makePropMaterials() {
 }
 
 function propMesh(root, props, geometry, material, position, rotation = 0, name = 'objeto ambiental') {
-  const mesh = new THREE.Mesh(geometry, material); mesh.position.copy(position); mesh.rotation.y = rotation; mesh.castShadow = true; mesh.receiveShadow = true; mesh.name = name; root.add(mesh); props.push(mesh); return mesh;
+  const mesh = new THREE.Mesh(geometry, material); mesh.position.copy(position); mesh.rotation.y = rotation; mesh.castShadow = true; mesh.receiveShadow = true; mesh.frustumCulled = true; mesh.name = name; root.add(mesh); props.push(mesh); return mesh;
 }
 
 function addBarrierLine(root, props, colliders, x, z, count, rotation, material, terrainHeight, toWorld) {
@@ -146,7 +154,7 @@ function addLocalLighting(root, lights, x, z, color, intensity, distance, terrai
   const post = new THREE.Mesh(new THREE.CylinderGeometry(.07, .11, 4.4, 8), mats.dark); post.position.y = 2.2; post.castShadow = true; pole.add(post);
   const arm = new THREE.Mesh(new THREE.BoxGeometry(.72, .08, .08), mats.dark); arm.position.set(.28, 4.28, 0); pole.add(arm);
   const glowMat = new THREE.MeshStandardMaterial({color, emissive: color, emissiveIntensity: 2.1, roughness: .35});
-  const lamp = new THREE.Mesh(new THREE.SphereGeometry(.16, 10, 8), glowMat); lamp.position.set(.62, 4.12, 0); pole.add(lamp);
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(.16, 10, 8), glowMat); lamp.position.set(.62, 4.12, 0); lamp.frustumCulled = true; pole.add(lamp);
   const light = new THREE.PointLight(color, intensity, distance, 2); light.position.set(.62, 4.08, 0); light.castShadow = false; pole.add(light); lights.push(light);
 }
 
