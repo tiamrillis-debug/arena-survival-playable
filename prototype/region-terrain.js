@@ -70,6 +70,7 @@ export function createRegionTerrain(root, terrainHeight, toWorld, mats) {
   region.userData.localLights = localLights;
   region.userData.ambientProps = ambientProps;
   const ambientVisibility = createAmbientVisibility(ambientProps, localLights);
+  region.userData.visibilityTargetsBySector = ambientVisibility.sectorCounts;
   region.userData.renderBudget = {
     sectorCellSizeM: 250,
     frustumCulling: true,
@@ -78,6 +79,7 @@ export function createRegionTerrain(root, terrainHeight, toWorld, mats) {
     dynamicLightShadows: false,
     ambientCullDistanceM: 420,
     ambientCullHysteresisM: 60,
+    visibilityTargetsBySector: ambientVisibility.sectorCounts,
     streaming: 'ambient_distance_culling_only'
   };
 
@@ -94,7 +96,7 @@ export function createRegionTerrain(root, terrainHeight, toWorld, mats) {
   ].map(([id, minX, minZ, maxX, maxZ, identity]) => ({id, bounds: {minX, minZ, maxX, maxZ}, identity}));
 
   root.add(region);
-  return {root: region, colliders, bounds: REGION, sectors: region.userData.sectors, ambientProps, localLights, updateAmbientVisibility: ambientVisibility.update, visibilityTargets: ambientVisibility.targets};
+  return {root: region, colliders, bounds: REGION, sectors: region.userData.sectors, ambientProps, localLights, updateAmbientVisibility: ambientVisibility.update, visibilityTargets: ambientVisibility.targets, visibilityTargetsBySector: ambientVisibility.sectorCounts};
 }
 
 function makePropMaterials() {
@@ -164,8 +166,10 @@ function addLocalLighting(root, lights, x, z, color, intensity, distance, terrai
 
 function createAmbientVisibility(props, lights) {
   const targets = [];
-  for (const object of props) targets.push({object, x: object.position.x, z: object.position.z});
-  for (const light of lights) { const object = light.parent; targets.push({object, x: object.position.x, z: object.position.z}); }
+  const sectorCounts = {};
+  const addTarget = (object, x, z) => { const sectorId = sectorForLocalPosition(x, z); targets.push({object, x, z, sectorId}); if (sectorId) sectorCounts[sectorId] = (sectorCounts[sectorId] || 0) + 1; };
+  for (const object of props) addTarget(object, object.position.x, object.position.z);
+  for (const light of lights) { const object = light.parent; addTarget(object, object.position.x, object.position.z); }
   const hideDistance = 420, showDistance = 360, hideDistance2 = hideDistance * hideDistance, showDistance2 = showDistance * showDistance;
   const update = (playerX, playerZ) => {
     for (const target of targets) {
@@ -174,7 +178,14 @@ function createAmbientVisibility(props, lights) {
       if (target.object.visible ? d2 > hideDistance2 : d2 < showDistance2) target.object.visible = d2 <= hideDistance2;
     }
   };
-  return {targets, update};
+  return {targets, update, sectorCounts};
+}
+
+function sectorForLocalPosition(localX, localZ) {
+  const x = localX + 5000, z = 5000 - localZ;
+  const col = Math.floor((x - REGION.minX) / 250), row = Math.floor((REGION.maxZ - z) / 250);
+  if (col < 0 || col >= 4 || row < 0 || row >= 4) return null;
+  return `R01_G${row + 1}${col + 1}`;
 }
 
 function addPatch(root, bounds, material, terrainHeight, toWorld, yOffset, subdivisions) {

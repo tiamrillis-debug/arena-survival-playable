@@ -105,6 +105,18 @@ O orçamento agora declara `ambient_distance_culling_only`, com raio de 420 m e 
 
 `node --check` dos módulos, `git diff --check`, validação da ligação entre `mapState.region.updateAmbientVisibility()` e o loop principal, verificação dos parâmetros de distância e respostas HTTP `200` passaram. O comportamento visual do aparecimento/desaparecimento ainda requer navegador com GPU habilitada; o sandbox segue sem contexto WebGL.
 
+## 1.10.0 — 14/12/2026
+
+### Fase 1 — atribuição de ambientação por célula de 250 m
+
+Cada prop decorativo e cada luminária local agora recebe um `sectorId` determinístico entre `R01_G11` e `R01_G44`, correspondente à grade 4×4 de 250 m do manifesto. O estado expõe `visibilityTargetsBySector` e o orçamento de renderização registra as contagens por célula, criando uma base verificável para LOD e streaming futuros.
+
+As barreiras continuam marcadas como sempre visíveis por serem cobertura com colisão. Esta alteração é somente de organização e diagnóstico: não muda o raio de culling, não altera os setores visuais existentes e não remove objetos do mapa.
+
+### Evidência e limite
+
+`node --check` dos módulos, `git diff --check`, validação matemática dos 16 IDs da grade e resposta HTTP `200` do módulo passaram. A atribuição por setor foi validada por coordenadas, mas a inspeção visual e qualquer streaming real continuam pendentes até haver GPU disponível e testes de circulação.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
