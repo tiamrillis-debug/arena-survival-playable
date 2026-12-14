@@ -50,6 +50,8 @@ check(html.includes("if(gameReady&&gameMode==='map')restoreCorpses();"), 'restau
 check(html.includes('#lootPanel{display:none'), 'painel de loot não inicia oculto');
 check(html.includes("if(itemId==='mosin')corpse.bot.rifle.visible=false"), 'saque do Mosin não atualiza a aparência do cadáver');
 check(html.includes("moveX=moveY=0;lookPointer=null;if(typeof stickId!=='undefined')stickId=null"), 'releaseHeldControls não invalida a captura do joystick');
+check(html.includes("$('fire').addEventListener('pointerdown',e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId)"), 'botão de disparo não captura o ponteiro touch');
+check(html.includes("$('run').addEventListener('pointerdown',e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId)"), 'botão de corrida não captura o ponteiro touch');
 check(html.includes("renderer.domElement.addEventListener('pointercancel'"), 'gesto touch da câmera não trata pointercancel');
 const readme = fs.readFileSync(path.join(prototype, 'README.md'), 'utf8');
 check(!readme.includes('deixam um Mosin e uma caixa de munição'), 'README do protótipo ainda descreve drops antigos');

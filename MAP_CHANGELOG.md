@@ -1,3 +1,10 @@
+## 1.15.2 — 14/12/2026
+
+### P05 — captura de ponteiro em ações touch
+
+- Os botões de disparo e corrida capturam o ponteiro no `pointerdown`, mantendo `pointerup`/`pointercancel` confiáveis mesmo quando o dedo sai da área visual do botão.
+- O validador reproduzível passou a conferir os dois handlers.
+
 ## 1.15.1 — 14/12/2026
 
 ### P05 — captura do joystick invalidada ao liberar controles
