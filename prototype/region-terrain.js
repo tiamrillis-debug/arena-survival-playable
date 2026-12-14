@@ -53,6 +53,18 @@ export function createRegionTerrain(root, terrainHeight, toWorld, mats) {
   addBerm(region, 5035, 5525, 58, 2.8, 0.75, gravel, terrainHeight, toWorld, colliders);
   addSlab(region, 5005, 5685, 92, 38, concrete, terrainHeight, toWorld);
 
+  // Fase 1 — ambientação própria: cobertura curta e objetos de leitura por setor.
+  const propMats = makePropMaterials();
+  const ambientProps = [];
+  addBarrierLine(region, ambientProps, colliders, 4635, 5488, 3, 16, propMats.concrete, terrainHeight, toWorld);
+  addBarrierLine(region, ambientProps, colliders, 4760, 5480, 2, -20, propMats.concrete, terrainHeight, toWorld);
+  addPalletStack(region, ambientProps, 5015, 5730, 2, propMats.wood, propMats.dark, terrainHeight, toWorld);
+  addPalletStack(region, ambientProps, 5090, 5755, 3, propMats.wood, propMats.dark, terrainHeight, toWorld);
+  addBarrelCluster(region, ambientProps, 4442, 5803, propMats.barrel, terrainHeight, toWorld);
+  addCrateCluster(region, ambientProps, 4285, 5485, propMats.crate, propMats.dark, terrainHeight, toWorld);
+  addScrapPile(region, ambientProps, 4350, 5450, propMats.scrap, terrainHeight, toWorld);
+  region.userData.ambientProps = ambientProps;
+
   // Sector labels are metadata for later streaming and acceptance checks.
   region.userData.sectors = [
     ['R01_NW', 4200, 5950, 4450, 6340, 'vila rural'],
@@ -66,7 +78,61 @@ export function createRegionTerrain(root, terrainHeight, toWorld, mats) {
   ].map(([id, minX, minZ, maxX, maxZ, identity]) => ({id, bounds: {minX, minZ, maxX, maxZ}, identity}));
 
   root.add(region);
-  return {root: region, colliders, bounds: REGION, sectors: region.userData.sectors};
+  return {root: region, colliders, bounds: REGION, sectors: region.userData.sectors, ambientProps};
+}
+
+function makePropMaterials() {
+  return {
+    concrete: new THREE.MeshStandardMaterial({color: 0x777c76, roughness: .96}),
+    wood: new THREE.MeshStandardMaterial({color: 0x765238, roughness: .98}),
+    crate: new THREE.MeshStandardMaterial({color: 0x8a633b, roughness: .94}),
+    barrel: new THREE.MeshStandardMaterial({color: 0x4d5a55, roughness: .72, metalness: .3}),
+    dark: new THREE.MeshStandardMaterial({color: 0x262c2a, roughness: .82, metalness: .18}),
+    scrap: new THREE.MeshStandardMaterial({color: 0x4e514d, roughness: .88, metalness: .42})
+  };
+}
+
+function propMesh(root, props, geometry, material, position, rotation = 0, name = 'objeto ambiental') {
+  const mesh = new THREE.Mesh(geometry, material); mesh.position.copy(position); mesh.rotation.y = rotation; mesh.castShadow = true; mesh.receiveShadow = true; mesh.name = name; root.add(mesh); props.push(mesh); return mesh;
+}
+
+function addBarrierLine(root, props, colliders, x, z, count, rotation, material, terrainHeight, toWorld) {
+  const spacing = 3.1, rad = rotation * Math.PI / 180, dx = Math.cos(rad) * spacing, dz = Math.sin(rad) * spacing;
+  for (let i = 0; i < count; i++) {
+    const cx = x + (i - (count - 1) / 2) * dx, cz = z + (i - (count - 1) / 2) * dz, p = toWorld(cx, cz), y = terrainHeight(cx, cz);
+    propMesh(root, props, new THREE.BoxGeometry(2.35, .82, .72), material, new THREE.Vector3(p.x, y + .41, p.z), -rad, 'barreira militar de concreto');
+    colliders.push({x: p.x, z: p.z, w: 2.5, d: 1.05, region: true, ambient: true});
+  }
+}
+
+function addPalletStack(root, props, x, z, count, wood, dark, terrainHeight, toWorld) {
+  for (let i = 0; i < count; i++) {
+    const px = x + (i % 2) * 1.25, pz = z + Math.floor(i / 2) * .95, p = toWorld(px, pz), y = terrainHeight(px, pz);
+    propMesh(root, props, new THREE.BoxGeometry(1.05, .16, .82), wood, new THREE.Vector3(p.x, y + .08 + Math.floor(i / 2) * .18, p.z), (i % 2) * .08, 'pallet de carga');
+    for (const sx of [-.32, 0, .32]) propMesh(root, props, new THREE.BoxGeometry(.07, .15, .7), dark, new THREE.Vector3(p.x + sx, y + .18 + Math.floor(i / 2) * .18, p.z), (i % 2) * .08, 'travessa de pallet');
+  }
+}
+
+function addBarrelCluster(root, props, x, z, material, terrainHeight, toWorld) {
+  for (const [dx, dz, rot] of [[0, 0, 0], [1.05, .2, .15], [.35, 1.05, -.08]]) {
+    const p = toWorld(x + dx, z + dz), y = terrainHeight(x + dx, z + dz);
+    propMesh(root, props, new THREE.CylinderGeometry(.38, .42, .9, 12), material, new THREE.Vector3(p.x, y + .45, p.z), rot, 'barril metálico');
+  }
+}
+
+function addCrateCluster(root, props, x, z, material, dark, terrainHeight, toWorld) {
+  for (const [dx, dz, h] of [[0, 0, .45], [1.0, .1, .45], [.45, .92, .9]]) {
+    const p = toWorld(x + dx, z + dz), y = terrainHeight(x + dx, z + dz);
+    propMesh(root, props, new THREE.BoxGeometry(.9, h, .9), material, new THREE.Vector3(p.x, y + h / 2, p.z), (dx + dz) * .12, 'caixa de suprimentos');
+    propMesh(root, props, new THREE.BoxGeometry(.94, .045, .94), dark, new THREE.Vector3(p.x, y + h + .025, p.z), (dx + dz) * .12, 'faixa da caixa');
+  }
+}
+
+function addScrapPile(root, props, x, z, material, terrainHeight, toWorld) {
+  for (let i = 0; i < 6; i++) {
+    const dx = (i % 3) * .8, dz = Math.floor(i / 3) * .72, p = toWorld(x + dx, z + dz), y = terrainHeight(x + dx, z + dz), s = .45 + (i % 2) * .18;
+    propMesh(root, props, new THREE.DodecahedronGeometry(s, 0), material, new THREE.Vector3(p.x, y + s * .55, p.z), i * .3, 'sucata metálica');
+  }
 }
 
 function addPatch(root, bounds, material, terrainHeight, toWorld, yOffset, subdivisions) {

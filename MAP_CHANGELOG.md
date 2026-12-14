@@ -57,6 +57,18 @@ Foram adicionadas luzes pontuais quentes nos interiores e marcadores de suprimen
 
 `node --check` dos módulos, `git diff --check`, validação dos limites exatos de `1.000.000 m²`, carregamento HTTP dos módulos/manifesto e verificação das ligações de interação passaram. O servidor respondeu `200` para os arquivos da demonstração; a atribuição de vegetação fica em `prototype/assets/vegetation/ATTRIBUTION.md`. A validação visual interativa permanece pendente porque o navegador sandbox continua sem contexto WebGL (`Could not create a WebGL context`), portanto esta etapa não é declarada visualmente validada.
 
+## 1.6.0 — 14/12/2026
+
+### Fase 1 — ambientação e cobertura modular
+
+O terreno da região recebeu objetos próprios de ambientação e cobertura curta, distribuídos por função: barreiras de concreto na instalação militar, pallets e sucata no setor industrial, barris próximos ao posto e caixas no terreno abandonado. Os objetos usam materiais locais simples, recebem e projetam sombra, possuem nomes de cena para inspeção e não dependem de downloads externos ou assets proprietários.
+
+As barreiras receberam colisores individuais no estado `region.colliders`, enquanto objetos decorativos menores permanecem atravessáveis para evitar bloqueios artificiais. A lista `region.ambientProps` foi exposta para futuras etapas de LOD, streaming e métricas de densidade. O mapa global, a arquitetura, o sistema de portas/loot e o modo Treinamento permanecem preservados.
+
+### Evidência e limite
+
+`node --check` dos três módulos do mapa, `git diff --check`, validação da área exata da região, verificação das âncoras dentro dos limites de `x 4200–5200` e `z 5340–6340` e respostas HTTP `200` passaram. Como o sandbox continua sem contexto WebGL, a leitura visual dos novos objetos ainda depende de navegador com GPU habilitada e não é declarada concluída nesta etapa.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
