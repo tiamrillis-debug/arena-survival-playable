@@ -1,3 +1,15 @@
+## 1.17.0 — 14/12/2026
+
+### P07 — percepção e combate básico de bots
+
+- Bots hostis agora verificam alcance e obstáculos por amostragem da linha entre bot e jogador.
+- Quando há visão livre, entram em estado `combat`, orientam-se para o jogador e causam dano em intervalos de 2,5–3,7 s.
+- Paredes impedem o disparo; bots mortos continuam fora da atualização hostil.
+
+### Limite
+
+A máquina de estados completa, pathfinding, cobertura, precisão ajustável, áudio e validação interativa permanecem pendentes.
+
 ## 1.16.2 — 14/12/2026
 
 ### P06 — perfil centralizado de arma

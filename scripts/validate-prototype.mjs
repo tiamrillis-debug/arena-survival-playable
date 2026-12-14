@@ -55,6 +55,7 @@ check(html.includes("$('run').addEventListener('pointerdown',e=>{e.preventDefaul
 check(html.includes('const botMeshes=[],environmentMeshes=[]') && html.includes('intersectObjects([...environmentMeshes,...botMeshes],false)'), 'linha de tiro não considera obstáculos do cenário');
 check(html.includes('function cancelReload()') && html.includes('reloadTimer=setTimeout'), 'recarga não possui cancelamento seguro');
 check(html.includes("const weaponProfile={id:'mosin'") && html.includes('weaponProfile.fireInterval') && html.includes('weaponProfile.damage'), 'parâmetros da arma não estão centralizados');
+check(html.includes('function botCanSeePlayer') && html.includes('damagePlayer(8)') && html.includes('b.fireTimer=2.5'), 'bots não possuem combate limitado por visão e cadência');
 check(html.includes('if(health<=0){recordDeath();started=false;cancelReload();'), 'morte não cancela uma recarga pendente');
 check(html.includes("renderer.domElement.addEventListener('pointercancel'"), 'gesto touch da câmera não trata pointercancel');
 const readme = fs.readFileSync(path.join(prototype, 'README.md'), 'utf8');
