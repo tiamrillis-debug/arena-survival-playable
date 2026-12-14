@@ -1,3 +1,16 @@
+## 1.14.1 — 14/12/2026
+
+### P03 — integridade do saque e validação final do sandbox
+
+- Transferir uma arma agora falha atomicamente quando o jogador já possui esse equipamento; nenhum item é removido do cadáver nessa situação.
+- Ao transferir o Mosin, o rifle visual associado ao cadáver é ocultado; ao restaurar um cadáver sem Mosin, o modelo já inicia sem o rifle.
+- A coluna JOGADOR passou a exibir o inventário atual sem botões de transferência inoperantes.
+- O carregamento visual do menu foi revisado no navegador local, sem erros no console; a restauração é exercitada por save local sintético e o protótipo permanece sincronizado nos dois repositórios.
+
+### Evidência e limite
+
+`node --check` do módulo extraído, `node --check` de `local-save.js`, validação JSON, `git diff --check`, auditoria de ausência de `addDrop` no fluxo de morte e sincronização entre os protótipos passaram. O sandbox perde o contexto ao iniciar fullscreen no modo Mapa; por isso, a validação interativa completa em GPU, touch real e Android físico continuam pendentes.
+
 ## 1.14.0 — 14/12/2026
 
 ### P03 — cadáveres persistentes e saque LUTEAR
