@@ -175,6 +175,10 @@ Bots eliminados no Mapa agora são registrados em `world.defeatedBots`; ao recri
 
 O protótipo também salva a reserva e o equipamento em `pagehide`, `beforeunload` e quando a página fica oculta, reduzindo perda de sessão ao trocar de aba ou fechar a página.
 
+### Fase 6 — veículo utilitário de teste
+
+O save local agora contém o veículo `utility-01`, com posição, rotação e condição. O Mapa cria um veículo procedural com carroceria, cabine e rodas; a tecla `V` ativa/desativa a condução quando o jogador está próximo, e o movimento usa a movimentação existente com velocidade ampliada. A posição do veículo é salva ao sair da página.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
