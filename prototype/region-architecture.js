@@ -192,6 +192,19 @@ function addMilitaryCheckpoint(root, colliders, doors, lights, lootSpawns, x, z,
   root.add(g); addPerimeterColliders(colliders, x, z, 8, 6, [{center: 0, width: 1.1}], toWorld);
   addWatchTower(root, colliders, x + 13, z + 2, terrainHeight, toWorld, m);
   addFenceLine(root, x - 13, z + 1, 22, 0, terrainHeight, toWorld, m);
+  addMilitaryDepot(root, colliders, doors, lights, lootSpawns, x, z + 12, terrainHeight, toWorld, m);
+}
+
+function addMilitaryDepot(root, colliders, doors, lights, lootSpawns, x, z, terrainHeight, toWorld, m) {
+  const p = toWorld(x, z), y = terrainHeight(x, z), g = new THREE.Group(); g.name = 'R01 Instalação militar — depósito técnico'; g.position.set(p.x, y, p.z);
+  shellWalls(g, 7, 3.2, 5, m.brick, [{center: 0, width: 1.2}]);
+  addFloor(g, 6.5, 4.5, m.concrete, .03);
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(8, .22, 6), m.roofRust); roof.position.y = 3.35; roof.rotation.z = .04; roof.castShadow = true; g.add(roof);
+  addDoor(g, doors, colliders, 'Porta do depósito militar', 'Abrir depósito militar', 0, 2.56, 1.2, 2.35, m.yellow, toWorld(x, z - 2.5), .95, 1.2);
+  addInteriorRacks(g, 6.2, 4.2, m);
+  addInteriorLight(g, lights, 0, 2.45, 0, 0xb9d7e5, 4.5);
+  addAmbientLootMarker(root, lootSpawns, toWorld(x - 1.6, z + .3), terrainHeight(x - 1.6, z + .3), 'suprimentos do depósito militar');
+  root.add(g); addPerimeterColliders(colliders, x, z, 7, 5, [{center: 0, width: 1.2}], toWorld);
 }
 
 function addWatchTower(root, colliders, x, z, terrainHeight, toWorld, m) {
