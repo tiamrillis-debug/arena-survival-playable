@@ -1,4 +1,5 @@
 const SAVE_KEY = 'arena-survival.local-save.v1';
+const SAVE_BACKUP_KEY = 'arena-survival.local-save.v1.backup';
 const SAVE_VERSION = 1;
 
 function freshState() {
@@ -66,8 +67,14 @@ export function createLocalSave(storage = globalThis.localStorage) {
         const raw = storage?.getItem(SAVE_KEY);
         state = normalizeState(raw ? JSON.parse(raw) : null);
       } catch (error) {
-        console.warn('[local-save] save inválido; usando estado novo', error);
-        state = freshState();
+        console.warn('[local-save] save inválido; tentando backup local', error);
+        try {
+          const backup = storage?.getItem(SAVE_BACKUP_KEY);
+          state = normalizeState(backup ? JSON.parse(backup) : null);
+        } catch (backupError) {
+          console.warn('[local-save] backup inválido; usando estado novo', backupError);
+          state = freshState();
+        }
       }
       return structuredClone(state);
     },
@@ -81,7 +88,10 @@ export function createLocalSave(storage = globalThis.localStorage) {
     },
     persist() {
       try {
-        storage?.setItem(SAVE_KEY, JSON.stringify(state));
+        const serialized = JSON.stringify(state);
+        const previous = storage?.getItem(SAVE_KEY);
+        if (previous) storage?.setItem(SAVE_BACKUP_KEY, previous);
+        storage?.setItem(SAVE_KEY, serialized);
         return true;
       } catch (error) {
         console.warn('[local-save] falha ao salvar estado local', error);
@@ -90,10 +100,10 @@ export function createLocalSave(storage = globalThis.localStorage) {
     },
     reset() {
       state = freshState();
-      try { storage?.removeItem(SAVE_KEY); } catch (error) { console.warn('[local-save] falha ao limpar save', error); }
+      try { storage?.removeItem(SAVE_KEY); storage?.removeItem(SAVE_BACKUP_KEY); } catch (error) { console.warn('[local-save] falha ao limpar save', error); }
       return structuredClone(state);
     }
   };
 }
 
-export {SAVE_KEY, SAVE_VERSION, freshState, normalizeState};
+export {SAVE_KEY, SAVE_BACKUP_KEY, SAVE_VERSION, freshState, normalizeState};

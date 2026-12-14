@@ -1,3 +1,15 @@
+## 1.18.0 — 14/12/2026
+
+### P08 — backup e recuperação do save local
+
+- `local-save.js` agora grava a versão anterior em `arena-survival.local-save.v1.backup` antes de substituir o save principal.
+- Se o save principal estiver corrompido, o carregamento tenta o backup; se ambos falharem, usa estado novo sem interromper o protótipo.
+- `scripts/test-local-save.mjs` cobre backup, recuperação e fallback, e o validador verifica a presença do mecanismo.
+
+### Limite
+
+Migrações entre versões, testes completos de transferência/capacidade, touch e Android permanecem pendentes.
+
 ## 1.17.1 — 14/12/2026
 
 ### P07 — destinos de navegação validados
