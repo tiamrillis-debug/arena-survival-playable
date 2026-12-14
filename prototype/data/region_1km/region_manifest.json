@@ -1,0 +1,36 @@
+{
+  "region_id": "REGION_01_RURAL_MILITARY",
+  "display_name": "Setor Aurora — Região Rural Militar",
+  "status": "phase_1_terrain_pass",
+  "units": "meters",
+  "coordinate_system": "island_of_varzea",
+  "bounds_m": {
+    "min_x": 4200,
+    "max_x": 5200,
+    "min_z": 5340,
+    "max_z": 6340
+  },
+  "size_m": [1000, 1000],
+  "area_m2": 1000000,
+  "center_m": [4700, 5840],
+  "spawn_anchor_local": [-300, -840],
+  "grid": {"columns": 4, "rows": 4, "cell_size_m": 250},
+  "sector_plan": [
+    {"id":"R01_NW","bounds_m":[4200,5950,4450,6340],"identity":"vila rural"},
+    {"id":"R01_NC","bounds_m":[4450,5950,4700,6340],"identity":"fazenda"},
+    {"id":"R01_NE","bounds_m":[4700,5950,5200,6340],"identity":"mata e margem do rio"},
+    {"id":"R01_WC","bounds_m":[4200,5700,4450,5950],"identity":"estrada e posto"},
+    {"id":"R01_CC","bounds_m":[4450,5700,4700,5950],"identity":"cruzamento habitado"},
+    {"id":"R01_EC","bounds_m":[4700,5700,5200,5950],"identity":"área industrial"},
+    {"id":"R01_SW","bounds_m":[4200,5340,4450,5700],"identity":"terreno abandonado"},
+    {"id":"R01_SE","bounds_m":[4450,5340,5200,5700],"identity":"instalação militar"}
+  ],
+  "terrain_pass": {
+    "roads": ["main_east_west", "north_south_connector", "farm_lane", "industrial_access"],
+    "surface_types": ["grass", "soil", "asphalt", "concrete", "gravel", "mud"],
+    "water_features": ["river_existing", "field_drainage_ditches"],
+    "construction_status": "not_started",
+    "interiors_status": "not_started"
+  },
+  "license_policy": "Only original or properly licensed assets may be added."
+}
