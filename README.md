@@ -1,6 +1,6 @@
 # Arena Survival — demonstração jogável
 
-Protótipo independente de navegador em Three.js. A build 1.0 mantém o estande de treinamento e acrescenta um blockout jogável da Ilha de Várzea.
+Protótipo independente de navegador em Three.js. A build 1.1 mantém o estande de treinamento e acrescenta um blockout jogável da Ilha de Várzea.
 
 ## Acessar a build
 
@@ -32,3 +32,8 @@ O teste usou viewport de 640 × 360 e renderização por software. A responsivid
 A Ilha de Várzea está em fase de blockout, não é o mapa final. Os centros dos POIs são aproximados; o relevo, o rio e as conexões de estrada são inferências de protótipo. A distribuição de inimigos ainda se limita aos seis soldados do encontro inicial. Não há streaming de setores, LOD, inventário completo ou spawn de inimigos e loot em todos os POIs.
 
 O jogo é uma página web, não um APK nem um projeto Unreal. Three.js e os loaders são carregados por CDN, então é necessária conexão à internet. Os modelos e suas licenças estão descritos em [`prototype/assets/ATTRIBUTION.md`](prototype/assets/ATTRIBUTION.md).
+
+
+### Passe visual 1.1
+
+O Mapa recebeu grama procedural, margens de rio e estradas texturizadas, vegetação em camadas, POIs com detalhes arquitetônicos e uma luneta ADS 4x do Mosin com retículo visível.

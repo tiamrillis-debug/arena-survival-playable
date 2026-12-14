@@ -1,3 +1,17 @@
+## 1.1.0 — 14/12/2026
+
+### Passe visual do mapa e ADS do Mosin
+
+- O terreno deixou de depender de uma cor plana: agora usa textura procedural de grama com variação de cor por altitude e zonas de mata.
+- Rio, margens, estradas e caminhos receberam materiais separados, bordas de terra e variação de escala para leitura de superfície.
+- A ilha ganhou mais camadas de vegetação instanciada, arbustos/tufts, copas com variação de verde, janelas, portas e detalhes nos POIs.
+- A grade de depuração foi removida da cena jogável para não poluir a apresentação do mapa.
+- O botão de mirar agora abre uma luneta visual do Mosin com vinheta, retículo, escala e zoom de 4x; o FOV passa de 76° para aproximadamente 28° durante o ADS.
+
+### Evidência e limite
+
+`node --check`, `git diff --check`, sincronização entre os dois repositórios e respostas HTTP dos assets foram validados. O preview local foi aberto no navegador; a validação visual interativa ficou limitada pela disponibilidade de WebGL/SwiftShader do ambiente de teste, então ainda é recomendável conferir a publicação no navegador com GPU habilitada.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
