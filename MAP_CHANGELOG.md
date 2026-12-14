@@ -1,3 +1,10 @@
+## 1.17.1 — 14/12/2026
+
+### P07 — destinos de navegação validados
+
+- A escolha de destino dos bots agora tenta até oito pontos e rejeita posições bloqueadas por parede, água ou limite do mapa.
+- O validador reproduzível verifica a rejeição de pontos inválidos.
+
 ## 1.17.0 — 14/12/2026
 
 ### P07 — percepção e combate básico de bots

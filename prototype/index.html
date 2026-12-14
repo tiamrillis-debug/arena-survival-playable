@@ -240,9 +240,8 @@ function expireCorpses(){const now=Date.now();for(let i=corpses.length-1;i>=0;i-
 	}
 	function setBotBone(bot,name,x=0,y=0,z=0){const bone=bot.bones[name],base=bot.rest[name];if(!bone||!base)return;botPoseEuler.set(x,y,z,'XYZ');botPoseQuat.setFromEuler(botPoseEuler);bone.quaternion.copy(base).multiply(botPoseQuat)}
 	function chooseBotTarget(b,nearPlayer=false){
-	 const angle=Math.random()*Math.PI*2, radius=nearPlayer?18+Math.random()*22:16+Math.random()*58;
 	 const cx=nearPlayer?player.x:b.homeX,cz=nearPlayer?player.z:b.homeZ;
-	 b.targetX=THREE.MathUtils.clamp(cx+Math.cos(angle)*radius,-4650,4650);b.targetZ=THREE.MathUtils.clamp(cz+Math.sin(angle)*radius,-4650,4650);
+	 for(let attempt=0;attempt<8;attempt++){const angle=Math.random()*Math.PI*2, radius=nearPlayer?18+Math.random()*22:16+Math.random()*58;const tx=THREE.MathUtils.clamp(cx+Math.cos(angle)*radius,-4650,4650),tz=THREE.MathUtils.clamp(cz+Math.sin(angle)*radius,-4650,4650);if(!blocked(tx,tz)){b.targetX=tx;b.targetZ=tz;break}}
 	 const roll=Math.random();b.state=nearPlayer&&roll<.30?'crouch':roll<.57?'run':'walk';b.aiClock=b.state==='run'?3+Math.random()*3:4+Math.random()*6;
 	}
 	function animateBots(dt){for(const b of bots){if(!b.alive)continue;const pace=b.state==='run'?8.2:b.state==='crouch'?2.6:5.2;b.animPhase+=dt*pace;const walking=Math.sin(b.animPhase),crouch=b.state==='crouch'?.95:0,jump=0;
