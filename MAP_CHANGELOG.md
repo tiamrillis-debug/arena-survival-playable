@@ -1,3 +1,10 @@
+## 1.31.4 — 14/12/2026
+
+### Mouse capturado no modo Construção
+
+- O modo Construção voltou a iniciar o Pointer Lock no desktop, permitindo mover a câmera com o mouse como antes.
+- Pressionar **Esc** libera o cursor; clicar novamente no mundo recaptura o mouse sem bloquear o painel de construção.
+
 ## 1.31.3 — 14/12/2026
 
 ### Correção de exibição do painel de construção
