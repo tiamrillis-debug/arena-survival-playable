@@ -1,3 +1,10 @@
+## 1.30.0 — 14/12/2026
+
+### Correção de câmera e renderização no modo Construção
+
+- O loop de câmera agora calcula a altura do terreno também no modo Construção; antes a câmera ficava em Y=0, abaixo da ilha, exibindo o oceano e as faces inferiores do terreno.
+- O painel de ferramentas foi deslocado para baixo do cabeçalho para não cobrir a identificação do modo nem os indicadores.
+
 ## 1.29.0 — 14/12/2026
 
 ### Correção do modo Construção
