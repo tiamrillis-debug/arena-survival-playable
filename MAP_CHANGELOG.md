@@ -153,6 +153,8 @@ Esta é uma fundação implementada, não a conclusão da Fase 4: ainda faltam U
 
 O teste unitário do save em armazenamento em memória cobriu estado inicial, round-trip, normalização e limite de munição. A sintaxe do módulo principal extraído, `git diff --check` e respostas HTTP `200` passaram. O comportamento visual e o round-trip em `localStorage` de navegador continuam pendentes de execução com WebGL disponível.
 
+Um teste direto em `http://127.0.0.1:4173/prototype/index.html` reproduziu `Could not create a WebGL context / BindToCurrentSequence failed`. O tratamento de erro foi ajustado para exibir `WEBGL INDISPONÍVEL` nos dois botões, sem deixar o Mapa em estado enganoso de carregamento. A página, o screenshot e o console foram inspecionados no navegador sandbox.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
