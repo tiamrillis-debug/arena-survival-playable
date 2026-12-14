@@ -1,3 +1,15 @@
+## 1.19.0 — 14/12/2026
+
+### P09 — interação de porta no touch
+
+- Foi adicionado o botão contextual `PORTA` ao conjunto de ações touch.
+- O botão reutiliza `toggleNearestDoor()`, preservando a distância, o collider e o estado aberto/fechado existentes.
+- O teclado `E` continua funcionando; a ação touch tem verificação reproduzível.
+
+### Limite
+
+Refino visual/arquitetural, interiores, streaming/LOD, orçamento de desempenho e validação GPU/Android permanecem pendentes.
+
 ## 1.18.2 — 14/12/2026
 
 ### P08 — loot ambiental sem duplicação de munição
