@@ -1,3 +1,11 @@
+## 1.18.2 — 14/12/2026
+
+### P08 — loot ambiental sem duplicação de munição
+
+- Marcadores ambientais do tipo `ammo` agora somam apenas ao reservatório de munição.
+- Itens ambientais futuros de outros tipos continuam usando o inventário de itens.
+- A coleta mantém o ID persistido em `collectedLoot` e o validador impede o padrão anterior de dupla contabilização.
+
 ## 1.18.1 — 14/12/2026
 
 ### P08 — proximidade revalidada no saque
