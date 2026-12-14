@@ -1,3 +1,10 @@
+## 1.26.0 — 14/12/2026
+
+### Mapa ampliado clicável
+
+- O minimapa do modo Ilha de Várzea agora abre um mapa ampliado por toque, clique ou Enter.
+- O mapa ampliado desenha as ruas dos dados canônicos, POIs e as casas/estruturas da região Aurora que existem no protótipo.
+
 ## 1.25.0 — 14/12/2026
 
 ### P18 — gate automatizado de validação e publicação
