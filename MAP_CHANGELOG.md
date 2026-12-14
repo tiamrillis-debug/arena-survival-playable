@@ -183,6 +183,8 @@ O save local agora contém o veículo `utility-01`, com posição, rotação e c
 
 Foi adicionado um painel opcional de métricas acionado por `F3`, exibindo FPS estimado, quantidade de entidades na cena, draw calls do renderer e memória JavaScript quando `performance.memory` estiver disponível. O painel é desligado por padrão e não altera o HUD normal nem o gameplay.
 
+O HUD mobile recebeu ações touchscreen para abrir a mochila e ativar/desativar o veículo, cobrindo as funções antes disponíveis apenas pelas teclas `I` e `V`. Os controles existentes de movimento, mira, disparo, corrida, recarga, agachamento, pulo e luz permanecem preservados.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
