@@ -117,6 +117,18 @@ As barreiras continuam marcadas como sempre visíveis por serem cobertura com co
 
 `node --check` dos módulos, `git diff --check`, validação matemática dos 16 IDs da grade e resposta HTTP `200` do módulo passaram. A atribuição por setor foi validada por coordenadas, mas a inspeção visual e qualquer streaming real continuam pendentes até haver GPU disponível e testes de circulação.
 
+## 1.11.0 — 14/12/2026
+
+### Fase 1 — grupos de renderização por célula
+
+Os objetos de ambientação e as luminárias locais agora são reparentados para grupos neutros nomeados `ambientação R01_Gxx`, conforme a célula lógica de 250 m atribuída a cada alvo. Os grupos ficam ativos por padrão e preservam posição, materiais, culling de distância e colisores; a mudança apenas cria uma fronteira de renderização que poderá ser usada por LOD ou streaming em uma etapa posterior.
+
+O estado `region.ambientSectorGroups` e o orçamento `renderBudget.ambientSectorGroups` expõem a quantidade de grupos criados. Arquitetura, vegetação global, iluminação interna e gameplay continuam fora desses grupos e não são afetados.
+
+### Evidência e limite
+
+`node --check` dos módulos, `git diff --check`, validação dos IDs `R01_G11`–`R01_G44` e resposta HTTP `200` do módulo passaram. A criação dos grupos foi validada estruturalmente; não é declarada como validação visual ou benchmark enquanto o sandbox permanecer sem WebGL.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026

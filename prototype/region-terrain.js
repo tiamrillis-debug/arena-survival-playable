@@ -70,7 +70,9 @@ export function createRegionTerrain(root, terrainHeight, toWorld, mats) {
   region.userData.localLights = localLights;
   region.userData.ambientProps = ambientProps;
   const ambientVisibility = createAmbientVisibility(ambientProps, localLights);
+  const ambientSectorGroups = groupAmbientTargetsBySector(region, ambientVisibility.targets);
   region.userData.visibilityTargetsBySector = ambientVisibility.sectorCounts;
+  region.userData.ambientSectorGroups = ambientSectorGroups;
   region.userData.renderBudget = {
     sectorCellSizeM: 250,
     frustumCulling: true,
@@ -80,6 +82,7 @@ export function createRegionTerrain(root, terrainHeight, toWorld, mats) {
     ambientCullDistanceM: 420,
     ambientCullHysteresisM: 60,
     visibilityTargetsBySector: ambientVisibility.sectorCounts,
+    ambientSectorGroups: Object.keys(ambientSectorGroups).length,
     streaming: 'ambient_distance_culling_only'
   };
 
@@ -96,7 +99,7 @@ export function createRegionTerrain(root, terrainHeight, toWorld, mats) {
   ].map(([id, minX, minZ, maxX, maxZ, identity]) => ({id, bounds: {minX, minZ, maxX, maxZ}, identity}));
 
   root.add(region);
-  return {root: region, colliders, bounds: REGION, sectors: region.userData.sectors, ambientProps, localLights, updateAmbientVisibility: ambientVisibility.update, visibilityTargets: ambientVisibility.targets, visibilityTargetsBySector: ambientVisibility.sectorCounts};
+  return {root: region, colliders, bounds: REGION, sectors: region.userData.sectors, ambientProps, localLights, ambientSectorGroups, updateAmbientVisibility: ambientVisibility.update, visibilityTargets: ambientVisibility.targets, visibilityTargetsBySector: ambientVisibility.sectorCounts};
 }
 
 function makePropMaterials() {
@@ -179,6 +182,19 @@ function createAmbientVisibility(props, lights) {
     }
   };
   return {targets, update, sectorCounts};
+}
+
+function groupAmbientTargetsBySector(root, targets) {
+  const groups = {};
+  for (const target of targets) {
+    if (!target.sectorId) continue;
+    const group = groups[target.sectorId] ||= new THREE.Group();
+    group.name = `ambientação ${target.sectorId}`;
+    group.userData.sectorId = target.sectorId;
+    if (!group.parent) { group.position.set(0, 0, 0); root.add(group); }
+    group.add(target.object);
+  }
+  return groups;
 }
 
 function sectorForLocalPosition(localX, localZ) {
