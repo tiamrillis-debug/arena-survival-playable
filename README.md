@@ -6,6 +6,8 @@ Projeto independente de jogo FPS em desenvolvimento. Este repositório contém u
 
 Acesse: https://tiamrillis-debug.github.io/arena-survival-playable/
 
+A publicação final da build 0.7 foi confirmada em 13/12/2026: o [workflow do GitHub Actions](https://github.com/tiamrillis-debug/arena-survival-playable/actions/runs/49196694533) concluiu com sucesso no commit `e6f050a`. A URL serviu `BUILD 0.7` por HTTP 200, com rótulos touch de 7 px; o Mosin GLB respondeu HTTP 200 com 990.212 bytes.
+
 Código do protótipo: [prototype/index.html](prototype/index.html). No celular, abra em orientação horizontal. A build mantém a câmera em primeira pessoa, o Mosin “Mosin rifle” de GoldGryphon sob CC BY 4.0 (veja [atribuição](prototype/assets/ATTRIBUTION.md)), o galpão com divisória e quatro bonecos estáticos que não atiram no jogador.
 
 ### Controles
