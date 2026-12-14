@@ -45,13 +45,11 @@ jobs:
         run: |
           for attempt in $(seq 1 20); do
             artifact_count=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length')
-            if [ "$artifact_count" = "1" ]; then
-              echo "Found exactly one github-pages artifact."
+            if [ "$artifact_count" -ge "1" ]; then
+              echo "Found $artifact_count github-pages artifact(s); allowing rerun artifacts."
+              echo "Waiting 15 seconds for the Pages deployment service to index the artifact."
+              sleep 15
               exit 0
-            fi
-            if [ "$artifact_count" -gt "1" ]; then
-              echo "Found $artifact_count github-pages artifacts; refusing ambiguous deployment."
-              exit 1
             fi
             echo "Artifact not indexed yet (attempt $attempt/20); retrying in 3 seconds."
             sleep 3
