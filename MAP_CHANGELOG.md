@@ -173,6 +173,8 @@ Loot ambiental coletado agora é registrado por identificador em `world.collecte
 
 Bots eliminados no Mapa agora são registrados em `world.defeatedBots`; ao recriar a sessão, os IDs persistidos não são instanciados novamente. Os drops continuam sendo criados no momento da eliminação, preservando o ciclo de recompensa.
 
+O protótipo também salva a reserva e o equipamento em `pagehide`, `beforeunload` e quando a página fica oculta, reduzindo perda de sessão ao trocar de aba ou fechar a página.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
