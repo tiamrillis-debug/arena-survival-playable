@@ -1,3 +1,11 @@
+## 1.16.2 — 14/12/2026
+
+### P06 — perfil centralizado de arma
+
+- Capacidade, cadência, dano, dispersão hip-fire/ADS, recarga e limite de reserva foram reunidos em `weaponProfile`.
+- Os valores permanecem explicitamente provisórios até tuning aprovado; a lógica deixou de duplicar esses literais.
+- O validador reproduzível verifica o perfil e seus parâmetros principais.
+
 ## 1.16.1 — 14/12/2026
 
 ### P06 — recarga cancelável
