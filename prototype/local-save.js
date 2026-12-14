@@ -17,7 +17,8 @@ function freshState() {
     },
     world: {
       collectedLoot: [],
-      defeatedBots: []
+      defeatedBots: [],
+      beds: [{id: 'bed-alpha', x: -300, z: -840, owned: true, lastUsedAt: 0}]
     }
   };
 }
@@ -42,7 +43,8 @@ function normalizeState(value) {
     },
     world: {
       collectedLoot: Array.isArray(value.world?.collectedLoot) ? [...new Set(value.world.collectedLoot.filter(v => typeof v === 'string'))] : [],
-      defeatedBots: Array.isArray(value.world?.defeatedBots) ? [...new Set(value.world.defeatedBots.filter(v => typeof v === 'string'))] : []
+      defeatedBots: Array.isArray(value.world?.defeatedBots) ? [...new Set(value.world.defeatedBots.filter(v => typeof v === 'string'))] : [],
+      beds: Array.isArray(value.world?.beds) ? value.world.beds.filter(bed => bed && typeof bed.id === 'string' && Number.isFinite(bed.x) && Number.isFinite(bed.z)).map(bed => ({id: bed.id, x: bed.x, z: bed.z, owned: bed.owned !== false, lastUsedAt: Number.isFinite(bed.lastUsedAt) ? bed.lastUsedAt : 0})) : base.world.beds
     }
   };
 }

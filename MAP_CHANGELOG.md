@@ -161,6 +161,10 @@ O HUD agora possui um painel de inventário local acionado pela tecla `I`, exibi
 
 O painel agora também oferece a ação explícita `EQUIPAR MOSIN`. Loot ambiental arquitetônico é transferido para a lista de itens persistentes antes da atualização da munição, evitando que a coleta fique apenas como efeito visual temporário.
 
+### Fase 5 — cama elegível e respawn local
+
+O save local agora mantém uma cama inicial elegível (`bed-alpha`), posição segura e `lastUsedAt`. A tela de morte oferece `RESPAWN NA CAMA`; o respawn restaura a integridade, usa a posição persistida e aplica cooldown persistente de 600 segundos. A regra impede respawn quando não há cama elegível ou quando o cooldown ainda está ativo.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
