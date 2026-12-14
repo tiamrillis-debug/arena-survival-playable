@@ -1,3 +1,11 @@
+## 1.23.0 — 14/12/2026
+
+### P13 — validação estrutural do mundo
+
+- Adicionado `scripts/validate-world-data.mjs` aos dois repositórios.
+- O script confirma a integridade referencial dos 100 setores, 12 POIs, coordenadas, estradas e regras básicas de spawn/loot.
+- A validação não declara geometria, loot funcional ou NPCs distribuídos como concluídos; o mapa continua blockout.
+
 ## 1.22.0 — 14/12/2026
 
 ### P12 — auditoria de escopo e segurança do espelho
