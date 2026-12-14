@@ -1,3 +1,17 @@
+## 1.31.3 — 14/12/2026
+
+### Correção de exibição do painel de construção
+
+- Restaurada a regra `display:flex` do painel `#buildTools` no modo Construção; dropdowns e botões voltam a ficar visíveis e clicáveis no desktop.
+
+## 1.31.2 — 14/12/2026
+
+### Correção do mouse e pré-visualização
+
+- O mouse do desktop agora move a câmera no modo Construção por arraste no mundo, sem recapturar o cursor e sem bloquear o painel.
+- O painel recebeu o botão clicável **PRÉ-VISUALIZAR**; o preview pode ser ativado/desativado sem impedir a confirmação da peça.
+- O painel e seus controles receberam prioridade explícita de eventos (`pointer-events` e camada visual), evitando que o canvas intercepte os cliques.
+
 ## 1.31.1 — 14/12/2026
 
 ### Correção de usabilidade no desktop
