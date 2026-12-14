@@ -4,19 +4,20 @@ Implementação da solicitação GitHub #12 no editor modular existente.
 
 ## Contrato
 
-O piso usa `elevation` como deslocamento vertical relativo à superfície calculada pelo terreno no ponto de colocação. O valor é persistido no mesmo objeto de edição V3 usado pelo editor; saves anteriores continuam válidos porque a migração assume `0` quando o campo não existe.
+O piso usa `elevation` como deslocamento vertical escolhido pelo jogador em relação à superfície calculada pelo terreno no ponto de colocação. A altura absoluta usada no runtime é `worldY = terrainHeight(x,z) + level * 2.8 + elevation`; para a fundação, o topo físico ainda considera a espessura da própria peça. O valor é persistido no mesmo objeto de edição V3 usado pelo editor; saves anteriores continuam válidos porque a migração assume `0` quando o campo não existe.
 
 - Passo: `0,25 m`.
 - Limite manual: `-1,50 m` a `+4,00 m`.
 - `0,00 m`: nivelado pela superfície do terreno.
 - Valores negativos permitem enterramento parcial sem reposicionamento automático.
+- O jogador é sempre o responsável por escolher a cota: o terreno fornece apenas a referência local. O editor exibe `SOLO LOCAL`, `AJUSTE` e `TOPO` antes da confirmação.
 - O preview e a peça confirmada usam a mesma cota e o mesmo transform vertical.
 - Paredes, paredes com abertura, pilares, tetos e escadas conectados verificam suporte geométrico, nível estrutural e cota compatível.
 - A altura participa de mover, autosave, import/export e undo/redo por permanecer no próprio `edit`.
 
 ## Controles
 
-No modo Construção, selecione `PISO` e use `PISO +0,25` ou `PISO −0,25`. `NIVELAR TERRENO` retorna a cota para `0,00 m`. No teclado, `]` eleva e `[` rebaixa. O status exibe `COTA: ±x,xx m` durante o preview. `Enter` ou `CONFIRMAR` mantém a mesma cota na peça final.
+No modo Construção, selecione `PISO` e use `PISO +0,25` ou `PISO −0,25`. `NIVELAR TERRENO` retorna a cota para `0,00 m`. No teclado, `]` eleva e `[` rebaixa. O status exibe o solo local, o ajuste do jogador e o topo absoluto durante o preview. `Enter` ou `CONFIRMAR` mantém a mesma cota na peça final.
 
 Os controles de nível (`NÍVEL +`/`NÍVEL −`) continuam separados: eles alteram o andar estrutural, enquanto a cota altera a posição vertical fina do piso em relação ao terreno.
 
@@ -24,7 +25,7 @@ Ao selecionar um piso já construído, o editor mostra sua cota. `MOVER` inicia 
 
 ## Geometria e colisões
 
-A conexão estrutural não usa simplesmente o piso mais próximo. A peça precisa estar na mesma camada, dentro da faixa geométrica de suporte do piso e com diferença de cota máxima de `0,08 m`. Paredes são validadas na borda correspondente do piso, pilares dentro da área útil e tetos/escadas dentro da área do módulo. O catálogo agora inclui `PILAR` usando o mesmo fluxo modular das demais peças.
+A conexão estrutural não usa simplesmente o piso mais próximo. A peça precisa estar na mesma camada, dentro da faixa geométrica de suporte do piso e com diferença de `worldY` de até `0,30 m`, considerando a espessura da fundação. Paredes são validadas na borda correspondente do piso, pilares dentro da área útil e tetos/escadas dentro da área do módulo. O catálogo agora inclui `PILAR` usando o mesmo fluxo modular das demais peças.
 
 Colliders sólidos carregam `x`, `z`, largura, profundidade, `y` e altura. A validação de sobreposição compara as caixas horizontal e vertical, permitindo níveis separados quando não há interseção 3D e bloqueando estruturas que realmente atravessam a mesma faixa espacial. Ao mover ou editar uma peça, os colliders são recriados a partir do transform persistido.
 
