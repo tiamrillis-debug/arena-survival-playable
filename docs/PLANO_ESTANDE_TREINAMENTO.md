@@ -1,68 +1,70 @@
 # Plano — Estande de Treinamento (Mapa 001)
 
-**Data:** 13/12/2026  
-**Status:** Build 0.4 implementa a divisória, quatro bonecos fixos não hostis, rifle com mira holográfica e revisão visual dos controles touch. A pista completa e o teste em aparelho Android continuam pendentes; Chromium headless e emulação touch horizontal foram verificados sem exceções: a mureta bloqueia a passagem e os botões de disparo/recarga funcionam. Android físico pendente.
+**Atualizado:** 13/12/2026. **Estado:** protótipo web build 0.5, parcial; não idêntico aos vídeos.
 
 ![Planta do estande](img/planta_mapa001.png)
 
 ## Objetivo
 
-Evoluir o protótipo do galpão industrial para um **estande de treinamento dividido em duas áreas** inspirado na composição dos vídeos de referência do Drive: galpão longo de tijolo e metal, linha de tiro com três postos, pista com marcações de distância, alvos de papel, discos suspensos, placa de precisão, containers, passarela técnica e iluminação quente com claraboias frias.
+Evoluir o protótipo para um estande de treino original, inspirado na composição observada nos vídeos do Google Drive: galpão industrial amplo, postos/muretas, faixa do jogador separada da pista dos alvos, marcações de distância, coberturas, containers, alvos variados, monitores e HUD de FPS. O Google Drive é a fonte oficial de referências; consulte [MEDIA_LIBRARY_GOOGLE_DRIVE.md](MEDIA_LIBRARY_GOOGLE_DRIVE.md).
 
-Tudo é original: geometria, texturas procedurais, modelos, HUD e sons são criados para o ARENA. Nenhum arquivo do jogo de referência é usado.
+A planta 28 × 52 m e a setorização abaixo são um blockout proposto, não dimensões confirmadas dos vídeos. Não copiar assets proprietários: criar geometria/texturas próprias ou licenciadas.
 
-## O espaço (28 × 52 m, pé-direito 9 m)
+## Espaço planejado (28 × 52 m, pé-direito 9 m)
 
-| Zona | Conteúdo |
+| Zona | Conteúdo pretendido |
 |---|---|
-| A · Preparação | spawn, armazém de armas, bancada |
-| B · Linha de tiro | divisória/mureta de tijolo com tampo de madeira; bonecos de treino do outro lado |
-| C · Pista central | marcações de 5/10/25/40 m, coberturas, faixas amarelas |
-| D · Baia de precisão | placa Ø1,8 m, monitor CRT, alvos móveis, mesa de munição |
-| E · Trilho de alvos | 5 discos a 3,2 m, oscilando lateralmente |
-| F · Parede de alvos | 4 silhuetas de papel e 2 gongos a 40 m |
-| Passarela | 5,5 m de altura com guarda-corpo amarelo e escada |
+| A · Preparação | spawn e bancada de apoio |
+| B · Linha de tiro | divisória de tijolo/madeira entre a faixa do jogador e a pista; postos de tiro |
+| C · Pista central | marcações de distância, coberturas e containers |
+| D · Baia de precisão | placa, monitor funcional e bancada |
+| E · Trilho de alvos | alvos que possam oscilar lateralmente |
+| F · Parede de alvos | silhuetas, gongos e suportes |
+| Passarela | passarela técnica com guarda-corpo e escada |
 
-## Lógica do treinamento
+## Estado implementado na build 0.5
 
-- Cronômetro de 10 minutos, iniciado no primeiro disparo.
-- Pontuação por alvo e por região atingida; multiplicador de combo até ×5.
-- Marcadores de acerto, decalques, som de impacto e monitor CRT com a última região atingida.
-- Munição infinita ativável; recarga e troca para faca funcionando.
-- Ao final: painel com pontos, precisão, acertos por tipo e melhor combo.
-- Na build 0.4, os quatro bonecos são alvos estáticos: não perseguem, não atacam e não disparam no jogador. Um modo de combate separado não está implementado neste protótipo.
+- Casca procedural industrial (tijolo, chapa metálica, teto, treliças, claraboias, iluminação quente e poeira).
+- Faixa frontal do jogador e pista separadas por mureta contínua; colisão impede o jogador de passar para a pista.
+- Quatro bonecos-alvo estáticos e não hostis; não patrulham nem atiram.
+- Containers, caixotes, linhas/marcações selecionadas, dois gongos circulares e monitor meramente visual.
+- Rifle procedural em primeira pessoa, óptica holográfica, luvas, recuo/recarga visual, ADS, lanterna e laser.
+- HUD com bússola, integridade, contagem de alvos e munição; joystick e botões touch de disparo, corrida, recarga, ADS e luz/laser.
 
-## Visual
+A pista ainda é um blockout, sem todos os postos e variedades de alvo previstos. O monitor não recebe impactos reais. Os bonecos, arma, materiais, iluminação, HUD e animações são simplificados; ainda não há tela de inventário/equipamento. A build não foi executada no APK original nem em telefone Android físico e não deve ser descrita como idêntica.
 
-- Paleta: concreto `#5c5b53`, tijolo `#7a3f31`, metal `#4b5453`, container `#7d2a25`, madeira `#6b4b32`, amarelo `#c9a227`, papel `#e8e4d8`.
-- Névoa escura, 6–8 luminárias quentes, claraboias emissivas com feixes, poeira suspensa, tone mapping ACES e vinheta.
-- Texturas geradas em canvas (tijolo, concreto, chapa corrugada, madeira, piso) — sem arquivos externos.
+## Lógica futura do treinamento
 
-## Arma e HUD
+- Cronômetro, pontuação por alvo/região, combo, decals/efeitos e indicador de impacto.
+- Monitor com acertos/distância, munição infinita opcional e troca de armas/faca.
+- Ao fim: painel com pontos, precisão, acertos por tipo e combo.
+- No estande atual, manter bonecos-alvo estáticos e não hostis; bots não devem perseguir nem atirar no jogador.
 
-- Rifle original de primeira pessoa com mira holográfica quadrada, trilhos, carregador, coronha e detalhes procedurais. ADS, magnifier e faca continuam planejados, não implementados.
-- A interface atual mostra estande, contagem de alvos e munição. No celular, os controles têm joystick circular e botões com ícones de disparo, corrida e recarga; bússola, cronômetro e ADS touch seguem planejados.
+## Visual, arma e interface — objetivos ainda em evolução
+
+- Ampliar a variedade e escala da pista com referências observáveis, sem inventar dimensões do jogo original.
+- Substituir o blockout dos bonecos por modelos próprios/licenciados de aparência mais próxima aos alvos de treino observados.
+- Refinar proporções, materiais, mãos e animações da arma; ampliar fidelidade de HUD e controles touch.
+- Implementar telas de inventário/equipamento somente com regras apoiadas pelas referências e decisões do projeto.
+
+## Validação da build 0.5
+
+`node --check` e `git diff --check` passaram. No Chromium com emulação touch horizontal 844×390: sem exceções JavaScript; joystick para cima aproximou até a divisória e não atravessou, para baixo recuou; disparo/recarga alteraram munição 30→29→30; ADS e luz/laser alternaram; em ADS, um boneco foi desativado e a contagem caiu 4→3; integridade permaneceu intacta. Há capturas locais de teste, mas nenhuma captura foi incluída no repositório público. Emulação não substitui teste em aparelho.
 
 ## Fases
 
-**Build 0.4 implementada no código:** casca industrial, divisória baixa, quatro bonecos estáticos não hostis, arma com mira holográfica e controles touch com novos ícones. Postos, marcações, variedade adicional de alvos e teste em aparelho ainda não foram validados.
-
-
-| Fase | Entrega |
+| Fase | Estado |
 |---|---|
-| F1 | Casca do galpão: piso, paredes, teto, treliças, claraboias, luz e névoa |
-| F2 | Linha de tiro, muro, postos, containers, coberturas, passarela |
-| F3 | Alvos e modo treinamento (pontuação, cronômetro, reinício) |
-| F4 | Arma, ADS, recuo, recarga, faca e efeitos |
-| F5 | HUD completo e layout mobile |
-| F6 | Som, otimização, testes em celular e publicação |
+| F1 · Casca | Blockout implementado; qualidade/fidelidade e desempenho ainda precisam evoluir. |
+| F2 · Divisória e pista | Divisória, containers/caixotes, marcações e gongos parciais. Postos, passarela e composição completa pendentes. |
+| F3 · Alvos e treinamento | Quatro bonecos fixos e desativação básica; cronômetro, placar e alvos variados pendentes. |
+| F4 · Arma | Rifle/óptica, ADS, recuo simples, recarga visual, lanterna/laser; animações e fidelidade pendentes. |
+| F5 · HUD/mobile | Bússola, integridade, munição e controles touch; telas de inventário/equipamento pendentes. |
+| F6 · Polimento | Sem validação em Android físico, medição de FPS, áudio ou publicação validada nesta documentação. |
 
-As próximas entregas devem ter commit próprio e registro em `docs/AI_HANDOFF.md`; o critério de aceite inclui testar a faixa do jogador, a divisória e os botões em tela touch.
+## Próximos passos
 
-## Orçamento de desempenho
-
-≤ 120 mil triângulos, ≤ 120 draw calls, ≤ 8 luzes dinâmicas, sombra 2048/1024, 60 FPS no desktop e 30 FPS estável em celular médio.
-
-## Próximo passo
-
-Próximo passo: validar a build publicada em desktop e celular, e avançar na pista de treino sem reintroduzir NPCs hostis neste estande.
+1. Validar a publicação no navegador após o workflow de Pages completar.
+2. Continuar a melhoria visual da pista e dos modelos originais dos bonecos/arma.
+3. Só então expandir telemetria do monitor, variedade de alvos e animações.
+4. Testar no navegador de um telefone real e medir desempenho antes de declarar pronto.

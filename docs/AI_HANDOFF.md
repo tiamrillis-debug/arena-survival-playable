@@ -1,42 +1,37 @@
-# ARENA SURVIVAL — contexto para continuidade por IA
+# ARENA SURVIVAL — contexto para continuidade
 
-## Identidade do projeto
+## Estado atual
 
-Este repositório contém o projeto ARENA SURVIVAL, um jogo FPS em desenvolvimento. Ele deve permanecer independente dos projetos Lyra CRM e Lyracalls.
+Em 13/12/2026, o repositório público contém a **build 0.5** de um protótipo web Three.js. A demonstração está publicada em https://tiamrillis-debug.github.io/arena-survival-playable/; o repositório principal `arena-survival` permanece privado e é a fonte do projeto. Este protótipo não é Unreal Engine, APK Android ou a implementação final do jogo.
 
-## Fonte de vídeos de referência
+A build foi ampliada com props da pista, marcações, gongos, monitor visual, HUD compacto, ADS, luz/laser, recarga animada e controles touch menores. O jogador permanece na faixa frontal, separado por uma divisória física; os quatro bonecos são estáticos e não atiram. Consulte [PLANO_ESTANDE_TREINAMENTO.md](PLANO_ESTANDE_TREINAMENTO.md) para as fases e pendências.
 
-A IA que continuará o desenvolvimento já tem o **conector do Google Drive conectado**. Deve utilizar esse conector para localizar e consultar os vídeos de referência do ARENA SURVIVAL.
+## Referências do Drive
 
-**Não utilizar Cloudflare para vídeos.** Cloudflare não faz parte do fluxo de armazenamento, visualização, consulta ou catalogação dos vídeos do ARENA. Não criar integração com R2 para essa finalidade.
+O Google Drive conectado é a fonte oficial dos vídeos e screenshots. As referências foram consultadas nesta iteração; a síntese visual está em `reference-index.md` apenas no ambiente de trabalho, não neste repositório. Nunca copie IDs/URLs privados de Drive para o espelho público. Siga [MEDIA_LIBRARY_GOOGLE_DRIVE.md](MEDIA_LIBRARY_GOOGLE_DRIVE.md). Não use Cloudflare para armazenar, servir ou consultar os vídeos.
 
-Instruções completas: [MEDIA_LIBRARY_GOOGLE_DRIVE.md](MEDIA_LIBRARY_GOOGLE_DRIVE.md).
+Os quatro vídeos mostram gameplay de um galpão industrial amplo com postos/muretas, pista marcada, containers/caixotes, alvos e monitores de impacto, além de HUD, arma em primeira pessoa, ópticas e inventário/equipamento. A build 0.5 reproduz apenas elementos visuais selecionados por blockout procedural. **Não declarar que está idêntica.** A arma, os bonecos, o cenário e o HUD continuam substancialmente mais simples; telas de inventário/equipamento não estão implementadas.
 
-## Estado — 13/12/2026
+## Evidências de teste da build 0.5
 
-O plano visual do estande de treinamento (Mapa 001) foi documentado em [PLANO_ESTANDE_TREINAMENTO.md](PLANO_ESTANDE_TREINAMENTO.md), com planta baixa em `docs/img/planta_mapa001.png`. Ele descreve o galpão de 28 × 52 m, as seis zonas, os alvos, o HUD e as fases F1–F6 de implementação.
+- `node --check` do módulo extraído e `git diff --check`: passaram.
+- Chromium com emulação touch horizontal 844×390: iniciou sem exceções JavaScript.
+- Joystick para cima aproximou o jogador à divisória, sem cruzá-la; para baixo recuou. Evidência visual em capturas locais de teste (não incluídas neste repositório).
+- ADS alinhado desativou um boneco: numa série, contagem 4→3 e munição 30→24; após reduzir a largura da óptica, regressão também desativou um boneco (4→3; munição 30→22 após seis acionamentos, devido à cadência/repetição touch observada).
+- Disparo/recarga: 30→29→30. ADS e luz/laser alternaram entre ligado/desligado. Integridade não diminuiu e nenhum boneco atirou.
+- Não testado em Android físico nem comparado jogando o APK original; esse jogo não estava instalado/conectado ao ambiente.
 
-**Build 0.4** em `prototype/index.html`: além da casca industrial de 28 × 52 m, o jogador se movimenta numa faixa frontal separada da pista por mureta baixa de tijolo com tampo de madeira. Os quatro bots móveis foram substituídos por bonecos estáticos: não patrulham, perseguem ou disparam; o jogador pode acertá-los e desativá-los. A arma recebeu mira holográfica e detalhes procedurais, e os controles touch foram redesenhados com ícones. O joystick mantém o eixo corrigido: para cima avança e para baixo recua. Foram consultadas 19 capturas recentes do Drive, além dos vídeos já catalogados. `node --check` passou. Testado em Chromium headless no desktop e em emulação touch horizontal: a cena iniciou sem exceções, os bonecos permaneceram imóveis, a colisão bloqueou o avanço através da mureta e um disparo reduziu a vida do boneco-alvo. Em touch emulado, os botões de disparo/recarga alteraram a munição de 30→29→30. Não testado em aparelho Android físico.
+## Antes de uma nova alteração
 
-## Antes de cada tarefa
-
-1. Ler este documento e o README.
-2. Examinar o código atual antes de propor alterações.
-3. Quando a tarefa envolver aparência, animações, armas, bots, cenário ou movimentos, consultar os vídeos pertinentes pelo conector Google Drive disponível na IA.
-4. Não inventar que um vídeo foi consultado se o conector não estiver acessível.
-5. Implementar mudanças no repositório e validar o resultado sempre que possível.
-6. Atualizar esta documentação quando decisões importantes mudarem.
-
-## Regras de escopo
-
-- Manter o ARENA separado de Lyra CRM e Lyracalls.
-- Não presumir pastas, IDs ou arquivos específicos no Google Drive; localizar pelo conector e pelas permissões existentes.
-- Não introduzir serviços de armazenamento de vídeo que contrariem a decisão registrada.
-- Distinguir claramente mudanças feitas, testes executados e itens ainda não verificados.
+1. Leia o README, este documento, o plano e o código atual.
+2. Para trabalho visual, reveja os vídeos pertinentes no Google Drive pelo conector disponível; não presuma nomes, pastas ou IDs.
+3. Distinga observação, inferência, teste e item planejado. Preserve o isolamento entre o repositório privado e este espelho público.
+4. Não reutilize código, mapas, texturas, modelos ou outros assets proprietários sem autorização/licença; produza recursos próprios ou licenciados.
+5. Rode validações e teste no navegador. Não alegue validação em Android físico sem realizá-la.
+6. Só diga que o Pages foi atualizado depois do workflow de GitHub Actions terminar com sucesso e a URL pública ser aberta/testada.
 
 ## Links
 
 - Jogo: https://tiamrillis-debug.github.io/arena-survival-playable/
-- Repositório: https://github.com/tiamrillis-debug/arena-survival-playable
-
-Última atualização: 2026-12-13.
+- Repositório público: https://github.com/tiamrillis-debug/arena-survival-playable
+- Repositório privado (fonte): https://github.com/tiamrillis-debug/arena-survival

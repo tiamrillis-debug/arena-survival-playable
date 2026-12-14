@@ -1,27 +1,28 @@
-# Arena Survival — Protótipo jogável 0.4
+# Arena Survival — Protótipo jogável 0.5
 
-Protótipo independente de navegador em Three.js para validar controles FPS e o estande de treinamento do Mapa 001. Depende do módulo Three.js carregado via CDN.
+Protótipo independente de navegador em Three.js para validar controles FPS e uma primeira versão do estande de treinamento do Mapa 001. O módulo Three.js 0.160 é carregado via CDN, portanto é necessária conexão à internet.
 
 ## Executar
 
-Abra `index.html` em Chrome, Edge ou Firefox com acesso à internet para carregar Three.js. Clique em **Entrar no treinamento**.
+Abra `index.html` em Chrome, Edge ou Firefox. No celular, use a orientação horizontal e toque em **Entrar no treinamento**.
 
-- Computador: WASD mover, Shift correr, mouse olhar, clique esquerdo disparar, R recarregar.
-- Celular: gire para a horizontal, use o joystick virtual à esquerda (para cima avança; para baixo recua), arraste o lado direito para olhar e os botões à direita.
+- **Computador:** WASD mover, Shift correr, mouse olhar, clique esquerdo disparar, R recarregar, Q alternar ADS e F alternar luz/laser.
+- **Celular:** joystick virtual à esquerda (para cima avança; para baixo recua), arraste a área do jogo para olhar e use os botões à direita para disparo, correr, recarregar, ADS e luz/laser.
 
-## Implementado na versão 0.4
+## Implementado na versão 0.5
 
-- Galpão industrial de blockout com paredes de tijolo e chapa metálica corrugada, dimensões propostas 28 × 52 m.
-- Teto escuro, treliças, faixas de claraboia, iluminação industrial quente e poeira procedural.
-- Faixa de movimento do jogador separada da área dos alvos por mureta baixa de tijolo com tampo de madeira.
-- Quatro bonecos fixos amarelo/laranja e preto em pedestais metálicos; não se movem nem disparam contra o jogador. O jogador pode acertá-los e desativá-los.
-- Rifle original de primeira pessoa com mira holográfica e detalhes procedurais.
-- Controles mobile redesenhados: joystick circular e botões de disparo, corrida e recarga com ícones SVG.
+- Galpão industrial procedural de blockout, com paredes de tijolo/chapa, teto, treliças, claraboias, iluminação quente e poeira.
+- Faixa de movimentação do jogador separada da pista de tiro por mureta de tijolo com tampo de madeira; bonecos-alvo permanecem imóveis e não atiram.
+- Containers, caixotes, linhas e marcações de distância, dois gongos circulares em suportes e um monitor visual de impactos.
+- Quatro bonecos geométricos estáticos, rifle procedural em primeira pessoa, óptica holográfica, luvas, recuo visual, recarga animada, ADS, lanterna e laser.
+- HUD com bússola, indicador de integridade, munição e contagem de alvos; botões touch compactos e joystick circular.
 
-## Próximas etapas
+## Limitações conhecidas
 
-A pista completa, postos detalhados, marcações de distância, coberturas e variedade de alvos de papel/discos ainda não fazem parte desta versão. Consulte [PLANO_ESTANDE_TREINAMENTO.md](../docs/PLANO_ESTANDE_TREINAMENTO.md).
+Este é um blockout 3D próprio, não uma reprodução idêntica do jogo de referência, não é Unreal Engine, APK Android ou mapa final. Os bonecos, o rifle, o cenário, as texturas e o HUD ainda são simplificados/procedurais; o monitor não registra telemetria real. Não há telas de inventário/equipamento, troca de arma/faca, som, cronômetro, placar detalhado, alvos móveis ou otimização medida em aparelho. O layout é aproximado a partir dos vídeos; não foi comparado em execução com o APK original.
 
-## Limitações
+## Testes desta build
 
-Ainda não é Unreal Engine, APK Android ou mapa final. Foi testada em Chromium headless (desktop) e emulação de tela touch horizontal; não houve teste em aparelho Android real nem medição de desempenho mobile. Os modelos e materiais são blockout procedural original.
+`node --check` do módulo JavaScript extraído e `git diff --check` passaram. No Chromium com viewport touch horizontal 844×390, a cena iniciou sem exceções JavaScript; joystick para frente/parou na divisória e para trás recuou; um boneco foi desativado em ADS; disparo/recarga alteraram a munição 30→29→30; ADS e luz/laser alternaram; a integridade permaneceu intacta. A emulação do navegador não substitui teste em aparelho Android físico.
+
+O plano do estande e as próximas etapas estão em [PLANO_ESTANDE_TREINAMENTO.md](../docs/PLANO_ESTANDE_TREINAMENTO.md).
