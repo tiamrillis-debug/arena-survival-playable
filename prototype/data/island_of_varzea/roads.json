@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "status": "inferred_blockout_routes_not_surveyed",
+  "coordinate_system": "map_manifest.json",
+  "roads": [
+    {
+      "id": "ROAD_P_001",
+      "class": "primary",
+      "width_m": 10,
+      "from_poi": "POI_03",
+      "to_poi": "POI_05"
+    },
+    {
+      "id": "ROAD_P_002",
+      "class": "primary",
+      "width_m": 10,
+      "from_poi": "POI_05",
+      "to_poi": "POI_06"
+    },
+    {
+      "id": "ROAD_P_003",
+      "class": "primary",
+      "width_m": 10,
+      "from_poi": "POI_06",
+      "to_poi": "POI_07"
+    },
+    {
+      "id": "ROAD_P_004",
+      "class": "primary",
+      "width_m": 10,
+      "from_poi": "POI_07",
+      "to_poi": "POI_08"
+    },
+    {
+      "id": "ROAD_S_001",
+      "class": "secondary",
+      "width_m": 7,
+      "from_poi": "POI_01",
+      "to_poi": "POI_03"
+    },
+    {
+      "id": "ROAD_S_002",
+      "class": "secondary",
+      "width_m": 7,
+      "from_poi": "POI_03",
+      "to_poi": "POI_04"
+    },
+    {
+      "id": "ROAD_S_003",
+      "class": "secondary",
+      "width_m": 7,
+      "from_poi": "POI_04",
+      "to_poi": "POI_02"
+    },
+    {
+      "id": "ROAD_S_004",
+      "class": "secondary",
+      "width_m": 7,
+      "from_poi": "POI_04",
+      "to_poi": "POI_11"
+    },
+    {
+      "id": "ROAD_S_005",
+      "class": "secondary",
+      "width_m": 7,
+      "from_poi": "POI_05",
+      "to_poi": "POI_11"
+    },
+    {
+      "id": "ROAD_S_006",
+      "class": "secondary",
+      "width_m": 7,
+      "from_poi": "POI_07",
+      "to_poi": "POI_09"
+    },
+    {
+      "id": "ROAD_S_007",
+      "class": "secondary",
+      "width_m": 7,
+      "from_poi": "POI_09",
+      "to_poi": "POI_10"
+    },
+    {
+      "id": "ROAD_S_008",
+      "class": "secondary",
+      "width_m": 7,
+      "from_poi": "POI_08",
+      "to_poi": "POI_12"
+    },
+    {
+      "id": "ROAD_S_009",
+      "class": "secondary",
+      "width_m": 7,
+      "from_poi": "POI_05",
+      "to_poi": "POI_07"
+    }
+  ]
+}

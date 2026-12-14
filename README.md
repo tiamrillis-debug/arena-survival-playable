@@ -1,28 +1,34 @@
 # Arena Survival — demonstração jogável
 
-Projeto independente de FPS em desenvolvimento. Este repositório contém uma demonstração web separada do projeto principal; o jogo final ainda não está implementado.
+Protótipo independente de navegador em Three.js. A build 1.0 mantém o estande de treinamento e acrescenta um blockout jogável da Ilha de Várzea.
 
-## Versão jogável — build 0.9
+## Acessar a build
 
-Acesse: https://tiamrillis-debug.github.io/arena-survival-playable/
+[Jogar no navegador](https://tiamrillis-debug.github.io/arena-survival-playable/)
 
-Publicada em 14/12/2026. O workflow de GitHub Pages [49208414089](https://github.com/tiamrillis-debug/arena-survival-playable/actions/runs/49208414089) concluiu com sucesso no commit público `e7f5f078665b49483a0405fc06a9633a5f1d33d0`. A página e os arquivos `assets/soldado.glb` (3.914.956 bytes) e `assets/mosin_rifle.glb` (990.212 bytes) responderam HTTP 200; o título servido é “ARENA SURVIVAL — Estande de Treinamento 0.9”.
+A tela inicial oferece **Treinamento** e **Mapa**. O código principal está em [`prototype/index.html`](prototype/index.html); o gerador do cenário está em [`prototype/island-map.js`](prototype/island-map.js). O registro da versão está em [`MAP_CHANGELOG.md`](MAP_CHANGELOG.md).
 
-A build 0.9 aproxima o enquadramento em primeira pessoa do Mosin e das mãos às imagens de referência: rifle maior e mais próximo, com luneta, mangas cáqui/bege e luvas escuras. O modelo procedural das mãos ainda não é idêntico aos prints. A alteração visual fica no rifle do jogador; câmera FPS, divisória, bots, regras e controles existentes foram preservados. Veja o [README técnico do protótipo](prototype/README.md) e o [código jogável](prototype/index.html).
+## Modos de jogo
+
+**Treinamento:** preserva a câmera em primeira pessoa, o galpão com divisória, os quatro bots passivos, a arma e os controles já existentes. Os bots caminham, agacham e pulam, mas não atiram no jogador.
+
+**Mapa:** abre uma representação procedural de 10 × 10 km, grade de 10 × 10 setores, costa, rio, relevo, estradas e 12 POIs. Seis soldados hostis começam perto do ponto de entrada. Eles atiram e causam dano. Ao serem eliminados, deixam o Mosin e munição no chão, que podem ser recolhidos ao se aproximar.
 
 ## Controles
 
-- **Computador:** WASD mover, Shift correr, mouse olhar, clique esquerdo disparar, R recarregar, Q alternar mira ADS, F alternar lanterna/laser, C agachar e Espaço pular.
-- **Celular:** abrir em orientação horizontal; joystick à esquerda, arraste a área do jogo para olhar e botões à direita para disparar, correr, recarregar, lanterna/laser, **ABRIR MIRA**, **AGACHAR** e **PULAR**. Os rótulos da mira e do agachamento mudam enquanto ativos.
+- **Computador:** WASD mover, Shift correr, mouse olhar, clique esquerdo disparar, R recarregar, Q abrir/fechar mira, F lanterna/laser, C agachar e Espaço pular. E recolhe itens próximos.
+- **Celular:** abra em orientação horizontal. Use o joystick à esquerda, arraste a área do jogo para olhar e use os botões de ação à direita.
 
-## Comportamento do estande
+## Validação desta build
 
-O cenário mantém a câmera em primeira pessoa e a divisória. Quatro bots usam o modelo 3D Soldado e levam o mesmo Mosin do jogador. Eles patrulham lateralmente e executam ciclos de caminhada, agachamento e pulo; não perseguem nem atiram no jogador. Créditos e licenças dos modelos estão em [ATTRIBUTION.md](prototype/assets/ATTRIBUTION.md).
+Em Chromium headless com SwiftShader, o menu mostrou os dois modos sem erros JavaScript. No Treinamento, os quatro bots permaneceram passivos e a integridade ficou em 100% após três segundos. No Mapa, os seis soldados causaram dano: a integridade caiu de 100% para 86% em sete segundos.
 
-## Testes desta revisão
+A rotina de disparo eliminou um soldado após três tiros controlados. O inimigo deixou dois itens; ao passar por eles, a coleta zerou os drops e elevou a reserva de munição de 20 para 34. O console não registrou erros. `node --check`, a validação dos sete JSONs e `git diff --check` passaram.
 
-`node --check` e `git diff --check` passaram. Chromium com SwiftShader, em viewport panorâmica 1600×720, carregou a cena sem erros; disparo e recarga mudaram a munição de 5 para 4 e de volta para 5 (reserva 20→19), ADS e agachar alternaram e os quatro bots permaneceram ativos. O teste de 844×390 nesta sessão usou ponteiro desktop, não emulação touch; não houve validação em aparelho Android físico.
+O teste usou viewport de 640 × 360 e renderização por software. A responsividade e o desempenho em aparelhos Android físicos ainda não foram medidos.
 
-## Limites da demonstração
+## Limites do blockout
 
-Este protótipo é um blockout próprio, não uma reprodução idêntica, não é Unreal Engine nem APK Android. Cenário, mãos, animações, iluminação e HUD permanecem simplificados; não há inventário/equipamento, áudio, telemetria real ou medição de performance em aparelho. Não houve comparação executável com o APK original. A build 0.9 aproxima o visual do rifle e das mãos em relação aos prints, mas ainda apresenta diferenças de pose, textura e proporção.
+A Ilha de Várzea está em fase de blockout, não é o mapa final. Os centros dos POIs são aproximados; o relevo, o rio e as conexões de estrada são inferências de protótipo. A distribuição de inimigos ainda se limita aos seis soldados do encontro inicial. Não há streaming de setores, LOD, inventário completo ou spawn de inimigos e loot em todos os POIs.
+
+O jogo é uma página web, não um APK nem um projeto Unreal. Three.js e os loaders são carregados por CDN, então é necessária conexão à internet. Os modelos e suas licenças estão descritos em [`prototype/assets/ATTRIBUTION.md`](prototype/assets/ATTRIBUTION.md).

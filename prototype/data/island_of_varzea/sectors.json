@@ -1,0 +1,1426 @@
+[
+  {
+    "sector_id": "S_00_00",
+    "column": 0,
+    "row": 0,
+    "bounds_m": {
+      "min_x": 0,
+      "max_x": 1000,
+      "min_z": 0,
+      "max_z": 1000
+    },
+    "streaming_group": "CHUNK_00_00",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_01_00",
+    "column": 1,
+    "row": 0,
+    "bounds_m": {
+      "min_x": 1000,
+      "max_x": 2000,
+      "min_z": 0,
+      "max_z": 1000
+    },
+    "streaming_group": "CHUNK_01_00",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_02_00",
+    "column": 2,
+    "row": 0,
+    "bounds_m": {
+      "min_x": 2000,
+      "max_x": 3000,
+      "min_z": 0,
+      "max_z": 1000
+    },
+    "streaming_group": "CHUNK_02_00",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_03_00",
+    "column": 3,
+    "row": 0,
+    "bounds_m": {
+      "min_x": 3000,
+      "max_x": 4000,
+      "min_z": 0,
+      "max_z": 1000
+    },
+    "streaming_group": "CHUNK_03_00",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_04_00",
+    "column": 4,
+    "row": 0,
+    "bounds_m": {
+      "min_x": 4000,
+      "max_x": 5000,
+      "min_z": 0,
+      "max_z": 1000
+    },
+    "streaming_group": "CHUNK_04_00",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_05_00",
+    "column": 5,
+    "row": 0,
+    "bounds_m": {
+      "min_x": 5000,
+      "max_x": 6000,
+      "min_z": 0,
+      "max_z": 1000
+    },
+    "streaming_group": "CHUNK_05_00",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_06_00",
+    "column": 6,
+    "row": 0,
+    "bounds_m": {
+      "min_x": 6000,
+      "max_x": 7000,
+      "min_z": 0,
+      "max_z": 1000
+    },
+    "streaming_group": "CHUNK_06_00",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_07_00",
+    "column": 7,
+    "row": 0,
+    "bounds_m": {
+      "min_x": 7000,
+      "max_x": 8000,
+      "min_z": 0,
+      "max_z": 1000
+    },
+    "streaming_group": "CHUNK_07_00",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_08_00",
+    "column": 8,
+    "row": 0,
+    "bounds_m": {
+      "min_x": 8000,
+      "max_x": 9000,
+      "min_z": 0,
+      "max_z": 1000
+    },
+    "streaming_group": "CHUNK_08_00",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_09_00",
+    "column": 9,
+    "row": 0,
+    "bounds_m": {
+      "min_x": 9000,
+      "max_x": 10000,
+      "min_z": 0,
+      "max_z": 1000
+    },
+    "streaming_group": "CHUNK_09_00",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_00_01",
+    "column": 0,
+    "row": 1,
+    "bounds_m": {
+      "min_x": 0,
+      "max_x": 1000,
+      "min_z": 1000,
+      "max_z": 2000
+    },
+    "streaming_group": "CHUNK_00_01",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_01_01",
+    "column": 1,
+    "row": 1,
+    "bounds_m": {
+      "min_x": 1000,
+      "max_x": 2000,
+      "min_z": 1000,
+      "max_z": 2000
+    },
+    "streaming_group": "CHUNK_01_01",
+    "poi_ids": [
+      "POI_01"
+    ],
+    "status": "poi_blockout"
+  },
+  {
+    "sector_id": "S_02_01",
+    "column": 2,
+    "row": 1,
+    "bounds_m": {
+      "min_x": 2000,
+      "max_x": 3000,
+      "min_z": 1000,
+      "max_z": 2000
+    },
+    "streaming_group": "CHUNK_02_01",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_03_01",
+    "column": 3,
+    "row": 1,
+    "bounds_m": {
+      "min_x": 3000,
+      "max_x": 4000,
+      "min_z": 1000,
+      "max_z": 2000
+    },
+    "streaming_group": "CHUNK_03_01",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_04_01",
+    "column": 4,
+    "row": 1,
+    "bounds_m": {
+      "min_x": 4000,
+      "max_x": 5000,
+      "min_z": 1000,
+      "max_z": 2000
+    },
+    "streaming_group": "CHUNK_04_01",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_05_01",
+    "column": 5,
+    "row": 1,
+    "bounds_m": {
+      "min_x": 5000,
+      "max_x": 6000,
+      "min_z": 1000,
+      "max_z": 2000
+    },
+    "streaming_group": "CHUNK_05_01",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_06_01",
+    "column": 6,
+    "row": 1,
+    "bounds_m": {
+      "min_x": 6000,
+      "max_x": 7000,
+      "min_z": 1000,
+      "max_z": 2000
+    },
+    "streaming_group": "CHUNK_06_01",
+    "poi_ids": [
+      "POI_10"
+    ],
+    "status": "poi_blockout"
+  },
+  {
+    "sector_id": "S_07_01",
+    "column": 7,
+    "row": 1,
+    "bounds_m": {
+      "min_x": 7000,
+      "max_x": 8000,
+      "min_z": 1000,
+      "max_z": 2000
+    },
+    "streaming_group": "CHUNK_07_01",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_08_01",
+    "column": 8,
+    "row": 1,
+    "bounds_m": {
+      "min_x": 8000,
+      "max_x": 9000,
+      "min_z": 1000,
+      "max_z": 2000
+    },
+    "streaming_group": "CHUNK_08_01",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_09_01",
+    "column": 9,
+    "row": 1,
+    "bounds_m": {
+      "min_x": 9000,
+      "max_x": 10000,
+      "min_z": 1000,
+      "max_z": 2000
+    },
+    "streaming_group": "CHUNK_09_01",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_00_02",
+    "column": 0,
+    "row": 2,
+    "bounds_m": {
+      "min_x": 0,
+      "max_x": 1000,
+      "min_z": 2000,
+      "max_z": 3000
+    },
+    "streaming_group": "CHUNK_00_02",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_01_02",
+    "column": 1,
+    "row": 2,
+    "bounds_m": {
+      "min_x": 1000,
+      "max_x": 2000,
+      "min_z": 2000,
+      "max_z": 3000
+    },
+    "streaming_group": "CHUNK_01_02",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_02_02",
+    "column": 2,
+    "row": 2,
+    "bounds_m": {
+      "min_x": 2000,
+      "max_x": 3000,
+      "min_z": 2000,
+      "max_z": 3000
+    },
+    "streaming_group": "CHUNK_02_02",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_03_02",
+    "column": 3,
+    "row": 2,
+    "bounds_m": {
+      "min_x": 3000,
+      "max_x": 4000,
+      "min_z": 2000,
+      "max_z": 3000
+    },
+    "streaming_group": "CHUNK_03_02",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_04_02",
+    "column": 4,
+    "row": 2,
+    "bounds_m": {
+      "min_x": 4000,
+      "max_x": 5000,
+      "min_z": 2000,
+      "max_z": 3000
+    },
+    "streaming_group": "CHUNK_04_02",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_05_02",
+    "column": 5,
+    "row": 2,
+    "bounds_m": {
+      "min_x": 5000,
+      "max_x": 6000,
+      "min_z": 2000,
+      "max_z": 3000
+    },
+    "streaming_group": "CHUNK_05_02",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_06_02",
+    "column": 6,
+    "row": 2,
+    "bounds_m": {
+      "min_x": 6000,
+      "max_x": 7000,
+      "min_z": 2000,
+      "max_z": 3000
+    },
+    "streaming_group": "CHUNK_06_02",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_07_02",
+    "column": 7,
+    "row": 2,
+    "bounds_m": {
+      "min_x": 7000,
+      "max_x": 8000,
+      "min_z": 2000,
+      "max_z": 3000
+    },
+    "streaming_group": "CHUNK_07_02",
+    "poi_ids": [
+      "POI_09"
+    ],
+    "status": "poi_blockout"
+  },
+  {
+    "sector_id": "S_08_02",
+    "column": 8,
+    "row": 2,
+    "bounds_m": {
+      "min_x": 8000,
+      "max_x": 9000,
+      "min_z": 2000,
+      "max_z": 3000
+    },
+    "streaming_group": "CHUNK_08_02",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_09_02",
+    "column": 9,
+    "row": 2,
+    "bounds_m": {
+      "min_x": 9000,
+      "max_x": 10000,
+      "min_z": 2000,
+      "max_z": 3000
+    },
+    "streaming_group": "CHUNK_09_02",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_00_03",
+    "column": 0,
+    "row": 3,
+    "bounds_m": {
+      "min_x": 0,
+      "max_x": 1000,
+      "min_z": 3000,
+      "max_z": 4000
+    },
+    "streaming_group": "CHUNK_00_03",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_01_03",
+    "column": 1,
+    "row": 3,
+    "bounds_m": {
+      "min_x": 1000,
+      "max_x": 2000,
+      "min_z": 3000,
+      "max_z": 4000
+    },
+    "streaming_group": "CHUNK_01_03",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_02_03",
+    "column": 2,
+    "row": 3,
+    "bounds_m": {
+      "min_x": 2000,
+      "max_x": 3000,
+      "min_z": 3000,
+      "max_z": 4000
+    },
+    "streaming_group": "CHUNK_02_03",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_03_03",
+    "column": 3,
+    "row": 3,
+    "bounds_m": {
+      "min_x": 3000,
+      "max_x": 4000,
+      "min_z": 3000,
+      "max_z": 4000
+    },
+    "streaming_group": "CHUNK_03_03",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_04_03",
+    "column": 4,
+    "row": 3,
+    "bounds_m": {
+      "min_x": 4000,
+      "max_x": 5000,
+      "min_z": 3000,
+      "max_z": 4000
+    },
+    "streaming_group": "CHUNK_04_03",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_05_03",
+    "column": 5,
+    "row": 3,
+    "bounds_m": {
+      "min_x": 5000,
+      "max_x": 6000,
+      "min_z": 3000,
+      "max_z": 4000
+    },
+    "streaming_group": "CHUNK_05_03",
+    "poi_ids": [
+      "POI_06"
+    ],
+    "status": "poi_blockout"
+  },
+  {
+    "sector_id": "S_06_03",
+    "column": 6,
+    "row": 3,
+    "bounds_m": {
+      "min_x": 6000,
+      "max_x": 7000,
+      "min_z": 3000,
+      "max_z": 4000
+    },
+    "streaming_group": "CHUNK_06_03",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_07_03",
+    "column": 7,
+    "row": 3,
+    "bounds_m": {
+      "min_x": 7000,
+      "max_x": 8000,
+      "min_z": 3000,
+      "max_z": 4000
+    },
+    "streaming_group": "CHUNK_07_03",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_08_03",
+    "column": 8,
+    "row": 3,
+    "bounds_m": {
+      "min_x": 8000,
+      "max_x": 9000,
+      "min_z": 3000,
+      "max_z": 4000
+    },
+    "streaming_group": "CHUNK_08_03",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_09_03",
+    "column": 9,
+    "row": 3,
+    "bounds_m": {
+      "min_x": 9000,
+      "max_x": 10000,
+      "min_z": 3000,
+      "max_z": 4000
+    },
+    "streaming_group": "CHUNK_09_03",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_00_04",
+    "column": 0,
+    "row": 4,
+    "bounds_m": {
+      "min_x": 0,
+      "max_x": 1000,
+      "min_z": 4000,
+      "max_z": 5000
+    },
+    "streaming_group": "CHUNK_00_04",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_01_04",
+    "column": 1,
+    "row": 4,
+    "bounds_m": {
+      "min_x": 1000,
+      "max_x": 2000,
+      "min_z": 4000,
+      "max_z": 5000
+    },
+    "streaming_group": "CHUNK_01_04",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_02_04",
+    "column": 2,
+    "row": 4,
+    "bounds_m": {
+      "min_x": 2000,
+      "max_x": 3000,
+      "min_z": 4000,
+      "max_z": 5000
+    },
+    "streaming_group": "CHUNK_02_04",
+    "poi_ids": [
+      "POI_03"
+    ],
+    "status": "poi_blockout"
+  },
+  {
+    "sector_id": "S_03_04",
+    "column": 3,
+    "row": 4,
+    "bounds_m": {
+      "min_x": 3000,
+      "max_x": 4000,
+      "min_z": 4000,
+      "max_z": 5000
+    },
+    "streaming_group": "CHUNK_03_04",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_04_04",
+    "column": 4,
+    "row": 4,
+    "bounds_m": {
+      "min_x": 4000,
+      "max_x": 5000,
+      "min_z": 4000,
+      "max_z": 5000
+    },
+    "streaming_group": "CHUNK_04_04",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_05_04",
+    "column": 5,
+    "row": 4,
+    "bounds_m": {
+      "min_x": 5000,
+      "max_x": 6000,
+      "min_z": 4000,
+      "max_z": 5000
+    },
+    "streaming_group": "CHUNK_05_04",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_06_04",
+    "column": 6,
+    "row": 4,
+    "bounds_m": {
+      "min_x": 6000,
+      "max_x": 7000,
+      "min_z": 4000,
+      "max_z": 5000
+    },
+    "streaming_group": "CHUNK_06_04",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_07_04",
+    "column": 7,
+    "row": 4,
+    "bounds_m": {
+      "min_x": 7000,
+      "max_x": 8000,
+      "min_z": 4000,
+      "max_z": 5000
+    },
+    "streaming_group": "CHUNK_07_04",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_08_04",
+    "column": 8,
+    "row": 4,
+    "bounds_m": {
+      "min_x": 8000,
+      "max_x": 9000,
+      "min_z": 4000,
+      "max_z": 5000
+    },
+    "streaming_group": "CHUNK_08_04",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_09_04",
+    "column": 9,
+    "row": 4,
+    "bounds_m": {
+      "min_x": 9000,
+      "max_x": 10000,
+      "min_z": 4000,
+      "max_z": 5000
+    },
+    "streaming_group": "CHUNK_09_04",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_00_05",
+    "column": 0,
+    "row": 5,
+    "bounds_m": {
+      "min_x": 0,
+      "max_x": 1000,
+      "min_z": 5000,
+      "max_z": 6000
+    },
+    "streaming_group": "CHUNK_00_05",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_01_05",
+    "column": 1,
+    "row": 5,
+    "bounds_m": {
+      "min_x": 1000,
+      "max_x": 2000,
+      "min_z": 5000,
+      "max_z": 6000
+    },
+    "streaming_group": "CHUNK_01_05",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_02_05",
+    "column": 2,
+    "row": 5,
+    "bounds_m": {
+      "min_x": 2000,
+      "max_x": 3000,
+      "min_z": 5000,
+      "max_z": 6000
+    },
+    "streaming_group": "CHUNK_02_05",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_03_05",
+    "column": 3,
+    "row": 5,
+    "bounds_m": {
+      "min_x": 3000,
+      "max_x": 4000,
+      "min_z": 5000,
+      "max_z": 6000
+    },
+    "streaming_group": "CHUNK_03_05",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_04_05",
+    "column": 4,
+    "row": 5,
+    "bounds_m": {
+      "min_x": 4000,
+      "max_x": 5000,
+      "min_z": 5000,
+      "max_z": 6000
+    },
+    "streaming_group": "CHUNK_04_05",
+    "poi_ids": [
+      "POI_05"
+    ],
+    "status": "poi_blockout"
+  },
+  {
+    "sector_id": "S_05_05",
+    "column": 5,
+    "row": 5,
+    "bounds_m": {
+      "min_x": 5000,
+      "max_x": 6000,
+      "min_z": 5000,
+      "max_z": 6000
+    },
+    "streaming_group": "CHUNK_05_05",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_06_05",
+    "column": 6,
+    "row": 5,
+    "bounds_m": {
+      "min_x": 6000,
+      "max_x": 7000,
+      "min_z": 5000,
+      "max_z": 6000
+    },
+    "streaming_group": "CHUNK_06_05",
+    "poi_ids": [
+      "POI_07"
+    ],
+    "status": "poi_blockout"
+  },
+  {
+    "sector_id": "S_07_05",
+    "column": 7,
+    "row": 5,
+    "bounds_m": {
+      "min_x": 7000,
+      "max_x": 8000,
+      "min_z": 5000,
+      "max_z": 6000
+    },
+    "streaming_group": "CHUNK_07_05",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_08_05",
+    "column": 8,
+    "row": 5,
+    "bounds_m": {
+      "min_x": 8000,
+      "max_x": 9000,
+      "min_z": 5000,
+      "max_z": 6000
+    },
+    "streaming_group": "CHUNK_08_05",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_09_05",
+    "column": 9,
+    "row": 5,
+    "bounds_m": {
+      "min_x": 9000,
+      "max_x": 10000,
+      "min_z": 5000,
+      "max_z": 6000
+    },
+    "streaming_group": "CHUNK_09_05",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_00_06",
+    "column": 0,
+    "row": 6,
+    "bounds_m": {
+      "min_x": 0,
+      "max_x": 1000,
+      "min_z": 6000,
+      "max_z": 7000
+    },
+    "streaming_group": "CHUNK_00_06",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_01_06",
+    "column": 1,
+    "row": 6,
+    "bounds_m": {
+      "min_x": 1000,
+      "max_x": 2000,
+      "min_z": 6000,
+      "max_z": 7000
+    },
+    "streaming_group": "CHUNK_01_06",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_02_06",
+    "column": 2,
+    "row": 6,
+    "bounds_m": {
+      "min_x": 2000,
+      "max_x": 3000,
+      "min_z": 6000,
+      "max_z": 7000
+    },
+    "streaming_group": "CHUNK_02_06",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_03_06",
+    "column": 3,
+    "row": 6,
+    "bounds_m": {
+      "min_x": 3000,
+      "max_x": 4000,
+      "min_z": 6000,
+      "max_z": 7000
+    },
+    "streaming_group": "CHUNK_03_06",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_04_06",
+    "column": 4,
+    "row": 6,
+    "bounds_m": {
+      "min_x": 4000,
+      "max_x": 5000,
+      "min_z": 6000,
+      "max_z": 7000
+    },
+    "streaming_group": "CHUNK_04_06",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_05_06",
+    "column": 5,
+    "row": 6,
+    "bounds_m": {
+      "min_x": 5000,
+      "max_x": 6000,
+      "min_z": 6000,
+      "max_z": 7000
+    },
+    "streaming_group": "CHUNK_05_06",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_06_06",
+    "column": 6,
+    "row": 6,
+    "bounds_m": {
+      "min_x": 6000,
+      "max_x": 7000,
+      "min_z": 6000,
+      "max_z": 7000
+    },
+    "streaming_group": "CHUNK_06_06",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_07_06",
+    "column": 7,
+    "row": 6,
+    "bounds_m": {
+      "min_x": 7000,
+      "max_x": 8000,
+      "min_z": 6000,
+      "max_z": 7000
+    },
+    "streaming_group": "CHUNK_07_06",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_08_06",
+    "column": 8,
+    "row": 6,
+    "bounds_m": {
+      "min_x": 8000,
+      "max_x": 9000,
+      "min_z": 6000,
+      "max_z": 7000
+    },
+    "streaming_group": "CHUNK_08_06",
+    "poi_ids": [
+      "POI_08"
+    ],
+    "status": "poi_blockout"
+  },
+  {
+    "sector_id": "S_09_06",
+    "column": 9,
+    "row": 6,
+    "bounds_m": {
+      "min_x": 9000,
+      "max_x": 10000,
+      "min_z": 6000,
+      "max_z": 7000
+    },
+    "streaming_group": "CHUNK_09_06",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_00_07",
+    "column": 0,
+    "row": 7,
+    "bounds_m": {
+      "min_x": 0,
+      "max_x": 1000,
+      "min_z": 7000,
+      "max_z": 8000
+    },
+    "streaming_group": "CHUNK_00_07",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_01_07",
+    "column": 1,
+    "row": 7,
+    "bounds_m": {
+      "min_x": 1000,
+      "max_x": 2000,
+      "min_z": 7000,
+      "max_z": 8000
+    },
+    "streaming_group": "CHUNK_01_07",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_02_07",
+    "column": 2,
+    "row": 7,
+    "bounds_m": {
+      "min_x": 2000,
+      "max_x": 3000,
+      "min_z": 7000,
+      "max_z": 8000
+    },
+    "streaming_group": "CHUNK_02_07",
+    "poi_ids": [
+      "POI_04"
+    ],
+    "status": "poi_blockout"
+  },
+  {
+    "sector_id": "S_03_07",
+    "column": 3,
+    "row": 7,
+    "bounds_m": {
+      "min_x": 3000,
+      "max_x": 4000,
+      "min_z": 7000,
+      "max_z": 8000
+    },
+    "streaming_group": "CHUNK_03_07",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_04_07",
+    "column": 4,
+    "row": 7,
+    "bounds_m": {
+      "min_x": 4000,
+      "max_x": 5000,
+      "min_z": 7000,
+      "max_z": 8000
+    },
+    "streaming_group": "CHUNK_04_07",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_05_07",
+    "column": 5,
+    "row": 7,
+    "bounds_m": {
+      "min_x": 5000,
+      "max_x": 6000,
+      "min_z": 7000,
+      "max_z": 8000
+    },
+    "streaming_group": "CHUNK_05_07",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_06_07",
+    "column": 6,
+    "row": 7,
+    "bounds_m": {
+      "min_x": 6000,
+      "max_x": 7000,
+      "min_z": 7000,
+      "max_z": 8000
+    },
+    "streaming_group": "CHUNK_06_07",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_07_07",
+    "column": 7,
+    "row": 7,
+    "bounds_m": {
+      "min_x": 7000,
+      "max_x": 8000,
+      "min_z": 7000,
+      "max_z": 8000
+    },
+    "streaming_group": "CHUNK_07_07",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_08_07",
+    "column": 8,
+    "row": 7,
+    "bounds_m": {
+      "min_x": 8000,
+      "max_x": 9000,
+      "min_z": 7000,
+      "max_z": 8000
+    },
+    "streaming_group": "CHUNK_08_07",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_09_07",
+    "column": 9,
+    "row": 7,
+    "bounds_m": {
+      "min_x": 9000,
+      "max_x": 10000,
+      "min_z": 7000,
+      "max_z": 8000
+    },
+    "streaming_group": "CHUNK_09_07",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_00_08",
+    "column": 0,
+    "row": 8,
+    "bounds_m": {
+      "min_x": 0,
+      "max_x": 1000,
+      "min_z": 8000,
+      "max_z": 9000
+    },
+    "streaming_group": "CHUNK_00_08",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_01_08",
+    "column": 1,
+    "row": 8,
+    "bounds_m": {
+      "min_x": 1000,
+      "max_x": 2000,
+      "min_z": 8000,
+      "max_z": 9000
+    },
+    "streaming_group": "CHUNK_01_08",
+    "poi_ids": [
+      "POI_02"
+    ],
+    "status": "poi_blockout"
+  },
+  {
+    "sector_id": "S_02_08",
+    "column": 2,
+    "row": 8,
+    "bounds_m": {
+      "min_x": 2000,
+      "max_x": 3000,
+      "min_z": 8000,
+      "max_z": 9000
+    },
+    "streaming_group": "CHUNK_02_08",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_03_08",
+    "column": 3,
+    "row": 8,
+    "bounds_m": {
+      "min_x": 3000,
+      "max_x": 4000,
+      "min_z": 8000,
+      "max_z": 9000
+    },
+    "streaming_group": "CHUNK_03_08",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_04_08",
+    "column": 4,
+    "row": 8,
+    "bounds_m": {
+      "min_x": 4000,
+      "max_x": 5000,
+      "min_z": 8000,
+      "max_z": 9000
+    },
+    "streaming_group": "CHUNK_04_08",
+    "poi_ids": [
+      "POI_11"
+    ],
+    "status": "poi_blockout"
+  },
+  {
+    "sector_id": "S_05_08",
+    "column": 5,
+    "row": 8,
+    "bounds_m": {
+      "min_x": 5000,
+      "max_x": 6000,
+      "min_z": 8000,
+      "max_z": 9000
+    },
+    "streaming_group": "CHUNK_05_08",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_06_08",
+    "column": 6,
+    "row": 8,
+    "bounds_m": {
+      "min_x": 6000,
+      "max_x": 7000,
+      "min_z": 8000,
+      "max_z": 9000
+    },
+    "streaming_group": "CHUNK_06_08",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_07_08",
+    "column": 7,
+    "row": 8,
+    "bounds_m": {
+      "min_x": 7000,
+      "max_x": 8000,
+      "min_z": 8000,
+      "max_z": 9000
+    },
+    "streaming_group": "CHUNK_07_08",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_08_08",
+    "column": 8,
+    "row": 8,
+    "bounds_m": {
+      "min_x": 8000,
+      "max_x": 9000,
+      "min_z": 8000,
+      "max_z": 9000
+    },
+    "streaming_group": "CHUNK_08_08",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_09_08",
+    "column": 9,
+    "row": 8,
+    "bounds_m": {
+      "min_x": 9000,
+      "max_x": 10000,
+      "min_z": 8000,
+      "max_z": 9000
+    },
+    "streaming_group": "CHUNK_09_08",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_00_09",
+    "column": 0,
+    "row": 9,
+    "bounds_m": {
+      "min_x": 0,
+      "max_x": 1000,
+      "min_z": 9000,
+      "max_z": 10000
+    },
+    "streaming_group": "CHUNK_00_09",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_01_09",
+    "column": 1,
+    "row": 9,
+    "bounds_m": {
+      "min_x": 1000,
+      "max_x": 2000,
+      "min_z": 9000,
+      "max_z": 10000
+    },
+    "streaming_group": "CHUNK_01_09",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_02_09",
+    "column": 2,
+    "row": 9,
+    "bounds_m": {
+      "min_x": 2000,
+      "max_x": 3000,
+      "min_z": 9000,
+      "max_z": 10000
+    },
+    "streaming_group": "CHUNK_02_09",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_03_09",
+    "column": 3,
+    "row": 9,
+    "bounds_m": {
+      "min_x": 3000,
+      "max_x": 4000,
+      "min_z": 9000,
+      "max_z": 10000
+    },
+    "streaming_group": "CHUNK_03_09",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_04_09",
+    "column": 4,
+    "row": 9,
+    "bounds_m": {
+      "min_x": 4000,
+      "max_x": 5000,
+      "min_z": 9000,
+      "max_z": 10000
+    },
+    "streaming_group": "CHUNK_04_09",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_05_09",
+    "column": 5,
+    "row": 9,
+    "bounds_m": {
+      "min_x": 5000,
+      "max_x": 6000,
+      "min_z": 9000,
+      "max_z": 10000
+    },
+    "streaming_group": "CHUNK_05_09",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_06_09",
+    "column": 6,
+    "row": 9,
+    "bounds_m": {
+      "min_x": 6000,
+      "max_x": 7000,
+      "min_z": 9000,
+      "max_z": 10000
+    },
+    "streaming_group": "CHUNK_06_09",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_07_09",
+    "column": 7,
+    "row": 9,
+    "bounds_m": {
+      "min_x": 7000,
+      "max_x": 8000,
+      "min_z": 9000,
+      "max_z": 10000
+    },
+    "streaming_group": "CHUNK_07_09",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_08_09",
+    "column": 8,
+    "row": 9,
+    "bounds_m": {
+      "min_x": 8000,
+      "max_x": 9000,
+      "min_z": 9000,
+      "max_z": 10000
+    },
+    "streaming_group": "CHUNK_08_09",
+    "poi_ids": [],
+    "status": "terrain_blockout"
+  },
+  {
+    "sector_id": "S_09_09",
+    "column": 9,
+    "row": 9,
+    "bounds_m": {
+      "min_x": 9000,
+      "max_x": 10000,
+      "min_z": 9000,
+      "max_z": 10000
+    },
+    "streaming_group": "CHUNK_09_09",
+    "poi_ids": [
+      "POI_12"
+    ],
+    "status": "poi_blockout"
+  }
+]

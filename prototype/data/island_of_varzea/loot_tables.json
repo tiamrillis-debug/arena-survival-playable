@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "status": "prototype_tuning_defaults",
+  "drops_on_enemy_elimination": {
+    "weapon": {
+      "asset_id": "WEAPON_MOSIN",
+      "display_name": "Mosin",
+      "pickup_radius_m": 2.6
+    },
+    "ammunition": {
+      "asset_id": "AMMO_MOSIN",
+      "display_name": "Munição Mosin",
+      "amount_range": [
+        6,
+        12
+      ],
+      "pickup_radius_m": 2.6
+    }
+  }
+}

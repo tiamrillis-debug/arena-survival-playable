@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "status": "prototype_tuning_defaults",
+  "enemy_profiles": {
+    "soldier": {
+      "health": 100,
+      "awareness_range_m": 95,
+      "fire_interval_s": [
+        2.4,
+        4.2
+      ],
+      "damage_range": [
+        6,
+        12
+      ],
+      "hit_probability": 0.34,
+      "roam_radius_m": 18,
+      "respawn": false
+    }
+  },
+  "poi_enemy_counts": {
+    "coastal_marina": 3,
+    "coastal_village": 3,
+    "agricultural": 2,
+    "forest_highland": 3,
+    "urban_city": 6,
+    "river_crossing": 4,
+    "industrial_logistics": 5,
+    "airport": 5,
+    "energy_utility": 3,
+    "water_utility_forest": 3,
+    "quarry": 3,
+    "communications_highland": 2
+  }
+}

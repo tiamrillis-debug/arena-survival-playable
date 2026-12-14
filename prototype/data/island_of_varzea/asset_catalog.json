@@ -1,0 +1,52 @@
+{
+  "asset_families": [
+    {
+      "id": "BLD_RUR",
+      "name": "Residential rural",
+      "target_prefabs": 5
+    },
+    {
+      "id": "BLD_URB",
+      "name": "Residential urban",
+      "target_prefabs": 5
+    },
+    {
+      "id": "BLD_COM",
+      "name": "Commerce and services",
+      "target_prefabs": 5
+    },
+    {
+      "id": "BLD_IND",
+      "name": "Industrial and logistics",
+      "target_prefabs": 5
+    },
+    {
+      "id": "BLD_INF",
+      "name": "Infrastructure and landmarks",
+      "target_prefabs": 8
+    }
+  ],
+  "asset_record_schema": {
+    "asset_id": "string",
+    "display_name": "string",
+    "category": "string",
+    "source_file": "path",
+    "dimensions_m": {
+      "x": "number",
+      "y": "number",
+      "z": "number"
+    },
+    "pivot": "string",
+    "collision_profile": "string",
+    "lods": [
+      "LOD0",
+      "LOD1",
+      "LOD2"
+    ],
+    "materials": [
+      "material_id"
+    ],
+    "interior_mode": "full|shell|blocked|decorative",
+    "license_status": "original_or_authorized"
+  }
+}

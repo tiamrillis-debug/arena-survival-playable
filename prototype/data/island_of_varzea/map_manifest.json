@@ -1,0 +1,51 @@
+{
+  "map_id": "arena_island_of_varzea",
+  "display_name": "Ilha de Várzea",
+  "version": "1.0.0",
+  "status": "blockout_specification",
+  "units": "meters",
+  "coordinate_system": {
+    "origin": "southwest_corner",
+    "x_axis": "west_to_east",
+    "y_axis": "up",
+    "z_axis": "south_to_north",
+    "north_vector": [
+      0,
+      0,
+      1
+    ],
+    "bounds": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10000,
+        420,
+        10000
+      ]
+    },
+    "sea_level_y": 0
+  },
+  "world_size_m": [
+    10000,
+    10000
+  ],
+  "sector_size_m": [
+    1000,
+    1000
+  ],
+  "sector_grid": [
+    10,
+    10
+  ],
+  "engine": "TBD",
+  "render_pipeline": "TBD",
+  "physics_system": "TBD",
+  "notes": [
+    "Original fictional map; do not copy protected game assets or layouts.",
+    "POI coordinates are blockout centers, not final surveyed placements.",
+    "All final building instances must be enumerated in building_instances.json."
+  ]
+}

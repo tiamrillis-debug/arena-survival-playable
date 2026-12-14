@@ -1,0 +1,254 @@
+[
+  {
+    "id": "POI_01",
+    "name": "Porto das Conchas",
+    "center": {
+      "x": 1500,
+      "y": "TERRAIN_SAMPLE",
+      "z": 1200
+    },
+    "poi_type": "coastal_marina",
+    "danger_level": "medium",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_01_01"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_02",
+    "name": "Vila do Farol",
+    "center": {
+      "x": 1700,
+      "y": "TERRAIN_SAMPLE",
+      "z": 8500
+    },
+    "poi_type": "coastal_village",
+    "danger_level": "medium",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_01_08"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_03",
+    "name": "Campo Dourado",
+    "center": {
+      "x": 2300,
+      "y": "TERRAIN_SAMPLE",
+      "z": 4200
+    },
+    "poi_type": "agricultural",
+    "danger_level": "low",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_02_04"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_04",
+    "name": "Serra do Vigia",
+    "center": {
+      "x": 2600,
+      "y": "TERRAIN_SAMPLE",
+      "z": 7600
+    },
+    "poi_type": "forest_highland",
+    "danger_level": "medium",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_02_07"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_05",
+    "name": "Santa Aurora",
+    "center": {
+      "x": 4700,
+      "y": "TERRAIN_SAMPLE",
+      "z": 5600
+    },
+    "poi_type": "urban_city",
+    "danger_level": "high",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_04_05"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_06",
+    "name": "Ponte Velha",
+    "center": {
+      "x": 5100,
+      "y": "TERRAIN_SAMPLE",
+      "z": 3900
+    },
+    "poi_type": "river_crossing",
+    "danger_level": "high",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_05_03"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_07",
+    "name": "Pátio Ferroviário",
+    "center": {
+      "x": 6800,
+      "y": "TERRAIN_SAMPLE",
+      "z": 5700
+    },
+    "poi_type": "industrial_logistics",
+    "danger_level": "high",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_06_05"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_08",
+    "name": "Aeroporto da Enseada",
+    "center": {
+      "x": 8300,
+      "y": "TERRAIN_SAMPLE",
+      "z": 6500
+    },
+    "poi_type": "airport",
+    "danger_level": "high",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_08_06"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_09",
+    "name": "Estação Verde",
+    "center": {
+      "x": 7900,
+      "y": "TERRAIN_SAMPLE",
+      "z": 2600
+    },
+    "poi_type": "energy_utility",
+    "danger_level": "medium",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_07_02"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_10",
+    "name": "Reservatório Limoeiro",
+    "center": {
+      "x": 6800,
+      "y": "TERRAIN_SAMPLE",
+      "z": 1500
+    },
+    "poi_type": "water_utility_forest",
+    "danger_level": "medium",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_06_01"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_11",
+    "name": "Pedreira Norte",
+    "center": {
+      "x": 4200,
+      "y": "TERRAIN_SAMPLE",
+      "z": 8500
+    },
+    "poi_type": "quarry",
+    "danger_level": "medium",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_04_08"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_12",
+    "name": "Mirante do Cedro",
+    "center": {
+      "x": 9000,
+      "y": "TERRAIN_SAMPLE",
+      "z": 9000
+    },
+    "poi_type": "communications_highland",
+    "danger_level": "medium",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_09_09"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  }
+]

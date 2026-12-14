@@ -1,42 +1,49 @@
-# Arena Survival — Protótipo jogável 0.9
+# Arena Survival — protótipo web 1.0
 
-Protótipo independente de navegador em Three.js para validar câmera em primeira pessoa e o blockout do estande de treinamento. Three.js 0.160 e `GLTFLoader` são carregados por CDN; é necessária conexão à internet.
+Protótipo independente de FPS em Three.js 0.160. Three.js e `GLTFLoader` são carregados por CDN; o jogo precisa de internet.
 
 ## Executar
 
-Na raiz do repositório, inicie um servidor estático, por exemplo:
+Na raiz do repositório, inicie um servidor estático:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Abra `http://localhost:8000/prototype/` no navegador. No celular, use orientação horizontal e toque em **Entrar no treinamento**.
+Abra `http://localhost:8000/prototype/`. No celular, use orientação horizontal.
 
-- **Computador:** WASD mover, Shift correr, mouse olhar, clique esquerdo disparar, R recarregar, Q alternar ADS, F alternar lanterna/laser, C agachar e Espaço pular.
-- **Celular:** joystick virtual à esquerda (para cima avança; para baixo recua), arraste a área do jogo para olhar e use os botões à direita para disparo, corrida, recarga, luz/laser, **ABRIR MIRA**, **AGACHAR** e **PULAR**. Mira e agachamento alternam ao toque; os rótulos ativos indicam **FECHAR MIRA** e **LEVANTAR**.
+## Modos
 
-## O que mudou na build 0.9
+A tela inicial tem dois botões. **Treinamento** mantém o estande com divisória e quatro bots passivos. **Mapa** carrega o blockout procedural da Ilha de Várzea, em escala de 10 × 10 km, com grade de 10 × 10 setores, costa, rio, estradas, vegetação, POIs, minimapa e seis soldados hostis na área inicial.
 
-- Ajustado somente o Mosin em primeira pessoa: escala maior e posição mais próxima, com parte da arma podendo sair do enquadramento como nas imagens de referência.
-- Adicionada/ajustada a luneta no rifle do jogador e reposicionada para acompanhar o corpo da arma.
-- As mãos procedurais foram refeitas com mangas em tom cáqui/bege, punhos e luvas escuras acolchoadas; a composição foi comparada em viewport 1600×720 (mesma proporção 20:9 das imagens de referência).
-- A câmera continua em primeira pessoa. A divisória, os quatro bots, sua patrulha/animações e os controles existentes não foram alterados por essa revisão visual.
-- A semelhança é aproximada, não idêntica: o visual das mãos é procedural e ainda difere dos prints em forma, textura e pose.
+Os soldados do Mapa têm pontos de vida, patrulham perto do ponto inicial, miram no jogador e disparam em intervalos. Os tiros causam dano. Ao serem eliminados, os soldados deixam um Mosin e uma caixa de munição. Os itens são recolhidos ao se aproximar. Os quatro bots do Treinamento permanecem passivos.
 
-## Comportamento preservado da build 0.8
+## Controles
 
-- Os quatro bots usam o modelo Soldado e carregam uma cópia do mesmo Mosin.
-- Patrulham lateralmente dentro da pista e executam ciclos procedurais de caminhada, agachamento e pulo. Não perseguem nem atiram no jogador.
-- O GLB Soldado é carregado com MeshoptDecoder e clonado com SkeletonUtils. O FBX Strafing tem rig Mixamo incompatível com o rig ValveBiped do modelo; por isso, a animação usa ossos proceduralmente.
-- Atribuições/licenças dos dois modelos estão em `assets/ATTRIBUTION.md`.
+- **Computador:** WASD mover, Shift correr, mouse olhar, clique esquerdo disparar, R recarregar, Q abrir/fechar mira ADS, F alternar lanterna/laser, C agachar, Espaço pular e E recolher itens próximos.
+- **Celular:** joystick virtual à esquerda, arraste a área do jogo para olhar e use os botões à direita para disparo, corrida, recarga, luz/laser, mira, agachamento e salto. Os rótulos da mira e do agachamento mudam enquanto ativos.
 
-## Testes da build 0.9
+A câmera continua em primeira pessoa e o rifle usa o Mosin existente. As mãos procedurais, a iluminação, as animações e o HUD continuam simplificados. A atribuição e as licenças dos modelos estão em `assets/ATTRIBUTION.md`.
 
-- `node --check` do módulo JavaScript extraído e `git diff --check`: passaram.
-- Chromium com SwiftShader, a 1600×720: cena e modelos carregaram; captura hip-fire/ADS analisada; sem erros JavaScript ou de console.
-- Teste funcional local: disparo alterou munição de 5 para 4; recarga restaurou 5 cartuchos e reduziu a reserva de 20 para 19; ADS e agachar alternaram; quatro bots permaneceram ativos.
-- Controles e HUD da build 0.8 não foram redesenhados nesta revisão. O viewport 844×390 foi renderizado, mas essa execução usou ponteiro desktop; não conta como novo teste touch. Não houve teste em aparelho Android físico.
+## Blockout e dados
 
-## Limitações conhecidas
+O gerador de terreno e POIs está em `island-map.js`. Os JSONs em `data/island_of_varzea/` registram o manifesto, os 12 POIs, setores, estradas, regras de spawn, loot e catálogo de assets.
 
-É um blockout próprio, não uma reprodução idêntica do jogo de referência, não é Unreal Engine nem APK Android. Cenário, animações procedurais, mãos, iluminação e HUD continuam simplificados; não há inventário/equipamento, áudio, telemetria real ou otimização medida em aparelho. Não houve comparação executável com o APK original. A performance real, especialmente em aparelhos de entrada, ainda precisa ser medida.
+Os centros dos POIs são aproximados. O traçado do rio, as estradas e o relevo são inferidos, porque a especificação recebida não fornece heightmap nem rede final de vias. As contagens de inimigos por POI e as tabelas de loot são dados de ajuste; a build inicial não distribui inimigos e loot por todos os setores.
+
+O cenário é um blockout procedural. Não há streaming de setores, LOD ou inventário completo. A escala cobre 10 × 10 km, mas os detalhes e a distribuição do mundo ainda não equivalem ao mapa final.
+
+## Otimização e testes da build 1.0
+
+Para reduzir carga gráfica, o Mapa usa materiais Lambert, terreno com grade de 72 × 72, 240 árvores instanciadas, distância de visão menor e resolução interna limitada. A cena deixa de ser renderizada enquanto o menu ou o resultado final estão abertos. Durante o jogo, o loop aceita deltas de até 250 ms para evitar que os temporizadores de combate parem em taxas de quadros baixas. O treinamento mantém o limite de resolução original.
+
+Teste em Chromium headless com SwiftShader, viewport 640 × 360:
+
+- Quatro bots do Treinamento continuaram sem hostilidade; a integridade ficou em 100% após três segundos.
+- No Mapa, seis soldados foram criados como hostis. A integridade caiu de 100% para 86% em sete segundos.
+- Três tiros controlados eliminaram um soldado e criaram dois drops. A coleta elevou a reserva de munição de 20 para 34.
+- Nenhum erro JavaScript ou de console foi registrado. `node --check`, validação dos sete JSONs e `git diff --check` passaram.
+
+O teste não mediu desempenho em celular físico. Controles touch em aparelho Android e comparação com o APK original continuam pendentes.
+
+Consulte [`../MAP_CHANGELOG.md`](../MAP_CHANGELOG.md) para o registro da build 1.0.
