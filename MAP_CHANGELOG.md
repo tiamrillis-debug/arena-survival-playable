@@ -179,6 +179,10 @@ O protótipo também salva a reserva e o equipamento em `pagehide`, `beforeunloa
 
 O save local agora contém o veículo `utility-01`, com posição, rotação e condição. O Mapa cria um veículo procedural com carroceria, cabine e rodas; a tecla `V` ativa/desativa a condução quando o jogador está próximo, e o movimento usa a movimentação existente com velocidade ampliada. A posição do veículo é salva ao sair da página.
 
+### Fase 7 — instrumentação de desempenho
+
+Foi adicionado um painel opcional de métricas acionado por `F3`, exibindo FPS estimado, quantidade de entidades na cena, draw calls do renderer e memória JavaScript quando `performance.memory` estiver disponível. O painel é desligado por padrão e não altera o HUD normal nem o gameplay.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
