@@ -6,7 +6,7 @@ Projeto independente de jogo FPS em desenvolvimento. Este repositório contém u
 
 Acesse: https://tiamrillis-debug.github.io/arena-survival-playable/
 
-A URL pública continua sendo https://tiamrillis-debug.github.io/arena-survival-playable/. A atualização da build 0.8 será considerada publicada somente após a confirmação do workflow de GitHub Pages e um novo teste HTTP.
+A build 0.8 foi publicada em 14/12/2026. O workflow de GitHub Pages [49203352801](https://github.com/tiamrillis-debug/arena-survival-playable/actions/runs/49203352801) concluiu com sucesso no commit `f92c5feb850df356969a60912a76edd26ce58716`. Verificação HTTP: a página (título “ARENA SURVIVAL — Estande de Treinamento 0.8”), `assets/soldado.glb` (3.914.956 bytes) e `assets/mosin_rifle.glb` (990.212 bytes) responderam `200`.
 
 Código do protótipo: [prototype/index.html](prototype/index.html). No celular, abra em orientação horizontal. A build mantém primeira pessoa e a divisória, usa o Mosin “Mosin rifle” de GoldGryphon no jogador e nos quatro Soldados controlados por patrulha procedural (atribuições e licenças em [ATTRIBUTION.md](prototype/assets/ATTRIBUTION.md)). Os bots caminham, agacham e pulam, mas não atiram no jogador.
 
