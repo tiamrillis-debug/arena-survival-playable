@@ -1,3 +1,12 @@
+## 1.31.0 — 14/12/2026
+
+### Editor de construção modular
+
+- Removidos os botões legados CASA, RUA e CERCA; o modo Construção agora usa dropdowns por categoria para piso, parede, parede para porta, parede para janela, porta, janela, teto e escada.
+- Implementados catálogo de peças com IDs estáveis, grade de 2 m, rotação em 90°, níveis verticais, preview translúcido, validação de terreno/colisão e mensagens de estado.
+- As peças individuais são renderizadas como módulos combináveis e registram colisores no mapa; portas/janelas preservam vãos, escadas e pisos não bloqueiam o jogador.
+- Adicionados seleção por clique, remoção da peça selecionada, histórico de undo e exportação versionada V2. Rascunhos V1 são migrados sem apagar a chave antiga.
+
 ## 1.30.0 — 14/12/2026
 
 ### Correção de câmera e renderização no modo Construção
