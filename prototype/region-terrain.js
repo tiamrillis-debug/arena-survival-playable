@@ -44,6 +44,15 @@ export function createRegionTerrain(root, terrainHeight, toWorld, mats) {
   addRibbon(region, [[4350, 6325], [4405, 6240], [4490, 6155], [4580, 6080]], 2.65, soil, .20, terrainHeight, toWorld);
   addRibbon(region, [[5200, 5740], [5080, 5750], [4960, 5780], [4870, 5820]], 3.1, concrete, .23, terrainHeight, toWorld);
 
+  // Vila rural: malha de acesso com curvas suaves, ramais e largos de pedestres.
+  // O traçado evita o aspecto de linhas soltas e conecta as casas a uma via legível.
+  const villageLane = [[4208, 6320], [4235, 6280], [4285, 6240], [4345, 6210], [4415, 6188], [4485, 6168], [4545, 6138]];
+  addRibbon(region, villageLane, 2.9, soil, .22, terrainHeight, toWorld);
+  addRibbon(region, villageLane, 2.35, concrete, .28, terrainHeight, toWorld);
+  addRoadShoulders(region, [[4280, 6245], [4320, 6200], [4380, 6165]], 3.45, gravel, terrainHeight, toWorld);
+  addRibbon(region, [[4380, 6165], [4405, 6115], [4440, 6078]], 1.35, concrete, .29, terrainHeight, toWorld);
+  addRibbon(region, [[4250, 6288], [4300, 6310], [4355, 6318]], 1.25, concrete, .29, terrainHeight, toWorld);
+
   // Visible but low-relief drainage ditches keep the farm edge from reading as a flat plane.
   addRibbon(region, [[4470, 6320], [4540, 6235], [4620, 6155], [4700, 6095]], 1.15, mud, -.12, terrainHeight, toWorld);
   addRibbon(region, [[4300, 5700], [4390, 5650], [4480, 5605]], .9, mud, -.10, terrainHeight, toWorld);

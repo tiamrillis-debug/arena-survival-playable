@@ -1,3 +1,11 @@
+## 1.28.0 — 14/12/2026
+
+### Passe visual da vila rural
+
+- Adicionada uma malha de acesso curva para a vila, com ramais, caminhos de pedestres e acostamentos, reduzindo a aparência de linhas retas isoladas.
+- Acrescentadas duas casas rurais adicionais com variações de fachada e cercas de quintal para melhorar a leitura do assentamento.
+- A alteração permanece como blockout jogável; modelos detalhados, materiais finais e validação visual em Android continuam pendentes.
+
 ## 1.27.0 — 14/12/2026
 
 ### Corrida automática pelo analógico

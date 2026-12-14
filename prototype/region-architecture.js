@@ -15,7 +15,11 @@ export function createRegionArchitecture(root, terrainHeight, toWorld, baseMats)
   addHouse(architecture, colliders, doors, lights, lootSpawns, 4325, 6125, 15, 11, 0, terrainHeight, toWorld, mats, 'casa azul');
   addHouse(architecture, colliders, doors, lights, lootSpawns, 4405, 6230, 17, 12, -Math.PI * .12, terrainHeight, toWorld, mats, 'casa varanda');
   addHouse(architecture, colliders, doors, lights, lootSpawns, 4265, 6255, 12, 10, Math.PI * .22, terrainHeight, toWorld, mats, 'casa pequena');
+  addHouse(architecture, colliders, doors, lights, lootSpawns, 4485, 6205, 14, 10, -Math.PI * .18, terrainHeight, toWorld, mats, 'casa do pomar');
+  addHouse(architecture, colliders, doors, lights, lootSpawns, 4345, 6310, 13, 9, Math.PI * .08, terrainHeight, toWorld, mats, 'casa de madeira');
   addFenceLine(architecture, 4230, 6045, 125, 0, terrainHeight, toWorld, mats);
+  addFenceLine(architecture, 4425, 6265, 58, 18, terrainHeight, toWorld, mats);
+  addFenceLine(architecture, 4310, 6340, 48, 92, terrainHeight, toWorld, mats);
 
   // Posto/oficina: loja baixa, cobertura para bombas e uma baia mecânica lateral.
   addGasStation(architecture, colliders, doors, lights, lootSpawns, 4420, 5815, terrainHeight, toWorld, mats);
