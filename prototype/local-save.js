@@ -1,0 +1,88 @@
+const SAVE_KEY = 'arena-survival.local-save.v1';
+const SAVE_VERSION = 1;
+
+function freshState() {
+  return {
+    version: SAVE_VERSION,
+    player: {
+      inventory: {
+        equippedWeapon: 'mosin',
+        weapons: ['mosin'],
+        ammoReserve: 20,
+        items: []
+      },
+      deathRecords: [],
+      lastSafeSpawn: {x: -300, z: -840},
+      progress: {trainingCompleted: false}
+    },
+    world: {
+      collectedLoot: [],
+      defeatedBots: []
+    }
+  };
+}
+
+function normalizeState(value) {
+  const base = freshState();
+  if (!value || value.version !== SAVE_VERSION) return base;
+  const player = value.player || {};
+  const inventory = player.inventory || {};
+  return {
+    version: SAVE_VERSION,
+    player: {
+      inventory: {
+        equippedWeapon: typeof inventory.equippedWeapon === 'string' ? inventory.equippedWeapon : base.player.inventory.equippedWeapon,
+        weapons: Array.isArray(inventory.weapons) ? [...new Set(inventory.weapons.filter(v => typeof v === 'string'))] : base.player.inventory.weapons,
+        ammoReserve: Number.isFinite(inventory.ammoReserve) ? Math.max(0, Math.min(120, Math.floor(inventory.ammoReserve))) : base.player.inventory.ammoReserve,
+        items: Array.isArray(inventory.items) ? inventory.items.filter(item => item && typeof item.id === 'string' && Number.isFinite(item.amount)).map(item => ({id: item.id, amount: Math.max(0, Math.floor(item.amount))})) : []
+      },
+      deathRecords: Array.isArray(player.deathRecords) ? player.deathRecords.slice(-20) : [],
+      lastSafeSpawn: player.lastSafeSpawn && Number.isFinite(player.lastSafeSpawn.x) && Number.isFinite(player.lastSafeSpawn.z) ? {x: player.lastSafeSpawn.x, z: player.lastSafeSpawn.z} : base.player.lastSafeSpawn,
+      progress: {...base.player.progress, ...(player.progress || {})}
+    },
+    world: {
+      collectedLoot: Array.isArray(value.world?.collectedLoot) ? [...new Set(value.world.collectedLoot.filter(v => typeof v === 'string'))] : [],
+      defeatedBots: Array.isArray(value.world?.defeatedBots) ? [...new Set(value.world.defeatedBots.filter(v => typeof v === 'string'))] : []
+    }
+  };
+}
+
+export function createLocalSave(storage = globalThis.localStorage) {
+  let state = freshState();
+  return {
+    load() {
+      try {
+        const raw = storage?.getItem(SAVE_KEY);
+        state = normalizeState(raw ? JSON.parse(raw) : null);
+      } catch (error) {
+        console.warn('[local-save] save inválido; usando estado novo', error);
+        state = freshState();
+      }
+      return structuredClone(state);
+    },
+    get() { return structuredClone(state); },
+    replace(nextState) { state = normalizeState(nextState); return this.persist(); },
+    update(mutator) {
+      const draft = structuredClone(state);
+      mutator(draft);
+      state = normalizeState(draft);
+      return this.persist();
+    },
+    persist() {
+      try {
+        storage?.setItem(SAVE_KEY, JSON.stringify(state));
+        return true;
+      } catch (error) {
+        console.warn('[local-save] falha ao salvar estado local', error);
+        return false;
+      }
+    },
+    reset() {
+      state = freshState();
+      try { storage?.removeItem(SAVE_KEY); } catch (error) { console.warn('[local-save] falha ao limpar save', error); }
+      return structuredClone(state);
+    }
+  };
+}
+
+export {SAVE_KEY, SAVE_VERSION, freshState, normalizeState};

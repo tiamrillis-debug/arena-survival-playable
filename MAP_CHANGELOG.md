@@ -141,6 +141,18 @@ O novo POI foi incluído em `architecture.userData.poiIds` como `R01_INSTALACAO_
 
 `node --check` dos módulos, `git diff --check`, validação das âncoras dentro do setor de instalação militar e respostas HTTP `200` passaram. A validação visual da guarita, torre, cerca e circulação continua pendente porque o sandbox não cria contexto WebGL.
 
+## 1.13.0 — 14/12/2026
+
+### Fundação da Fase 4 — inventário e morte locais
+
+Foi criado `prototype/local-save.js`, um módulo de persistência local versionada com normalização, recuperação segura de save inválido, limite de munição e histórico de mortes. O protótipo agora carrega a reserva persistida ao iniciar o Mapa, salva coleta e recarga de munição, registra a posição e o modo da morte e zera a reserva ao aplicar a regra inicial de perda. A arma Mosin permanece como equipamento inicial para permitir uma nova sessão.
+
+Esta é uma fundação implementada, não a conclusão da Fase 4: ainda faltam UI de inventário, slots de equipamentos, transferência de itens, respawn e testes de recuperação em navegador real.
+
+### Evidência e limite
+
+O teste unitário do save em armazenamento em memória cobriu estado inicial, round-trip, normalização e limite de munição. A sintaxe do módulo principal extraído, `git diff --check` e respostas HTTP `200` passaram. O comportamento visual e o round-trip em `localStorage` de navegador continuam pendentes de execução com WebGL disponível.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
