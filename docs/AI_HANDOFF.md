@@ -2,26 +2,25 @@
 
 ## Estado atual
 
-Em 13/12/2026, o repositório público contém a **build 0.5** de um protótipo web Three.js. A demonstração está publicada em https://tiamrillis-debug.github.io/arena-survival-playable/; o repositório principal `arena-survival` permanece privado e é a fonte do projeto. Este protótipo não é Unreal Engine, APK Android ou a implementação final do jogo.
+Em 13/12/2026, o repositório público contém a **build 0.6** de um protótipo web Three.js. A demonstração está publicada em https://tiamrillis-debug.github.io/arena-survival-playable/; o repositório principal `arena-survival` permanece privado e é a fonte do projeto. Este protótipo não é Unreal Engine, APK Android ou a implementação final do jogo.
 
-O workflow [49186707506](https://github.com/tiamrillis-debug/arena-survival-playable/actions/runs/49186707506) publicou o commit `16df9d7` com sucesso. A URL respondeu HTTP 200, serviu o título/build 0.5 e o botão de entrada iniciou a cena 3D no navegador.
+O workflow [49194268325](https://github.com/tiamrillis-debug/arena-survival-playable/actions/runs/49194268325) publicou o commit `6ccb77b` com sucesso. A URL respondeu HTTP 200, serviu `BUILD 0.6` e o asset `assets/mosin_rifle.glb` respondeu HTTP 200 com 990.212 bytes; a cena foi iniciada no navegador e o rifle ficou visível em primeira pessoa.
 
-A build foi ampliada com props da pista, marcações, gongos, monitor visual, HUD compacto, ADS, luz/laser, recarga animada e controles touch menores. O jogador permanece na faixa frontal, separado por uma divisória física; os quatro bonecos são estáticos e não atiram. Consulte [PLANO_ESTANDE_TREINAMENTO.md](PLANO_ESTANDE_TREINAMENTO.md) para as fases e pendências.
+A build 0.6 substitui a arma provisória por um Mosin licenciado (GoldGryphon, CC BY 4.0), otimizado para download móvel. Mantém o carregador 5/20, ADS, recuo, recarga, lanterna/laser e controles touch. O jogador permanece atrás da divisória; os quatro bonecos são estáticos e não atiram. A atribuição está em [prototype/assets/ATTRIBUTION.md](../prototype/assets/ATTRIBUTION.md). Consulte [PLANO_ESTANDE_TREINAMENTO.md](PLANO_ESTANDE_TREINAMENTO.md) para as fases e pendências.
 
 ## Referências do Drive
 
-O Google Drive conectado é a fonte oficial dos vídeos e screenshots. As referências foram consultadas nesta iteração; a síntese visual está em `reference-index.md` apenas no ambiente de trabalho, não neste repositório. Nunca copie IDs/URLs privados de Drive para o espelho público. Siga [MEDIA_LIBRARY_GOOGLE_DRIVE.md](MEDIA_LIBRARY_GOOGLE_DRIVE.md). Não use Cloudflare para armazenar, servir ou consultar os vídeos.
+O Google Drive conectado é a fonte oficial dos vídeos e screenshots. Nunca copie IDs/URLs privados de Drive para o espelho público; siga [MEDIA_LIBRARY_GOOGLE_DRIVE.md](MEDIA_LIBRARY_GOOGLE_DRIVE.md). Não use Cloudflare para armazenar, servir ou consultar os vídeos.
 
-Os quatro vídeos mostram gameplay de um galpão industrial amplo com postos/muretas, pista marcada, containers/caixotes, alvos e monitores de impacto, além de HUD, arma em primeira pessoa, ópticas e inventário/equipamento. A build 0.5 reproduz apenas elementos visuais selecionados por blockout procedural. **Não declarar que está idêntica.** A arma, os bonecos, o cenário e o HUD continuam substancialmente mais simples; telas de inventário/equipamento não estão implementadas.
+Os vídeos mostram gameplay de um galpão industrial com postos/muretas, pista marcada, containers/caixotes, alvos e monitores de impacto, além de HUD, arma em primeira pessoa, ópticas e inventário/equipamento. A build reproduz somente alguns elementos observáveis; **não declarar que está idêntica**. Cenário, bonecos, mãos, iluminação e HUD continuam simplificados, e telas de inventário/equipamento não estão implementadas.
 
-## Evidências de teste da build 0.5
+## Evidências de teste da build 0.6
 
 - `node --check` do módulo extraído e `git diff --check`: passaram.
-- Chromium com emulação touch horizontal 844×390: iniciou sem exceções JavaScript.
-- Joystick para cima aproximou o jogador à divisória, sem cruzá-la; para baixo recuou. Evidência visual em capturas locais de teste (não incluídas neste repositório).
-- ADS alinhado desativou um boneco: numa série, contagem 4→3 e munição 30→24; após reduzir a largura da óptica, regressão também desativou um boneco (4→3; munição 30→22 após seis acionamentos, devido à cadência/repetição touch observada).
-- Disparo/recarga: 30→29→30. ADS e luz/laser alternaram entre ligado/desligado. Integridade não diminuiu e nenhum boneco atirou.
-- Não testado em Android físico nem comparado jogando o APK original; esse jogo não estava instalado/conectado ao ambiente.
+- Playwright/Chromium em emulação touch horizontal 844×390: a cena e o GLB carregaram, a interface touch apareceu e não houve erros JavaScript ou respostas HTTP de erro.
+- ADS e lanterna/laser alternaram; disparo e recarga mudaram a munição `5/20 → 4/20 → 5/19`.
+- O joystick emulado avançou a vista em direção à divisória; os quatro alvos permaneceram presentes e a integridade não caiu. Nenhum bot atirou.
+- A build publicada foi aberta no navegador; o modelo estava visível. Não testado em Android físico nem comparado jogando o APK original.
 
 ## Antes de uma nova alteração
 
