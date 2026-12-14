@@ -47,7 +47,7 @@ function tiledTexture(base, seed, detail = '#6f8a4c') {
 export function createIslandMap(scene, {manifest, pois, sectors, roads}) {
   const root = new THREE.Group();
   root.name = 'Ilha de Várzea — visual pass 1.1';
-  const grassTexture = grassTiledTexture(41029); grassTexture.repeat.set(86, 86);
+  const grassTexture = new THREE.TextureLoader().load(new URL('./assets/grass-field.png', document.baseURI).href); grassTexture.wrapS = grassTexture.wrapT = THREE.RepeatWrapping; grassTexture.repeat.set(900, 900); grassTexture.colorSpace = THREE.SRGBColorSpace; grassTexture.anisotropy = 8;
   const dirtTexture = tiledTexture('#665c46', 9017, '#9a865a'); dirtTexture.repeat.set(18, 42);
   const roadTexture = tiledTexture('#4e5148', 2011, '#777766'); roadTexture.repeat.set(10, 32);
   const mats = {
