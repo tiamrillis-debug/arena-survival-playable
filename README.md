@@ -23,7 +23,7 @@ A tela inicial oferece **Treinamento** e **Mapa**. O código principal está em 
 
 Em Chromium headless com SwiftShader, o menu mostrou os dois modos sem erros JavaScript. No Treinamento, os quatro bots permaneceram passivos e a integridade ficou em 100% após três segundos. No Mapa, os seis soldados causaram dano: a integridade caiu de 100% para 86% em sete segundos.
 
-A rotina de disparo eliminou um soldado após três tiros controlados. O inimigo deixou dois itens; ao passar por eles, a coleta zerou os drops e elevou a reserva de munição de 20 para 34. O console não registrou erros. `node --check`, a validação dos sete JSONs e `git diff --check` passaram.
+A rotina de disparo eliminou um soldado após três tiros controlados. O fluxo atual cria um cadáver persistente com inventário para saque pela ação LUTEAR; a validação visual interativa desse painel ainda está pendente. O console não registrou erros. `node --check`, a validação dos sete JSONs e `git diff --check` passaram.
 
 O teste usou viewport de 640 × 360 e renderização por software. A responsividade e o desempenho em aparelhos Android físicos ainda não foram medidos.
 

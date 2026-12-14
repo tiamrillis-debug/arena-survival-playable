@@ -1,3 +1,17 @@
+## 1.14.0 — 14/12/2026
+
+### P03 — cadáveres persistentes e saque LUTEAR
+
+- Soldados eliminados no Mapa agora permanecem no local como cadáveres visíveis, sem criar drops automáticos de arma ou munição.
+- O inventário real do bot é transferido para um registro persistente com `corpseId`, posição, origem, data de criação e itens.
+- Ao aproximar-se até 2 m, o jogador recebe a ação **LUTEAR**; o painel mostra CADÁVER e JOGADOR e permite transferir arma, munição e itens.
+- A transferência valida o item no save, respeita o limite de munição e remove exatamente a quantidade transferida, evitando duplicação por cliques repetidos.
+- Cadáveres expiram após cinco minutos quando o painel não está aberto; o estado é restaurado do save local ao reabrir o Mapa.
+
+### Evidência e limite
+
+`node --check` do módulo JavaScript extraído de `prototype/index.html`, `node --check` de `prototype/local-save.js`, `git diff --check` e teste de normalização do save passaram nos dois repositórios. A validação visual interativa, touch e Android físico continuam pendentes; o protótipo ainda contém a função legada `addDrop`, mas ela não é chamada pelo fluxo de morte dos bots.
+
 ## 1.1.0 — 14/12/2026
 
 ### Passe visual do mapa e ADS do Mosin

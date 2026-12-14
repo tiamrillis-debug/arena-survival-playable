@@ -20,7 +20,8 @@ function freshState() {
       collectedLoot: [],
       defeatedBots: [],
       beds: [{id: 'bed-alpha', x: -300, z: -840, owned: true, lastUsedAt: 0}],
-      vehicles: [{id: 'utility-01', x: -285, z: -820, yaw: 0, condition: 1}]
+      vehicles: [{id: 'utility-01', x: -285, z: -820, yaw: 0, condition: 1}],
+      corpses: []
     }
   };
 }
@@ -48,7 +49,11 @@ function normalizeState(value) {
       collectedLoot: Array.isArray(value.world?.collectedLoot) ? [...new Set(value.world.collectedLoot.filter(v => typeof v === 'string'))] : [],
       defeatedBots: Array.isArray(value.world?.defeatedBots) ? [...new Set(value.world.defeatedBots.filter(v => typeof v === 'string'))] : [],
       beds: (Array.isArray(value.world?.beds) ? value.world.beds.filter(bed => bed && typeof bed.id === 'string' && Number.isFinite(bed.x) && Number.isFinite(bed.z)).map(bed => ({id: bed.id, x: bed.x, z: bed.z, owned: bed.owned !== false, lastUsedAt: Number.isFinite(bed.lastUsedAt) ? bed.lastUsedAt : 0})) : base.world.beds).slice(0, 2),
-      vehicles: (Array.isArray(value.world?.vehicles) ? value.world.vehicles.filter(vehicle => vehicle && typeof vehicle.id === 'string' && Number.isFinite(vehicle.x) && Number.isFinite(vehicle.z)).map(vehicle => ({id: vehicle.id, x: vehicle.x, z: vehicle.z, yaw: Number.isFinite(vehicle.yaw) ? vehicle.yaw : 0, condition: Number.isFinite(vehicle.condition) ? Math.max(0, Math.min(1, vehicle.condition)) : 1})) : base.world.vehicles)
+      vehicles: (Array.isArray(value.world?.vehicles) ? value.world.vehicles.filter(vehicle => vehicle && typeof vehicle.id === 'string' && Number.isFinite(vehicle.x) && Number.isFinite(vehicle.z)).map(vehicle => ({id: vehicle.id, x: vehicle.x, z: vehicle.z, yaw: Number.isFinite(vehicle.yaw) ? vehicle.yaw : 0, condition: Number.isFinite(vehicle.condition) ? Math.max(0, Math.min(1, vehicle.condition)) : 1})) : base.world.vehicles),
+      corpses: (Array.isArray(value.world?.corpses) ? value.world.corpses.filter(corpse => corpse && typeof corpse.corpseId === 'string' && typeof corpse.sourceBotId === 'string' && Number.isFinite(corpse.x) && Number.isFinite(corpse.z) && Number.isFinite(corpse.createdAt)).map(corpse => ({
+        corpseId: corpse.corpseId, sourceBotId: corpse.sourceBotId, createdAt: corpse.createdAt, x: corpse.x, z: corpse.z,
+        inventory: Array.isArray(corpse.inventory) ? corpse.inventory.filter(item => item && typeof item.id === 'string' && Number.isFinite(item.amount) && item.amount > 0).map(item => ({id: item.id, amount: Math.max(0, Math.floor(item.amount))})) : []
+      })) : base.world.corpses)
     }
   };
 }
