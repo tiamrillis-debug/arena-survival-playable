@@ -159,6 +159,8 @@ Um teste direto em `http://127.0.0.1:4173/prototype/index.html` reproduziu `Coul
 
 O HUD agora possui um painel de inventário local acionado pela tecla `I`, exibindo arma equipada, munição reserva, itens persistentes e quantidade de mortes registradas. O painel consulta o módulo de save versionado e fecha o ADS/controles mantidos ao abrir, preparando os próximos slots de equipamento e transferência de itens.
 
+O painel agora também oferece a ação explícita `EQUIPAR MOSIN`. Loot ambiental arquitetônico é transferido para a lista de itens persistentes antes da atualização da munição, evitando que a coleta fique apenas como efeito visual temporário.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
