@@ -1,3 +1,11 @@
+## 1.18.1 — 14/12/2026
+
+### P08 — proximidade revalidada no saque
+
+- Cada clique de transferência de item do cadáver agora confirma que o jogador continua a até 2 metros do contêiner.
+- A operação é rejeitada com feedback claro quando o jogador se afasta, sem alterar origem nem destino.
+- O validador reproduzível verifica a guarda de distância.
+
 ## 1.18.0 — 14/12/2026
 
 ### P08 — backup e recuperação do save local
