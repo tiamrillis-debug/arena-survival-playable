@@ -171,6 +171,8 @@ O normalizador do save limita a duas camas persistidas. Quando nenhuma cama est�
 
 Loot ambiental coletado agora é registrado por identificador em `world.collectedLoot`. Ao criar o Mapa, o estado persistido é reaplicado e os marcadores já coletados permanecem ocultos, evitando reaparecimento indevido após retornar à sessão.
 
+Bots eliminados no Mapa agora são registrados em `world.defeatedBots`; ao recriar a sessão, os IDs persistidos não são instanciados novamente. Os drops continuam sendo criados no momento da eliminação, preservando o ciclo de recompensa.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
