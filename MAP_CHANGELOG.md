@@ -133,7 +133,7 @@ O estado `region.ambientSectorGroups` e o orçamento `renderBudget.ambientSector
 
 ### Fase 1 — instalação militar modular
 
-O setor sudeste recebeu uma instalação militar original em blockout: guarita fechada com interior navegável, janelas, porta interativa, balcão, bancada, iluminação interna e loot de rádio; torre de observação com plataforma, cobertura e beacon; cerca de controle conectada ao ponto de acesso; e depósito técnico separado com racks, porta, luz e suprimentos. A torre, a guarita e o depósito possuem colisores próprios, enquanto as portas usam o mesmo sistema interativo já validado nas demais construções.
+O setor sudeste recebeu uma instalação militar original em blockout: guarita fechada com interior navegável, janelas, porta interativa, balcão, bancada, iluminação interna e loot de rádio; torre de observação com plataforma, cobertura e beacon; cerca de controle conectada ao ponto de acesso; depósito técnico separado com racks, porta, luz e suprimentos; e três blocos baixos de cobertura no acesso, com vãos para rotas alternativas. A torre, a guarita, o depósito e a cobertura possuem colisores próprios, enquanto as portas usam o mesmo sistema interativo já validado nas demais construções.
 
 O novo POI foi incluído em `architecture.userData.poiIds` como `R01_INSTALACAO_MILITAR`. Nenhum asset externo novo foi importado; a geometria é modular própria e permanece explicitamente como blockout até a etapa de modelos detalhados.
 

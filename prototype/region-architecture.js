@@ -193,6 +193,7 @@ function addMilitaryCheckpoint(root, colliders, doors, lights, lootSpawns, x, z,
   addWatchTower(root, colliders, x + 13, z + 2, terrainHeight, toWorld, m);
   addFenceLine(root, x - 13, z + 1, 22, 0, terrainHeight, toWorld, m);
   addMilitaryDepot(root, colliders, doors, lights, lootSpawns, x, z + 12, terrainHeight, toWorld, m);
+  addMilitaryCover(root, colliders, x, z - 8, terrainHeight, toWorld, m);
 }
 
 function addMilitaryDepot(root, colliders, doors, lights, lootSpawns, x, z, terrainHeight, toWorld, m) {
@@ -205,6 +206,16 @@ function addMilitaryDepot(root, colliders, doors, lights, lootSpawns, x, z, terr
   addInteriorLight(g, lights, 0, 2.45, 0, 0xb9d7e5, 4.5);
   addAmbientLootMarker(root, lootSpawns, toWorld(x - 1.6, z + .3), terrainHeight(x - 1.6, z + .3), 'suprimentos do depósito militar');
   root.add(g); addPerimeterColliders(colliders, x, z, 7, 5, [{center: 0, width: 1.2}], toWorld);
+}
+
+function addMilitaryCover(root, colliders, x, z, terrainHeight, toWorld, m) {
+  const cover = new THREE.Group(); cover.name = 'R01 Instalação militar — cobertura do acesso';
+  for (const dx of [-3.2, 0, 3.2]) {
+    const p = toWorld(x + dx, z), y = terrainHeight(x + dx, z);
+    const block = new THREE.Mesh(new THREE.BoxGeometry(2.5, .82, .72), m.concrete); block.position.set(p.x, y + .41, p.z); block.rotation.y = dx === 0 ? 0 : (dx < 0 ? -.08 : .08); block.castShadow = true; block.receiveShadow = true; cover.add(block);
+    colliders.push({x: p.x, z: p.z, w: 2.5, d: .72, region: true, architecture: true});
+  }
+  root.add(cover);
 }
 
 function addWatchTower(root, colliders, x, z, terrainHeight, toWorld, m) {
