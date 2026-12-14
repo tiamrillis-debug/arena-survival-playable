@@ -5,6 +5,25 @@ import * as THREE from 'three';
 const world = (x, z) => new THREE.Vector3(x - 5000, 0, 5000 - z);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
+function grassTiledTexture(seed) {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d'); let n = seed >>> 0;
+  const rand = () => { n = (n * 1664525 + 1013904223) >>> 0; return n / 4294967296; };
+  g.fillStyle = '#3f6738'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 420; i++) {
+    const x = rand() * 512, y = rand() * 512, r = 3 + rand() * 18;
+    g.fillStyle = rand() > .5 ? 'rgba(112,145,65,.28)' : 'rgba(25,62,35,.24)';
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  }
+  for (let i = 0; i < 1500; i++) {
+    const x = rand() * 512, y = rand() * 512, h = 4 + rand() * 16;
+    g.strokeStyle = rand() > .52 ? 'rgba(159,191,91,.72)' : 'rgba(30,83,42,.76)';
+    g.lineWidth = .7 + rand() * 1.6; g.beginPath();
+    g.moveTo(x, y + h); g.lineTo(x + (rand() - .5) * 6, y); g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
 function tiledTexture(base, seed, detail = '#6f8a4c') {
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const g = c.getContext('2d'); let n = seed >>> 0;
@@ -28,11 +47,11 @@ function tiledTexture(base, seed, detail = '#6f8a4c') {
 export function createIslandMap(scene, {manifest, pois, sectors, roads}) {
   const root = new THREE.Group();
   root.name = 'Ilha de Várzea — visual pass 1.1';
-  const grassTexture = tiledTexture('#4f713f', 41029, '#9ab85e'); grassTexture.repeat.set(64, 64);
+  const grassTexture = grassTiledTexture(41029); grassTexture.repeat.set(86, 86);
   const dirtTexture = tiledTexture('#665c46', 9017, '#9a865a'); dirtTexture.repeat.set(18, 42);
   const roadTexture = tiledTexture('#4e5148', 2011, '#777766'); roadTexture.repeat.set(10, 32);
   const mats = {
-    grass: new THREE.MeshStandardMaterial({map: grassTexture, color: 0x9aaa70, vertexColors: true, roughness: .98}),
+    grass: new THREE.MeshStandardMaterial({map: grassTexture, color: 0xffffff, vertexColors: true, roughness: .96}),
     ocean: new THREE.MeshStandardMaterial({color: 0x1b5362, roughness: .18, metalness: .08, transparent: true, opacity: .92}),
     river: new THREE.MeshStandardMaterial({color: 0x3c8994, roughness: .12, metalness: .12, transparent: true, opacity: .86}),
     riverBank: new THREE.MeshStandardMaterial({map: dirtTexture, color: 0xc3ae78, roughness: 1}),
@@ -129,8 +148,8 @@ function addVegetation(root, terrainHeight, toWorld, pois, mats, seed) {
     dummy.position.y = y + 10.7; dummy.scale.setScalar(.7 + rng() * .7); dummy.updateMatrix(); treeC.setMatrixAt(count, dummy.matrix); count++;
   }
   treeA.count = treeB.count = treeC.count = count; treeA.instanceMatrix.needsUpdate = treeB.instanceMatrix.needsUpdate = treeC.instanceMatrix.needsUpdate = true; root.add(treeA, treeB, treeC);
-  const grass = new THREE.InstancedMesh(new THREE.ConeGeometry(.035, .5, 3), mats.leavesLight, 900); count = 0;
-  while (count < 900) { const x = 180 + rng() * 9640, z = 180 + rng() * 9640, y = terrainHeight(x, z); if (y < 3 || pois.some(p => Math.hypot(x - p.center.x, z - p.center.z) < 180)) continue; const p = toWorld(x, z); dummy.position.set(p.x, y + .24, p.z); dummy.rotation.y = rng() * 6.28; dummy.scale.setScalar(.5 + rng() * 1.4); dummy.updateMatrix(); grass.setMatrixAt(count++, dummy.matrix); }
+  const grass = new THREE.InstancedMesh(new THREE.ConeGeometry(.045, .65, 3), mats.leavesLight, 2600); count = 0;
+  while (count < 2600) { const x = 180 + rng() * 9640, z = 180 + rng() * 9640, y = terrainHeight(x, z); if (y < 3 || pois.some(p => Math.hypot(x - p.center.x, z - p.center.z) < 180)) continue; const p = toWorld(x, z); dummy.position.set(p.x, y + .24, p.z); dummy.rotation.y = rng() * 6.28; dummy.scale.setScalar(.5 + rng() * 1.4); dummy.updateMatrix(); grass.setMatrixAt(count++, dummy.matrix); }
   grass.instanceMatrix.needsUpdate = true; root.add(grass);
 }
 
