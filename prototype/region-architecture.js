@@ -23,13 +23,14 @@ export function createRegionArchitecture(root, terrainHeight, toWorld, baseMats)
   // Galpão industrial: nave longa, cobertura serrilhada, doca de carga e pátio técnico.
   addWarehouse(architecture, colliders, doors, lights, lootSpawns, 4935, 5780, 42, 28, terrainHeight, toWorld, mats);
   addStorageShed(architecture, colliders, doors, 5075, 5655, 21, 16, terrainHeight, toWorld, mats);
+  addMilitaryCheckpoint(architecture, colliders, doors, lights, lootSpawns, 4570, 5450, terrainHeight, toWorld, mats);
 
   architecture.userData.assetPolicy = {
     status: 'modular_blockout_original',
     selectedSources: ['Quaternius Farm Buildings Pack CC0', 'Kenney City Kit Industrial CC0'],
     finalExternalAssetsImported: false
   };
-  architecture.userData.poiIds = ['R01_VILA_RURAL', 'R01_POSTO_OFICINA', 'R01_GALPAO_INDUSTRIAL'];
+  architecture.userData.poiIds = ['R01_VILA_RURAL', 'R01_POSTO_OFICINA', 'R01_GALPAO_INDUSTRIAL', 'R01_INSTALACAO_MILITAR'];
   architecture.userData.interactionStatus = {doors: doors.length, lights: lights.length, lootSpawns: lootSpawns.length};
   root.add(architecture);
   return {root: architecture, colliders, doors, lights, lootSpawns, bounds: REGION};
@@ -175,6 +176,31 @@ function addStorageShed(root, colliders, doors, x, z, w, d, terrainHeight, toWor
   const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 1.2, .22, d + 1.2), m.roofRust); roof.position.y = 3.55; roof.rotation.z = .08; roof.castShadow = true; g.add(roof);
   for (const dx of [-w * .28, w * .28]) addDoor(g, doors, colliders, 'Porta do depósito', 'Abrir depósito técnico', dx, d / 2 + .08, 3.6, 2.55, m.dark, toWorld(x + dx, z - d / 2), 1.7, 3.6);
   root.add(g); addPerimeterColliders(colliders, x, z, w, d, [{center: -w * .28, width: 3.6}, {center: w * .28, width: 3.6}], toWorld);
+}
+
+function addMilitaryCheckpoint(root, colliders, doors, lights, lootSpawns, x, z, terrainHeight, toWorld, m) {
+  const p = toWorld(x, z), y = terrainHeight(x, z), g = new THREE.Group(); g.name = 'R01 Instalação militar — guarita'; g.position.set(p.x, y, p.z);
+  shellWalls(g, 8, 3.1, 6, m.dark, [{center: 0, width: 1.1}]);
+  addFloor(g, 7.5, 5.5, m.concrete, .03);
+  addWindow(g, -2.1, 1.8, 3.035, 1.45, 1.05, m.glass, m.frame);
+  addWindow(g, 2.1, 1.8, 3.035, 1.45, 1.05, m.glass, m.frame);
+  addDoor(g, doors, colliders, 'Entrada da guarita', 'Entrar na guarita militar', 0, 3.06, 1.1, 2.25, m.yellow, toWorld(x, z - 3), .82, 1.1);
+  addCounter(g, 1.7, -.8, 2.4, m.wood);
+  addInteriorWorkbench(g, -1.7, -1.0, m);
+  addInteriorLight(g, lights, 0, 2.45, 0, 0xb9d7e5, 4.2);
+  addAmbientLootMarker(root, lootSpawns, toWorld(x + 1.8, z + .2), terrainHeight(x + 1.8, z + .2), 'rádio da guarita');
+  root.add(g); addPerimeterColliders(colliders, x, z, 8, 6, [{center: 0, width: 1.1}], toWorld);
+  addWatchTower(root, colliders, x + 13, z + 2, terrainHeight, toWorld, m);
+  addFenceLine(root, x - 13, z + 1, 22, 0, terrainHeight, toWorld, m);
+}
+
+function addWatchTower(root, colliders, x, z, terrainHeight, toWorld, m) {
+  const p = toWorld(x, z), y = terrainHeight(x, z), g = new THREE.Group(); g.name = 'R01 Instalação militar — torre'; g.position.set(p.x, y, p.z);
+  for (const [dx, dz] of [[-1.7, -1.7], [1.7, -1.7], [-1.7, 1.7], [1.7, 1.7]]) { const post = new THREE.Mesh(new THREE.BoxGeometry(.22, 6.2, .22), m.frame); post.position.set(dx, 3.1, dz); post.castShadow = true; g.add(post); }
+  const platform = new THREE.Mesh(new THREE.BoxGeometry(4.4, .22, 4.4), m.wood); platform.position.y = 5.75; platform.castShadow = true; g.add(platform);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(3.5, 1.5, 4), m.roofRust); roof.position.y = 8.1; roof.rotation.y = Math.PI / 4; roof.castShadow = true; g.add(roof);
+  const beacon = new THREE.Mesh(new THREE.BoxGeometry(.25, .4, .25), m.yellow); beacon.position.y = 7.25; g.add(beacon);
+  root.add(g); colliders.push({x: p.x, z: p.z, w: 4.6, d: 4.6, region: true, architecture: true});
 }
 
 function addWindow(group, x, y, z, w, h, glass, frame, rotation = 0) {

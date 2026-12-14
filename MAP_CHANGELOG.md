@@ -129,6 +129,18 @@ O estado `region.ambientSectorGroups` e o orçamento `renderBudget.ambientSector
 
 `node --check` dos módulos, `git diff --check`, validação dos IDs `R01_G11`–`R01_G44` e resposta HTTP `200` do módulo passaram. A criação dos grupos foi validada estruturalmente; não é declarada como validação visual ou benchmark enquanto o sandbox permanecer sem WebGL.
 
+## 1.12.0 — 14/12/2026
+
+### Fase 1 — instalação militar modular
+
+O setor sudeste recebeu uma instalação militar original em blockout: guarita fechada com interior navegável, janelas, porta interativa, balcão, bancada, iluminação interna e loot de rádio; torre de observação com plataforma, cobertura e beacon; e uma cerca de controle conectada ao ponto de acesso. A torre e a guarita possuem colisores próprios, enquanto a porta da guarita usa o mesmo sistema interativo já validado nas demais construções.
+
+O novo POI foi incluído em `architecture.userData.poiIds` como `R01_INSTALACAO_MILITAR`. Nenhum asset externo novo foi importado; a geometria é modular própria e permanece explicitamente como blockout até a etapa de modelos detalhados.
+
+### Evidência e limite
+
+`node --check` dos módulos, `git diff --check`, validação das âncoras dentro do setor de instalação militar e respostas HTTP `200` passaram. A validação visual da guarita, torre, cerca e circulação continua pendente porque o sandbox não cria contexto WebGL.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
