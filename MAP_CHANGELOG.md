@@ -167,6 +167,10 @@ O save local agora mantém uma cama inicial elegível (`bed-alpha`), posição s
 
 O normalizador do save limita a duas camas persistidas. Quando nenhuma cama está elegível — inclusive durante cooldown — o fluxo usa um de quatro pontos seguros aleatórios pré-definidos, sem deixar o jogador bloqueado na tela de morte.
 
+### Fase 6 — loot ambiental persistente
+
+Loot ambiental coletado agora é registrado por identificador em `world.collectedLoot`. Ao criar o Mapa, o estado persistido é reaplicado e os marcadores já coletados permanecem ocultos, evitando reaparecimento indevido após retornar à sessão.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
