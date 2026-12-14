@@ -155,6 +155,10 @@ O teste unitário do save em armazenamento em memória cobriu estado inicial, ro
 
 Um teste direto em `http://127.0.0.1:4173/prototype/index.html` reproduziu `Could not create a WebGL context / BindToCurrentSequence failed`. O tratamento de erro foi ajustado para exibir `WEBGL INDISPONÍVEL` nos dois botões, sem deixar o Mapa em estado enganoso de carregamento. A página, o screenshot e o console foram inspecionados no navegador sandbox.
 
+### Fase 4 — painel inicial de inventário
+
+O HUD agora possui um painel de inventário local acionado pela tecla `I`, exibindo arma equipada, munição reserva, itens persistentes e quantidade de mortes registradas. O painel consulta o módulo de save versionado e fecha o ADS/controles mantidos ao abrir, preparando os próximos slots de equipamento e transferência de itens.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
