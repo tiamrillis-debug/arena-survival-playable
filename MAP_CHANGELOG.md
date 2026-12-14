@@ -1,3 +1,15 @@
+## 1.16.0 — 14/12/2026
+
+### P06 — linha de tiro bloqueada por cenário
+
+- O raycast de disparo agora reúne obstáculos visíveis do cenário e meshes de bots.
+- O dano só é aplicado se o bot for o primeiro impacto; paredes e props bloqueiam o tiro.
+- O validador reproduzível verifica a presença do bloqueio de linha de tiro.
+
+### Limite
+
+A correção é validada estaticamente; teste interativo de alvos atrás de paredes, tuning de armas, áudio e mobile permanece pendente.
+
 ## 1.15.2 — 14/12/2026
 
 ### P05 — captura de ponteiro em ações touch
