@@ -1,4 +1,4 @@
-# Arena Survival — Protótipo jogável 0.6
+# Arena Survival — Protótipo jogável 0.7
 
 Protótipo independente de navegador em Three.js para validar a câmera em primeira pessoa e o blockout do estande de treinamento. O módulo Three.js 0.160 e o `GLTFLoader` são carregados por CDN; é necessária conexão à internet.
 
@@ -12,22 +12,26 @@ python3 -m http.server 8000
 
 Abra `http://localhost:8000/prototype/` no navegador. No celular, use orientação horizontal e toque em **Entrar no treinamento**.
 
-- **Computador:** WASD mover, Shift correr, mouse olhar, clique esquerdo disparar, R recarregar, Q alternar ADS e F alternar lanterna/laser.
-- **Celular:** joystick virtual à esquerda (para cima avança; para baixo recua), arraste a área do jogo para olhar e use os botões à direita para disparo, corrida, recarga, ADS e luz/laser.
+- **Computador:** WASD mover, Shift correr, mouse olhar, clique esquerdo disparar, R recarregar, Q alternar ADS, F alternar lanterna/laser, C agachar e Espaço pular.
+- **Celular:** joystick virtual à esquerda (para cima avança; para baixo recua), arraste a área do jogo para olhar e use os botões à direita para disparo, corrida, recarga, luz/laser, **ABRIR MIRA**, **AGACHAR** e **PULAR**. Mira e agachamento alternam ao toque; os rótulos ativos indicam **FECHAR MIRA** e **LEVANTAR**.
 
-## O que mudou na versão 0.6
+## O que mudou na versão 0.7
 
-- A arma provisória foi substituída pelo Mosin “Mosin rifle”, de GoldGryphon, mantendo a câmera em primeira pessoa. As mãos procedurais continuam visíveis; o rifle provisório fica como fallback caso o GLB falhe ao carregar.
-- O arquivo `assets/mosin_rifle.glb` tem 990.212 bytes (aprox. 0,99 MB). Suas três texturas sem transparência foram reduzidas de 2048×2048 para 1024×1024 e reencodadas em JPEG, qualidade 86; a geometria foi preservada. A atribuição e a licença CC BY 4.0 estão em [`assets/ATTRIBUTION.md`](assets/ATTRIBUTION.md).
-- HUD e estado de gameplay foram ajustados para carregador de 5 cartuchos e 20 de reserva; o HUD atualiza também a reserva. O protótipo usa 0,85 s entre disparos e 2,2 s para recarregar; são valores de implementação, não parâmetros confirmados do jogo de referência.
-- O ADS, o recuo, a recarga visual, a lanterna e o laser continuam disponíveis. O galpão, a divisória e os quatro bonecos-alvo permanecem; os bonecos são estáticos e não atiram no jogador.
+- Adicionados os três controles touch solicitados, com ícones, estados visuais/acessíveis e equivalentes de teclado. Os controles podem receber foco e ser acionados com Enter/Espaço; C alterna o agachamento.
+- Agachar baixa a câmera de 1,68 m para 1,15 m e reduz a velocidade de movimento. Pular aplica impulso vertical com gravidade, impede pulo duplo em voo e retorna ao chão; a divisória continua bloqueando a faixa dos alvos.
+- Os controles e o HUD foram reposicionados/ajustados para landscape estreito, sem sobreposição observada em 844×390, 640×360 e 550×390.
+- Mantidas as características da build 0.6: câmera em primeira pessoa; Mosin “Mosin rifle” de GoldGryphon e atribuição CC BY 4.0; HUD de 5 cartuchos no carregador e 20 de reserva; estande dividido e quatro bonecos estáticos não hostis.
 
 ## Testes desta build
 
 - `node --check` do módulo JavaScript extraído e `git diff --check`: passaram.
-- Chromium/Playwright em emulação móvel touch horizontal **844×390**: a cena e o GLB carregaram; a interface touch apareceu; não houve erros JavaScript nem respostas HTTP de erro.
-- Mira ADS e lanterna alternaram; um disparo mudou **5/20 → 4/20**; recarregar mudou para **5/19**. A integridade permaneceu cheia e os quatro alvos continuaram presentes.
-- O joystick emulado deslocou a vista para a frente até perto da divisória; a pista dos alvos permaneceu do outro lado. A movimentação foi exercitada no navegador emulado, não em um aparelho físico.
+- Chromium/Playwright com toque emulado: botões visíveis, dentro do viewport e sem sobreposição entre controles ou com HUD em 844×390, 640×360 e 550×390.
+- Mira ADS e agachamento alternaram por toque; os atributos ARIA e rótulos corresponderam aos estados. Enter, Espaço e C foram exercitados com foco/teclado.
+- Capturas em jogo confirmaram a alteração visual da altura da câmera ao agachar e pular e o retorno após aterrissar.
+- Console JavaScript, console do navegador, respostas HTTP e requisições: sem erros na validação final.
+- Teste de build 0.6 anterior: disparo e recarga `5/20 → 4/20 → 5/19`, mira, lanterna/laser e joystick; a integridade permaneceu cheia e os quatro alvos continuaram presentes.
+
+Os testes foram feitos em navegador emulado, não em aparelho Android físico.
 
 ## Limitações conhecidas
 
