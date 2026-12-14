@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 
 // Blockout data remains in the documented southwest-origin, meter-based coordinate system.
 // Convert to the prototype's local convention (north is -Z, camera yaw 0 points north).
@@ -134,33 +135,76 @@ export function createIslandMap(scene, {manifest, pois, sectors, roads}) {
 
 function addVegetation(root, terrainHeight, toWorld, pois, mats, seed) {
   const rng = seeded(seed), dummy = new THREE.Object3D();
-  const treeA = new THREE.InstancedMesh(new THREE.CylinderGeometry(.7, 1.3, 9, 6), mats.trunk, 320);
-  const treeB = new THREE.InstancedMesh(new THREE.ConeGeometry(5.5, 15, 7), mats.leaves, 320);
-  const treeC = new THREE.InstancedMesh(new THREE.ConeGeometry(3.9, 10, 7), mats.leavesLight, 320);
+  const treeA = new THREE.InstancedMesh(new THREE.CylinderGeometry(.7, 1.3, 9, 6), mats.trunk, 220);
+  const treeB = new THREE.InstancedMesh(new THREE.ConeGeometry(5.5, 15, 7), mats.leaves, 220);
+  const treeC = new THREE.InstancedMesh(new THREE.ConeGeometry(3.9, 10, 7), mats.leavesLight, 220);
   let count = 0;
-  while (count < 320) {
+  while (count < 220) {
     const x = 300 + rng() * 9400, z = 300 + rng() * 9400;
     const region = (x < 4200 && z > 6100) || (x > 6200 && z < 3600) || (x > 7000 && z > 7600) || (x < 1800 && z < 3000);
     if (!region || terrainHeight(x, z) < 3 || pois.some(p => Math.hypot(x - p.center.x, z - p.center.z) < 260)) continue;
-    const y = terrainHeight(x, z), p = toWorld(x, z), s = .7 + rng() * .9;
-    dummy.position.set(p.x, y + 4.5, p.z); dummy.rotation.y = rng() * 6.28; dummy.scale.setScalar(s); dummy.updateMatrix(); treeA.setMatrixAt(count, dummy.matrix);
+    const y = terrainHeight(x, z), p = toWorld(x, z), sc = .7 + rng() * .9;
+    dummy.position.set(p.x, y + 4.5, p.z); dummy.rotation.y = rng() * 6.28; dummy.scale.setScalar(sc); dummy.updateMatrix(); treeA.setMatrixAt(count, dummy.matrix);
     dummy.position.y = y + 12; dummy.scale.setScalar(.65 + rng() * .75); dummy.updateMatrix(); treeB.setMatrixAt(count, dummy.matrix);
     dummy.position.y = y + 10.7; dummy.scale.setScalar(.7 + rng() * .7); dummy.updateMatrix(); treeC.setMatrixAt(count, dummy.matrix); count++;
   }
   treeA.count = treeB.count = treeC.count = count; treeA.instanceMatrix.needsUpdate = treeB.instanceMatrix.needsUpdate = treeC.instanceMatrix.needsUpdate = true; root.add(treeA, treeB, treeC);
-  // Campo vivo: rochas parcialmente enterradas e tufos em grupos, não uma camada plana.
+
+  // Fallback procedural: permanece ativo para manter cobertura em caso de falha de rede/asset.
   const rockMat = new THREE.MeshStandardMaterial({color: 0x65675b, roughness: .96, vertexColors: true});
-  const rocks = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), rockMat, 520); count = 0;
-  while (count < 520) { const x = 180 + rng() * 9640, z = 180 + rng() * 9640, y = terrainHeight(x, z); if (y < 3 || pois.some(p => Math.hypot(x - p.center.x, z - p.center.z) < 150)) continue; const p = toWorld(x, z), sx = .18 + rng() * .9; dummy.position.set(p.x, y + sx * .34, p.z); dummy.rotation.set(rng() * .35, rng() * 6.28, rng() * .25); dummy.scale.set(sx, sx * (.55 + rng() * .7), sx * (.75 + rng() * .55)); dummy.updateMatrix(); rocks.setMatrixAt(count++, dummy.matrix); }
+  const rocks = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), rockMat, 300); count = 0;
+  while (count < 300) { const x = 180 + rng() * 9640, z = 180 + rng() * 9640, y = terrainHeight(x, z); if (y < 3 || pois.some(p => Math.hypot(x - p.center.x, z - p.center.z) < 150)) continue; const p = toWorld(x, z), sx = .18 + rng() * .9; dummy.position.set(p.x, y + sx * .34, p.z); dummy.rotation.set(rng() * .35, rng() * 6.28, rng() * .25); dummy.scale.set(sx, sx * (.55 + rng() * .7), sx * (.75 + rng() * .55)); dummy.updateMatrix(); rocks.setMatrixAt(count++, dummy.matrix); }
   rocks.instanceMatrix.needsUpdate = true; root.add(rocks);
 
-  const bladeTexture = new THREE.TextureLoader().load(new URL('./assets/grass-blade.png', document.baseURI).href); bladeTexture.colorSpace = THREE.SRGBColorSpace; bladeTexture.anisotropy = 4;
+  const bladeTexture = new THREE.TextureLoader().load(new URL('./assets/grass-blade.png', import.meta.url).href); bladeTexture.colorSpace = THREE.SRGBColorSpace; bladeTexture.anisotropy = 4;
   const bladeGeo = new THREE.PlaneGeometry(.72, 1, 1, 2); bladeGeo.translate(0, .5, 0);
   const bladeMat = new THREE.MeshStandardMaterial({map: bladeTexture, color: 0xffffff, transparent: true, alphaTest: .32, side: THREE.DoubleSide, roughness: 1});
   const bladeMatDark = new THREE.MeshStandardMaterial({map: bladeTexture, color: 0x71954a, transparent: true, alphaTest: .32, side: THREE.DoubleSide, roughness: 1});
-  const grassA = new THREE.InstancedMesh(bladeGeo, bladeMat, 12000), grassB = new THREE.InstancedMesh(bladeGeo, bladeMatDark, 12000), grassCrossA = new THREE.InstancedMesh(bladeGeo, bladeMat, 12000), grassCrossB = new THREE.InstancedMesh(bladeGeo, bladeMatDark, 12000), groups = [[], [], [], []];
-  for (let cluster = 0; cluster < 2700; cluster++) { const x = 180 + rng() * 9640, z = 180 + rng() * 9640, y = terrainHeight(x, z); if (y < 3 || pois.some(p => Math.hypot(x - p.center.x, z - p.center.z) < 180)) { cluster--; continue; } const blades = 4 + Math.floor(rng() * 7); for (let j = 0; j < blades; j++) { const bx = x + (rng() - .5) * 5.2, bz = z + (rng() - .5) * 5.2, by = terrainHeight(bx, bz), bp = toWorld(bx, bz); dummy.position.set(bp.x, by, bp.z); const sc = .62 + rng() * 1.25; dummy.rotation.set(0, rng() * 6.28, (rng() - .5) * .12); dummy.scale.set(sc, sc * (.8 + rng() * .55), sc); dummy.updateMatrix(); const idx = rng() > .42 ? 0 : 1; groups[idx].push(dummy.matrix.clone()); dummy.rotation.y += Math.PI / 2; dummy.updateMatrix(); groups[idx + 2].push(dummy.matrix.clone()); } }
-  const meshes = [grassA, grassB, grassCrossA, grassCrossB]; for (let k = 0; k < meshes.length; k++) { meshes[k].count = Math.min(groups[k].length, 12000); for (let i = 0; i < meshes[k].count; i++) meshes[k].setMatrixAt(i, groups[k][i]); meshes[k].instanceMatrix.needsUpdate = true; root.add(meshes[k]); }
+  const grassA = new THREE.InstancedMesh(bladeGeo, bladeMat, 6000), grassB = new THREE.InstancedMesh(bladeGeo, bladeMatDark, 6000), grassCrossA = new THREE.InstancedMesh(bladeGeo, bladeMat, 6000), grassCrossB = new THREE.InstancedMesh(bladeGeo, bladeMatDark, 6000), groups = [[], [], [], []];
+  for (let cluster = 0; cluster < 1200; cluster++) { const x = 180 + rng() * 9640, z = 180 + rng() * 9640, y = terrainHeight(x, z); if (y < 3 || pois.some(p => Math.hypot(x - p.center.x, z - p.center.z) < 180)) { cluster--; continue; } const blades = 4 + Math.floor(rng() * 7); for (let j = 0; j < blades; j++) { const bx = x + (rng() - .5) * 5.2, bz = z + (rng() - .5) * 5.2, by = terrainHeight(bx, bz), bp = toWorld(bx, bz); dummy.position.set(bp.x, by, bp.z); const sc = .62 + rng() * 1.25; dummy.rotation.set(0, rng() * 6.28, (rng() - .5) * .12); dummy.scale.set(sc, sc * (.8 + rng() * .55), sc); dummy.updateMatrix(); const idx = rng() > .42 ? 0 : 1; groups[idx].push(dummy.matrix.clone()); dummy.rotation.y += Math.PI / 2; dummy.updateMatrix(); groups[idx + 2].push(dummy.matrix.clone()); } }
+  const meshes = [grassA, grassB, grassCrossA, grassCrossB]; for (let k = 0; k < meshes.length; k++) { meshes[k].count = Math.min(groups[k].length, 6000); for (let i = 0; i < meshes[k].count; i++) meshes[k].setMatrixAt(i, groups[k][i]); meshes[k].instanceMatrix.needsUpdate = true; root.add(meshes[k]); }
+
+  // Prefabs reais do Quaternius: modelos próximos ao jogador, com escala normalizada e distribuição por bioma.
+  loadExternalVegetation(root, terrainHeight, toWorld, pois, seed + 77);
+}
+
+function loadExternalVegetation(root, terrainHeight, toWorld, pois, seed) {
+  const loader = new GLTFLoader(), base = new URL('./assets/vegetation/', import.meta.url).href;
+  const specs = [
+    ['tree', ['CommonTree_1.gltf', 'CommonTree_2.gltf'], 24, [15, 24], ['forest', 'edge']],
+    ['bush', ['Bush_Common.gltf'], 32, [2.2, 4.6], ['field', 'edge']],
+    ['fern', ['Fern_1.gltf'], 28, [1.1, 2.5], ['river', 'field']],
+    ['plant', ['Plant_1_Big.gltf'], 36, [1.8, 3.8], ['field', 'river']],
+    ['grass', ['Grass_Common_Tall.gltf', 'Grass_Wispy_Tall.gltf'], 70, [1.1, 2.4], ['field', 'edge']],
+    ['rock', ['Pebble_Round_1.gltf', 'Rock_Medium_1.gltf'], 44, [.7, 2.5], ['field', 'edge', 'river']]
+  ];
+  const loaded = specs.map(([kind, files, amount, heights, biomes]) => Promise.all(files.map(file => loadPrefab(loader, base + file).catch(err => { console.warn('[vegetation] falha ao carregar', file, err); return null; }))).then(models => {
+    const valid = models.filter(Boolean); if (!valid.length) return;
+    const rng = seeded(seed + kind.length * 991), group = new THREE.Group(); group.name = `Quaternius ${kind}`; root.add(group);
+    for (let i = 0; i < amount; i++) {
+      let x, z, biome, tries = 0;
+      do { x = 180 + rng() * 9640; z = 180 + rng() * 9640; biome = classifyBiome(x, z); tries++; } while (tries < 60 && (!biomes.includes(biome) || terrainHeight(x, z) < 3 || pois.some(p => Math.hypot(x - p.center.x, z - p.center.z) < (kind === 'tree' ? 270 : 150))));
+      if (tries >= 60) continue;
+      const y = terrainHeight(x, z), p = toWorld(x, z), source = valid[i % valid.length], item = source.clone(true), height = heights[0] + rng() * (heights[1] - heights[0]);
+      item.scale.multiplyScalar(height / source.userData.normalizedHeight); item.position.set(p.x, y - source.userData.minY * item.scale.y, p.z); item.rotation.y = rng() * Math.PI * 2;
+      item.traverse(o => { if (!o.isMesh) return; o.castShadow = kind === 'tree' || kind === 'bush'; o.receiveShadow = true; o.frustumCulled = true; }); group.add(item);
+    }
+  }));
+  Promise.allSettled(loaded).then(() => { root.userData.externalVegetationLoaded = true; });
+}
+
+function loadPrefab(loader, url) {
+  return new Promise((resolve, reject) => loader.load(url, gltf => {
+    const model = gltf.scene; const box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3());
+    model.userData.minY = box.min.y; model.userData.normalizedHeight = Math.max(size.y, .001); resolve(model);
+  }, undefined, reject));
+}
+
+function classifyBiome(x, z) {
+  if ((x > 2800 && x < 5400 && z > 6500) || (x > 6200 && x < 9000 && z < 3600) || (x > 7000 && z > 7600)) return 'forest';
+  if (x < 2100 || z < 1700 || x > 8700 || z > 8600) return 'edge';
+  if (Math.abs(x - (3000 + (z - 9300) * .55)) < 115) return 'river';
+  return 'field';
 }
 
 function addWindows(root, x, y, z, w, d, h, mats) {

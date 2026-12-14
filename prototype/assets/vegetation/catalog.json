@@ -1,0 +1,13 @@
+{
+  "source": "Quaternius Stylized Nature MegaKit",
+  "license": "CC0 1.0 Universal",
+  "sourceUrl": "https://quaternius.itch.io/stylized-nature-megakit",
+  "models": {
+    "tree": ["CommonTree_1.gltf", "CommonTree_2.gltf"],
+    "bush": ["Bush_Common.gltf"],
+    "fern": ["Fern_1.gltf"],
+    "plant": ["Plant_1_Big.gltf"],
+    "grass": ["Grass_Common_Tall.gltf", "Grass_Wispy_Tall.gltf"],
+    "rock": ["Pebble_Round_1.gltf", "Rock_Medium_1.gltf"]
+  }
+}
