@@ -165,6 +165,8 @@ O painel agora também oferece a ação explícita `EQUIPAR MOSIN`. Loot ambient
 
 O save local agora mantém uma cama inicial elegível (`bed-alpha`), posição segura e `lastUsedAt`. A tela de morte oferece `RESPAWN NA CAMA`; o respawn restaura a integridade, usa a posição persistida e aplica cooldown persistente de 600 segundos. A regra impede respawn quando não há cama elegível ou quando o cooldown ainda está ativo.
 
+O normalizador do save limita a duas camas persistidas. Quando nenhuma cama está elegível — inclusive durante cooldown — o fluxo usa um de quatro pontos seguros aleatórios pré-definidos, sem deixar o jogador bloqueado na tela de morte.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
