@@ -1,3 +1,10 @@
+## 1.31.1 — 14/12/2026
+
+### Correção de usabilidade no desktop
+
+- O modo Construção não solicita mais Pointer Lock nem fullscreen no navegador do computador, mantendo o cursor disponível para dropdowns, botões e seleção de peças.
+- Pointer Lock continua reservado aos modos Treinamento e Mapa, onde a mira em primeira pessoa precisa dele.
+
 ## 1.31.0 — 14/12/2026
 
 ### Editor de construção modular
