@@ -2,34 +2,36 @@
 
 Projeto independente de jogo FPS em desenvolvimento. Este repositório contém uma demonstração web separada do projeto principal; o jogo final ainda não está implementado.
 
-## Versão jogável — build 0.7
+## Versão jogável — build 0.8
 
 Acesse: https://tiamrillis-debug.github.io/arena-survival-playable/
 
-A publicação final da build 0.7 foi confirmada em 13/12/2026: o [workflow do GitHub Actions](https://github.com/tiamrillis-debug/arena-survival-playable/actions/runs/49196694533) concluiu com sucesso no commit `e6f050a`. A URL serviu `BUILD 0.7` por HTTP 200, com rótulos touch de 7 px; o Mosin GLB respondeu HTTP 200 com 990.212 bytes.
+A URL pública continua sendo https://tiamrillis-debug.github.io/arena-survival-playable/. A atualização da build 0.8 será considerada publicada somente após a confirmação do workflow de GitHub Pages e um novo teste HTTP.
 
-Código do protótipo: [prototype/index.html](prototype/index.html). No celular, abra em orientação horizontal. A build mantém a câmera em primeira pessoa, o Mosin “Mosin rifle” de GoldGryphon sob CC BY 4.0 (veja [atribuição](prototype/assets/ATTRIBUTION.md)), o galpão com divisória e quatro bonecos estáticos que não atiram no jogador.
+Código do protótipo: [prototype/index.html](prototype/index.html). No celular, abra em orientação horizontal. A build mantém primeira pessoa e a divisória, usa o Mosin “Mosin rifle” de GoldGryphon no jogador e nos quatro Soldados controlados por patrulha procedural (atribuições e licenças em [ATTRIBUTION.md](prototype/assets/ATTRIBUTION.md)). Os bots caminham, agacham e pulam, mas não atiram no jogador.
 
 ### Controles
 
 - **Computador:** WASD mover, Shift correr, mouse olhar, clique esquerdo disparar, R recarregar, Q alternar mira ADS, F alternar lanterna/laser, C agachar e Espaço pular.
 - **Celular:** joystick à esquerda, arraste a área do jogo para olhar; botões à direita para disparo, corrida, recarga, lanterna/laser, **ABRIR MIRA**, **AGACHAR** e **PULAR**. A mira e o agachamento alternam; os rótulos mudam para “FECHAR MIRA” e “LEVANTAR” enquanto ativos.
 
-### O que mudou na build 0.7
+### O que mudou na build 0.8
 
-- Adicionados os controles touch **ABRIR MIRA**, **AGACHAR** e **PULAR**, com equivalentes de teclado e atributos de acessibilidade.
-- Agachar baixa a câmera e reduz a velocidade de movimento; pular aplica impulso vertical e gravidade, retorna ao chão e não permite pulo duplo no ar. O jogador continua bloqueado pela divisória.
-- A posição da munição e os botões foram ajustados para manter separação em telas landscape estreitas. O protótipo segue em primeira pessoa; os bonecos continuam imóveis e não hostis.
+- Substituídos os quatro alvos procedurais pelo modelo 3D Soldado, com o mesmo Mosin do jogador posicionado nas mãos.
+- Bots patrulham de lado a lado dentro da pista, caminham, agacham e pulam em ciclos desencontrados; não perseguem nem disparam contra o jogador.
+- Carregamento do GLB Soldado com MeshoptDecoder e clones independentes do rig para cada bot; a câmera continua em primeira pessoa e a divisória permanece.
+- Os controles da build 0.7 foram mantidos: ADS, agachar, pular, corrida, disparo, recarga e lanterna/laser.
 
-## Testes da build 0.7
+## Testes da build 0.8
 
-`node --check` do módulo JavaScript e `git diff --check` passaram. Em Chromium/Playwright com toque emulado, os botões foram validados em 844×390, 640×360 e 550×390: permaneceram visíveis, dentro da tela e sem sobreposição entre controles e HUD. Mira e agachamento alternaram por toque; pulo foi acionado por toque e teclado; C, Enter e Espaço foram testados com foco/acessibilidade. Capturas durante agachamento e salto mostraram a mudança de altura da câmera e o retorno após o salto. Não houve exceções JavaScript, erros de console, respostas HTTP de erro nem requisições falhas nesse teste.
-
-Na build 0.6, também foram verificados o disparo e a recarga (`5/20 → 4/20 → 5/19`), a mira, a lanterna/laser, o joystick, a integridade cheia e a permanência dos quatro alvos. Os testes de interação foram feitos em navegador emulado, não em aparelho Android físico.
+- `node --check` do módulo JavaScript e `git diff --check`: passaram.
+- Chromium headless com SwiftShader: os GLBs Soldado/Mosin carregaram; os quatro bots e o Mosin foram confirmados; a patrulha mudou as posições laterais; ciclos procedurais de agachamento e salto foram exercitados.
+- O raycast do jogador acertou um bot três vezes, desativou-o e reduziu a contagem de 4 para 3; o reset repôs quatro bots, munição e pontuação. A integridade do jogador permaneceu cheia.
+- O teste de interação rodou em navegador emulado/local; não foi feito em telefone Android físico. A instância de navegador compartilhada deste ambiente não oferece WebGL; por isso, a renderização 3D foi validada separadamente em Chromium com SwiftShader.
 
 ## Comparação e limites
 
-A build usa os vídeos como referência, mas **não é idêntica**: cenário, bonecos, mãos, iluminação, materiais e HUD continuam simplificados/procedurais; não há inventário/equipamento, alvos móveis nem telemetria real. O APK original não está instalado/conectado a este ambiente e não houve teste em Android físico. A demonstração não é Unreal Engine nem APK.
+A build usa os vídeos como referência, mas **não é idêntica**: cenário, animações, mãos, iluminação, materiais e HUD continuam simplificados/procedurais; não há inventário/equipamento, telemetria real nem comparação executável com o APK original. O asset Strafing.fbx tem rig Mixamo incompatível com o ValveBiped do Soldado, então os movimentos atuais são procedurais. O APK original não está instalado/conectado a este ambiente e não houve teste em Android físico. A demonstração não é Unreal Engine nem APK.
 
 ## Referências e continuidade
 
