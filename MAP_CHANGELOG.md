@@ -35,6 +35,16 @@ As fontes licenciadas selecionadas foram registradas em `docs/ASSETS_ARQUITETURA
 
 O estado desta etapa é **implementado como blockout externo**, não como arte final comercial. Interiores, portas funcionais, janelas utilizáveis, objetos ambientais, LOD e materiais PBR detalhados permanecem pendentes.
 
+## 1.4.0 — 14/12/2026
+
+### Fase 1 — interiores navegáveis prioritários
+
+O módulo arquitetônico deixou de usar colisores inteiros e fachadas visualmente maciças nas construções prioritárias. As casas, a loja/oficina e o galpão agora usam cascas de paredes segmentadas, vãos frontais, pisos internos e rotas de entrada. Foram adicionados cama, mesa, prateleira, fogão, balcão, bancada de oficina, racks de armazenamento, docas e objetos de apoio no interior.
+
+Os colisores foram divididos por perímetro, mantendo as portas livres para circulação. Esta alteração prepara a próxima etapa de portas interativas e coleta, mas ainda não implementa abrir/fechar portas, janelas utilizáveis, loot persistente ou inventário.
+
+O estado é **implementado como interior navegável de blockout**, não como versão final. A validação estática passou; a validação 3D interativa continua pendente porque o navegador sandbox não cria contexto WebGL.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
