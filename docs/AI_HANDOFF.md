@@ -4,6 +4,8 @@
 
 Em 13/12/2026, o repositório público contém a **build 0.5** de um protótipo web Three.js. A demonstração está publicada em https://tiamrillis-debug.github.io/arena-survival-playable/; o repositório principal `arena-survival` permanece privado e é a fonte do projeto. Este protótipo não é Unreal Engine, APK Android ou a implementação final do jogo.
 
+O workflow [49186707506](https://github.com/tiamrillis-debug/arena-survival-playable/actions/runs/49186707506) publicou o commit `16df9d7` com sucesso. A URL respondeu HTTP 200, serviu o título/build 0.5 e o botão de entrada iniciou a cena 3D no navegador.
+
 A build foi ampliada com props da pista, marcações, gongos, monitor visual, HUD compacto, ADS, luz/laser, recarga animada e controles touch menores. O jogador permanece na faixa frontal, separado por uma divisória física; os quatro bonecos são estáticos e não atiram. Consulte [PLANO_ESTANDE_TREINAMENTO.md](PLANO_ESTANDE_TREINAMENTO.md) para as fases e pendências.
 
 ## Referências do Drive

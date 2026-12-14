@@ -6,6 +6,8 @@ Projeto independente de jogo FPS em desenvolvimento. Este repositório contém a
 
 Acesse: https://tiamrillis-debug.github.io/arena-survival-playable/
 
+O deploy da build 0.5 foi confirmado em 13/12/2026: [workflow do GitHub Actions](https://github.com/tiamrillis-debug/arena-survival-playable/actions/runs/49186707506) concluiu com sucesso; a URL respondeu HTTP 200 e serviu `BUILD 0.5`.
+
 Código do protótipo: [prototype/index.html](prototype/index.html). No celular, abra em orientação horizontal.
 
 A build 0.5 amplia o blockout do estande com containers, caixotes, marcações de distância, gongos, monitor visual de impactos, bússola e indicador de integridade. Mantém a divisória física entre a faixa do jogador e a pista; os quatro bonecos são estáticos e não atiram. O rifle procedural possui ADS, lanterna/laser e animação de recarga; os controles touch incluem joystick, disparo, corrida e botões de ação.
