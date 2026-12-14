@@ -1,3 +1,11 @@
+## 1.27.0 — 14/12/2026
+
+### Corrida automática pelo analógico
+
+- Arrastar o analógico para frente além do limiar de direção e intensidade ativa o sprint automaticamente.
+- Soltar o analógico ou retornar à zona normal desativa o sprint; o botão CORRER continua funcionando.
+- O joystick recebe destaque visual enquanto o sprint automático está ativo.
+
 ## 1.26.0 — 14/12/2026
 
 ### Mapa ampliado clicável

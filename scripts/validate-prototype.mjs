@@ -58,6 +58,7 @@ check(fs.readFileSync(savePath,'utf8').includes('SAVE_BACKUP_KEY'), 'save local 
 check(html.includes('function updatePerformance') && html.includes('renderer?.info?.render?.calls'), 'instrumentação de desempenho não está presente');
 check(html.includes('function openMapOverlay') && html.includes('worldMapCanvas') && html.includes("mapHud').addEventListener('click',openMapOverlay)"), 'mapa ampliado clicável não está implementado');
 check(html.includes('regionStructures') && html.includes('Casa azul') && html.includes('d4b77d'), 'mapa ampliado não desenha estruturas e ruas da região');
+check(html.includes('joystickSprint') && html.includes('moveY<-.72') && html.includes('sprint=keys.ShiftLeft||keys.ShiftRight||runTouch||joystickSprint'), 'corrida automática do joystick não está implementada');
 check(html.includes("Math.hypot(player.x-corpse.root.position.x,player.z-corpse.root.position.z)>2"), 'transferência de cadáver não revalida proximidade');
 check(html.includes("if(loot.kind==='ammo')reserve=Math.min(weaponProfile.maxReserve,reserve+loot.amount);else transferLootItem") && !html.includes('transferLootItem(loot.label,loot.amount);reserve='), 'loot ambiental de munição pode duplicar inventário e reserva');
 check(html.includes('id="doorTouch"') && html.includes("$('doorTouch').addEventListener('pointerdown'"), 'portas não possuem ação touch dedicada');
