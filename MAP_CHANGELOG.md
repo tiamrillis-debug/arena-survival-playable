@@ -191,6 +191,8 @@ O painel de inventário agora oferece `EXPORTAR SAVE` e `IMPORTAR SAVE`. A expor
 
 O veículo passou a exibir condição persistente no inventário, sofrer desgaste proporcional à distância conduzida e aceitar reparo pela tecla `H` quando o jogador está próximo. Posição, rotação e condição são salvas periodicamente durante a condução.
 
+O inventário agora mostra a propriedade da base local e oferece `CONSTRUIR CAMA` no Mapa. A construção grava a posição atual, mantém a cama como pertencente ao jogador e impede mais de duas camas persistidas.
+
 # Registro do blockout da Ilha de Várzea
 
 ## 1.0.0 — 14/12/2026
