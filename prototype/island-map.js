@@ -55,7 +55,8 @@ export function createIslandMap(scene, {manifest, pois, sectors, roads}) {
   const roadTexture = tiledTexture('#4e5148', 2011, '#777766'); roadTexture.repeat.set(10, 32);
   const mats = {
     grass: new THREE.MeshStandardMaterial({map: grassTexture, color: 0xffffff, vertexColors: true, roughness: .96}),
-    ocean: new THREE.MeshStandardMaterial({color: 0x1b5362, roughness: .18, metalness: .08, transparent: true, opacity: .92}),
+    // A água cobre 18 km; o material iluminado podia ficar quase preto sob neblina/sombra.
+    ocean: new THREE.MeshBasicMaterial({color: 0x2f8190, transparent: true, opacity: .86, side: THREE.DoubleSide, depthWrite: false}),
     river: new THREE.MeshStandardMaterial({color: 0x3c8994, roughness: .12, metalness: .12, transparent: true, opacity: .86}),
     riverBank: new THREE.MeshStandardMaterial({map: dirtTexture, color: 0xc3ae78, roughness: 1}),
     road: new THREE.MeshStandardMaterial({map: roadTexture, color: 0xaaa98b, roughness: 1}),
@@ -84,7 +85,7 @@ export function createIslandMap(scene, {manifest, pois, sectors, roads}) {
   const pos = (x, z, y = terrainHeight(x, z)) => { const p = toWorld(x, z); p.y = y; return p; };
 
   const ocean = new THREE.Mesh(new THREE.PlaneGeometry(18000, 18000), mats.ocean);
-  ocean.rotation.x = -Math.PI / 2; ocean.position.y = -1.8; ocean.receiveShadow = true; root.add(ocean);
+  ocean.rotation.x = -Math.PI / 2; ocean.position.y = -1.8; ocean.renderOrder = -10; ocean.receiveShadow = false; root.add(ocean);
   const n = 96, geo = new THREE.PlaneGeometry(10000, 10000, n, n), pa = geo.attributes.position, colors = [];
   for (let i = 0; i < pa.count; i++) {
     const wx = pa.getX(i), wz = -pa.getY(i), x = wx + 5000, z = 5000 - wz, h = terrainHeight(x, z);
