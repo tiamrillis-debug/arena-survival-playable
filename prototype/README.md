@@ -39,6 +39,8 @@ A malha do relevo é um `PlaneGeometry` de 160 × 160 divisões rotacionado em -
 
 Agora `createIslandMap` guarda a grade de alturas 161 × 161 usada na própria malha e `terrainHeight(x, z)` interpola essa grade com os mesmos triângulos do `PlaneGeometry`, então o chão visível e o chão físico são o mesmo. Sobre essa base, `index.html` usa `WATER_WALK_LIMIT = -0,35` como limite de água rasa, chama `enforceTerrainContact()` depois de `resolveEmbeddedPlayer()` para recolocar o personagem na superfície e `recoverPlayerFromWater()` para devolver à margem quem estiver submerso por um save antigo.
 
+O contorno cartográfico foi reconstruído para seguir a referência do arquipélago: uma ilha principal assimétrica e larga, com baías, penínsulas e recortes costeiros, mais uma ilha sul separada. O minimapa usa a mesma máscara e a mesma grade de alturas do terreno 3D, com água sombreada, praia, hillshade, relevo por faixas de altitude, curvas discretas, lago, rios e rotas de estrada provenientes dos dados do mundo; rotas de POIs antigos que cairiam fora da nova terra são omitidas para não atravessar o oceano.
+
 ## Otimização e testes da build 1.0
 
 Para reduzir carga gráfica, o Mapa usa materiais Lambert, terreno com grade de 72 × 72, 240 árvores instanciadas, distância de visão menor e resolução interna limitada. A cena deixa de ser renderizada enquanto o menu ou o resultado final estão abertos. Durante o jogo, o loop aceita deltas de até 250 ms para evitar que os temporizadores de combate parem em taxas de quadros baixas. O treinamento mantém o limite de resolução original.
