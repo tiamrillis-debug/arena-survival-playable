@@ -33,6 +33,12 @@ Os centros dos POIs são aproximados. O traçado do rio, as estradas e o relevo 
 
 O cenário é um blockout procedural. Não há streaming de setores, LOD ou inventário completo. A escala cobre 10 × 10 km, mas os detalhes e a distribuição do mundo ainda não equivalem ao mapa final.
 
+## Terreno e física do chão
+
+A malha do relevo é um `PlaneGeometry` de 160 × 160 divisões rotacionado em -90° no eixo X. Depois dessa rotação o eixo local Y aponta para -Z no mundo, por isso a coordenada lógica de um vértice é `z = 5000 + pa.getY(i)`. Até a correção da queda perto da água o código usava `5000 - pa.getY(i)`, o que espelhava o relevo em relação à física: o personagem afundava nas encostas e caminhava sobre o oceano em 10,7% do mapa, sem fundo para pousar.
+
+Agora `createIslandMap` guarda a grade de alturas 161 × 161 usada na própria malha e `terrainHeight(x, z)` interpola essa grade com os mesmos triângulos do `PlaneGeometry`, então o chão visível e o chão físico são o mesmo. Sobre essa base, `index.html` usa `WATER_WALK_LIMIT = -0,35` como limite de água rasa, chama `enforceTerrainContact()` depois de `resolveEmbeddedPlayer()` para recolocar o personagem na superfície e `recoverPlayerFromWater()` para devolver à margem quem estiver submerso por um save antigo.
+
 ## Otimização e testes da build 1.0
 
 Para reduzir carga gráfica, o Mapa usa materiais Lambert, terreno com grade de 72 × 72, 240 árvores instanciadas, distância de visão menor e resolução interna limitada. A cena deixa de ser renderizada enquanto o menu ou o resultado final estão abertos. Durante o jogo, o loop aceita deltas de até 250 ms para evitar que os temporizadores de combate parem em taxas de quadros baixas. O treinamento mantém o limite de resolução original.

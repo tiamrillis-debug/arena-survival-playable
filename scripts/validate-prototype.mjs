@@ -71,6 +71,17 @@ check(html.includes('function botCanSeePlayer') && html.includes('damagePlayer(8
 check(html.includes('for(let attempt=0;attempt<8;attempt++)') && html.includes('if(!blocked(tx,tz))'), 'destinos aleatórios dos bots não são validados contra colisores');
 check(html.includes('if(health<=0){recordDeath();started=false;cancelReload();'), 'morte não cancela uma recarga pendente');
 check(html.includes("renderer.domElement.addEventListener('pointercancel'"), 'gesto touch da câmera não trata pointercancel');
+
+// Terreno: a malha visível e a física precisam usar a mesma grade, sem eixo espelhado.
+const islandMap = fs.readFileSync(path.join(prototype, 'island-map.js'), 'utf8');
+check(islandMap.includes('z = 5000 + pa.getY(i)') && !islandMap.includes('z = 5000 - pa.getY(i)'), 'malha do terreno com eixo Z espelhado em relação à física (personagem cai perto da água)');
+check(islandMap.includes('heights[iy * gridSize + ix] = h') && islandMap.includes('const h00 = heights[base]'), 'física do terreno não interpola a mesma grade da malha renderizada');
+check(islandMap.includes('buildMinimapCanvas(512, terrainHeight)'), 'minimapa não usa a mesma altura de relevo da física');
+check(html.includes('const WATER_WALK_LIMIT=-0.35') && html.includes('terrainHeight(x+5000,5000-z)<WATER_WALK_LIMIT'), 'bloqueio de água rasa não usa WATER_WALK_LIMIT');
+check(!html.includes('terrainHeight(x+5000,5000-z)<0)'), 'bloqueio de água ainda usa o limite antigo (< 0)');
+check(html.includes('function enforceTerrainContact()') && html.includes('resolveEmbeddedPlayer();enforceTerrainContact();'), 'personagem não é recolocado na superfície do terreno após empurrões de colisão');
+check(html.includes('function recoverPlayerFromWater()') && html.includes('if(!creatorFlying)recoverPlayerFromWater();'), 'personagem sem recuperação quando fica submerso ou em posição inválida');
+check(!fs.existsSync(path.join(prototype, '__surface-test.html')), 'página temporária de teste de superfície ainda está no protótipo');
 const readme = fs.readFileSync(path.join(prototype, 'README.md'), 'utf8');
 check(!readme.includes('deixam um Mosin e uma caixa de munição'), 'README do protótipo ainda descreve drops antigos');
 check(!readme.includes('criaram dois drops'), 'README do protótipo ainda registra teste de drops antigos');

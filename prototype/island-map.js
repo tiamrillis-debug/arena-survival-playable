@@ -111,13 +111,13 @@ function addLake(root, x, z, width, depth, y, material, toWorld) {
 
 // Imagem topográfica do relevo usada pelo minimapa: sombreamento por altitude,
 // curvas de nível a cada 25 m, rios, lago e água costeira.
-async function buildMinimapCanvas(size = 512) {
+async function buildMinimapCanvas(size = 512, sampleHeight = heightAt) {
   const canvas = document.createElement('canvas'); canvas.width = canvas.height = size;
   const ctx = canvas.getContext('2d'), image = ctx.createImageData(size, size), data = image.data;
   const grid = size + 1, heights = new Float32Array(grid * grid), step = 10000 / size;
   const yieldFrame = () => new Promise(resolve => setTimeout(resolve, 0));
   for (let j = 0; j <= size; j++) {
-    for (let i = 0; i <= size; i++) heights[j * grid + i] = heightAt(i * step, 10000 - j * step);
+    for (let i = 0; i <= size; i++) heights[j * grid + i] = sampleHeight(i * step, 10000 - j * step);
     if (j % 24 === 0) await yieldFrame();
   }
   const mainRiver = [[3000, 1700], [3500, 2700], [4050, 3650], [4700, 4550], [5200, 5550], [5900, 6500], [6500, 7600], [6900, 8350]];
@@ -172,17 +172,32 @@ export function createIslandMap(scene, {manifest, sectors}) {
     water: new THREE.MeshBasicMaterial({color: 0x3b9aa4, transparent: true, opacity: .78, side: THREE.DoubleSide, depthWrite: false})
   };
   const toWorld = (x, z) => world(x, z);
-  const terrainHeight = heightAt;
   const ocean = new THREE.Mesh(new THREE.PlaneGeometry(18000, 18000), mats.ocean);
   ocean.rotation.x = -Math.PI / 2; ocean.position.y = -1.8; ocean.renderOrder = -10; root.add(ocean);
 
-  const divisions = 160, geo = new THREE.PlaneGeometry(10000, 10000, divisions, divisions), pa = geo.attributes.position, colors = [];
+  const divisions = 160, gridSize = divisions + 1, gridStep = 10000 / divisions;
+  const heights = new Float32Array(gridSize * gridSize);
+  const geo = new THREE.PlaneGeometry(10000, 10000, divisions, divisions), pa = geo.attributes.position, colors = [];
   for (let i = 0; i < pa.count; i++) {
-    const x = pa.getX(i) + 5000, z = 5000 - pa.getY(i), mask = terrainMask(x, z), h = terrainHeight(x, z);
+    const ix = i % gridSize, iy = Math.floor(i / gridSize);
+    // Depois da rotação da malha, o eixo local Y aponta para -Z no mundo; a coordenada
+    // lógica de Z é 5000 + Y. Usar 5000 - Y invertia o relevo em relação à física.
+    const x = pa.getX(i) + 5000, z = 5000 + pa.getY(i), mask = terrainMask(x, z), h = heightAt(x, z);
+    heights[iy * gridSize + ix] = h;
     pa.setZ(i, h); const c = terrainColor(h, slopeAt(x, z), mask); colors.push(c.r, c.g, c.b);
   }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3)); geo.computeVertexNormals();
   const land = new THREE.Mesh(geo, mats.grass); land.rotation.x = -Math.PI / 2; land.receiveShadow = true; land.name = 'relevo principal'; root.add(land);
+
+  // A física lê a mesma malha renderizada, com interpolação nos mesmos triângulos.
+  // Assim o personagem nunca afunda nem flutua em relação ao que aparece na tela.
+  const terrainHeight = (x, z) => {
+    if (!Number.isFinite(x) || !Number.isFinite(z) || x < 0 || x > 10000 || z < 0 || z > 10000) return -14;
+    const gx = clamp(x / gridStep, 0, divisions - 1e-6), gz = clamp((10000 - z) / gridStep, 0, divisions - 1e-6);
+    const ix = Math.floor(gx), iz = Math.floor(gz), fx = gx - ix, fz = gz - iz, base = iz * gridSize + ix;
+    const h00 = heights[base], h10 = heights[base + 1], h01 = heights[base + gridSize], h11 = heights[base + gridSize + 1];
+    return fx + fz <= 1 ? h00 + (h10 - h00) * fx + (h01 - h00) * fz : h11 + (h01 - h11) * (1 - fx) + (h10 - h11) * (1 - fz);
+  };
 
   const river = [[3000, 1700], [3500, 2700], [4050, 3650], [4700, 4550], [5200, 5550], [5900, 6500], [6500, 7600], [6900, 8350]];
   addRibbon(root, river, 25, mats.water, .45, terrainHeight, toWorld);
@@ -197,6 +212,6 @@ export function createIslandMap(scene, {manifest, sectors}) {
     region: {colliders: [], updateAmbientVisibility() {}}, architecture: {colliders: [], doors: []}
   };
   // A imagem é gerada após a cena abrir para não atrasar a entrada no mapa.
-  setTimeout(async () => { try { state.minimapCanvas = await buildMinimapCanvas(); } catch (error) { console.warn('Minimapa indisponível', error); } }, 60);
+  setTimeout(async () => { try { state.minimapCanvas = await buildMinimapCanvas(512, terrainHeight); } catch (error) { console.warn('Minimapa indisponível', error); } }, 60);
   return state;
 }
