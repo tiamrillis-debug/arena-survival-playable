@@ -1,0 +1,9 @@
+{
+  "hands": "carabina_com_maos_fp.glb",
+  "fov": 58,
+  "transform": {"position": [0.11, -0.14, -0.28], "aimPosition": [0, -0.117, -0.17]},
+  "basePose": ["Grip_R", "Grip_L"],
+  "magazine": "Weapon_Magazine",
+  "barrelY": 0.04,
+  "reloadSeconds": 1.6
+}

@@ -81,7 +81,17 @@ const islandMap = fs.readFileSync(path.join(prototype, 'island-map.js'), 'utf8')
 const terrainModule = fs.readFileSync(path.join(prototype, 'world/terrain.js'), 'utf8');
 check(terrainModule.includes('const z = size - gz * step') && terrainModule.includes('-half + gz * step'), 'malha do terreno com eixo Z espelhado em relação à física (personagem cai perto da água)');
 check(terrainModule.includes('const h00 = heights[base]') && terrainModule.includes('index.push(a, b, d, b, c, d)') && islandMap.includes('const terrainHeight = grid.terrainHeight'), 'física do terreno não interpola a mesma grade da malha renderizada');
-for (const file of ['world/terrain.js', 'world/vegetation.js', 'region-terrain.js', 'region-architecture.js']) {
+check(html.includes("from './world/map-chunks.js'") && html.includes("./assets/map/manifest.json"), 'carregador do mapa do Blender (world/map-chunks.js) não está conectado');
+check(html.includes("from './weapons/viewmodel.js'") && html.includes('graphics.setOverlay('), 'mãos/arma do Blender (weapons/viewmodel.js) não estão conectadas');
+for (const doc of ['MAPA_BLENDER_EXPORTACAO.md', 'MAOS_ARMA_BLENDER_EXPORTACAO.md']) check(fs.existsSync(path.join(root, 'docs', doc)), `docs/${doc} ausente`);
+const viewmodelConfigPath = path.join(prototype, 'assets/viewmodel/viewmodel.json');
+if (fs.existsSync(viewmodelConfigPath)) {
+  try {
+    const vm = JSON.parse(fs.readFileSync(viewmodelConfigPath, 'utf8'));
+    check(typeof vm.hands === 'string' && fs.existsSync(path.join(prototype, 'assets/viewmodel', vm.hands)), `viewmodel.json aponta para um arquivo que não existe (${vm.hands})`);
+  } catch (error) { failures.push(`viewmodel.json inválido: ${error.message}`); }
+}
+for (const file of ['world/terrain.js', 'world/vegetation.js', 'world/map-chunks.js', 'weapons/viewmodel.js', 'region-terrain.js', 'region-architecture.js']) {
   try { execFileSync(process.execPath, ['--check', path.join(prototype, file)], {stdio: 'pipe'}); } catch (error) { failures.push(`sintaxe de ${file} inválida: ${error.stderr?.toString().trim() || error.message}`); }
 }
 check(islandMap.includes('buildMinimapCanvas(512, terrainHeight'), 'minimapa não usa a mesma altura de relevo da física');

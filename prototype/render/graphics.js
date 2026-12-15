@@ -5,6 +5,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {Pass} from 'three/addons/postprocessing/Pass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {FXAAShader} from 'three/addons/shaders/FXAAShader.js';
 
@@ -142,6 +143,21 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
 
   let quality = 'medium', preset = QUALITY_PRESETS.medium, mode = 'training';
   let composer = null, gradePass = null, fxaaPass = null, bloomPass = null;
+  // Cena por cima do mundo (mãos e arma em primeira pessoa): depth limpo, FOV próprio.
+  let overlay = null;
+  const renderOverlay = () => {
+    if (!overlay || overlay.visible === false) return;
+    overlay.beforeRender?.();
+    const autoClear = renderer.autoClear, shadows = renderer.shadowMap.autoUpdate;
+    renderer.autoClear = false; renderer.shadowMap.autoUpdate = false;
+    renderer.clearDepth();
+    renderer.render(overlay.scene, overlay.camera);
+    renderer.autoClear = autoClear; renderer.shadowMap.autoUpdate = shadows;
+  };
+  class OverlayPass extends Pass {
+    constructor() { super(); this.needsSwap = false; }
+    render(r, writeBuffer, readBuffer) { r.setRenderTarget(this.renderToScreen ? null : readBuffer); renderOverlay(); }
+  }
   const snap = new THREE.Vector3(), lightOffset = new THREE.Vector3();
 
   const disposeComposer = () => {
@@ -158,6 +174,7 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
     const target = new THREE.WebGLRenderTarget(size.x, size.y, {type: THREE.HalfFloatType, samples: preset.msaa});
     composer = new EffectComposer(renderer, target);
     composer.addPass(new RenderPass(scene, camera));
+    composer.addPass(new OverlayPass());
     if (preset.bloom) {
       bloomPass = new UnrealBloomPass(new THREE.Vector2(size.x / 2, size.y / 2), .16, .45, .92);
       composer.addPass(bloomPass);
@@ -269,12 +286,15 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
   function render() {
     renderer.info.reset();
     update();
-    if (composer) composer.render(); else renderer.render(scene, camera);
+    if (composer) composer.render(); else { renderer.render(scene, camera); renderOverlay(); }
   }
+
+  // overlay: {scene, camera, visible?, beforeRender?()} ou null.
+  function setOverlay(value) { overlay = value; }
 
   if (!sun.target.parent) scene.add(sun.target);
   return {
-    setMode, setQuality, resize, render, applyResolution,
+    setMode, setQuality, resize, render, applyResolution, setOverlay, lights: {sun, hemi},
     get quality() { return quality; },
     get presetName() { return resolveQuality(quality); },
     get presetLabel() { return preset.label; }
