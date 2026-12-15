@@ -32,7 +32,7 @@ A câmera pode ser levantada durante o preview. O cubo não deve ser achatado ne
 
 O raycast do preview usa a direção completa da câmera. A componente horizontal define `x/z` e a componente vertical define um deslocamento de altura em passos de `0,25 m`. Olhar para cima eleva a fundação. Olhar para baixo reduz a altura até o limite mínimo no solo.
 
-A altura visual é calculada por `aimElevation = clamp(buildElevation + sin(player.pitch) * 6, -1, 4)`. `player.pitch` é a fonte de verdade da inclinação atual da câmera. A matriz mundial da câmera é atualizada antes do raycast. O valor é aplicado somente ao preview até a confirmação. O botão de soltar usa a posição recalculada no instante do drop.
+A altura visual é calculada por `aimElevation = clamp(buildElevation + (sin(player.pitch) - sin(-0.32)) * 6, -1, 4)`. A inclinação inicial do modo construção (`-0,32`) é a referência neutra, portanto o preview começa em `0,00 m`; a partir daí, olhar para cima eleva e olhar para baixo enterra a fundação. `player.pitch` é a fonte de verdade da inclinação atual da câmera. A matriz mundial da câmera é atualizada antes do raycast. O valor é aplicado somente ao preview até a confirmação. O botão de soltar usa a posição recalculada no instante do drop.
 
 A implementação anterior intersectava apenas um plano horizontal e dependia de uma matriz de câmera que podia estar desatualizada no frame do cálculo. Por isso, a inclinação da mira era descartada e a fundação permanecia presa na mesma altura.
 
