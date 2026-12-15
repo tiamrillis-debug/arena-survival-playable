@@ -41,9 +41,11 @@ Agora `createIslandMap` guarda a grade de alturas 161 × 161 usada na própria m
 
 O contorno cartográfico foi reconstruído para seguir a referência do arquipélago: uma ilha principal assimétrica e larga, com baías, penínsulas e recortes costeiros, mais uma ilha sul separada. O minimapa usa a mesma máscara e a mesma grade de alturas do terreno 3D, com água sombreada, praia, hillshade, relevo por faixas de altitude, curvas discretas, lago, rios e rotas de estrada provenientes dos dados do mundo; rotas de POIs antigos que cairiam fora da nova terra são omitidas para não atravessar o oceano.
 
+A água usa `ShaderMaterial` procedural, sem textura externa. O oceano recebe ondas em duas escalas e brilho amplo; rios recebem ondulação menor, mais rápida e direcional; o lago usa a mesma base com fluxo suave e não direcional. O shader é uma única camada por corpo d’água, com geometria do oceano subdividida em 96 × 96 para deslocamento de vértices, `depthWrite` ativo e material opaco para evitar flickering e problemas de ordenação de transparência. O relógio é atualizado uma vez por frame em `mapState.updateWater(dt)` e os parâmetros foram mantidos leves para mobile.
+
 ## Otimização e testes da build 1.0
 
-Para reduzir carga gráfica, o Mapa usa materiais Lambert, terreno com grade de 72 × 72, 240 árvores instanciadas, distância de visão menor e resolução interna limitada. A cena deixa de ser renderizada enquanto o menu ou o resultado final estão abertos. Durante o jogo, o loop aceita deltas de até 250 ms para evitar que os temporizadores de combate parem em taxas de quadros baixas. O treinamento mantém o limite de resolução original.
+Para reduzir carga gráfica, o Mapa usa terreno com grade de 160 × 160, água procedural com duas a três ondas matemáticas por fragmento, 240 árvores instanciadas, distância de visão menor e resolução interna limitada. A cena deixa de ser renderizada enquanto o menu ou o resultado final estão abertos. Durante o jogo, o loop aceita deltas de até 250 ms para evitar que os temporizadores de combate parem em taxas de quadros baixas. O treinamento mantém o limite de resolução original.
 
 Teste em Chromium headless com SwiftShader, viewport 640 × 360:
 

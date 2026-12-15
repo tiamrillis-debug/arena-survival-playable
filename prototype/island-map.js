@@ -113,6 +113,53 @@ function addLake(root, x, z, width, depth, y, material, toWorld) {
   lake.rotation.x = -Math.PI / 2; lake.position.set(p.x, y, p.z); lake.renderOrder = 3; root.add(lake); return lake;
 }
 
+// Água procedural leve: duas escalas de ondulação no vértice e brilho animado no
+// fragmento. Não depende de textura externa e usa uma única camada por corpo d'água.
+function makeWaterMaterial(color, {flow = [0, 0], scale = .012, speed = 1, height = .12, style = 0, worldGeometry = false} = {}) {
+  const uniforms = {
+    uTime: {value: 0}, uColor: {value: new THREE.Color(color)}, uFlow: {value: new THREE.Vector2(flow[0], flow[1])},
+    uScale: {value: scale}, uSpeed: {value: speed}, uHeight: {value: height}, uStyle: {value: style}, uWorldGeometry: {value: worldGeometry ? 1 : 0}
+  };
+  const material = new THREE.ShaderMaterial({
+    uniforms,
+    vertexShader: `
+      uniform float uTime, uScale, uSpeed, uHeight, uWorldGeometry;
+      uniform vec2 uFlow;
+      varying float vWave;
+      varying vec3 vWorld;
+      void main(){
+        vec3 p=position; float t=uTime*uSpeed;
+        float a=sin((p.x*uScale+t*uFlow.x)+sin(p.y*uScale*.61-t*.37)*.8);
+        float b=sin((p.y*uScale*1.73-t*uFlow.y)+p.x*uScale*.29);
+        float c=sin((p.x+p.y)*uScale*3.1+t*1.7);
+        float wave=(a*.55+b*.3+c*.15)*uHeight;
+        if(uWorldGeometry>.5) p.y+=wave; else p.z+=wave; vWave=wave;
+        vec4 worldPosition=modelMatrix*vec4(p,1.0); vWorld=worldPosition.xyz;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);
+      }`,
+    fragmentShader: `
+      uniform vec3 uColor; uniform float uTime, uSpeed, uStyle;
+      uniform vec2 uFlow;
+      varying float vWave; varying vec3 vWorld;
+      void main(){
+        float directional=sin((vWorld.x*uFlow.x+vWorld.z*uFlow.y)*.045+uTime*uSpeed*1.8);
+        float crossWave=sin((vWorld.x-vWorld.z)*.018-uTime*uSpeed*.8);
+        float glint=pow(max(0.0,directional*.62+crossWave*.38),18.0);
+        float foam=pow(max(0.0,sin(vWorld.x*.008+vWorld.z*.011+uTime*uSpeed*1.35)),12.0);
+        float shallow=uStyle<.5?0.0:abs(vWave)*2.5;
+        vec3 deep=uColor*(.58+.12*sin(vWorld.x*.0017+vWorld.z*.0011));
+        vec3 light=uColor*(1.08+shallow*.18);
+        vec3 color=mix(deep,light,.5+.5*sin(vWave*8.0));
+        color+=vec3(.22,.34,.32)*glint;
+        color+=vec3(.16,.24,.22)*foam*(uStyle<.5?.35:.8);
+        gl_FragColor=vec4(color,1.0);
+      }`,
+    side: THREE.DoubleSide, transparent: false, depthWrite: true, depthTest: true, toneMapped: true
+  });
+  material.userData.waterUniforms = uniforms;
+  return material;
+}
+
 // Imagem topográfica do relevo usada pelo minimapa: sombreamento por altitude,
 // curvas de nível a cada 25 m, rios, lago e água costeira.
 async function buildMinimapCanvas(size = 512, sampleHeight = heightAt, roads = [], pois = []) {
@@ -194,11 +241,12 @@ export function createIslandMap(scene, {manifest, sectors, roads = [], pois = []
   const terrainBump = makeTerrainBumpTexture();
   const mats = {
     grass: new THREE.MeshStandardMaterial({map: grassTexture, bumpMap: terrainBump, bumpScale: .24, color: 0xffffff, vertexColors: true, roughness: .94, metalness: 0}),
-    ocean: new THREE.MeshBasicMaterial({color: 0x2f8190, transparent: true, opacity: .86, side: THREE.DoubleSide, depthWrite: false}),
-    water: new THREE.MeshBasicMaterial({color: 0x3b9aa4, transparent: true, opacity: .78, side: THREE.DoubleSide, depthWrite: false})
+    ocean: makeWaterMaterial(0x246d82, {flow: [.7, -.25], scale: .009, speed: .65, height: .16, style: 0}),
+    water: makeWaterMaterial(0x3195a0, {flow: [1.7, -.65], scale: .026, speed: 1.9, height: .045, style: 1, worldGeometry: true}),
+    lake: makeWaterMaterial(0x3195a0, {flow: [.35, -.2], scale: .018, speed: .8, height: .055, style: 1})
   };
   const toWorld = (x, z) => world(x, z);
-  const ocean = new THREE.Mesh(new THREE.PlaneGeometry(18000, 18000), mats.ocean);
+  const ocean = new THREE.Mesh(new THREE.PlaneGeometry(18000, 18000, 96, 96), mats.ocean);
   ocean.rotation.x = -Math.PI / 2; ocean.position.y = -1.8; ocean.renderOrder = -10; root.add(ocean);
 
   const divisions = 160, gridSize = divisions + 1, gridStep = 10000 / divisions;
@@ -228,14 +276,15 @@ export function createIslandMap(scene, {manifest, sectors, roads = [], pois = []
   const river = [[3000, 1700], [3500, 2700], [4050, 3650], [4700, 4550], [5200, 5550], [5900, 6500], [6500, 7600], [6900, 8350]];
   addRibbon(root, river, 25, mats.water, .45, terrainHeight, toWorld);
   addRibbon(root, [[7250, 2700], [6800, 3550], [6300, 4450], [5900, 5200]], 16, mats.water, .38, terrainHeight, toWorld);
-  addLake(root, 6500, 6500, 500, 330, terrainHeight(6500, 6500) + .65, mats.water, toWorld);
+  addLake(root, 6500, 6500, 500, 330, terrainHeight(6500, 6500) + .65, mats.lake, toWorld);
 
   scene.add(root);
   const state = {
     root, terrainHeight, terrainMask, surfaceNormal: terrainNormal, terrainSlope: slopeAt,
     isWalkable: (x, z) => terrainMask(x + 5000, 5000 - z) >= 0 && slopeAt(x + 5000, 5000 - z) < Math.PI * .47,
     buildingColliders: [], poiById: new Map(), sectors, manifest, minimapCanvas: null,
-    region: {colliders: [], updateAmbientVisibility() {}}, architecture: {colliders: [], doors: []}
+    region: {colliders: [], updateAmbientVisibility() {}}, architecture: {colliders: [], doors: []},
+    updateWater(dt) { const t = Number(dt) || 0; for (const material of [mats.ocean, mats.water, mats.lake]) material.userData.waterUniforms.uTime.value += t; }
   };
   // A imagem é gerada após a cena abrir para não atrasar a entrada no mapa.
   setTimeout(async () => { try { state.minimapCanvas = await buildMinimapCanvas(512, terrainHeight, roads, pois); } catch (error) { console.warn('Minimapa indisponível', error); } }, 60);

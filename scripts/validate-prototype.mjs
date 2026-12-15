@@ -79,6 +79,10 @@ check(islandMap.includes('heights[iy * gridSize + ix] = h') && islandMap.include
 check(islandMap.includes('buildMinimapCanvas(512, terrainHeight'), 'minimapa não usa a mesma altura de relevo da física');
 check(islandMap.includes('const mainIsland =') && islandMap.includes('const southIsland =') && islandMap.includes('pointInPolygon'), 'silhueta cartográfica do arquipélago não está definida por ilhas reais');
 check(islandMap.includes('roads = []') && islandMap.includes('road.from_poi') && islandMap.includes("rgba(249,244,220"), 'rotas cartográficas dos dados do mundo não são desenhadas no minimapa');
+check(islandMap.includes('function makeWaterMaterial') && islandMap.includes('ShaderMaterial'), 'água não usa material procedural em shader');
+check(islandMap.includes('uTime') && islandMap.includes('uHeight') && islandMap.includes('uFlow'), 'shader de água não possui tempo, ondulação e fluxo');
+check(islandMap.includes('worldGeometry: true') && islandMap.includes('mats.lake'), 'rios e lago não possuem tratamento geométrico/visual distinto');
+check(html.includes('mapState?.updateWater?.(dt)'), 'relógio da água não é atualizado no loop do jogo');
 check(html.includes('const WATER_WALK_LIMIT=-0.35') && html.includes('terrainHeight(x+5000,5000-z)<WATER_WALK_LIMIT'), 'bloqueio de água rasa não usa WATER_WALK_LIMIT');
 check(!html.includes('terrainHeight(x+5000,5000-z)<0)'), 'bloqueio de água ainda usa o limite antigo (< 0)');
 check(html.includes('function enforceTerrainContact()') && html.includes('resolveEmbeddedPlayer();enforceTerrainContact();'), 'personagem não é recolocado na superfície do terreno após empurrões de colisão');
