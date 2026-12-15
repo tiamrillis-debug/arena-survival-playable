@@ -63,11 +63,27 @@ function terrainNormal(x, z) {
 }
 
 function terrainColor(height, slope, mask) {
-  if (mask < .08 || height < 5) return new THREE.Color(0xb8a276);
-  if (height > 205 || slope > .68) return new THREE.Color(0x706b62);
-  if (height > 125) return new THREE.Color(0x66734e);
-  if (height > 65) return new THREE.Color(0x718b55);
-  return new THREE.Color(0x789957);
+  const color = mask < .08 || height < 5 ? new THREE.Color(0xb8a276) :
+    height > 205 || slope > .68 ? new THREE.Color(0x706b62) :
+    height > 125 ? new THREE.Color(0x66734e) :
+    height > 65 ? new THREE.Color(0x718b55) : new THREE.Color(0x789957);
+  const variation = Math.sin(height * .071 + mask * 38) * .035 + Math.sin(height * .19 + slope * 17) * .018;
+  color.offsetHSL(variation * .22, variation * .55, variation);
+  return color;
+}
+
+function makeTerrainBumpTexture() {
+  const canvas = document.createElement('canvas'); canvas.width = canvas.height = 256;
+  const ctx = canvas.getContext('2d'), image = ctx.createImageData(256, 256);
+  let seed = 912731;
+  const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  for (let i = 0; i < image.data.length; i += 4) {
+    const v = 112 + Math.floor(random() * 34);
+    image.data[i] = image.data[i + 1] = image.data[i + 2] = v; image.data[i + 3] = 255;
+  }
+  ctx.putImageData(image, 0, 0); ctx.strokeStyle = '#9a9a9a'; ctx.globalAlpha = .28; ctx.lineWidth = 1;
+  for (let i = 0; i < 180; i++) { const x = random() * 256, y = random() * 256; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + random() * 18 - 9, y + random() * 18 - 9); ctx.stroke(); }
+  const texture = new THREE.CanvasTexture(canvas); texture.wrapS = texture.wrapT = THREE.RepeatWrapping; texture.repeat.set(28, 28); texture.anisotropy = 4; return texture;
 }
 
 function addRibbon(root, points, halfWidth, material, yOffset, heightAt, toWorld) {
@@ -98,8 +114,9 @@ export function createIslandMap(scene, {manifest, sectors}) {
   root.name = 'Arquipélago de Várzea — terreno topográfico';
   const grassTexture = new THREE.TextureLoader().load(new URL('./assets/grass-field.png', document.baseURI).href);
   grassTexture.wrapS = grassTexture.wrapT = THREE.RepeatWrapping; grassTexture.repeat.set(240, 240); grassTexture.colorSpace = THREE.SRGBColorSpace; grassTexture.anisotropy = 8;
+  const terrainBump = makeTerrainBumpTexture();
   const mats = {
-    grass: new THREE.MeshStandardMaterial({map: grassTexture, color: 0xffffff, vertexColors: true, roughness: .98}),
+    grass: new THREE.MeshStandardMaterial({map: grassTexture, bumpMap: terrainBump, bumpScale: .24, color: 0xffffff, vertexColors: true, roughness: .94, metalness: 0}),
     ocean: new THREE.MeshBasicMaterial({color: 0x2f8190, transparent: true, opacity: .86, side: THREE.DoubleSide, depthWrite: false}),
     water: new THREE.MeshBasicMaterial({color: 0x3b9aa4, transparent: true, opacity: .78, side: THREE.DoubleSide, depthWrite: false})
   };
