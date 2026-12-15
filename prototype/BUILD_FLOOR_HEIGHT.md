@@ -4,13 +4,13 @@ Implementação da solicitação GitHub #12 no editor modular existente.
 
 ## Contrato
 
-A fundação usa `elevation` como deslocamento vertical escolhido pelo jogador em relação à superfície calculada pelo terreno no ponto de colocação. A peça exibida tem volume de `4 × 4 × 1 m`; a base é `terrainHeight(x,z) + level * 2.8 + elevation` e o topo fica `1 m` acima da base. `elevation` move o cubo inteiro, inclusive sua base. O valor é persistido no mesmo objeto de edição V3 usado pelo editor; saves anteriores continuam válidos porque a migração assume `0` quando o campo não existe.
+A fundação usa `elevation` como deslocamento vertical escolhido pelo jogador em relação à superfície calculada pelo terreno no ponto de colocação. A peça exibida tem volume de `4 × 4 × 4 m`; a base é `terrainHeight(x,z) + level * 2.8 + elevation` e o topo fica `4 m` acima da base. `elevation` move o volume inteiro, inclusive sua base. O valor é persistido no mesmo objeto de edição V3 usado pelo editor; saves anteriores continuam válidos porque a migração assume `0` quando o campo não existe.
 
 - Passo: `0,25 m`.
 - Limite manual: `-1,00 m` a `+4,00 m`.
-- `-1,00 m`: topo alinhado ao solo; o corpo de 1 m fica enterrado.
+- `-1,00 m`: base a 1 m abaixo do solo; o topo fica 3 m acima do solo e o primeiro metro do corpo fica enterrado.
 - `0,00 m`: base nivelada pela superfície do terreno.
-- Valores negativos até `-1,00 m` permitem enterramento sem reposicionamento automático; em `-1,00 m`, somente a face superior fica no nível do solo.
+- Valores negativos até `-1,00 m` permitem enterramento sem reposicionamento automático; em `-1,00 m`, a base permanece enterrada e os 3 m superiores ficam acima do solo.
 - O preview pode ficar no ar, com a base desprendida do chão, mas a confirmação exige que o volume intercepte a faixa de solo entre `terrainY - 1,05 m` e `terrainY + 0,08 m`.
 - O jogador é sempre o responsável por escolher a cota: o terreno fornece apenas a referência local. O editor exibe `SOLO LOCAL`, `AJUSTE` e `TOPO` antes da confirmação.
 - O preview e a peça confirmada usam a mesma cota e o mesmo transform vertical.

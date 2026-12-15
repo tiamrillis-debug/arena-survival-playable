@@ -4,7 +4,7 @@
 
 A peça exibida na categoria de fundação será chamada **FUNDAÇÃO**. O editor não apresentará uma peça separada chamada piso nesta etapa. O identificador interno `floor` será mantido apenas para preservar saves V3 e conexões já existentes.
 
-A fundação será um cubo modular de `4 m × 4 m × 1 m`. Ela terá volume vertical visível e collider físico. A antiga placa de `0,22 m` deixa de ser usada no preview e na peça confirmada.
+A fundação será um cubo modular de `4 m × 4 m × 4 m`. Ela terá volume vertical visível e collider físico. A antiga placa de `0,22 m` deixa de ser usada no preview e na peça confirmada.
 
 A barra textual central do preview será removida. A mira central continuará existindo como referência do ponto de construção, sem uma faixa sobreposta no meio da tela.
 
@@ -14,15 +14,15 @@ A cota escolhida pelo jogador representa a base da fundação em relação ao so
 
 ```text
 bottomY = terrainY + level * 2,8 m + elevation
-topY = bottomY + 1,0 m
+topY = bottomY + 4,0 m
 ```
 
 A base agora se desloca com o ajuste. Isso produz os estados principais:
 
 | Ajuste | Topo | Base | Resultado |
 |---:|---:|---:|---|
-| `-1,00 m` | `solo` | `solo - 1,00 m` | Somente o topo fica no nível do solo; o corpo fica enterrado |
-| `0,00 m` | `solo + 1,00 m` | `solo` | Cubo com a base apoiada no solo |
+| `-1,00 m` | `solo + 3,00 m` | `solo - 1,00 m` | O primeiro metro fica enterrado e os 3 m superiores ficam acima do solo |
+| `0,00 m` | `solo + 4,00 m` | `solo` | Cubo alto com a base apoiada no solo |
 | `+0,25 m` ou mais | `acima do solo` | `acima do solo` | Base desprendida; preview permitido, confirmação bloqueada |
 
 A câmera pode ser levantada durante o preview. O cubo não deve ser achatado nem preso visualmente a uma placa. Os controles de elevação movem a base inteira. A peça acima do solo continua visível como preview inválido quando não houver contato.
@@ -49,7 +49,7 @@ bottomY <= terrainY + 0,08 m
 
 O limite inferior de `1,05 m` representa a camada de solo considerada para uma fundação enterrada. A cota controlada pela mira nunca fica abaixo de `-1,00 m`; saves antigos com cotas menores que esse limite são normalizados para `-1,00 m`. A tolerância superior de `0,08 m` permite contato estável sem exigir igualdade perfeita de ponto flutuante.
 
-Com a espessura de `1,00 m`, os ajustes usuais de `-1,00 m` a `+1,00 m` podem ser confirmados. Ajustes acima de `+1,00 m` permanecem disponíveis para inspeção visual, mas mostram `FUNDAÇÃO SEM CONTATO COM O TERRENO` e não podem ser soltos.
+Com a altura de `4,00 m`, qualquer ajuste positivo desprende a base do solo e permanece bloqueado para confirmação; os ajustes de `-1,00 m` a `0,00 m` mantêm contato físico com a faixa de terreno. Valores positivos continuam disponíveis para inspeção visual.
 
 A regra não será substituída por uma distância aproximada ao piso mais próximo. O contato é calculado usando a posição real, a espessura da fundação e a altura do terreno local.
 
@@ -83,7 +83,7 @@ O sistema mantém o mesmo catálogo, editor, save, histórico, snap e validaçã
 
 - `pieceId: "floor"` continua válido para migração e compatibilidade.
 - `label: "FUNDAÇÃO"` é o texto exibido ao jogador.
-- `height: 1` representa o volume físico.
+- `height: 4` representa o volume físico.
 - `solid: true` permite collider 3D da fundação.
 - `buildFoundationBaseY` calcula a base da fundação.
 - `buildWorldY` usa a base como origem do volume.
@@ -94,7 +94,7 @@ Paredes, pilares, escadas e elementos superiores continuam usando a superfície 
 
 ## Colisões
 
-O collider da fundação usa a mesma largura e profundidade do módulo e altura `1,00 m`. Seu `y` é `bottomY`. A validação compara X, Y e Z.
+O collider da fundação usa a mesma largura e profundidade do módulo e altura `4,00 m`. Seu `y` é `bottomY`. A validação compara X, Y e Z.
 
 Uma fundação no preview pode ficar acima de uma construção sem ser colocada. Uma fundação confirmada não pode ocupar a mesma faixa vertical de outra peça. O collider é reconstruído no carregamento, na confirmação, no undo, no redo e na edição.
 
@@ -114,7 +114,7 @@ A antiga faixa `PREVIEW DE CONSTRUÇÃO` fica desativada. A mira compacta no cen
 
 ### Visual
 
-- A peça selecionada aparece como cubo vertical de `4 × 4 × 1 m`; em `-1,00 m`, a malha continua inteira e o terreno oculta o corpo enterrado.
+- A peça selecionada aparece como cubo vertical de `4 × 4 × 4 m`; em `-1,00 m`, a malha continua inteira e o terreno oculta o primeiro metro enterrado.
 - A barra central de texto não aparece.
 - A parte acima do solo fica visível quando a cota é positiva.
 - A parte enterrada continua existindo no volume e no collider.
