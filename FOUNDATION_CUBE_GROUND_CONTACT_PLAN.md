@@ -10,23 +10,22 @@ A barra textual central do preview será removida. A mira central continuará ex
 
 ## Regra de altura
 
-A cota escolhida pelo jogador representa o topo da fundação em relação ao solo local:
+A cota escolhida pelo jogador representa a base da fundação em relação ao solo local:
 
 ```text
-topY = terrainY + level * 2,8 m + elevation
-bottomY = topY - 1,0 m
+bottomY = terrainY + level * 2,8 m + elevation
+topY = bottomY + 1,0 m
 ```
 
-Isso produz os estados principais:
+A base agora se desloca com o ajuste. Isso produz os estados principais:
 
 | Ajuste | Topo | Base | Resultado |
 |---:|---:|---:|---|
-| `-1,00 m` | `solo - 1,00 m` | `solo - 2,00 m` | Fundação enterrada dentro da faixa de solo |
-| `0,00 m` | `solo` | `solo - 1,00 m` | Topo nivelado com o solo |
-| `+1,00 m` | `solo + 1,00 m` | `solo` | Cubo elevado com a base apoiada no solo |
-| `+1,25 m` ou mais | acima do solo | acima do solo | Preview permitido, confirmação bloqueada até tocar o solo |
+| `-1,00 m` | `solo` | `solo - 1,00 m` | Topo no solo, com o cubo enterrado |
+| `0,00 m` | `solo + 1,00 m` | `solo` | Cubo com a base apoiada no solo |
+| `+0,25 m` ou mais | `acima do solo` | `acima do solo` | Base desprendida; preview permitido, confirmação bloqueada |
 
-A câmera pode ser levantada durante o preview. O cubo não deve ser achatado nem preso visualmente a uma placa. A posição vertical escolhida continua disponível pelos controles de elevação, e a peça acima do solo continua visível como preview inválido quando não houver contato.
+A câmera pode ser levantada durante o preview. O cubo não deve ser achatado nem preso visualmente a uma placa. Os controles de elevação movem a base inteira. A peça acima do solo continua visível como preview inválido quando não houver contato.
 
 ## Regra de confirmação
 
@@ -77,8 +76,8 @@ O sistema mantém o mesmo catálogo, editor, save, histórico, snap e validaçã
 - `label: "FUNDAÇÃO"` é o texto exibido ao jogador.
 - `height: 1` representa o volume físico.
 - `solid: true` permite collider 3D da fundação.
-- `buildFoundationAnchorY` calcula o topo.
-- `buildWorldY` calcula a base da fundação e a base das demais peças.
+- `buildFoundationBaseY` calcula a base da fundação.
+- `buildWorldY` usa a base como origem do volume.
 - `buildFoundationTopY` calcula a superfície de suporte.
 - `foundationTouchesTerrain` valida a interseção com o solo.
 
@@ -116,8 +115,8 @@ A antiga faixa `PREVIEW DE CONSTRUÇÃO` fica desativada. A mira compacta no cen
 
 - `-1,00 m` pode ser confirmado dentro da faixa de solo enterrado.
 - `0,00 m` pode ser confirmado com o topo no solo.
-- `+1,00 m` pode ser confirmado com a base no solo.
-- `+1,25 m` pode ser visualizado, mas não pode ser confirmado por falta de contato.
+- `0,00 m` pode ser confirmado com a base no solo.
+- `+0,25 m` ou mais pode ser visualizado, mas não pode ser confirmado enquanto a base estiver desprendida.
 - Um cubo totalmente acima do solo fica vermelho e não altera o save.
 - Um cubo totalmente fora da faixa de solo fica vermelho e não cria collider.
 
