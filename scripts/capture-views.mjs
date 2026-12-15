@@ -12,7 +12,7 @@ if (!url || !outDir) { console.error('uso: capture-views.mjs <url> <saida> [low|
 fs.mkdirSync(outDir, {recursive: true});
 export const VIEWS = {
   training: [['galpao_pista', 0, 14, 0, -.04], ['galpao_lateral', -4, 10, -.6, -.12]],
-  map: [['mapa_spawn_norte', -300, -840, 0, -.03], ['mapa_spawn_sul_montanhas', -300, -840, Math.PI, .02], ['mapa_lago', 1150, -1350, -.9, -.05], ['mapa_rio', 230, -560, 2.2, -.06], ['mapa_ceu', -300, -840, 3.8, .35]]
+  map: [['mapa_spawn_norte', -300, -840, 0, -.03], ['mapa_spawn_sul_montanhas', -300, -840, Math.PI, .02], ['mapa_lago', 1150, -1350, -.9, -.05], ['mapa_rio', 230, -560, 2.2, -.06], ['mapa_ceu', -300, -840, 3.8, .35], ['mapa_vila', -700, -1080, -.5, -.06], ['mapa_galpao', -65, -715, 0, -.04]]
 };
 const browser = await chromium.launch({args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
 const page = await browser.newPage({viewport: {width: 960, height: 440}});
@@ -31,7 +31,7 @@ for (const mode of ['training', 'map']) {
   for (const [name, x, z, yaw, pitch] of VIEWS[mode]) {
     await page.evaluate(v => window.__view(...v), [x, z, yaw, pitch]);
     await page.waitForTimeout(3500);
-    await page.screenshot({path: path.join(outDir, name + '.png')});
+    await page.screenshot({path: path.join(outDir, name + '.png'), timeout: 120000});
   }
 }
 console.log(errors.length ? errors.join('\n') : 'sem erros JavaScript');

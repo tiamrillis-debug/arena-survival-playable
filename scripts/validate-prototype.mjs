@@ -78,8 +78,12 @@ check(html.includes("renderer.domElement.addEventListener('pointercancel'"), 'ge
 
 // Terreno: a malha visível e a física precisam usar a mesma grade, sem eixo espelhado.
 const islandMap = fs.readFileSync(path.join(prototype, 'island-map.js'), 'utf8');
-check(islandMap.includes('z = 5000 + pa.getY(i)') && !islandMap.includes('z = 5000 - pa.getY(i)'), 'malha do terreno com eixo Z espelhado em relação à física (personagem cai perto da água)');
-check(islandMap.includes('heights[iy * gridSize + ix] = h') && islandMap.includes('const h00 = heights[base]'), 'física do terreno não interpola a mesma grade da malha renderizada');
+const terrainModule = fs.readFileSync(path.join(prototype, 'world/terrain.js'), 'utf8');
+check(terrainModule.includes('const z = size - gz * step') && terrainModule.includes('-half + gz * step'), 'malha do terreno com eixo Z espelhado em relação à física (personagem cai perto da água)');
+check(terrainModule.includes('const h00 = heights[base]') && terrainModule.includes('index.push(a, b, d, b, c, d)') && islandMap.includes('const terrainHeight = grid.terrainHeight'), 'física do terreno não interpola a mesma grade da malha renderizada');
+for (const file of ['world/terrain.js', 'world/vegetation.js', 'region-terrain.js', 'region-architecture.js']) {
+  try { execFileSync(process.execPath, ['--check', path.join(prototype, file)], {stdio: 'pipe'}); } catch (error) { failures.push(`sintaxe de ${file} inválida: ${error.stderr?.toString().trim() || error.message}`); }
+}
 check(islandMap.includes('buildMinimapCanvas(512, terrainHeight'), 'minimapa não usa a mesma altura de relevo da física');
 check(islandMap.includes('const mainIsland =') && islandMap.includes('const southIsland =') && islandMap.includes('pointInPolygon'), 'silhueta cartográfica do arquipélago não está definida por ilhas reais');
 check(islandMap.includes('roads = []') && islandMap.includes('road.from_poi') && islandMap.includes("rgba(249,244,220"), 'rotas cartográficas dos dados do mundo não são desenhadas no minimapa');

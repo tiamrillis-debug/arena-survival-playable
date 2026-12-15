@@ -1,3 +1,14 @@
+## 1.33.0 — 15/12/2026
+
+### Etapa 2 do plano gráfico: terreno e natureza (reserva até o mapa do Blender)
+
+- Terreno em blocos de 1 km com LOD (`prototype/world/terrain.js`), grade de 15,6 m perto do jogador (antes 62,5 m). A física usa a mesma grade e a mesma diagonal dos triângulos da malha mais detalhada.
+- Material do terreno com camadas de grama, terra, rocha e areia, projeção lateral nas encostas e duas escalas por textura para esconder repetição. Texturas originais geradas por `scripts/generate-terrain-textures.py`.
+- Vila, posto, galpão, depósito e checkpoint da região 1 km voltaram ao mapa, sobre platôs nivelados no relevo. Vias com textura e sem piscar sobre o terreno.
+- Vegetação (`prototype/world/vegetation.js`): árvores com modelo 3D perto e impostor longe, arbustos, samambaias, pedras e tufos de grama com vento, distribuídos por altura, inclinação, umidade e distância das vias.
+- Rio desenhado com amostras a cada 8 m, para não flutuar sobre morros.
+- Pendente: árvores sem colisão; medir memória e FPS em Android físico.
+
 ## 1.32.0 — 15/12/2026
 
 ### Etapa 1 do plano gráfico: luz, céu e pós-processamento
