@@ -6,7 +6,7 @@ Protótipo independente de navegador em Three.js. A build 1.1 mantém o estande 
 
 [Jogar no navegador](https://tiamrillis-debug.github.io/arena-survival-playable/)
 
-A tela inicial oferece **Treinamento** e **Mapa**. O código principal está em [`prototype/index.html`](prototype/index.html); o gerador do cenário está em [`prototype/island-map.js`](prototype/island-map.js). O registro da versão está em [`MAP_CHANGELOG.md`](MAP_CHANGELOG.md).
+A tela inicial oferece **Treinamento** e **Mapa**. O código principal está em [`prototype/index.html`](prototype/index.html); o gerador do cenário está em [`prototype/island-map.js`](prototype/island-map.js). O registro da versão está em [`MAP_CHANGELOG.md`](MAP_CHANGELOG.md). A biblioteca manual de árvores está documentada em [`prototype/BUILD_TREES.md`](prototype/BUILD_TREES.md).
 
 ## Modos de jogo
 
