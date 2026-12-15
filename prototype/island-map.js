@@ -152,11 +152,13 @@ function addLake(root, x, z, width, depth, y, material, toWorld) {
 
 // Água procedural leve: duas escalas de ondulação no vértice e brilho animado no
 // fragmento. Não depende de textura externa e usa uma única camada por corpo d'água.
+// Luz do dia (1) à noite (~.12), compartilhada por toda a água; vem do ciclo de dia e noite.
+const waterDaylight = {value: 1};
 function makeWaterMaterial(color, {flow = [0, 0], scale = .012, speed = 1, height = .12, style = 0, worldGeometry = false} = {}) {
   const uniforms = {
     ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog),
     uTime: {value: 0}, uColor: {value: new THREE.Color(color)}, uFlow: {value: new THREE.Vector2(flow[0], flow[1])},
-    uScale: {value: scale}, uSpeed: {value: speed}, uHeight: {value: height}, uStyle: {value: style}, uWorldGeometry: {value: worldGeometry ? 1 : 0}
+    uScale: {value: scale}, uSpeed: {value: speed}, uHeight: {value: height}, uStyle: {value: style}, uWorldGeometry: {value: worldGeometry ? 1 : 0}, uDaylight: waterDaylight
   };
   const material = new THREE.ShaderMaterial({
     uniforms,
@@ -179,7 +181,7 @@ function makeWaterMaterial(color, {flow = [0, 0], scale = .012, speed = 1, heigh
         #include <fog_vertex>
       }`,
     fragmentShader: `
-      uniform vec3 uColor; uniform float uTime, uSpeed, uStyle;
+      uniform vec3 uColor; uniform float uTime, uSpeed, uStyle, uDaylight;
       uniform vec2 uFlow;
       varying float vWave; varying vec3 vWorld;
       #include <fog_pars_fragment>
@@ -192,13 +194,13 @@ function makeWaterMaterial(color, {flow = [0, 0], scale = .012, speed = 1, heigh
         vec3 deep=uColor*(.58+.12*sin(vWorld.x*.0017+vWorld.z*.0011));
         vec3 light=uColor*(1.08+shallow*.18);
         vec3 color=mix(deep,light,.5+.5*sin(vWave*8.0));
-        color+=vec3(.22,.34,.32)*glint;
-        color+=vec3(.16,.24,.22)*foam*(uStyle<.5?.35:.8);
+        color+=vec3(.22,.34,.32)*glint*uDaylight;
+        color+=vec3(.16,.24,.22)*foam*(uStyle<.5?.35:.8)*uDaylight;
         // Cor linear: antes o shader escrevia direto na tela; agora passa por
         // tone mapping e sRGB como o resto da cena, e reflete o céu em ângulo raso.
         vec3 viewDir=normalize(cameraPosition-vWorld);
         float fresnel=pow(1.0-clamp(viewDir.y,0.0,1.0),4.0);
-        color=mix(color*.42,fogColor*.92,fresnel*.55);
+        color=mix(color*.42*uDaylight,fogColor*.92,fresnel*.55);
         gl_FragColor=vec4(color,1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -350,7 +352,7 @@ export function createIslandMap(scene, {manifest, sectors, roads = [], pois = []
     buildingColliders: [...regionState.colliders, ...architectureState.colliders], poiById: new Map(), sectors, manifest, minimapCanvas: null,
     region: regionState, architecture: architectureState, terrain, densityAt,
     updateView(cameraPosition) { terrain.update(cameraPosition); },
-    updateWater(dt) { const t = Number(dt) || 0; for (const material of [mats.ocean, mats.water, mats.lake]) material.userData.waterUniforms.uTime.value += t; }
+    updateWater(dt, daylight) { if (Number.isFinite(daylight)) waterDaylight.value = daylight; const t = Number(dt) || 0; for (const material of [mats.ocean, mats.water, mats.lake]) material.userData.waterUniforms.uTime.value += t; }
   };
   // A imagem é gerada após a cena abrir para não atrasar a entrada no mapa.
   setTimeout(async () => { try { state.minimapCanvas = await buildMinimapCanvas(512, terrainHeight, roads, pois); } catch (error) { console.warn('Minimapa indisponível', error); } }, 60);

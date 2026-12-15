@@ -1,3 +1,24 @@
+## 1.34.0 — 15/12/2026
+
+### Mapa do Blender, mãos e carabina do Blender e ciclo de dia e noite
+
+- Mapa do Blender:
+  - O mapa feito no Blender pode substituir o procedural, carregado em blocos `.glb` de 250 m por distância: versão completa perto, versão leve longe, e o resto é descartado (`prototype/world/map-chunks.js`).
+  - A altura do chão sai das malhas `GROUND_*` e as colisões, das caixas `COL_*`.
+  - Sem `prototype/assets/map/manifest.json`, o jogo usa o mapa procedural.
+  - Formato de exportação: `docs/MAPA_BLENDER_EXPORTACAO.md`.
+- Mãos e carabina do Blender:
+  - Mãos com dedos articulados e uma carabina com red dot, ambos feitos no Blender, numa câmera própria de FOV 58°. A arma não atravessa paredes.
+  - A mira alinha o red dot ao centro da tela.
+  - Recuo, balanço ao andar e correr, clarão do cano, e troca de carregador na recarga.
+  - Formato: `docs/MAOS_ARMA_BLENDER_EXPORTACAO.md`.
+- Ciclo de dia e noite:
+  - Um dia completo dura 48 minutos reais. O sol nasce no leste às 6h e se põe no oeste às 18h.
+  - Céu, neblina, luz ambiente, água e correção de cor acompanham a hora. À noite há lua e estrelas.
+  - A hora aparece na bússola e fica salva no aparelho. **N** avança 1 hora (teste).
+- `scripts/test-blender-assets.mjs` testa os blocos e as mãos.
+- Não testado em Android físico.
+
 ## 1.33.0 — 15/12/2026
 
 ### Etapa 2 do plano gráfico: terreno e natureza (reserva até o mapa do Blender)

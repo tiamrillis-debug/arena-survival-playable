@@ -81,6 +81,8 @@ const islandMap = fs.readFileSync(path.join(prototype, 'island-map.js'), 'utf8')
 const terrainModule = fs.readFileSync(path.join(prototype, 'world/terrain.js'), 'utf8');
 check(terrainModule.includes('const z = size - gz * step') && terrainModule.includes('-half + gz * step'), 'malha do terreno com eixo Z espelhado em relação à física (personagem cai perto da água)');
 check(terrainModule.includes('const h00 = heights[base]') && terrainModule.includes('index.push(a, b, d, b, c, d)') && islandMap.includes('const terrainHeight = grid.terrainHeight'), 'física do terreno não interpola a mesma grade da malha renderizada');
+const graphicsSource = fs.readFileSync(path.join(prototype, 'render/graphics.js'), 'utf8');
+check(html.includes('graphics.clockLabel') && graphicsSource.includes('DAY_MINUTES') && graphicsSource.includes('applyDayNight'), 'ciclo de dia e noite não está conectado');
 check(html.includes("from './world/map-chunks.js'") && html.includes("./assets/map/manifest.json"), 'carregador do mapa do Blender (world/map-chunks.js) não está conectado');
 check(html.includes("from './weapons/viewmodel.js'") && html.includes('graphics.setOverlay('), 'mãos/arma do Blender (weapons/viewmodel.js) não estão conectadas');
 for (const doc of ['MAPA_BLENDER_EXPORTACAO.md', 'MAOS_ARMA_BLENDER_EXPORTACAO.md']) check(fs.existsSync(path.join(root, 'docs', doc)), `docs/${doc} ausente`);
@@ -100,7 +102,7 @@ check(islandMap.includes('roads = []') && islandMap.includes('road.from_poi') &&
 check(islandMap.includes('function makeWaterMaterial') && islandMap.includes('ShaderMaterial'), 'água não usa material procedural em shader');
 check(islandMap.includes('uTime') && islandMap.includes('uHeight') && islandMap.includes('uFlow'), 'shader de água não possui tempo, ondulação e fluxo');
 check(islandMap.includes('worldGeometry: true') && islandMap.includes('mats.lake'), 'rios e lago não possuem tratamento geométrico/visual distinto');
-check(html.includes('mapState?.updateWater?.(dt)'), 'relógio da água não é atualizado no loop do jogo');
+check(html.includes('mapState?.updateWater?.(dt,graphics?.daylight)'), 'relógio da água não é atualizado no loop do jogo');
 check(html.includes('const WATER_WALK_LIMIT=-0.35') && html.includes('terrainHeight(x+5000,5000-z)<WATER_WALK_LIMIT'), 'bloqueio de água rasa não usa WATER_WALK_LIMIT');
 check(!html.includes('terrainHeight(x+5000,5000-z)<0)'), 'bloqueio de água ainda usa o limite antigo (< 0)');
 check(html.includes('function enforceTerrainContact()') && html.includes('resolveEmbeddedPlayer();enforceTerrainContact();'), 'personagem não é recolocado na superfície do terreno após empurrões de colisão');
