@@ -342,7 +342,7 @@ const BUILD_CATALOG={
  roof:{category:'roof',label:'TETO',width:4,depth:4,height:.2,solid:false,material:0x4e514d},
  stairs:{category:'circulation',label:'ESCADA',width:4,depth:4,height:2.2,solid:false,material:0x806044},pillar:{category:'structure',label:'PILAR',width:.28,depth:.28,height:3,solid:true,material:0x806044}
 };
-const BUILD_MAX_PREVIEW_DISTANCE=12;const FOUNDATION_THICKNESS=4;const FOUNDATION_SUPPORT_DEPTH=1.05;const FOUNDATION_AIM_DISTANCE=8;const FOUNDATION_AIM_HEIGHT_SCALE=6;const FOUNDATION_AIM_REFERENCE_PITCH=.04;const BUILD_ELEVATION_STEP=.25;const BUILD_ELEVATION_MIN=-1;const BUILD_ELEVATION_MAX=4;const clampBuildElevation=value=>Math.max(BUILD_ELEVATION_MIN,Math.min(BUILD_ELEVATION_MAX,Math.round(Number(value)/BUILD_ELEVATION_STEP)*BUILD_ELEVATION_STEP));
+const BUILD_MAX_PREVIEW_DISTANCE=12;const FOUNDATION_THICKNESS=4;const FOUNDATION_SUPPORT_DEPTH=1.05;const FOUNDATION_AIM_DISTANCE=8;const FOUNDATION_AIM_HEIGHT_SCALE=6;const FOUNDATION_AIM_REFERENCE_PITCH=.04;const BUILD_ELEVATION_STEP=.25;const BUILD_ELEVATION_MIN=-3.75;const BUILD_ELEVATION_MAX=4;const clampBuildElevation=value=>Math.max(BUILD_ELEVATION_MIN,Math.min(BUILD_ELEVATION_MAX,Math.round(Number(value)/BUILD_ELEVATION_STEP)*BUILD_ELEVATION_STEP));
 const BUILD_SOCKETS=Object.freeze({floor:['north','south','east','west','up'],wall:['north','south','left','right','down'],pillar:['down'],doorWall:['north','south','left','right','down'],windowWall:['north','south','left','right','down'],door:['down'],window:['down'],roof:['down','north','south','east','west'],stairs:['down','up']});
 const BUILD_CATEGORIES={foundation:['floor'],structure:['wall','doorWall','windowWall','pillar'],openings:['door','window'],roof:['roof'],circulation:['stairs']};
 const BUILD_BRANCHES={

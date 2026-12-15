@@ -21,7 +21,7 @@ A base agora se desloca com o ajuste. Isso produz os estados principais:
 
 | Ajuste | Topo | Base | Resultado |
 |---:|---:|---:|---|
-| `-1,00 m` | `solo + 3,00 m` | `solo - 1,00 m` | O primeiro metro fica enterrado e os 3 m superiores ficam acima do solo |
+| `-3,75 m` | `solo + 0,25 m` | `solo - 3,75 m` | A maior parte do corpo fica enterrada e a borda superior permanece exposta |
 | `0,00 m` | `solo + 4,00 m` | `solo` | Cubo alto com a base apoiada no solo |
 | `+0,25 m` ou mais | `acima do solo` | `acima do solo` | Base desprendida; preview permitido, confirmação bloqueada |
 
@@ -30,9 +30,9 @@ A câmera pode ser levantada durante o preview. O cubo não deve ser achatado ne
 
 ## Ajuste vertical pela mira
 
-O raycast do preview usa a direção completa da câmera. A componente horizontal define `x/z` e a componente vertical define um deslocamento de altura em passos de `0,25 m`. Olhar para cima eleva a fundação. Olhar para baixo reduz a altura até o limite mínimo no solo.
+O raycast do preview usa a direção completa da câmera. A componente horizontal define `x/z` e a componente vertical define um deslocamento de altura em passos de `0,25 m`. Olhar para cima eleva a fundação. Olhar para baixo reduz a altura até o limite mínimo de `-3,75 m`, mantendo a borda superior exposta.
 
-A altura visual é calculada por `aimElevation = clamp(buildElevation + (sin(player.pitch) - sin(-0.32)) * 6, -1, 4)`. A inclinação inicial do modo construção (`-0,32`) é a referência neutra, portanto o preview começa em `0,00 m`; a partir daí, olhar para cima eleva e olhar para baixo enterra a fundação. `player.pitch` é a fonte de verdade da inclinação atual da câmera. A matriz mundial da câmera é atualizada antes do raycast. O valor é aplicado somente ao preview até a confirmação. O botão de soltar usa a posição recalculada no instante do drop.
+A altura visual é calculada por `aimElevation = clamp(buildElevation + (sin(player.pitch) - sin(0.04)) * 6, -3.75, 4)`. A inclinação inicial do modo construção (`0,04`) é a referência neutra, portanto o preview começa em `0,00 m`; a partir daí, olhar para cima eleva e olhar para baixo enterra a fundação. `player.pitch` é a fonte de verdade da inclinação atual da câmera. A matriz mundial da câmera é atualizada antes do raycast. O valor é aplicado somente ao preview até a confirmação. O botão de soltar usa a posição recalculada no instante do drop.
 
 A implementação anterior intersectava apenas um plano horizontal e dependia de uma matriz de câmera que podia estar desatualizada no frame do cálculo. Por isso, a inclinação da mira era descartada e a fundação permanecia presa na mesma altura.
 
@@ -47,9 +47,9 @@ bottomY <= terrainY + 0,08 m
 && topY >= terrainY - 1,05 m
 ```
 
-O limite inferior de `1,05 m` representa a camada de solo considerada para uma fundação enterrada. A cota controlada pela mira nunca fica abaixo de `-1,00 m`; saves antigos com cotas menores que esse limite são normalizados para `-1,00 m`. A tolerância superior de `0,08 m` permite contato estável sem exigir igualdade perfeita de ponto flutuante.
+O limite inferior de `1,05 m` representa a camada de solo considerada para uma fundação enterrada. A cota controlada pela mira nunca fica abaixo de `-3,75 m`; saves antigos com cotas menores que esse limite são normalizados para `-3,75 m`. A tolerância superior de `0,08 m` permite contato estável sem exigir igualdade perfeita de ponto flutuante.
 
-Com a altura de `4,00 m`, qualquer ajuste positivo desprende a base do solo e permanece bloqueado para confirmação; os ajustes de `-1,00 m` a `0,00 m` mantêm contato físico com a faixa de terreno. Valores positivos continuam disponíveis para inspeção visual.
+Com a altura de `4,00 m`, qualquer ajuste positivo desprende a base do solo e permanece bloqueado para confirmação; os ajustes de `-3,75 m` a `0,00 m` mantêm contato físico com a faixa de terreno. Valores positivos continuam disponíveis para inspeção visual.
 
 A regra não será substituída por uma distância aproximada ao piso mais próximo. O contato é calculado usando a posição real, a espessura da fundação e a altura do terreno local.
 
@@ -114,7 +114,7 @@ A antiga faixa `PREVIEW DE CONSTRUÇÃO` fica desativada. A mira compacta no cen
 
 ### Visual
 
-- A peça selecionada aparece como cubo vertical de `4 × 4 × 4 m`; em `-1,00 m`, a malha continua inteira e o terreno oculta o primeiro metro enterrado.
+- A peça selecionada aparece como cubo vertical de `4 × 4 × 4 m`; em `-3,75 m`, a malha continua inteira e o terreno oculta 3,75 m do corpo, mantendo 0,25 m da borda superior visível.
 - A barra central de texto não aparece.
 - A parte acima do solo fica visível quando a cota é positiva.
 - A parte enterrada continua existindo no volume e no collider.
@@ -122,7 +122,7 @@ A antiga faixa `PREVIEW DE CONSTRUÇÃO` fica desativada. A mira compacta no cen
 
 ### Cota e contato
 
-- `-1,00 m` pode ser confirmado dentro da faixa de solo enterrado.
+- `-3,75 m` pode ser confirmado com a maior parte do corpo enterrada e a borda superior exposta.
 - `0,00 m` pode ser confirmado com o topo no solo.
 - `0,00 m` pode ser confirmado com a base no solo.
 - `+0,25 m` ou mais pode ser visualizado pela mira, mas não pode ser confirmado enquanto a base estiver desprendida.
