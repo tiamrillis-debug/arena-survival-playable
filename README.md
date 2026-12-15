@@ -16,7 +16,7 @@ A tela inicial oferece **Treinamento** e **Mapa**. O código principal está em 
 
 ## Controles
 
-- **Computador:** WASD mover, Shift correr, mouse olhar, clique esquerdo disparar, R recarregar, Q abrir/fechar mira, F lanterna/laser, C agachar e Espaço pular. E recolhe itens próximos.
+- **Computador:** WASD mover, Shift correr, mouse olhar, clique esquerdo disparar, R recarregar, Q abrir/fechar mira, F lanterna/laser, C agachar e Espaço pular. No editor, V ativa/desativa o voo; durante o voo, Espaço sobe, C desce e Ctrl encerra. E recolhe itens próximos.
 - **Celular:** abra em orientação horizontal. Use o joystick à esquerda, arraste a área do jogo para olhar e use os botões de ação à direita. No editor, toque duas vezes em PULAR para ativar o voo; mantenha PULAR pressionado para subir, AGACHAR para descer e PARAR VOO para encerrar.
 
 ## Validação desta build
