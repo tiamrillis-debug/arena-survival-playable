@@ -27,6 +27,15 @@ A base agora se desloca com o ajuste. Isso produz os estados principais:
 
 A câmera pode ser levantada durante o preview. O cubo não deve ser achatado nem preso visualmente a uma placa. Os controles de elevação movem a base inteira. A peça acima do solo continua visível como preview inválido quando não houver contato.
 
+
+## Ajuste vertical pela mira
+
+O raycast do preview usa a direção completa da câmera. A componente horizontal define `x/z` e a componente vertical define um deslocamento de altura em passos de `0,25 m`. Olhar para cima eleva a fundação. Olhar para baixo reduz a altura até o limite mínimo no solo.
+
+A altura visual é calculada por `aimElevation = clamp(buildElevation + direction.y * 6, 0, 4)`. O valor é aplicado somente ao preview até a confirmação. O botão de soltar usa a posição recalculada no instante do drop.
+
+A antiga implementação intersectava apenas um plano horizontal. Por isso, a inclinação da mira era descartada e a fundação permanecia presa na mesma altura.
+
 ## Regra de confirmação
 
 O jogador pode visualizar a fundação em qualquer altura dentro da faixa técnica. A função de drop só confirma quando alguma parte do volume intersecta a faixa de terreno do ponto de colocação.
@@ -116,7 +125,7 @@ A antiga faixa `PREVIEW DE CONSTRUÇÃO` fica desativada. A mira compacta no cen
 - `-1,00 m` pode ser confirmado dentro da faixa de solo enterrado.
 - `0,00 m` pode ser confirmado com o topo no solo.
 - `0,00 m` pode ser confirmado com a base no solo.
-- `+0,25 m` ou mais pode ser visualizado, mas não pode ser confirmado enquanto a base estiver desprendida.
+- `+0,25 m` ou mais pode ser visualizado pela mira, mas não pode ser confirmado enquanto a base estiver desprendida.
 - Um cubo totalmente acima do solo fica vermelho e não altera o save.
 - Um cubo totalmente fora da faixa de solo fica vermelho e não cria collider.
 
