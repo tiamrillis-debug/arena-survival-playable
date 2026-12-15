@@ -57,7 +57,10 @@ check(html.includes('function cancelReload()') && html.includes('reloadTimer=set
 check(fs.readFileSync(savePath,'utf8').includes('SAVE_BACKUP_KEY'), 'save local não possui backup rotativo');
 check(html.includes('function updatePerformance') && html.includes('renderer?.info?.render?.calls'), 'instrumentação de desempenho não está presente');
 check(html.includes('function openMapOverlay') && html.includes('worldMapCanvas') && html.includes("mapHud').addEventListener('click',openMapOverlay)"), 'mapa ampliado clicável não está implementado');
-check(html.includes('regionStructures') && html.includes('Casa azul') && html.includes('d4b77d'), 'mapa ampliado não desenha estruturas e ruas da região');
+check(html.includes('mapState?.minimapCanvas') && html.includes('g.drawImage(image,0,0,w,h)'), 'minimapa não desenha a imagem topográfica do relevo');
+check(html.includes("g.arc(point.x,point.y,radius,0,Math.PI*2)") && html.includes('const point=mapPoint(player.x+5000,5000-player.z,w,h)'), 'minimapa não marca a posição atual do personagem');
+check(html.includes('g.rotate(Math.atan2(dirY,dirX))') && html.includes('createRadialGradient(0,0,0,0,0,coneLength)'), 'minimapa não mostra a direção da câmera');
+check(html.includes("if((gameMode!=='map'&&gameMode!=='build')||!canvas)return") && html.includes("if(gameMode==='map'||gameMode==='build'){minimapClock-=dt"), 'minimapa não atualiza nos modos mapa e construção');
 check(html.includes('joystickSprint') && html.includes('moveY<-.72') && html.includes('sprint=keys.ShiftLeft||keys.ShiftRight||runTouch||joystickSprint'), 'corrida automática do joystick não está implementada');
 check(html.includes("Math.hypot(player.x-corpse.root.position.x,player.z-corpse.root.position.z)>2"), 'transferência de cadáver não revalida proximidade');
 check(html.includes("if(loot.kind==='ammo')reserve=Math.min(weaponProfile.maxReserve,reserve+loot.amount);else transferLootItem") && !html.includes('transferLootItem(loot.label,loot.amount);reserve='), 'loot ambiental de munição pode duplicar inventário e reserva');

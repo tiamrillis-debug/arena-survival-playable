@@ -109,6 +109,57 @@ function addLake(root, x, z, width, depth, y, material, toWorld) {
   lake.rotation.x = -Math.PI / 2; lake.position.set(p.x, y, p.z); lake.renderOrder = 3; root.add(lake); return lake;
 }
 
+// Imagem topográfica do relevo usada pelo minimapa: sombreamento por altitude,
+// curvas de nível a cada 25 m, rios, lago e água costeira.
+async function buildMinimapCanvas(size = 512) {
+  const canvas = document.createElement('canvas'); canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d'), image = ctx.createImageData(size, size), data = image.data;
+  const grid = size + 1, heights = new Float32Array(grid * grid), step = 10000 / size;
+  const yieldFrame = () => new Promise(resolve => setTimeout(resolve, 0));
+  for (let j = 0; j <= size; j++) {
+    for (let i = 0; i <= size; i++) heights[j * grid + i] = heightAt(i * step, 10000 - j * step);
+    if (j % 24 === 0) await yieldFrame();
+  }
+  const mainRiver = [[3000, 1700], [3500, 2700], [4050, 3650], [4700, 4550], [5200, 5550], [5900, 6500], [6500, 7600], [6900, 8350]];
+  const branchRiver = [[7250, 2700], [6800, 3550], [6300, 4450], [5900, 5200]];
+  const segments = [];
+  for (const [path, width] of [[mainRiver, 25], [branchRiver, 16]]) for (let s = 0; s < path.length - 1; s++) segments.push([path[s][0], path[s][1], path[s + 1][0], path[s + 1][1], width]);
+  const distanceToRiver = (x, z) => {
+    let best = Infinity;
+    for (const [ax, az, bx, bz, width] of segments) {
+      const vx = bx - ax, vz = bz - az, len2 = vx * vx + vz * vz || 1;
+      const t = clamp(((x - ax) * vx + (z - az) * vz) / len2, 0, 1);
+      const d = Math.hypot(x - (ax + vx * t), z - (az + vz * t)) - width;
+      if (d < best) best = d;
+    }
+    return best;
+  };
+  const palette = (h) => h < 6 ? [205, 184, 138] : h < 24 ? [148, 168, 108] : h < 70 ? [110, 145, 84] : h < 120 ? [91, 124, 73] : h < 175 ? [124, 127, 94] : h < 230 ? [142, 136, 117] : [178, 174, 162];
+  const light = { x: -.52, y: .76, z: -.38 }, lightLength = Math.hypot(light.x, light.y, light.z);
+  for (let j = 0; j < size; j++) {
+  for (let i = 0; i < size; i++) {
+    const x = (i + .5) * step, z = 10000 - (j + .5) * step, h = heights[j * grid + i];
+    const gx = (heights[j * grid + i + 1] - h) / step, gz = (h - heights[(j + 1) * grid + i]) / step;
+    const normalLength = Math.hypot(gx, 1, gz), shade = clamp(((-gx * light.x + light.y - gz * light.z) / (normalLength * lightLength)) * 1.5, .5, 1.3);
+    const lakeDistance = Math.hypot((x - 5950) / 210, (z - 5050) / 135);
+    const water = h <= .8 || distanceToRiver(x, z) < 0 || lakeDistance < 1;
+    let color;
+    if (water) { const depth = clamp((h <= .8 ? -h : 2) / 14, 0, 1); color = [46 - 30 * depth, 108 - 48 * depth, 118 - 40 * depth]; }
+    else {
+      color = palette(h);
+      const neighbourLevel = Math.floor(heights[j * grid + i + 1] / 25) !== Math.floor(h / 25) || Math.floor(heights[(j + 1) * grid + i] / 25) !== Math.floor(h / 25);
+      const tint = 1 + Math.sin(x * .0023 + z * .0011) * .04;
+      const contour = neighbourLevel ? .86 : 1;
+      color = color.map(channel => channel * shade * tint * contour);
+    }
+    const k = (j * size + i) * 4;
+    data[k] = clamp(color[0], 0, 255); data[k + 1] = clamp(color[1], 0, 255); data[k + 2] = clamp(color[2], 0, 255); data[k + 3] = 255;
+  }
+  if (j % 16 === 0) { ctx.putImageData(image, 0, 0); await yieldFrame(); }
+  }
+  ctx.putImageData(image, 0, 0); return canvas;
+}
+
 export function createIslandMap(scene, {manifest, sectors}) {
   const root = new THREE.Group();
   root.name = 'Arquipélago de Várzea — terreno topográfico';
@@ -139,10 +190,13 @@ export function createIslandMap(scene, {manifest, sectors}) {
   addLake(root, 5950, 5050, 420, 270, terrainHeight(5950, 5050) + .65, mats.water, toWorld);
 
   scene.add(root);
-  return {
-    root, terrainHeight, surfaceNormal: terrainNormal, terrainSlope: slopeAt,
+  const state = {
+    root, terrainHeight, terrainMask, surfaceNormal: terrainNormal, terrainSlope: slopeAt,
     isWalkable: (x, z) => terrainMask(x + 5000, 5000 - z) >= 0 && slopeAt(x + 5000, 5000 - z) < Math.PI * .47,
-    buildingColliders: [], poiById: new Map(), sectors, manifest,
+    buildingColliders: [], poiById: new Map(), sectors, manifest, minimapCanvas: null,
     region: {colliders: [], updateAmbientVisibility() {}}, architecture: {colliders: [], doors: []}
   };
+  // A imagem é gerada após a cena abrir para não atrasar a entrada no mapa.
+  setTimeout(async () => { try { state.minimapCanvas = await buildMinimapCanvas(); } catch (error) { console.warn('Minimapa indisponível', error); } }, 60);
+  return state;
 }
