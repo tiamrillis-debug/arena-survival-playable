@@ -56,6 +56,10 @@ check(html.includes('const botMeshes=[],environmentMeshes=[]') && html.includes(
 check(html.includes('function cancelReload()') && html.includes('reloadTimer=setTimeout'), 'recarga não possui cancelamento seguro');
 check(fs.readFileSync(savePath,'utf8').includes('SAVE_BACKUP_KEY'), 'save local não possui backup rotativo');
 check(html.includes('function updatePerformance') && html.includes('renderer?.info?.render?.calls'), 'instrumentação de desempenho não está presente');
+check(!html.includes('cdn.jsdelivr.net'), 'index.html não deve depender de CDN; use prototype/vendor/three');
+check(fs.existsSync(path.join(prototype, 'vendor/three/build/three.module.min.js')), 'Three.js local ausente em prototype/vendor/three');
+check(html.includes("from './render/graphics.js'") && html.includes('graphics.render()') && html.includes('graphics.setMode(mode)'), 'pipeline gráfico (render/graphics.js) não está conectado');
+try { execFileSync(process.execPath, ['--check', path.join(prototype, 'render/graphics.js')], {stdio: 'pipe'}); } catch (error) { failures.push(`sintaxe de render/graphics.js inválida: ${error.stderr?.toString().trim() || error.message}`); }
 check(html.includes('function openMapOverlay') && html.includes('worldMapCanvas') && html.includes("mapHud').addEventListener('click',openMapOverlay)"), 'mapa ampliado clicável não está implementado');
 check(html.includes('mapState?.minimapCanvas') && html.includes('g.drawImage(image,0,0,w,h)'), 'minimapa não desenha a imagem topográfica do relevo');
 check(html.includes("g.arc(point.x,point.y,radius,0,Math.PI*2)") && html.includes('const point=mapPoint(player.x+5000,5000-player.z,w,h)'), 'minimapa não marca a posição atual do personagem');

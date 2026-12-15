@@ -1,3 +1,15 @@
+## 1.32.0 — 15/12/2026
+
+### Etapa 1 do plano gráfico: luz, céu e pós-processamento
+
+- Three.js 0.160 passa a ser servido do próprio repositório (`prototype/vendor/three/`), sem depender da CDN.
+- Novo módulo `prototype/render/graphics.js`: céu físico no mapa, iluminação ambiente (IBL) gerada a partir do céu, neblina exponencial com a cor do horizonte e sombra do sol que acompanha o jogador.
+- Pós-processamento: correção de cor, vinheta, FXAA no Médio e MSAA + bloom leve no Alto.
+- Presets **AUTO / BAIXO / MÉDIO / ALTO**: botão GRÁFICOS no menu inicial ou tecla G. O AUTO escolhe Médio no celular (Baixo em aparelhos com até 3 GB ou 4 núcleos) e Alto no computador.
+- A água recebe neblina, tone mapping e reflexo do céu em ângulo raso.
+- `scripts/capture-views.mjs` tira capturas de câmeras fixas para comparar antes e depois de cada etapa.
+- Não testado em Android físico; validado em Chromium com renderização por software.
+
 ## 1.31.4 — 14/12/2026
 
 ### Mouse capturado no modo Construção

@@ -117,6 +117,7 @@ function addLake(root, x, z, width, depth, y, material, toWorld) {
 // fragmento. Não depende de textura externa e usa uma única camada por corpo d'água.
 function makeWaterMaterial(color, {flow = [0, 0], scale = .012, speed = 1, height = .12, style = 0, worldGeometry = false} = {}) {
   const uniforms = {
+    ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog),
     uTime: {value: 0}, uColor: {value: new THREE.Color(color)}, uFlow: {value: new THREE.Vector2(flow[0], flow[1])},
     uScale: {value: scale}, uSpeed: {value: speed}, uHeight: {value: height}, uStyle: {value: style}, uWorldGeometry: {value: worldGeometry ? 1 : 0}
   };
@@ -127,6 +128,7 @@ function makeWaterMaterial(color, {flow = [0, 0], scale = .012, speed = 1, heigh
       uniform vec2 uFlow;
       varying float vWave;
       varying vec3 vWorld;
+      #include <fog_pars_vertex>
       void main(){
         vec3 p=position; float t=uTime*uSpeed;
         float a=sin((p.x*uScale+t*uFlow.x)+sin(p.y*uScale*.61-t*.37)*.8);
@@ -135,12 +137,15 @@ function makeWaterMaterial(color, {flow = [0, 0], scale = .012, speed = 1, heigh
         float wave=(a*.55+b*.3+c*.15)*uHeight;
         if(uWorldGeometry>.5) p.y+=wave; else p.z+=wave; vWave=wave;
         vec4 worldPosition=modelMatrix*vec4(p,1.0); vWorld=worldPosition.xyz;
-        gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);
+        vec4 mvPosition=modelViewMatrix*vec4(p,1.0);
+        gl_Position=projectionMatrix*mvPosition;
+        #include <fog_vertex>
       }`,
     fragmentShader: `
       uniform vec3 uColor; uniform float uTime, uSpeed, uStyle;
       uniform vec2 uFlow;
       varying float vWave; varying vec3 vWorld;
+      #include <fog_pars_fragment>
       void main(){
         float directional=sin((vWorld.x*uFlow.x+vWorld.z*uFlow.y)*.045+uTime*uSpeed*1.8);
         float crossWave=sin((vWorld.x-vWorld.z)*.018-uTime*uSpeed*.8);
@@ -152,9 +157,17 @@ function makeWaterMaterial(color, {flow = [0, 0], scale = .012, speed = 1, heigh
         vec3 color=mix(deep,light,.5+.5*sin(vWave*8.0));
         color+=vec3(.22,.34,.32)*glint;
         color+=vec3(.16,.24,.22)*foam*(uStyle<.5?.35:.8);
+        // Cor linear: antes o shader escrevia direto na tela; agora passa por
+        // tone mapping e sRGB como o resto da cena, e reflete o céu em ângulo raso.
+        vec3 viewDir=normalize(cameraPosition-vWorld);
+        float fresnel=pow(1.0-clamp(viewDir.y,0.0,1.0),4.0);
+        color=mix(color*.42,fogColor*.92,fresnel*.55);
         gl_FragColor=vec4(color,1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        #include <fog_fragment>
       }`,
-    side: THREE.DoubleSide, transparent: false, depthWrite: true, depthTest: true, toneMapped: true
+    side: THREE.DoubleSide, transparent: false, depthWrite: true, depthTest: true, toneMapped: true, fog: true
   });
   material.userData.waterUniforms = uniforms;
   return material;
