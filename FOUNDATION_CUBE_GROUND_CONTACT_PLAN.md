@@ -1,0 +1,136 @@
+# Plano da fundação cúbica com contato obrigatório com o terreno
+
+## Decisões de produto
+
+A peça exibida na categoria de fundação será chamada **FUNDAÇÃO**. O editor não apresentará uma peça separada chamada piso nesta etapa. O identificador interno `floor` será mantido apenas para preservar saves V3 e conexões já existentes.
+
+A fundação será um cubo modular de `4 m × 4 m × 1 m`. Ela terá volume vertical visível e collider físico. A antiga placa de `0,22 m` deixa de ser usada no preview e na peça confirmada.
+
+A barra textual central do preview será removida. A mira central continuará existindo como referência do ponto de construção, sem uma faixa sobreposta no meio da tela.
+
+## Regra de altura
+
+A cota escolhida pelo jogador representa o topo da fundação em relação ao solo local:
+
+```text
+topY = terrainY + level * 2,8 m + elevation
+bottomY = topY - 1,0 m
+```
+
+Isso produz os estados principais:
+
+| Ajuste | Topo | Base | Resultado |
+|---:|---:|---:|---|
+| `-1,00 m` | `solo - 1,00 m` | `solo - 2,00 m` | Fundação enterrada dentro da faixa de solo |
+| `0,00 m` | `solo` | `solo - 1,00 m` | Topo nivelado com o solo |
+| `+1,00 m` | `solo + 1,00 m` | `solo` | Cubo elevado com a base apoiada no solo |
+| `+1,25 m` ou mais | acima do solo | acima do solo | Preview permitido, confirmação bloqueada até tocar o solo |
+
+A câmera pode ser levantada durante o preview. O cubo não deve ser achatado nem preso visualmente a uma placa. A posição vertical escolhida continua disponível pelos controles de elevação, e a peça acima do solo continua visível como preview inválido quando não houver contato.
+
+## Regra de confirmação
+
+O jogador pode visualizar a fundação em qualquer altura dentro da faixa técnica. A função de drop só confirma quando alguma parte do volume intersecta a faixa de terreno do ponto de colocação.
+
+A regra é:
+
+```text
+bottomY <= terrainY + 0,08 m
+&& topY >= terrainY - 1,05 m
+```
+
+O limite inferior de `1,05 m` representa a camada de solo considerada para uma fundação enterrada. A tolerância superior de `0,08 m` permite contato estável sem exigir igualdade perfeita de ponto flutuante.
+
+Com a espessura de `1,00 m`, os ajustes usuais de `-1,00 m` a `+1,00 m` podem ser confirmados. Ajustes acima de `+1,00 m` permanecem disponíveis para inspeção visual, mas mostram `FUNDAÇÃO SEM CONTATO COM O TERRENO` e não podem ser soltos.
+
+A regra não será substituída por uma distância aproximada ao piso mais próximo. O contato é calculado usando a posição real, a espessura da fundação e a altura do terreno local.
+
+## Estados do preview
+
+- `PREVIEW`: cubo semitransparente seguindo a mira.
+- `VÁLIDO`: cubo verde; possui contato com o terreno e não colide com outra construção.
+- `SEM CONTATO`: cubo vermelho; está totalmente acima ou abaixo da faixa válida do terreno.
+- `COLISÃO`: cubo vermelho; intersecta outro volume confirmado.
+- `CONFIRMADO`: mesh, collider, save e histórico atualizados.
+- `CANCELADO`: preview removido sem alterar o mundo.
+
+O status deve continuar mostrando solo local, ajuste e topo. A mensagem central de faixa não será usada. O motivo da invalidez deve aparecer no status do painel e na mensagem de ação, sem criar outro painel sobre a mira.
+
+## Fluxo de construção
+
+1. O jogador abre `CONSTRUIR`.
+2. Seleciona `FUNDAÇÃO`.
+3. O cubo aparece no centro da mira.
+4. O jogador gira a câmera para escolher a posição horizontal.
+5. O jogador usa os controles de altura para subir ou descer o cubo.
+6. O jogador pode olhar para cima e inspecionar a parte exposta do volume.
+7. O preview fica verde somente quando toca a faixa de solo e passa nas colisões.
+8. **SOLTAR** ou **CONFIRMAR** executa uma validação final.
+9. Uma fundação sem contato é recusada e não entra no save.
+10. **CANCELAR** restaura o estado anterior.
+
+## Estrutura técnica integrada
+
+O sistema mantém o mesmo catálogo, editor, save, histórico, snap e validação existentes.
+
+- `pieceId: "floor"` continua válido para migração e compatibilidade.
+- `label: "FUNDAÇÃO"` é o texto exibido ao jogador.
+- `height: 1` representa o volume físico.
+- `solid: true` permite collider 3D da fundação.
+- `buildFoundationAnchorY` calcula o topo.
+- `buildWorldY` calcula a base da fundação e a base das demais peças.
+- `buildFoundationTopY` calcula a superfície de suporte.
+- `foundationTouchesTerrain` valida a interseção com o solo.
+
+Paredes, pilares, escadas e elementos superiores continuam usando a superfície superior da fundação. O nível estrutural permanece separado da cota relativa ao terreno.
+
+## Colisões
+
+O collider da fundação usa a mesma largura e profundidade do módulo e altura `1,00 m`. Seu `y` é `bottomY`. A validação compara X, Y e Z.
+
+Uma fundação no preview pode ficar acima de uma construção sem ser colocada. Uma fundação confirmada não pode ocupar a mesma faixa vertical de outra peça. O collider é reconstruído no carregamento, na confirmação, no undo, no redo e na edição.
+
+## Interface
+
+A categoria e a peça exibidas devem usar `FUNDAÇÃO`. Os controles devem usar:
+
+- `FUNDAÇÃO +0,25`;
+- `FUNDAÇÃO −0,25`;
+- `NIVELAR FUNDAÇÃO`;
+- `CONFIRMAR`;
+- `CANCELAR`.
+
+A antiga faixa `PREVIEW DE CONSTRUÇÃO` fica desativada. A mira compacta no centro não deve bloquear a visão do cubo.
+
+## Testes de aceite
+
+### Visual
+
+- A peça selecionada aparece como cubo vertical de `4 × 4 × 1 m`.
+- A barra central de texto não aparece.
+- A parte acima do solo fica visível quando a cota é positiva.
+- A parte enterrada continua existindo no volume e no collider.
+- Levantar a câmera permite enxergar a face superior e as laterais do cubo.
+
+### Cota e contato
+
+- `-1,00 m` pode ser confirmado dentro da faixa de solo enterrado.
+- `0,00 m` pode ser confirmado com o topo no solo.
+- `+1,00 m` pode ser confirmado com a base no solo.
+- `+1,25 m` pode ser visualizado, mas não pode ser confirmado por falta de contato.
+- Um cubo totalmente acima do solo fica vermelho e não altera o save.
+- Um cubo totalmente fora da faixa de solo fica vermelho e não cria collider.
+
+### Regressão
+
+- O celular continua usando a mira central para o preview.
+- Arrastar o lado direito continua girando a câmera.
+- O botão **SOLTAR** continua sendo o gatilho de colocação.
+- Paredes e pilares ainda se apoiam no topo real da fundação.
+- Undo, redo, save, import e export preservam o `pieceId` interno e a cota.
+- Os validadores existentes continuam verdes.
+- O fluxo é repetido em aparelho Android real na orientação horizontal.
+
+## Critério de conclusão
+
+A alteração será considerada concluída quando a interface mostrar apenas **FUNDAÇÃO**, a barra central desaparecer, o cubo puder ser inspecionado acima e abaixo do solo e somente uma fundação com interseção física com a faixa de terreno puder ser confirmada.
