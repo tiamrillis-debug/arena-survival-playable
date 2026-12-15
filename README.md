@@ -31,9 +31,13 @@ O teste usou viewport de 640 × 360 e renderização por software. A responsivid
 
 A Ilha de Várzea está em fase de blockout, não é o mapa final. Os centros dos POIs são aproximados; o relevo, o rio e as conexões de estrada são inferências de protótipo. A distribuição de inimigos ainda se limita aos seis soldados do encontro inicial. Não há streaming de setores, LOD, inventário completo ou spawn de inimigos e loot em todos os POIs.
 
-O jogo é uma página web, não um APK nem um projeto Unreal. Three.js e os loaders são carregados por CDN, então é necessária conexão à internet. Os modelos e suas licenças estão descritos em [`prototype/assets/ATTRIBUTION.md`](prototype/assets/ATTRIBUTION.md).
+O jogo é uma página web, não um APK nem um projeto Unreal. Three.js 0.160 e os módulos usados ficam em `prototype/vendor/three/` (licença MIT), sem depender de CDN. Os modelos e suas licenças estão descritos em [`prototype/assets/ATTRIBUTION.md`](prototype/assets/ATTRIBUTION.md).
 
 
 ### Passe visual 1.1
 
 O Mapa recebeu grama procedural, margens de rio e estradas texturizadas, vegetação em camadas, POIs com detalhes arquitetônicos e uma luneta ADS 4x do Mosin com retículo visível.
+
+### Passe visual 1.32 — luz, céu e pós-processamento
+
+Céu físico, iluminação ambiente, neblina com perspectiva aérea, sombra que acompanha o jogador e pós-processamento, com presets Baixo, Médio e Alto (botão GRÁFICOS no menu ou tecla G). O código está em [`prototype/render/graphics.js`](prototype/render/graphics.js). Comparação: [`docs/img/etapa1_antes_depois.jpg`](docs/img/etapa1_antes_depois.jpg).

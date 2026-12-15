@@ -7,16 +7,21 @@ export function createRegionTerrain(root, terrainHeight, toWorld, mats) {
   const region = new THREE.Group();
   region.name = 'REGION_01 — Setor Aurora — terreno Fase 1';
   region.userData.bounds = {...REGION};
+  region.userData.splatTerrain = mats.splatTerrain === true;
   region.userData.areaM2 = 1000000;
   region.userData.grid = {columns: 4, rows: 4, cellSize: 250};
   const colliders = [];
 
-  const soil = new THREE.MeshStandardMaterial({map: mats.riverBank.map, color: 0x8f744e, roughness: 1});
-  const field = new THREE.MeshStandardMaterial({map: mats.grass.map, color: 0x718c4d, roughness: 1});
-  const mud = new THREE.MeshStandardMaterial({map: mats.riverBank.map, color: 0x5f5848, roughness: 1});
-  const gravel = new THREE.MeshStandardMaterial({map: mats.secondary.map, color: 0x817765, roughness: 1});
-  const asphalt = new THREE.MeshStandardMaterial({map: mats.road.map, color: 0x6a6c60, roughness: .96});
-  const concrete = new THREE.MeshStandardMaterial({map: mats.road.map, color: 0x99958a, roughness: .93});
+  // Texturas da etapa 2 já trazem a cor; o tom aqui só diferencia cada piso.
+  // polygonOffset faz a via vencer o terreno no teste de profundidade, sem piscar.
+  const surface = (map, color, roughness) => new THREE.MeshStandardMaterial({map, color, roughness, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2});
+  const soil = surface(mats.riverBank.map, 0xd2bea0, 1);
+  const field = surface(mats.grass.map, 0xc8d2b0, 1);
+  const mud = surface(mats.riverBank.map, 0x8e8270, 1);
+  const gravel = surface(mats.secondary.map, 0xc4bcae, 1);
+  const asphalt = surface(mats.road.map, 0xffffff, .9);
+  const concrete = surface(mats.road.map, 0xffffff, .93);
+  concrete.color.setRGB(1.6, 1.58, 1.5);
   const marker = new THREE.MeshBasicMaterial({color: 0xb88a51, transparent: true, opacity: .12, depthWrite: false});
 
   // Ground-cover zones: subtle material changes define the planned sectors without a hard map seam.
@@ -214,6 +219,9 @@ function sectorForLocalPosition(localX, localZ) {
 }
 
 function addPatch(root, bounds, material, terrainHeight, toWorld, yOffset, subdivisions) {
+  // Com o terreno em camadas (etapa 2), as zonas de solo vêm do próprio shader;
+  // a sobreposição de malhas lisas causava faixas de cor chapada.
+  if (root.userData.splatTerrain) return;
   const [minX, maxX, minZ, maxZ] = bounds;
   const verts = [], indices = [];
   for (let iz = 0; iz <= subdivisions; iz++) for (let ix = 0; ix <= subdivisions; ix++) {
@@ -231,20 +239,25 @@ function addPatch(root, bounds, material, terrainHeight, toWorld, yOffset, subdi
 
 function addRibbon(root, points, halfWidth, material, yOffset, terrainHeight, toWorld) {
   const dense = [];
-  for (let i = 0; i < points.length - 1; i++) for (let j = 0; j < 8; j++) {
-    const t = j / 8, a = points[i], b = points[i + 1]; dense.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+  // Um ponto a cada ~4 m: a via acompanha os triângulos de 15,6 m do terreno sem afundar.
+  for (let i = 0; i < points.length - 1; i++) {
+    const a = points[i], b = points[i + 1], steps = Math.max(8, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4));
+    for (let j = 0; j < steps; j++) { const t = j / steps; dense.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
   }
   dense.push(points.at(-1));
-  const verts = [], indices = [];
+  const verts = [], indices = [], uvs = [];
+  let travelled = 0;
   for (let i = 0; i < dense.length; i++) {
     const [x, z] = dense[i], prev = dense[Math.max(0, i - 1)], next = dense[Math.min(dense.length - 1, i + 1)];
     const dx = next[0] - prev[0], dz = next[1] - prev[1], len = Math.hypot(dx, dz) || 1;
     const nx = -dz / len * halfWidth, nz = dx / len * halfWidth;
-    for (const sign of [-1, 1]) { const p = toWorld(x + nx * sign, z + nz * sign); verts.push(p.x, terrainHeight(x + nx * sign, z + nz * sign) + yOffset, p.z); }
+    if (i > 0) travelled += Math.hypot(x - dense[i - 1][0], z - dense[i - 1][1]);
+    // UV em metros (1 repetição a cada 4 m) para a textura não esticar ao longo da via.
+    for (const sign of [-1, 1]) { const p = toWorld(x + nx * sign, z + nz * sign); verts.push(p.x, terrainHeight(x + nx * sign, z + nz * sign) + yOffset, p.z); uvs.push((sign + 1) * halfWidth / 8, travelled / 4); }
     if (i < dense.length - 1) { const k = i * 2; indices.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
   }
-  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3)); geo.setIndex(indices); geo.computeVertexNormals();
-  const mesh = new THREE.Mesh(geo, material); mesh.receiveShadow = true; mesh.frustumCulled = true; root.add(mesh);
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); geo.setIndex(indices); geo.computeVertexNormals();
+  const mesh = new THREE.Mesh(geo, material); mesh.receiveShadow = true; mesh.frustumCulled = true; mesh.renderOrder = 1; root.add(mesh);
 }
 
 function addRoadShoulders(root, points, width, material, terrainHeight, toWorld) { addRibbon(root, points, width, material, .16, terrainHeight, toWorld); }

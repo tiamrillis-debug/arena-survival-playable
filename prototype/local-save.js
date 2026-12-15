@@ -34,7 +34,7 @@ function normalizeState(value) {
   const inventory = player.inventory || {};
   return {
     version: SAVE_VERSION,
-    settings: {quality: ['auto', 'low', 'high'].includes(value.settings?.quality) ? value.settings.quality : 'auto'},
+    settings: {quality: ['auto', 'low', 'medium', 'high'].includes(value.settings?.quality) ? value.settings.quality : 'auto'},
     player: {
       inventory: {
         equippedWeapon: typeof inventory.equippedWeapon === 'string' ? inventory.equippedWeapon : base.player.inventory.equippedWeapon,

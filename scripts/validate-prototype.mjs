@@ -56,6 +56,10 @@ check(html.includes('const botMeshes=[],environmentMeshes=[]') && html.includes(
 check(html.includes('function cancelReload()') && html.includes('reloadTimer=setTimeout'), 'recarga não possui cancelamento seguro');
 check(fs.readFileSync(savePath,'utf8').includes('SAVE_BACKUP_KEY'), 'save local não possui backup rotativo');
 check(html.includes('function updatePerformance') && html.includes('renderer?.info?.render?.calls'), 'instrumentação de desempenho não está presente');
+check(!html.includes('cdn.jsdelivr.net'), 'index.html não deve depender de CDN; use prototype/vendor/three');
+check(fs.existsSync(path.join(prototype, 'vendor/three/build/three.module.min.js')), 'Three.js local ausente em prototype/vendor/three');
+check(html.includes("from './render/graphics.js'") && html.includes('graphics.render()') && html.includes('graphics.setMode(mode)'), 'pipeline gráfico (render/graphics.js) não está conectado');
+try { execFileSync(process.execPath, ['--check', path.join(prototype, 'render/graphics.js')], {stdio: 'pipe'}); } catch (error) { failures.push(`sintaxe de render/graphics.js inválida: ${error.stderr?.toString().trim() || error.message}`); }
 check(html.includes('function openMapOverlay') && html.includes('worldMapCanvas') && html.includes("mapHud').addEventListener('click',openMapOverlay)"), 'mapa ampliado clicável não está implementado');
 check(html.includes('mapState?.minimapCanvas') && html.includes('g.drawImage(image,0,0,w,h)'), 'minimapa não desenha a imagem topográfica do relevo');
 check(html.includes("g.arc(point.x,point.y,radius,0,Math.PI*2)") && html.includes('const point=mapPoint(player.x+5000,5000-player.z,w,h)'), 'minimapa não marca a posição atual do personagem');
@@ -74,15 +78,31 @@ check(html.includes("renderer.domElement.addEventListener('pointercancel'"), 'ge
 
 // Terreno: a malha visível e a física precisam usar a mesma grade, sem eixo espelhado.
 const islandMap = fs.readFileSync(path.join(prototype, 'island-map.js'), 'utf8');
-check(islandMap.includes('z = 5000 + pa.getY(i)') && !islandMap.includes('z = 5000 - pa.getY(i)'), 'malha do terreno com eixo Z espelhado em relação à física (personagem cai perto da água)');
-check(islandMap.includes('heights[iy * gridSize + ix] = h') && islandMap.includes('const h00 = heights[base]'), 'física do terreno não interpola a mesma grade da malha renderizada');
+const terrainModule = fs.readFileSync(path.join(prototype, 'world/terrain.js'), 'utf8');
+check(terrainModule.includes('const z = size - gz * step') && terrainModule.includes('-half + gz * step'), 'malha do terreno com eixo Z espelhado em relação à física (personagem cai perto da água)');
+check(terrainModule.includes('const h00 = heights[base]') && terrainModule.includes('index.push(a, b, d, b, c, d)') && islandMap.includes('const terrainHeight = grid.terrainHeight'), 'física do terreno não interpola a mesma grade da malha renderizada');
+const graphicsSource = fs.readFileSync(path.join(prototype, 'render/graphics.js'), 'utf8');
+check(html.includes('graphics.clockLabel') && graphicsSource.includes('DAY_MINUTES') && graphicsSource.includes('applyDayNight'), 'ciclo de dia e noite não está conectado');
+check(html.includes("from './world/map-chunks.js'") && html.includes("./assets/map/manifest.json"), 'carregador do mapa do Blender (world/map-chunks.js) não está conectado');
+check(html.includes("from './weapons/viewmodel.js'") && html.includes('graphics.setOverlay('), 'mãos/arma do Blender (weapons/viewmodel.js) não estão conectadas');
+for (const doc of ['MAPA_BLENDER_EXPORTACAO.md', 'MAOS_ARMA_BLENDER_EXPORTACAO.md']) check(fs.existsSync(path.join(root, 'docs', doc)), `docs/${doc} ausente`);
+const viewmodelConfigPath = path.join(prototype, 'assets/viewmodel/viewmodel.json');
+if (fs.existsSync(viewmodelConfigPath)) {
+  try {
+    const vm = JSON.parse(fs.readFileSync(viewmodelConfigPath, 'utf8'));
+    check(typeof vm.hands === 'string' && fs.existsSync(path.join(prototype, 'assets/viewmodel', vm.hands)), `viewmodel.json aponta para um arquivo que não existe (${vm.hands})`);
+  } catch (error) { failures.push(`viewmodel.json inválido: ${error.message}`); }
+}
+for (const file of ['world/terrain.js', 'world/vegetation.js', 'world/map-chunks.js', 'weapons/viewmodel.js', 'region-terrain.js', 'region-architecture.js']) {
+  try { execFileSync(process.execPath, ['--check', path.join(prototype, file)], {stdio: 'pipe'}); } catch (error) { failures.push(`sintaxe de ${file} inválida: ${error.stderr?.toString().trim() || error.message}`); }
+}
 check(islandMap.includes('buildMinimapCanvas(512, terrainHeight'), 'minimapa não usa a mesma altura de relevo da física');
 check(islandMap.includes('const mainIsland =') && islandMap.includes('const southIsland =') && islandMap.includes('pointInPolygon'), 'silhueta cartográfica do arquipélago não está definida por ilhas reais');
 check(islandMap.includes('roads = []') && islandMap.includes('road.from_poi') && islandMap.includes("rgba(249,244,220"), 'rotas cartográficas dos dados do mundo não são desenhadas no minimapa');
 check(islandMap.includes('function makeWaterMaterial') && islandMap.includes('ShaderMaterial'), 'água não usa material procedural em shader');
 check(islandMap.includes('uTime') && islandMap.includes('uHeight') && islandMap.includes('uFlow'), 'shader de água não possui tempo, ondulação e fluxo');
 check(islandMap.includes('worldGeometry: true') && islandMap.includes('mats.lake'), 'rios e lago não possuem tratamento geométrico/visual distinto');
-check(html.includes('mapState?.updateWater?.(dt)'), 'relógio da água não é atualizado no loop do jogo');
+check(html.includes('mapState?.updateWater?.(dt,graphics?.daylight)'), 'relógio da água não é atualizado no loop do jogo');
 check(html.includes('const WATER_WALK_LIMIT=-0.35') && html.includes('terrainHeight(x+5000,5000-z)<WATER_WALK_LIMIT'), 'bloqueio de água rasa não usa WATER_WALK_LIMIT');
 check(!html.includes('terrainHeight(x+5000,5000-z)<0)'), 'bloqueio de água ainda usa o limite antigo (< 0)');
 check(html.includes('function enforceTerrainContact()') && html.includes('resolveEmbeddedPlayer();enforceTerrainContact();'), 'personagem não é recolocado na superfície do terreno após empurrões de colisão');

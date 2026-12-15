@@ -1,3 +1,47 @@
+## 1.34.0 — 15/12/2026
+
+### Mapa do Blender, mãos e carabina do Blender e ciclo de dia e noite
+
+- Mapa do Blender:
+  - O mapa feito no Blender pode substituir o procedural, carregado em blocos `.glb` de 250 m por distância: versão completa perto, versão leve longe, e o resto é descartado (`prototype/world/map-chunks.js`).
+  - A altura do chão sai das malhas `GROUND_*` e as colisões, das caixas `COL_*`.
+  - Sem `prototype/assets/map/manifest.json`, o jogo usa o mapa procedural.
+  - Formato de exportação: `docs/MAPA_BLENDER_EXPORTACAO.md`.
+- Mãos e carabina do Blender:
+  - Mãos com dedos articulados e uma carabina com red dot, ambos feitos no Blender, numa câmera própria de FOV 58°. A arma não atravessa paredes.
+  - A mira alinha o red dot ao centro da tela.
+  - Recuo, balanço ao andar e correr, clarão do cano, e troca de carregador na recarga.
+  - Formato: `docs/MAOS_ARMA_BLENDER_EXPORTACAO.md`.
+- Ciclo de dia e noite:
+  - Um dia completo dura 48 minutos reais. O sol nasce no leste às 6h e se põe no oeste às 18h.
+  - Céu, neblina, luz ambiente, água e correção de cor acompanham a hora. À noite há lua e estrelas.
+  - A hora aparece na bússola e fica salva no aparelho. **N** avança 1 hora (teste).
+- `scripts/test-blender-assets.mjs` testa os blocos e as mãos.
+- Não testado em Android físico.
+
+## 1.33.0 — 15/12/2026
+
+### Etapa 2 do plano gráfico: terreno e natureza (reserva até o mapa do Blender)
+
+- Terreno em blocos de 1 km com LOD (`prototype/world/terrain.js`), grade de 15,6 m perto do jogador (antes 62,5 m). A física usa a mesma grade e a mesma diagonal dos triângulos da malha mais detalhada.
+- Material do terreno com camadas de grama, terra, rocha e areia, projeção lateral nas encostas e duas escalas por textura para esconder repetição. Texturas originais geradas por `scripts/generate-terrain-textures.py`.
+- Vila, posto, galpão, depósito e checkpoint da região 1 km voltaram ao mapa, sobre platôs nivelados no relevo. Vias com textura e sem piscar sobre o terreno.
+- Vegetação (`prototype/world/vegetation.js`): árvores com modelo 3D perto e impostor longe, arbustos, samambaias, pedras e tufos de grama com vento, distribuídos por altura, inclinação, umidade e distância das vias.
+- Rio desenhado com amostras a cada 8 m, para não flutuar sobre morros.
+- Pendente: árvores sem colisão; medir memória e FPS em Android físico.
+
+## 1.32.0 — 15/12/2026
+
+### Etapa 1 do plano gráfico: luz, céu e pós-processamento
+
+- Three.js 0.160 passa a ser servido do próprio repositório (`prototype/vendor/three/`), sem depender da CDN.
+- Novo módulo `prototype/render/graphics.js`: céu físico no mapa, iluminação ambiente (IBL) gerada a partir do céu, neblina exponencial com a cor do horizonte e sombra do sol que acompanha o jogador.
+- Pós-processamento: correção de cor, vinheta, FXAA no Médio e MSAA + bloom leve no Alto.
+- Presets **AUTO / BAIXO / MÉDIO / ALTO**: botão GRÁFICOS no menu inicial ou tecla G. O AUTO escolhe Médio no celular (Baixo em aparelhos com até 3 GB ou 4 núcleos) e Alto no computador.
+- A água recebe neblina, tone mapping e reflexo do céu em ângulo raso.
+- `scripts/capture-views.mjs` tira capturas de câmeras fixas para comparar antes e depois de cada etapa.
+- Não testado em Android físico; validado em Chromium com renderização por software.
+
 ## 1.31.4 — 14/12/2026
 
 ### Mouse capturado no modo Construção

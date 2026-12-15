@@ -1,4 +1,7 @@
 import * as THREE from 'three';
+import {createTerrainGrid, createTerrainMesh, createTerrainMaterial} from './world/terrain.js';
+import {createRegionTerrain} from './region-terrain.js';
+import {createRegionArchitecture} from './region-architecture.js';
 
 // Terreno topográfico original do Arena Survival. As coordenadas continuam em metros,
 // com origem lógica no sudoeste e norte apontando para -Z no espaço local.
@@ -44,7 +47,23 @@ const valleyDepth = (x, z) =>
 const riverPath = [[3000, 1700], [3500, 2700], [4050, 3650], [4700, 4550], [5200, 5550], [5900, 6500], [6500, 7600]];
 const riverBasin = (x, z) => riverPath.reduce((sum, [cx, cz]) => sum + 9 * gaussian(x, z, cx, cz, 150, 210), 0);
 
+// Platôs sob as construções da região 1 km: o relevo é nivelado na altura do
+// centro de cada uma, com transição suave, para nada flutuar nem afundar.
+const BUILDING_PADS = [
+  [4325, 6125, 13], [4405, 6230, 14], [4265, 6255, 11], [4485, 6205, 12], [4345, 6310, 11],
+  [4420, 5815, 22], [4935, 5780, 30], [5075, 5655, 16], [4570, 5450, 18]
+].map(([x, z, r]) => ({x, z, r, h: baseHeightAt(x, z)}));
+
 function heightAt(x, z) {
+  let h = baseHeightAt(x, z);
+  for (const pad of BUILDING_PADS) {
+    const d = Math.hypot(x - pad.x, z - pad.z);
+    if (d < pad.r + 26) h += (pad.h - h) * (1 - smoothstep(pad.r, pad.r + 26, d));
+  }
+  return h;
+}
+
+function baseHeightAt(x, z) {
   const mask = terrainMask(x, z);
   if (mask < 0) return -14 + mask * 4;
   const land = smoothstep(0, .22, mask);
@@ -52,6 +71,46 @@ function heightAt(x, z) {
   const basin = valleyDepth(x, z) + riverBasin(x, z);
   const rolling = (6 * Math.sin(x * .00125 + z * .0006) + 4 * Math.sin(z * .0017 - x * .0008)) * land;
   return clamp(1.2 + land * 16 + mountain - basin + rolling, 0, 360);
+}
+
+// Vias da região 1 km (mesmo traçado de region-terrain.js): sem árvores em cima.
+const REGION_ROADS = [
+  [[4200, 5855], [4450, 5830], [4700, 5840], [4950, 5865], [5200, 5850]],
+  [[4780, 6340], [4765, 6170], [4750, 6000], [4700, 5840], [4685, 5660], [4665, 5480], [4650, 5340]],
+  [[4350, 6325], [4405, 6240], [4490, 6155], [4580, 6080]], [[5200, 5740], [5080, 5750], [4960, 5780], [4870, 5820]],
+  [[4208, 6320], [4235, 6280], [4285, 6240], [4345, 6210], [4415, 6188], [4485, 6168], [4545, 6138]]
+];
+function roadClearance(x, z) {
+  if (x < 4150 || x > 5250 || z < 5290 || z > 6390) return 1;
+  let d = Infinity;
+  for (const road of REGION_ROADS) d = Math.min(d, distanceToPolyline(x, z, road));
+  for (const p of BUILDING_PADS) d = Math.min(d, Math.hypot(x - p.x, z - p.z) - p.r);
+  return smoothstep(5, 14, d);
+}
+
+const branchRiverPath = [[7250, 2700], [6800, 3550], [6300, 4450], [5900, 5200]];
+function distanceToPolyline(x, z, points) {
+  let best = Infinity;
+  for (let i = 0; i < points.length - 1; i++) {
+    const [ax, az] = points[i], [bx, bz] = points[i + 1], vx = bx - ax, vz = bz - az;
+    const t = clamp(((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz || 1), 0, 1);
+    best = Math.min(best, Math.hypot(x - ax - vx * t, z - az - vz * t));
+  }
+  return best;
+}
+
+// Camadas de solo por vértice: [areia, terra, umidade], de 0 a 1.
+function surfaceAt(x, z, h) {
+  const mask = terrainMask(x, z);
+  const sand = mask < 0 ? 1 : (1 - smoothstep(.035, .09, mask)) * (1 - smoothstep(6, 11, h));
+  const river = Math.min(distanceToPolyline(x, z, [...riverPath, [6900, 8350]]) - 25, distanceToPolyline(x, z, branchRiverPath) - 16);
+  const lake = (Math.hypot((x - 6500) / 250, (z - 6500) / 165) - 1) * 200;
+  const shore = Math.min(river, lake);
+  const wet = 1 - smoothstep(0, 16, shore);
+  const bank = 1 - smoothstep(4, 34, shore);
+  let pad = 0;
+  for (const p of BUILDING_PADS) pad = Math.max(pad, 1 - smoothstep(p.r * .7, p.r + 12, Math.hypot(x - p.x, z - p.z)));
+  return [clamp(sand, 0, 1), clamp(Math.max(bank * .85, pad * .7), 0, 1), clamp(wet * .9, 0, 1)];
 }
 
 function slopeAt(x, z) {
@@ -66,35 +125,13 @@ function terrainNormal(x, z) {
   return new THREE.Vector3(-dx, 1, -dz).normalize();
 }
 
-function terrainColor(height, slope, mask) {
-  const color = mask < .08 || height < 5 ? new THREE.Color(0xb8a276) :
-    height > 205 || slope > .68 ? new THREE.Color(0x706b62) :
-    height > 125 ? new THREE.Color(0x66734e) :
-    height > 65 ? new THREE.Color(0x718b55) : new THREE.Color(0x789957);
-  const variation = Math.sin(height * .071 + mask * 38) * .035 + Math.sin(height * .19 + slope * 17) * .018;
-  color.offsetHSL(variation * .22, variation * .55, variation);
-  return color;
-}
-
-function makeTerrainBumpTexture() {
-  const canvas = document.createElement('canvas'); canvas.width = canvas.height = 256;
-  const ctx = canvas.getContext('2d'), image = ctx.createImageData(256, 256);
-  let seed = 912731;
-  const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-  for (let i = 0; i < image.data.length; i += 4) {
-    const v = 112 + Math.floor(random() * 34);
-    image.data[i] = image.data[i + 1] = image.data[i + 2] = v; image.data[i + 3] = 255;
-  }
-  ctx.putImageData(image, 0, 0); ctx.strokeStyle = '#9a9a9a'; ctx.globalAlpha = .28; ctx.lineWidth = 1;
-  for (let i = 0; i < 180; i++) { const x = random() * 256, y = random() * 256; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + random() * 18 - 9, y + random() * 18 - 9); ctx.stroke(); }
-  const texture = new THREE.CanvasTexture(canvas); texture.wrapS = texture.wrapT = THREE.RepeatWrapping; texture.repeat.set(28, 28); texture.anisotropy = 4; return texture;
-}
-
 function addRibbon(root, points, halfWidth, material, yOffset, heightAt, toWorld) {
   const verts = [], inds = [], dense = [];
-  for (let s = 0; s < points.length - 1; s++) for (let j = 0; j < 12; j++) {
-    const t = j / 12, a = points[s], b = points[s + 1];
-    dense.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+  // Um ponto a cada ~8 m: com amostras esparsas a faixa de água atravessava
+  // morros e ficava suspensa no ar entre dois pontos.
+  for (let s = 0; s < points.length - 1; s++) {
+    const a = points[s], b = points[s + 1], steps = Math.max(12, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 8));
+    for (let j = 0; j < steps; j++) { const t = j / steps; dense.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
   }
   dense.push(points.at(-1));
   for (let i = 0; i < dense.length; i++) {
@@ -115,10 +152,13 @@ function addLake(root, x, z, width, depth, y, material, toWorld) {
 
 // Água procedural leve: duas escalas de ondulação no vértice e brilho animado no
 // fragmento. Não depende de textura externa e usa uma única camada por corpo d'água.
+// Luz do dia (1) à noite (~.12), compartilhada por toda a água; vem do ciclo de dia e noite.
+const waterDaylight = {value: 1};
 function makeWaterMaterial(color, {flow = [0, 0], scale = .012, speed = 1, height = .12, style = 0, worldGeometry = false} = {}) {
   const uniforms = {
+    ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog),
     uTime: {value: 0}, uColor: {value: new THREE.Color(color)}, uFlow: {value: new THREE.Vector2(flow[0], flow[1])},
-    uScale: {value: scale}, uSpeed: {value: speed}, uHeight: {value: height}, uStyle: {value: style}, uWorldGeometry: {value: worldGeometry ? 1 : 0}
+    uScale: {value: scale}, uSpeed: {value: speed}, uHeight: {value: height}, uStyle: {value: style}, uWorldGeometry: {value: worldGeometry ? 1 : 0}, uDaylight: waterDaylight
   };
   const material = new THREE.ShaderMaterial({
     uniforms,
@@ -127,6 +167,7 @@ function makeWaterMaterial(color, {flow = [0, 0], scale = .012, speed = 1, heigh
       uniform vec2 uFlow;
       varying float vWave;
       varying vec3 vWorld;
+      #include <fog_pars_vertex>
       void main(){
         vec3 p=position; float t=uTime*uSpeed;
         float a=sin((p.x*uScale+t*uFlow.x)+sin(p.y*uScale*.61-t*.37)*.8);
@@ -135,12 +176,15 @@ function makeWaterMaterial(color, {flow = [0, 0], scale = .012, speed = 1, heigh
         float wave=(a*.55+b*.3+c*.15)*uHeight;
         if(uWorldGeometry>.5) p.y+=wave; else p.z+=wave; vWave=wave;
         vec4 worldPosition=modelMatrix*vec4(p,1.0); vWorld=worldPosition.xyz;
-        gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);
+        vec4 mvPosition=modelViewMatrix*vec4(p,1.0);
+        gl_Position=projectionMatrix*mvPosition;
+        #include <fog_vertex>
       }`,
     fragmentShader: `
-      uniform vec3 uColor; uniform float uTime, uSpeed, uStyle;
+      uniform vec3 uColor; uniform float uTime, uSpeed, uStyle, uDaylight;
       uniform vec2 uFlow;
       varying float vWave; varying vec3 vWorld;
+      #include <fog_pars_fragment>
       void main(){
         float directional=sin((vWorld.x*uFlow.x+vWorld.z*uFlow.y)*.045+uTime*uSpeed*1.8);
         float crossWave=sin((vWorld.x-vWorld.z)*.018-uTime*uSpeed*.8);
@@ -150,11 +194,19 @@ function makeWaterMaterial(color, {flow = [0, 0], scale = .012, speed = 1, heigh
         vec3 deep=uColor*(.58+.12*sin(vWorld.x*.0017+vWorld.z*.0011));
         vec3 light=uColor*(1.08+shallow*.18);
         vec3 color=mix(deep,light,.5+.5*sin(vWave*8.0));
-        color+=vec3(.22,.34,.32)*glint;
-        color+=vec3(.16,.24,.22)*foam*(uStyle<.5?.35:.8);
+        color+=vec3(.22,.34,.32)*glint*uDaylight;
+        color+=vec3(.16,.24,.22)*foam*(uStyle<.5?.35:.8)*uDaylight;
+        // Cor linear: antes o shader escrevia direto na tela; agora passa por
+        // tone mapping e sRGB como o resto da cena, e reflete o céu em ângulo raso.
+        vec3 viewDir=normalize(cameraPosition-vWorld);
+        float fresnel=pow(1.0-clamp(viewDir.y,0.0,1.0),4.0);
+        color=mix(color*.42*uDaylight,fogColor*.92,fresnel*.55);
         gl_FragColor=vec4(color,1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        #include <fog_fragment>
       }`,
-    side: THREE.DoubleSide, transparent: false, depthWrite: true, depthTest: true, toneMapped: true
+    side: THREE.DoubleSide, transparent: false, depthWrite: true, depthTest: true, toneMapped: true, fog: true
   });
   material.userData.waterUniforms = uniforms;
   return material;
@@ -236,11 +288,17 @@ async function buildMinimapCanvas(size = 512, sampleHeight = heightAt, roads = [
 export function createIslandMap(scene, {manifest, sectors, roads = [], pois = []}) {
   const root = new THREE.Group();
   root.name = 'Arquipélago de Várzea — terreno topográfico';
-  const grassTexture = new THREE.TextureLoader().load(new URL('./assets/grass-field.png', document.baseURI).href);
-  grassTexture.wrapS = grassTexture.wrapT = THREE.RepeatWrapping; grassTexture.repeat.set(240, 240); grassTexture.colorSpace = THREE.SRGBColorSpace; grassTexture.anisotropy = 8;
-  const terrainBump = makeTerrainBumpTexture();
+  const surfaceTexture = file => {
+    const texture = new THREE.TextureLoader().load(new URL('./assets/terrain/' + file, import.meta.url).href);
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping; texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = 8; return texture;
+  };
+  // Materiais-base usados pelas vias e construções da região 1 km.
   const mats = {
-    grass: new THREE.MeshStandardMaterial({map: grassTexture, bumpMap: terrainBump, bumpScale: .24, color: 0xffffff, vertexColors: true, roughness: .94, metalness: 0}),
+    splatTerrain: true,
+    grass: new THREE.MeshStandardMaterial({map: surfaceTexture('grass_albedo.jpg'), roughness: .95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2}),
+    riverBank: new THREE.MeshStandardMaterial({map: surfaceTexture('dirt_albedo.jpg'), roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2}),
+    road: new THREE.MeshStandardMaterial({map: surfaceTexture('asphalt_albedo.jpg'), roughness: .9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2}),
+    secondary: new THREE.MeshStandardMaterial({map: surfaceTexture('dirt_albedo.jpg'), roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2}),
     ocean: makeWaterMaterial(0x246d82, {flow: [.7, -.25], scale: .009, speed: .65, height: .16, style: 0}),
     water: makeWaterMaterial(0x3195a0, {flow: [1.7, -.65], scale: .026, speed: 1.9, height: .045, style: 1, worldGeometry: true}),
     lake: makeWaterMaterial(0x3195a0, {flow: [.35, -.2], scale: .018, speed: .8, height: .055, style: 1})
@@ -249,28 +307,33 @@ export function createIslandMap(scene, {manifest, sectors, roads = [], pois = []
   const ocean = new THREE.Mesh(new THREE.PlaneGeometry(18000, 18000, 96, 96), mats.ocean);
   ocean.rotation.x = -Math.PI / 2; ocean.position.y = -1.8; ocean.renderOrder = -10; root.add(ocean);
 
-  const divisions = 160, gridSize = divisions + 1, gridStep = 10000 / divisions;
-  const heights = new Float32Array(gridSize * gridSize);
-  const geo = new THREE.PlaneGeometry(10000, 10000, divisions, divisions), pa = geo.attributes.position, colors = [];
-  for (let i = 0; i < pa.count; i++) {
-    const ix = i % gridSize, iy = Math.floor(i / gridSize);
-    // Depois da rotação da malha, o eixo local Y aponta para -Z no mundo; a coordenada
-    // lógica de Z é 5000 + Y. Usar 5000 - Y invertia o relevo em relação à física.
-    const x = pa.getX(i) + 5000, z = 5000 + pa.getY(i), mask = terrainMask(x, z), h = heightAt(x, z);
-    heights[iy * gridSize + ix] = h;
-    pa.setZ(i, h); const c = terrainColor(h, slopeAt(x, z), mask); colors.push(c.r, c.g, c.b);
-  }
-  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3)); geo.computeVertexNormals();
-  const land = new THREE.Mesh(geo, mats.grass); land.rotation.x = -Math.PI / 2; land.receiveShadow = true; land.name = 'relevo principal'; root.add(land);
+  // Etapa 2: grade de 15,6 m (antes 62,5 m), blocos de 1 km com LOD e material em camadas.
+  const grid = createTerrainGrid({size: 10000, resolution: 640, heightAt, surfaceAt});
+  const terrainMaterial = createTerrainMaterial(new URL('./assets/terrain/', import.meta.url));
+  const terrain = createTerrainMesh(root, grid, terrainMaterial);
+  const terrainHeight = grid.terrainHeight;
 
-  // A física lê a mesma malha renderizada, com interpolação nos mesmos triângulos.
-  // Assim o personagem nunca afunda nem flutua em relação ao que aparece na tela.
-  const terrainHeight = (x, z) => {
-    if (!Number.isFinite(x) || !Number.isFinite(z) || x < 0 || x > 10000 || z < 0 || z > 10000) return -14;
-    const gx = clamp(x / gridStep, 0, divisions - 1e-6), gz = clamp((10000 - z) / gridStep, 0, divisions - 1e-6);
-    const ix = Math.floor(gx), iz = Math.floor(gz), fx = gx - ix, fz = gz - iz, base = iz * gridSize + ix;
-    const h00 = heights[base], h10 = heights[base + 1], h01 = heights[base + gridSize], h11 = heights[base + gridSize + 1];
-    return fx + fz <= 1 ? h00 + (h10 - h00) * fx + (h01 - h00) * fz : h11 + (h01 - h11) * (1 - fx) + (h10 - h11) * (1 - fz);
+  // Densidade de vegetação por ponto (coordenadas lógicas), lida da grade já
+  // calculada: altura, inclinação e camadas de solo. Valores de 0 a 1.
+  const gridAt = (x, z) => {
+    const gx = clamp(Math.round(x / grid.step), 1, grid.resolution - 1), gz = clamp(Math.round((10000 - z) / grid.step), 1, grid.resolution - 1);
+    return gz * grid.verts + gx;
+  };
+  const densityAt = (x, z) => {
+    const k = gridAt(x, z), h = grid.heights[k];
+    if (h < 2.5) return {tree: 0, scrub: 0, grass: 0, rock: 0, dry: 0};
+    const dx = (grid.heights[k + 1] - grid.heights[k - 1]) / (2 * grid.step), dz = (grid.heights[k + grid.verts] - grid.heights[k - grid.verts]) / (2 * grid.step);
+    const slope = Math.hypot(dx, dz), sand = grid.surfaces[k * 3] / 255, dirt = grid.surfaces[k * 3 + 1] / 255, wet = grid.surfaces[k * 3 + 2] / 255;
+    // Manchas de mata: ruído de baixa frequência, mais denso nas encostas médias.
+    const forest = smoothstep(.15, .55, .5 + .32 * Math.sin(x * .0021 + Math.sin(z * .0013) * 2.1) + .26 * Math.sin(z * .0027 - x * .0009 + 1.7) + .18 * Math.sin((x + z) * .0061));
+    const altitudeOk = 1 - smoothstep(190, 250, h);
+    const ground = (1 - sand) * (1 - wet * .8) * (1 - smoothstep(.55, .85, slope));
+    const nearRoad = roadClearance(x, z);
+    const tree = clamp(forest * ground * altitudeOk * (1 - dirt) * nearRoad * (.35 + .65 * smoothstep(12, 40, h)), 0, 1);
+    const scrub = clamp((.25 + forest * .75) * ground * nearRoad * (1 - dirt * .7), 0, 1);
+    const grass = clamp((1 - sand) * (1 - smoothstep(.45, .7, slope)) * (1 - dirt * .85) * (1 - wet) * nearRoad * (1 - smoothstep(170, 230, h) * .6), 0, 1);
+    const rock = clamp((.15 + smoothstep(.3, .7, slope) * .85 + sand * .2) * nearRoad, 0, 1);
+    return {tree, scrub, grass, rock, dry: .15 + smoothstep(60, 160, h) * .35};
   };
 
   const river = [[3000, 1700], [3500, 2700], [4050, 3650], [4700, 4550], [5200, 5550], [5900, 6500], [6500, 7600], [6900, 8350]];
@@ -278,13 +341,18 @@ export function createIslandMap(scene, {manifest, sectors, roads = [], pois = []
   addRibbon(root, [[7250, 2700], [6800, 3550], [6300, 4450], [5900, 5200]], 16, mats.water, .38, terrainHeight, toWorld);
   addLake(root, 6500, 6500, 500, 330, terrainHeight(6500, 6500) + .65, mats.lake, toWorld);
 
+  // Região 1 km (vila, posto, galpão, checkpoint), desligada desde a troca do relevo.
+  const regionState = createRegionTerrain(root, terrainHeight, toWorld, mats);
+  const architectureState = createRegionArchitecture(root, terrainHeight, toWorld, mats);
+
   scene.add(root);
   const state = {
     root, terrainHeight, terrainMask, surfaceNormal: terrainNormal, terrainSlope: slopeAt,
     isWalkable: (x, z) => terrainMask(x + 5000, 5000 - z) >= 0 && slopeAt(x + 5000, 5000 - z) < Math.PI * .47,
-    buildingColliders: [], poiById: new Map(), sectors, manifest, minimapCanvas: null,
-    region: {colliders: [], updateAmbientVisibility() {}}, architecture: {colliders: [], doors: []},
-    updateWater(dt) { const t = Number(dt) || 0; for (const material of [mats.ocean, mats.water, mats.lake]) material.userData.waterUniforms.uTime.value += t; }
+    buildingColliders: [...regionState.colliders, ...architectureState.colliders], poiById: new Map(), sectors, manifest, minimapCanvas: null,
+    region: regionState, architecture: architectureState, terrain, densityAt,
+    updateView(cameraPosition) { terrain.update(cameraPosition); },
+    updateWater(dt, daylight) { if (Number.isFinite(daylight)) waterDaylight.value = daylight; const t = Number(dt) || 0; for (const material of [mats.ocean, mats.water, mats.lake]) material.userData.waterUniforms.uTime.value += t; }
   };
   // A imagem é gerada após a cena abrir para não atrasar a entrada no mapa.
   setTimeout(async () => { try { state.minimapCanvas = await buildMinimapCanvas(512, terrainHeight, roads, pois); } catch (error) { console.warn('Minimapa indisponível', error); } }, 60);
