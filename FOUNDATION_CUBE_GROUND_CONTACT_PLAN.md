@@ -32,9 +32,9 @@ A câmera pode ser levantada durante o preview. O cubo não deve ser achatado ne
 
 O raycast do preview usa a direção completa da câmera. A componente horizontal define `x/z` e a componente vertical define um deslocamento de altura em passos de `0,25 m`. Olhar para cima eleva a fundação. Olhar para baixo reduz a altura até o limite mínimo no solo.
 
-A altura visual é calculada por `aimElevation = clamp(buildElevation + direction.y * 6, 0, 4)`. O valor é aplicado somente ao preview até a confirmação. O botão de soltar usa a posição recalculada no instante do drop.
+A altura visual é calculada por `aimElevation = clamp(buildElevation + sin(player.pitch) * 6, 0, 4)`. `player.pitch` é a fonte de verdade da inclinação atual da câmera. A matriz mundial da câmera é atualizada antes do raycast. O valor é aplicado somente ao preview até a confirmação. O botão de soltar usa a posição recalculada no instante do drop.
 
-A antiga implementação intersectava apenas um plano horizontal. Por isso, a inclinação da mira era descartada e a fundação permanecia presa na mesma altura.
+A implementação anterior intersectava apenas um plano horizontal e dependia de uma matriz de câmera que podia estar desatualizada no frame do cálculo. Por isso, a inclinação da mira era descartada e a fundação permanecia presa na mesma altura.
 
 ## Regra de confirmação
 
@@ -47,7 +47,7 @@ bottomY <= terrainY + 0,08 m
 && topY >= terrainY - 1,05 m
 ```
 
-O limite inferior de `1,05 m` representa a camada de solo considerada para uma fundação enterrada. A tolerância superior de `0,08 m` permite contato estável sem exigir igualdade perfeita de ponto flutuante.
+O limite inferior de `1,05 m` representa a camada de solo considerada para uma fundação enterrada. A cota controlada pela mira nunca fica abaixo de `0,00 m`; saves antigos com cotas negativas são normalizados para o mínimo rente ao solo. A tolerância superior de `0,08 m` permite contato estável sem exigir igualdade perfeita de ponto flutuante.
 
 Com a espessura de `1,00 m`, os ajustes usuais de `-1,00 m` a `+1,00 m` podem ser confirmados. Ajustes acima de `+1,00 m` permanecem disponíveis para inspeção visual, mas mostram `FUNDAÇÃO SEM CONTATO COM O TERRENO` e não podem ser soltos.
 
