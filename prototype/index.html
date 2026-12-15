@@ -364,10 +364,28 @@ function buildMapToLocal(x,z){return{x:x-5000,z:5000-z}}
 function buildLocalToMap(x,z){return{x:x+5000,z:5000-z}}
 function buildDimensions(piece,rotation=0){const quarter=Math.abs(Math.round(rotation/(Math.PI/2)))%2;return{w:quarter?piece.depth:piece.width,d:quarter?piece.width:piece.depth}}
 function addBuildCollider(edit,localX,localZ,w,d,active=true){if(!mapState)return null;const piece=BUILD_CATALOG[edit.pieceId]||BUILD_CATALOG.floor;const collider={x:localX,z:localZ,w,d,y:buildWorldY(edit),h:piece.height,rotation:0,active,buildEditId:edit.id};mapState.buildingColliders.push(collider);(edit.colliders||(edit.colliders=[])).push(collider);return collider}
-function buildMaterial(piece,preview=false){return new THREE.MeshStandardMaterial({color:piece.material,roughness:.86,transparent:preview,opacity:preview?.42:1,depthWrite:!preview})}
-function addBuildMesh(group,geometry,material,x,y,z,rotation=0){const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.rotation.y=rotation;mesh.castShadow=!material.transparent;mesh.receiveShadow=true;group.add(mesh);return mesh}
-function renderBuildPiece(group,edit,preview=false){const piece=BUILD_CATALOG[edit.pieceId]||BUILD_CATALOG.floor,m=buildMaterial(piece,preview),h=piece.height;
- if(edit.pieceId==='floor')addBuildMesh(group,new THREE.BoxGeometry(4,FOUNDATION_THICKNESS,4),m,0,FOUNDATION_THICKNESS/2,0);
+ function buildMaterial(piece,preview=false){return new THREE.MeshStandardMaterial({color:piece.material,roughness:.86,transparent:preview,opacity:preview?.42:1,depthWrite:!preview})}
+ function addBuildMesh(group,geometry,material,x,y,z,rotation=0){const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.rotation.y=rotation;mesh.castShadow=!material.transparent;mesh.receiveShadow=true;group.add(mesh);return mesh}
+ function foundationMaterial(color,preview=false){return new THREE.MeshStandardMaterial({color,roughness:.9,metalness:0,transparent:preview,opacity:preview?.42:1,depthWrite:!preview})}
+ function addFoundationPart(group,geometry,material,x,y,z,rotation=0){return addBuildMesh(group,geometry,material,x,y,z,rotation)}
+ function renderFoundationPiece(group,edit,preview=false){
+  const plankColors=[0x806044,0x8d694d,0x76543d,0x967052,0x714d38,0x876247];
+  const plankWidth=.405,plankGap=.035,plankCount=9,plankSpan=plankCount*plankWidth+(plankCount-1)*plankGap;
+  const topY=FOUNDATION_THICKNESS-.08;
+  for(let i=0;i<plankCount;i++){const z=-plankSpan/2+plankWidth/2+i*(plankWidth+plankGap);addFoundationPart(group,new THREE.BoxGeometry(3.74,.16,plankWidth),foundationMaterial(plankColors[i%plankColors.length],preview),0,topY,z)}
+  const edge=foundationMaterial(0x5f412e,preview),support=foundationMaterial(0x67472f,preview),dark=foundationMaterial(0x503522,preview),grain=foundationMaterial(0x9a7655,preview);
+  addFoundationPart(group,new THREE.BoxGeometry(4,.32,.28),edge,0,.54,-1.86);
+  addFoundationPart(group,new THREE.BoxGeometry(4,.32,.28),edge,0,.54,1.86);
+  addFoundationPart(group,new THREE.BoxGeometry(.28,.32,3.45),edge,-1.86,.54,0);
+  addFoundationPart(group,new THREE.BoxGeometry(.28,.32,3.45),edge,1.86,.54,0);
+  for(const z of [-1.32,0,1.32])addFoundationPart(group,new THREE.BoxGeometry(3.48,.25,.24),support,0,.22,z);
+  for(const x of [-1.32,0,1.32])addFoundationPart(group,new THREE.BoxGeometry(.24,.22,3.48),support,x,.22,0);
+  const slatWidth=.49,slatGap=.055,slatCount=7,slatSpan=slatCount*slatWidth+(slatCount-1)*slatGap;
+  for(let i=0;i<slatCount;i++){const p=-slatSpan/2+slatWidth/2+i*(slatWidth+slatGap);addFoundationPart(group,new THREE.BoxGeometry(slatWidth,.48,.12),dark,p,.43,-1.79);addFoundationPart(group,new THREE.BoxGeometry(slatWidth,.48,.12),dark,p,.43,1.79);addFoundationPart(group,new THREE.BoxGeometry(.12,.48,slatWidth),dark,-1.79,.43,p);addFoundationPart(group,new THREE.BoxGeometry(.12,.48,slatWidth),dark,1.79,.43,p)}
+  for(const x of [-1.72,1.72])for(const z of [-1.72,1.72]){addFoundationPart(group,new THREE.BoxGeometry(.32,.52,.32),grain,x,.48,z);addFoundationPart(group,new THREE.BoxGeometry(.14,.1,.38),edge,x,.83,z,.35)}
+ }
+ function renderBuildPiece(group,edit,preview=false){const piece=BUILD_CATALOG[edit.pieceId]||BUILD_CATALOG.floor,m=buildMaterial(piece,preview),h=piece.height;
+  if(edit.pieceId==='floor')renderFoundationPiece(group,edit,preview);
  else if(edit.pieceId==='wall'){addBuildMesh(group,new THREE.BoxGeometry(4,3,.24),m,0,1.5,0);const frame=buildMaterial({material:0x5b3b29},preview);for(const x of [-1.92,1.92])addBuildMesh(group,new THREE.BoxGeometry(.14,3,.34),frame,x,1.5,0);}
  else if(edit.pieceId==='pillar')addBuildMesh(group,new THREE.BoxGeometry(.28,3,.28),m,0,1.5,0);
  else if(edit.pieceId==='roof')addBuildMesh(group,new THREE.BoxGeometry(4,.2,4),m,0,3.04,0);
