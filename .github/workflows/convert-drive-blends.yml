@@ -5,7 +5,7 @@ on:
     inputs:
       drive_folder_id:
         description: 'ID da pasta do Drive compartilhada com a conta de serviço'
-        required: true
+        required: false
         type: string
       blender_version:
         description: 'Versão do Blender'
@@ -42,9 +42,11 @@ jobs:
         run: blender --version
 
       - name: Instalar dependências do Google Drive
+        if: ${{ inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON != '' }}
         run: python3 -m pip install --quiet google-api-python-client google-auth google-auth-httplib2 google-auth-oauthlib
 
       - name: Baixar ZIPs e converter BLEND para GLB
+        if: ${{ inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON != '' }}
         run: |
           python3 scripts/drive_blend_pipeline.py \
             --folder-id "$DRIVE_FOLDER_ID" \
@@ -53,11 +55,13 @@ jobs:
             --output-dir converted-models
 
       - name: Validar arquivos GLB
+        if: ${{ inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON != '' }}
         run: |
           test -n "$(find converted-models -type f -name '*.glb' -print -quit)"
           find converted-models -type f -name '*.glb' -printf '%p %s bytes\n' | sort
 
       - name: Empacotar resultados para download
+        if: ${{ inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: modelos-glb-convertidos-${{ github.run_number }}
@@ -66,7 +70,7 @@ jobs:
           retention-days: 14
 
       - name: Publicar somente arquivos pequenos no repositório
-        if: ${{ inputs.publish_to_repo == true }}
+        if: ${{ inputs.publish_to_repo == true && inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON != '' }}
         run: |
           find converted-models -type f -name '*.glb' -size +90M -print -exec rm -f {} \;
           mkdir -p prototype/assets/models/importados-drive
@@ -76,3 +80,7 @@ jobs:
           git add prototype/assets/models/importados-drive
           git diff --cached --quiet || git commit -m 'chore: importar modelos GLB convertidos do Drive'
           git push
+
+      - name: Informar que o teste foi somente de instalação
+        if: ${{ inputs.drive_folder_id == '' || env.GOOGLE_SERVICE_ACCOUNT_JSON == '' }}
+        run: echo 'Blender instalado e validado. Para converter os modelos, configure GOOGLE_SERVICE_ACCOUNT_JSON e informe drive_folder_id.'
