@@ -41,3 +41,7 @@ O Mapa recebeu grama procedural, margens de rio e estradas texturizadas, vegeta�
 ### Passe visual 1.32 — luz, céu e pós-processamento
 
 Céu físico, iluminação ambiente, neblina com perspectiva aérea, sombra que acompanha o jogador e pós-processamento, com presets Baixo, Médio e Alto (botão GRÁFICOS no menu ou tecla G). O código está em [`prototype/render/graphics.js`](prototype/render/graphics.js). Comparação: [`docs/img/etapa1_antes_depois.jpg`](docs/img/etapa1_antes_depois.jpg).
+
+## Regra de importação de modelos 3D
+
+**REGRA OBRIGATÓRIA: Todo modelo 3D importado de fontes externas, incluindo Google Drive, deve receber o identificador `_JOGO` antes da extensão na cópia incorporada ao projeto. Antes de importar, verificar se o modelo já existe. Nunca duplicar o identificador ou importar novamente um modelo já integrado. Depois de testar a integração, marcar o original do Drive adicionando ` OK` ao nome. Consulte `docs/SISTEMA_MODELOS_3D.md`.**

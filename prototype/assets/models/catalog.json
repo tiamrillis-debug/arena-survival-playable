@@ -1,0 +1,798 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-16T16:50:51Z",
+ "models": [
+  {
+   "id": "akm_aluminium_double_mag",
+   "displayName": "AKM CARREGADOR ALUMÍNIO DUPLO",
+   "category": "armas",
+   "file": "akm_aluminium_double_mag_JOGO.glb",
+   "thumb": "thumbs/akm_aluminium_double_mag_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.25,
+   "size": [
+    0.0595,
+    0.2164,
+    0.1725
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 16805,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "19o4TviSAjTsGbDbnDkPRZL-hzzTB6MGV",
+    "originalName": "akm_aluminium_double_mag.glb",
+    "nameNoDrive": "akm_aluminium_double_mag OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "akm_reload_animation",
+   "displayName": "AKM COM ANIMAÇÃO DE RECARGA",
+   "category": "armas",
+   "file": "akm_reload_animation_JOGO.glb",
+   "thumb": "thumbs/akm_reload_animation_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.9,
+   "size": [
+    110295.1835,
+    128347.7176,
+    107210.1833
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 7e-06,
+   "triangles": 20532,
+   "materials": 3,
+   "textures": 2,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "12sPTfgt8nxiL-9ED4F_c_tcYnNaCoMP3",
+    "originalName": "akm_reload_animation.glb",
+    "nameNoDrive": "akm_reload_animation OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "animated_shotgun",
+   "displayName": "ESPINGUDA ANIMADA",
+   "category": "armas",
+   "file": "animated_shotgun_JOGO.glb",
+   "thumb": "thumbs/animated_shotgun_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.0,
+   "size": [
+    405.6295,
+    3304.3634,
+    4225.216
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.000237,
+   "triangles": 28530,
+   "materials": 6,
+   "textures": 4,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1oXhSlNNPaw9Q9TFhA1KNi1mq8PItV0mZ",
+    "originalName": "animated_shotgun.glb",
+    "nameNoDrive": "animated_shotgun OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "awm_rifle",
+   "displayName": "FUZIL AWM",
+   "category": "armas",
+   "file": "awm_rifle_JOGO.glb",
+   "thumb": "thumbs/awm_rifle_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.3,
+   "size": [
+    102.5106,
+    118.6809,
+    468.8338
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.002773,
+   "triangles": 77973,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "104cq3G4m0t8dlw0dEJaSnm4b6CJ4hWRW",
+    "originalName": "awm_rifle.glb",
+    "nameNoDrive": "awm_rifle OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "beretta_92_fs",
+   "displayName": "PISTOLA BERETTA 92 FS",
+   "category": "armas",
+   "file": "beretta_92_fs_JOGO.glb",
+   "thumb": "thumbs/beretta_92_fs_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.22,
+   "size": [
+    0.2158,
+    0.1372,
+    0.0382
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 7205,
+   "materials": 2,
+   "textures": 2,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1Hv0NxEdtkwXtJ2Bx_hqskAXL7sO22TGg",
+    "originalName": "beretta_92_fs.glb",
+    "nameNoDrive": "beretta_92_fs OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "beretta_pmx_pmxs_comune",
+   "displayName": "PISTOLA BERETTA PMX COMUM",
+   "category": "armas",
+   "file": "beretta_pmx_pmxs_comune_JOGO.glb",
+   "thumb": "thumbs/beretta_pmx_pmxs_comune_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.6,
+   "size": [
+    7.486,
+    23.8495,
+    64.2083
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.009345,
+   "triangles": 56382,
+   "materials": 2,
+   "textures": 2,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1B99FH03sAgDaQbzZV-U8awPuLcyCXsyU",
+    "originalName": "beretta_pmx_pmxs_comune.glb",
+    "nameNoDrive": "beretta_pmx_pmxs_comune OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "chainsaw",
+   "displayName": "MOTOSSERRA",
+   "category": "equipamentos",
+   "file": "chainsaw_JOGO.glb",
+   "thumb": "thumbs/chainsaw_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.9,
+   "size": [
+    4.4982,
+    4.3055,
+    12.3419
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.072922,
+   "triangles": 274402,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1nb80v1hVq_iw5cbOK3bbHSK1Bx41SlPi",
+    "originalName": "chainsaw.glb",
+    "nameNoDrive": "chainsaw OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "first-person_arm__hand_-_fingerless_gloves",
+   "displayName": "BRAÇOS E MÃOS (LUVA SEM DEDOS)",
+   "category": "personagens",
+   "file": "first-person_arm__hand_-_fingerless_gloves_JOGO.glb",
+   "thumb": "thumbs/first-person_arm__hand_-_fingerless_gloves_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": false,
+   "targetMeters": 0.9,
+   "size": [
+    0.3149,
+    0.9995,
+    0.9584
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 16432,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1bj97KdoiNZFeaEQXCHyLoXb4y6iV5ftC",
+    "originalName": "first-person_arm__hand_-_fingerless_gloves.glb",
+    "nameNoDrive": "first-person_arm__hand_-_fingerless_gloves OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "g17_gen_5_handgun__olight_-_nsw_police_force",
+   "displayName": "PISTOLA G17 GEN 5 TÁTICA",
+   "category": "armas",
+   "file": "g17_gen_5_handgun__olight_-_nsw_police_force_JOGO.glb",
+   "thumb": "thumbs/g17_gen_5_handgun__olight_-_nsw_police_force_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.35,
+   "size": [
+    0.3117,
+    1.2325,
+    3.5154
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.099561,
+   "triangles": 73200,
+   "materials": 5,
+   "textures": 4,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1ybSTyJRVRhO75N-XAk-uo1gSzGIkf7SE",
+    "originalName": "g17_gen_5_handgun__olight_-_nsw_police_force.glb",
+    "nameNoDrive": "g17_gen_5_handgun__olight_-_nsw_police_force OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "half-life_2_rtx_shotgun_spas-12",
+   "displayName": "ESPINGUDA SPAS-12",
+   "category": "armas",
+   "file": "half-life_2_rtx_shotgun_spas-12_JOGO.glb",
+   "thumb": "thumbs/half-life_2_rtx_shotgun_spas-12_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.0,
+   "size": [
+    3.3687,
+    9.3784,
+    38.749
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.025807,
+   "triangles": 41939,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1Izw3P-JJNz2I5TUCHoRmsecXSB4Xoot0",
+    "originalName": "half-life_2_rtx_shotgun_spas-12.glb",
+    "nameNoDrive": "half-life_2_rtx_shotgun_spas-12 OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "hecu_marines_alternate",
+   "displayName": "FUSILEIRO HECU",
+   "category": "personagens",
+   "file": "hecu_marines_alternate_JOGO.glb",
+   "thumb": "thumbs/hecu_marines_alternate_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.85,
+   "size": [
+    52.8744,
+    73.2148,
+    22.4602
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.025268,
+   "triangles": 14904,
+   "materials": 9,
+   "textures": 8,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1_y9AWML4PFP7Fo7KZ38Ze7-LbcsEJWXz",
+    "originalName": "hecu_marines_alternate.glb",
+    "nameNoDrive": "hecu_marines_alternate OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "land_rover_defender_milicija",
+   "displayName": "VEÍCULO LAND ROVER DEFENDER MILÍCIA",
+   "category": "veiculos",
+   "file": "land_rover_defender_milicija_JOGO.glb",
+   "thumb": "thumbs/land_rover_defender_milicija_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 4.5,
+   "size": [
+    2.1249,
+    2.3782,
+    4.8024
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 6030,
+   "materials": 4,
+   "textures": 4,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1NFtPcYIJz1V4ZJys-w_twCTrsZEseifl",
+    "originalName": "land_rover_defender_milicija.glb",
+    "nameNoDrive": "land_rover_defender_milicija OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "lmg",
+   "displayName": "METRALHADORA LEVE",
+   "category": "armas",
+   "file": "lmg_JOGO.glb",
+   "thumb": "thumbs/lmg_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.1,
+   "size": [
+    0.1303,
+    0.2338,
+    1.0149
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 26848,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1DkVjW5hlQZgH7DU6jZfs2956Cod7qRT8",
+    "originalName": "lmg.glb",
+    "nameNoDrive": "lmg OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "low-poly_hk_g3",
+   "displayName": "FUZIL HK G3",
+   "category": "armas",
+   "file": "low-poly_hk_g3_JOGO.glb",
+   "thumb": "thumbs/low-poly_hk_g3_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.0,
+   "size": [
+    10.2749,
+    2.2496,
+    0.7803
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.097324,
+   "triangles": 18810,
+   "materials": 6,
+   "textures": 0,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1XWl1Yl2D_RJU1KYvCvuoaroKZYLaLwbp",
+    "originalName": "low-poly_hk_g3.glb",
+    "nameNoDrive": "low-poly_hk_g3 OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "low-poly_q_honey_badger",
+   "displayName": "FUZIL Q HONEY BADGER",
+   "category": "armas",
+   "file": "low-poly_q_honey_badger_JOGO.glb",
+   "thumb": "thumbs/low-poly_q_honey_badger_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.8,
+   "size": [
+    8.0618,
+    2.6399,
+    0.5539
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.099234,
+   "triangles": 22324,
+   "materials": 7,
+   "textures": 0,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1VWBN0RF_qZHZkwT_XwI-6Fy-yLEkzF8N",
+    "originalName": "low-poly_q_honey_badger.glb",
+    "nameNoDrive": "low-poly_q_honey_badger OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "low-poly_rpk-16",
+   "displayName": "METRALHADORA RPK-16",
+   "category": "armas",
+   "file": "low-poly_rpk-16_JOGO.glb",
+   "thumb": "thumbs/low-poly_rpk-16_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.0,
+   "size": [
+    10.1491,
+    2.7029,
+    1.7914
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.098531,
+   "triangles": 21044,
+   "materials": 5,
+   "textures": 0,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1W0-4wWK79KSVushHsOb0rvoC6PX51Tah",
+    "originalName": "low-poly_rpk-16.glb",
+    "nameNoDrive": "low-poly_rpk-16 OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "m4_-_fps_weapon_animations_pack_v.1",
+   "displayName": "PACOTE M4 COM ANIMAÇÕES",
+   "category": "armas",
+   "file": "m4_-_fps_weapon_animations_pack_v.1_JOGO.glb",
+   "thumb": "thumbs/m4_-_fps_weapon_animations_pack_v.1_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.5,
+   "size": [
+    0.4091,
+    0.8178,
+    0.9785
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 14814,
+   "materials": 4,
+   "textures": 0,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1lFjU8MX45a0DWzbX7Af0Serp1RupwAU3",
+    "originalName": "m4_-_fps_weapon_animations_pack_v.1.glb",
+    "nameNoDrive": "m4_-_fps_weapon_animations_pack_v.1 OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "military_tactical_gloves_-_multicam_hard_knuckle",
+   "displayName": "LUVAS TÁTICAS MULTICAM",
+   "category": "equipamentos",
+   "file": "military_tactical_gloves_-_multicam_hard_knuckle_JOGO.glb",
+   "thumb": "thumbs/military_tactical_gloves_-_multicam_hard_knuckle_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.35,
+   "size": [
+    1.153,
+    1.0,
+    0.4464
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.303557,
+   "triangles": 59114,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1qhSRwAa5JALTX6D9vxxTpOcGsjVQgqFl",
+    "originalName": "military_tactical_gloves_-_multicam_hard_knuckle.glb",
+    "nameNoDrive": "military_tactical_gloves_-_multicam_hard_knuckle OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "modern_tactical_vest__plate_carrier",
+   "displayName": "COLETE BALÍSTICO MODERNO",
+   "category": "equipamentos",
+   "file": "modern_tactical_vest__plate_carrier_JOGO.glb",
+   "thumb": "thumbs/modern_tactical_vest__plate_carrier_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.7,
+   "size": [
+    0.8296,
+    1.0,
+    0.9172
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 29415,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1q5VEPEuHP1dnACmagbTGBxnOwq5EYy2g",
+    "originalName": "modern_tactical_vest__plate_carrier.glb",
+    "nameNoDrive": "modern_tactical_vest__plate_carrier OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "pack_de_armas",
+   "displayName": "PACOTE DE ARMAS",
+   "category": "armas",
+   "file": "pack_de_armas_JOGO.glb",
+   "thumb": "thumbs/pack_de_armas_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 2.0,
+   "size": [
+    3.1712,
+    1.7155,
+    0.4351
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 9754,
+   "materials": 8,
+   "textures": 2,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1AQ1b48_uMlvx1BArxJHbDFMQg7AaNmPQ",
+    "originalName": "pack_de_armas.glb",
+    "nameNoDrive": "pack_de_armas OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "pistol_43_tactical__fps_animations",
+   "displayName": "PISTOLA 43 TÁTICA COM ANIMAÇÕES",
+   "category": "armas",
+   "file": "pistol_43_tactical__fps_animations_JOGO.glb",
+   "thumb": "thumbs/pistol_43_tactical__fps_animations_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.35,
+   "size": [
+    2.4334,
+    3.5201,
+    18.0474
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.019393,
+   "triangles": 9299,
+   "materials": 3,
+   "textures": 3,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1lA1elMbhYa0YWJcu7__o23oKKQZD2i8e",
+    "originalName": "pistol_43_tactical__fps_animations.glb",
+    "nameNoDrive": "pistol_43_tactical__fps_animations OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "romero_shotgun",
+   "displayName": "ESPINGUDA ROMERO",
+   "category": "armas",
+   "file": "romero_shotgun_JOGO.glb",
+   "thumb": "thumbs/romero_shotgun_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.9,
+   "size": [
+    0.6118,
+    0.2647,
+    0.8683
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 14141,
+   "materials": 9,
+   "textures": 6,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1aAt3TtXjNAjafda-B5EKaWFh4E7iF3jB",
+    "originalName": "romero_shotgun.glb",
+    "nameNoDrive": "romero_shotgun OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "svd_63_-_dragunov",
+   "displayName": "FUZIL SVD DRAGUNOV",
+   "category": "armas",
+   "file": "svd_63_-_dragunov_JOGO.glb",
+   "thumb": "thumbs/svd_63_-_dragunov_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.2,
+   "size": [
+    1.7018,
+    0.3529,
+    1.7018
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 81128,
+   "materials": 4,
+   "textures": 3,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1Q1t-XGRtxFA9vPtDNHiqWNBR_FJOSFEB",
+    "originalName": "svd_63_-_dragunov.glb",
+    "nameNoDrive": "svd_63_-_dragunov OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "tactical_combat_gloves_3d_model",
+   "displayName": "LUVAS DE COMBATE TÁTICAS",
+   "category": "equipamentos",
+   "file": "tactical_combat_gloves_3d_model_JOGO.glb",
+   "thumb": "thumbs/tactical_combat_gloves_3d_model_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.35,
+   "size": [
+    0.5181,
+    0.9995,
+    1.4031
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.24944,
+   "triangles": 20544,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "18qSKjz5K_P78TFeaav3iiJ6ZHkA1FaAf",
+    "originalName": "tactical_combat_gloves_3d_model.glb",
+    "nameNoDrive": "tactical_combat_gloves_3d_model OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  }
+ ]
+}
