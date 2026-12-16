@@ -10,6 +10,8 @@ function freshState() {
       inventory: {
         equippedWeapon: 'mosin',
         weapons: ['mosin'],
+        weaponSlots: {primary1: 'mosin', primary2: null, sidearm: null},
+        weaponAmmo: {mosin: {magazine: 5, reserve: 20}},
         ammoReserve: 20,
         items: []
       },
@@ -32,14 +34,33 @@ function normalizeState(value) {
   if (!value || value.version !== SAVE_VERSION) return base;
   const player = value.player || {};
   const inventory = player.inventory || {};
+  const validWeapons = new Set(['mosin', 'romero', 'pistol']);
+  const weapons = Array.isArray(inventory.weapons) ? [...new Set(inventory.weapons.filter(v => typeof v === 'string' && validWeapons.has(v)))] : [...base.player.inventory.weapons];
+  if (!weapons.includes('mosin')) weapons.unshift('mosin');
+  const oldEquipped = typeof inventory.equippedWeapon === 'string' && validWeapons.has(inventory.equippedWeapon) ? inventory.equippedWeapon : 'mosin';
+  const oldSlots = inventory.weaponSlots && typeof inventory.weaponSlots === 'object' ? inventory.weaponSlots : {};
+  const weaponSlots = {
+    primary1: validWeapons.has(oldSlots.primary1) ? oldSlots.primary1 : (oldEquipped !== 'pistol' ? oldEquipped : 'mosin'),
+    primary2: validWeapons.has(oldSlots.primary2) && oldSlots.primary2 !== 'pistol' ? oldSlots.primary2 : null,
+    sidearm: validWeapons.has(oldSlots.sidearm) && oldSlots.sidearm === 'pistol' ? oldSlots.sidearm : (oldEquipped === 'pistol' ? 'pistol' : null)
+  };
+  const oldAmmo = inventory.weaponAmmo && typeof inventory.weaponAmmo === 'object' ? inventory.weaponAmmo : {};
+  const legacyReserve = Number.isFinite(inventory.ammoReserve) ? Math.max(0, Math.min(120, Math.floor(inventory.ammoReserve))) : base.player.inventory.ammoReserve;
+  const weaponAmmo = {
+    mosin: {magazine: Number.isFinite(oldAmmo.mosin?.magazine) ? Math.max(0, Math.min(5, Math.floor(oldAmmo.mosin.magazine))) : 5, reserve: Number.isFinite(oldAmmo.mosin?.reserve) ? Math.max(0, Math.min(120, Math.floor(oldAmmo.mosin.reserve))) : legacyReserve},
+    romero: {magazine: Number.isFinite(oldAmmo.romero?.magazine) ? Math.max(0, Math.min(2, Math.floor(oldAmmo.romero.magazine))) : 2, reserve: Number.isFinite(oldAmmo.romero?.reserve) ? Math.max(0, Math.min(40, Math.floor(oldAmmo.romero.reserve))) : 0},
+    pistol: {magazine: Number.isFinite(oldAmmo.pistol?.magazine) ? Math.max(0, Math.min(12, Math.floor(oldAmmo.pistol.magazine))) : 12, reserve: Number.isFinite(oldAmmo.pistol?.reserve) ? Math.max(0, Math.min(180, Math.floor(oldAmmo.pistol.reserve))) : 0}
+  };
   return {
     version: SAVE_VERSION,
     settings: {quality: ['auto', 'low', 'medium', 'high'].includes(value.settings?.quality) ? value.settings.quality : 'auto'},
     player: {
       inventory: {
-        equippedWeapon: typeof inventory.equippedWeapon === 'string' ? inventory.equippedWeapon : base.player.inventory.equippedWeapon,
-        weapons: Array.isArray(inventory.weapons) ? [...new Set(inventory.weapons.filter(v => typeof v === 'string'))] : base.player.inventory.weapons,
-        ammoReserve: Number.isFinite(inventory.ammoReserve) ? Math.max(0, Math.min(120, Math.floor(inventory.ammoReserve))) : base.player.inventory.ammoReserve,
+        equippedWeapon: oldEquipped,
+        weapons,
+        weaponSlots,
+        weaponAmmo,
+        ammoReserve: weaponAmmo[oldEquipped]?.reserve ?? legacyReserve,
         items: Array.isArray(inventory.items) ? inventory.items.filter(item => item && typeof item.id === 'string' && Number.isFinite(item.amount)).map(item => ({id: item.id, amount: Math.max(0, Math.floor(item.amount))})) : []
       },
       deathRecords: Array.isArray(player.deathRecords) ? player.deathRecords.slice(-20) : [],

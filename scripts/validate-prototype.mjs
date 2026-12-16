@@ -69,9 +69,12 @@ check(html.includes('joystickSprint') && html.includes('moveY<-.72') && html.inc
 check(html.includes("Math.hypot(player.x-corpse.root.position.x,player.z-corpse.root.position.z)>2"), 'transferência de cadáver não revalida proximidade');
 check(html.includes("if(loot.kind==='ammo')reserve=Math.min(weaponProfile.maxReserve,reserve+loot.amount);else transferLootItem") && !html.includes('transferLootItem(loot.label,loot.amount);reserve='), 'loot ambiental de munição pode duplicar inventário e reserva');
 check(html.includes('id="doorTouch"') && html.includes("$('doorTouch').addEventListener('pointerdown'"), 'portas não possuem ação touch dedicada');
-check(html.includes("saveState=localSave.load();reserve=saveState.player.inventory.ammoReserve"), 'importação de save não sincroniza a reserva do HUD');
+check(html.includes('saveState=localSave.load();syncWeaponAmmoFromSave();updateWeaponHud()'), 'importação de save não sincroniza a reserva do HUD');
 check(html.includes('const WEAPON_CATALOG=') && html.includes("mosin:{id:'mosin'") && html.includes('weaponProfile.fireInterval') && html.includes('weaponProfile.damage'), 'parâmetros da arma não estão centralizados');
 check(html.includes("pistol:{id:'pistol'") && html.includes("romero:{id:'romero'") && html.includes('weaponProfile.recoilCamera'), 'perfis individuais de armas ausentes');
+check(html.includes('WEAPON_SLOT_ORDER') && html.includes('weaponSlotAccepts') && html.includes('drawWeaponSlot') && html.includes('stowWeapon'), 'slots e estados de transporte das armas ausentes');
+check(html.includes('data-weapon-drag') && html.includes('data-weapon-slot') && html.includes("dataTransfer?.setData('text/plain'"), 'inventário de armas não possui arrastar e soltar');
+check(fs.readFileSync(savePath, 'utf8').includes('weaponSlots') && fs.readFileSync(savePath, 'utf8').includes('weaponAmmo'), 'save não possui slots e munição por arma');
 check(html.includes('function botCanSeePlayer') && html.includes('damagePlayer(8)') && html.includes('b.fireTimer=2.5'), 'bots não possuem combate limitado por visão e cadência');
 check(html.includes('for(let attempt=0;attempt<8;attempt++)') && html.includes('if(!blocked(tx,tz))'), 'destinos aleatórios dos bots não são validados contra colisores');
 check(html.includes('if(health<=0){recordDeath();started=false;cancelReload();'), 'morte não cancela uma recarga pendente');
