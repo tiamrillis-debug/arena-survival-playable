@@ -26,6 +26,11 @@ on:
         required: false
         default: 'pine_tree_01'
         type: string
+      source_url:
+        description: 'URL alternativa do ZIP para processamento'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -38,6 +43,7 @@ jobs:
       DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
       DRIVE_FILE_NAME: ${{ inputs.drive_file_name }}
       OUTPUT_BASE_NAME: ${{ inputs.output_base_name }}
+      SOURCE_URL: ${{ inputs.source_url }}
     steps:
       - name: Baixar o repositório
         uses: actions/checkout@v4
@@ -56,7 +62,11 @@ jobs:
       - name: Baixar ZIP selecionado
         run: |
           mkdir -p drive-input extracted converted-models
-          gdown "https://drive.google.com/uc?id=${DRIVE_FILE_ID}" --output "drive-input/${DRIVE_FILE_NAME}"
+          if [ -n "$SOURCE_URL" ]; then
+            curl -L --fail --retry 3 "$SOURCE_URL" -o "drive-input/${DRIVE_FILE_NAME}"
+          else
+            gdown "https://drive.google.com/uc?id=${DRIVE_FILE_ID}" --output "drive-input/${DRIVE_FILE_NAME}"
+          fi
           unzip -t "drive-input/${DRIVE_FILE_NAME}"
           unzip -q "drive-input/${DRIVE_FILE_NAME}" -d extracted
           blend=$(find extracted -type f \( -iname '*.blend' \) -print -quit)
