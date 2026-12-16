@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       drive_folder_id:
-        description: 'ID da pasta do Drive compartilhada com a conta de serviço'
+        description: 'ID da pasta do Drive MODELOS 3D'
         required: false
         type: string
       blender_version:
@@ -13,7 +13,7 @@ on:
         default: '4.3'
         type: string
       publish_to_repo:
-        description: 'Publicar GLBs pequenos no repositório (use false no primeiro teste)'
+        description: 'Publicar GLBs pequenos no repositório'
         required: false
         default: false
         type: boolean
@@ -28,7 +28,6 @@ jobs:
     env:
       DRIVE_FOLDER_ID: ${{ inputs.drive_folder_id }}
       GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-      PUBLISH_TO_REPO: ${{ inputs.publish_to_repo }}
     steps:
       - name: Baixar o repositório
         uses: actions/checkout@v4
@@ -41,11 +40,16 @@ jobs:
       - name: Verificar Blender
         run: blender --version
 
-      - name: Instalar dependências do Google Drive
-        if: ${{ inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON != '' }}
-        run: python3 -m pip install --quiet google-api-python-client google-auth google-auth-httplib2 google-auth-oauthlib
+      - name: Instalar dependências do Drive
+        if: ${{ inputs.drive_folder_id != '' }}
+        run: python3 -m pip install --quiet google-api-python-client google-auth google-auth-httplib2 google-auth-oauthlib gdown
 
-      - name: Baixar ZIPs e converter BLEND para GLB
+      - name: Baixar pasta pública do Drive
+        if: ${{ inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON == '' }}
+        run: |
+          gdown --folder "https://drive.google.com/drive/folders/${DRIVE_FOLDER_ID}" --output drive-input --remaining-ok
+
+      - name: Baixar ZIPs privados do Drive
         if: ${{ inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON != '' }}
         run: |
           python3 scripts/drive_blend_pipeline.py \
@@ -54,14 +58,22 @@ jobs:
             --blender-script scripts/blender_export_glb.py \
             --output-dir converted-models
 
+      - name: Converter BLEND público para GLB
+        if: ${{ inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON == '' }}
+        run: |
+          python3 scripts/public_drive_blend_pipeline.py \
+            --input-dir drive-input \
+            --blender-script scripts/blender_export_glb.py \
+            --output-dir converted-models
+
       - name: Validar arquivos GLB
-        if: ${{ inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON != '' }}
+        if: ${{ inputs.drive_folder_id != '' }}
         run: |
           test -n "$(find converted-models -type f -name '*.glb' -print -quit)"
           find converted-models -type f -name '*.glb' -printf '%p %s bytes\n' | sort
 
       - name: Empacotar resultados para download
-        if: ${{ inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON != '' }}
+        if: ${{ inputs.drive_folder_id != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: modelos-glb-convertidos-${{ github.run_number }}
@@ -70,7 +82,7 @@ jobs:
           retention-days: 14
 
       - name: Publicar somente arquivos pequenos no repositório
-        if: ${{ inputs.publish_to_repo == true && inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON != '' }}
+        if: ${{ inputs.publish_to_repo == true && inputs.drive_folder_id != '' }}
         run: |
           find converted-models -type f -name '*.glb' -size +90M -print -exec rm -f {} \;
           mkdir -p prototype/assets/models/importados-drive
@@ -82,5 +94,5 @@ jobs:
           git push
 
       - name: Informar que o teste foi somente de instalação
-        if: ${{ inputs.drive_folder_id == '' || env.GOOGLE_SERVICE_ACCOUNT_JSON == '' }}
-        run: echo 'Blender instalado e validado. Para converter os modelos, configure GOOGLE_SERVICE_ACCOUNT_JSON e informe drive_folder_id.'
+        if: ${{ inputs.drive_folder_id == '' }}
+        run: echo 'Blender instalado e validado. Para converter os modelos, informe drive_folder_id.'
