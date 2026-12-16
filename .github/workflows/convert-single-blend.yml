@@ -21,6 +21,11 @@ on:
         required: false
         default: true
         type: boolean
+      source_url:
+        description: 'URL alternativa do ZIP para processamento'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -32,6 +37,7 @@ jobs:
     env:
       DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
       DRIVE_FILE_NAME: ${{ inputs.drive_file_name }}
+      SOURCE_URL: ${{ inputs.source_url }}
       ARENA_OPTIMIZE_TEXTURES: '1'
       ARENA_MAX_TEXTURE_SIZE: '1024'
     steps:
@@ -52,8 +58,12 @@ jobs:
       - name: Baixar somente o ZIP selecionado
         run: |
           mkdir -p drive-input
-          gdown "https://drive.google.com/uc?id=${DRIVE_FILE_ID}" \
-            --output "drive-input/${DRIVE_FILE_NAME}"
+          if [ -n "$SOURCE_URL" ]; then
+            curl -L --fail --retry 3 "$SOURCE_URL" -o "drive-input/${DRIVE_FILE_NAME}"
+          else
+            gdown "https://drive.google.com/uc?id=${DRIVE_FILE_ID}" \
+              --output "drive-input/${DRIVE_FILE_NAME}"
+          fi
           unzip -t "drive-input/${DRIVE_FILE_NAME}"
 
       - name: Converter o BLEND selecionado para GLB
