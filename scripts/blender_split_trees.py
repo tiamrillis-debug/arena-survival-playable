@@ -86,6 +86,9 @@ for index, group in enumerate(groups, 1):
     for obj in group:
         obj.hide_set(False)
         obj.select_set(True)
+        if len(group) > 1:
+            modifier = obj.modifiers.new(name="ArenaTreeOptimization", type="DECIMATE")
+            modifier.ratio = 0.35
     bpy.context.view_layer.objects.active = group[0]
     output = output_dir / f"{base_name}_{chr(64 + index)}_JOGO.glb"
     result = bpy.ops.export_scene.gltf(

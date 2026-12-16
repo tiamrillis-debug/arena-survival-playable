@@ -21,6 +21,11 @@ on:
         required: false
         default: true
         type: boolean
+      output_base_name:
+        description: 'Nome-base das partes exportadas'
+        required: false
+        default: 'pine_tree_01'
+        type: string
 
 permissions:
   contents: write
@@ -32,6 +37,7 @@ jobs:
     env:
       DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
       DRIVE_FILE_NAME: ${{ inputs.drive_file_name }}
+      OUTPUT_BASE_NAME: ${{ inputs.output_base_name }}
     steps:
       - name: Baixar o repositório
         uses: actions/checkout@v4
@@ -59,7 +65,7 @@ jobs:
 
       - name: Dividir e exportar as árvores
         run: |
-          blender -b --python scripts/blender_split_trees.py -- "$BLEND" converted-models pine_tree_01
+          blender -b --python scripts/blender_split_trees.py -- "$BLEND" converted-models "$OUTPUT_BASE_NAME"
           find converted-models -type f -name '*.glb' -printf '%f %s bytes\n'
           count=$(find converted-models -type f -name '*.glb' | wc -l)
           test "$count" -eq 3
