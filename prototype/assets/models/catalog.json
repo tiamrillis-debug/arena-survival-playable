@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-16T22:48:00Z",
+ "updatedAt": "2026-12-16T22:57:00Z",
  "models": [
   {
    "id": "akm_aluminium_double_mag",
@@ -2121,6 +2121,114 @@
     "originalName": "fir_tree_01_1k.blend.zip",
     "nameNoDrive": "fir_tree_01_1k.blend OK.zip",
     "importedAt": "2026-12-16T22:48:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "C"
+   }
+  },
+  {
+   "id": "pine_tree_01_A",
+   "displayName": "PINHEIRO 01 — PARTE A",
+   "category": "vegetacao",
+   "file": "importados-drive/pine_tree_01_A_JOGO.glb",
+   "thumb": "thumbs/pine_tree_01_A_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 20.538,
+   "size": [
+    7.6465,
+    20.538,
+    8.5651
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 1074021,
+   "materials": 6,
+   "textures": 18,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1XDWgd2urXga-q46SB_k9WxSpP_iBl4AR",
+    "originalName": "pine_tree_01_1k.blend.zip",
+    "nameNoDrive": "pine_tree_01_1k.blend OK.zip",
+    "importedAt": "2026-12-16T22:57:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "A"
+   }
+  },
+  {
+   "id": "pine_tree_01_B",
+   "displayName": "PINHEIRO 01 — PARTE B",
+   "category": "vegetacao",
+   "file": "importados-drive/pine_tree_01_B_JOGO.glb",
+   "thumb": "thumbs/pine_tree_01_B_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 17.5654,
+   "size": [
+    7.6218,
+    17.5654,
+    7.8881
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 563900,
+   "materials": 4,
+   "textures": 12,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1XDWgd2urXga-q46SB_k9WxSpP_iBl4AR",
+    "originalName": "pine_tree_01_1k.blend.zip",
+    "nameNoDrive": "pine_tree_01_1k.blend OK.zip",
+    "importedAt": "2026-12-16T22:57:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "B"
+   }
+  },
+  {
+   "id": "pine_tree_01_C",
+   "displayName": "PINHEIRO 01 — PARTE C",
+   "category": "vegetacao",
+   "file": "importados-drive/pine_tree_01_C_JOGO.glb",
+   "thumb": "thumbs/pine_tree_01_C_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.2917,
+   "size": [
+    0.4611,
+    0.2917,
+    0.7359
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 583,
+   "materials": 1,
+   "textures": 3,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1XDWgd2urXga-q46SB_k9WxSpP_iBl4AR",
+    "originalName": "pine_tree_01_1k.blend.zip",
+    "nameNoDrive": "pine_tree_01_1k.blend OK.zip",
+    "importedAt": "2026-12-16T22:57:00Z",
     "conversionStatus": "split-converted-optimized-and-published",
     "duplicateSource": false,
     "part": "C"
