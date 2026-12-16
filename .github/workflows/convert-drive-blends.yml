@@ -47,7 +47,7 @@ jobs:
       - name: Baixar pasta pública do Drive
         if: ${{ inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON == '' }}
         run: |
-          gdown --folder "https://drive.google.com/drive/folders/${DRIVE_FOLDER_ID}" --output drive-input
+          gdown --folder "https://drive.google.com/drive/folders/${DRIVE_FOLDER_ID}" --output drive-input || echo 'Alguns arquivos públicos não puderam ser baixados; continuando com os arquivos obtidos.'
 
       - name: Baixar ZIPs privados do Drive
         if: ${{ inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON != '' }}
