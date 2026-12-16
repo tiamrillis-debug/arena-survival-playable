@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-16T20:28:00Z",
+ "updatedAt": "2026-12-16T22:28:00Z",
  "models": [
   {
    "id": "akm_aluminium_double_mag",
@@ -1908,6 +1908,114 @@
     "importedAt": "2026-12-16T20:28:00Z",
     "conversionStatus": "converted-optimized-and-published",
     "duplicateSource": false
+   }
+  },
+  {
+   "id": "tree_small_02_A",
+   "displayName": "ÁRVORE PEQUENA 02 — PARTE A",
+   "category": "vegetacao",
+   "file": "importados-drive/tree_small_02_A_JOGO.glb",
+   "thumb": "thumbs/tree_small_02_A_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 3.6887,
+   "size": [
+    1.6958,
+    3.6887,
+    2.3164
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 28293,
+   "materials": 1,
+   "textures": 3,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1Rbi_bWbzl4Y_Dtd7m0imFKe3gomJxT42",
+    "originalName": "tree_small_02_4k.blend.zip",
+    "nameNoDrive": "tree_small_02_4k.blend OK.zip",
+    "importedAt": "2026-12-16T22:28:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "A"
+   }
+  },
+  {
+   "id": "tree_small_02_B",
+   "displayName": "ÁRVORE PEQUENA 02 — PARTE B",
+   "category": "vegetacao",
+   "file": "importados-drive/tree_small_02_B_JOGO.glb",
+   "thumb": "thumbs/tree_small_02_B_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.1546,
+   "size": [
+    0.2742,
+    0.1546,
+    0.3944
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 1320,
+   "materials": 1,
+   "textures": 3,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1Rbi_bWbzl4Y_Dtd7m0imFKe3gomJxT42",
+    "originalName": "tree_small_02_4k.blend.zip",
+    "nameNoDrive": "tree_small_02_4k.blend OK.zip",
+    "importedAt": "2026-12-16T22:28:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "B"
+   }
+  },
+  {
+   "id": "tree_small_02_C",
+   "displayName": "ÁRVORE PEQUENA 02 — PARTE C",
+   "category": "vegetacao",
+   "file": "importados-drive/tree_small_02_C_JOGO.glb",
+   "thumb": "thumbs/tree_small_02_C_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 4.5761,
+   "size": [
+    2.9257,
+    4.5761,
+    4.3011
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 895142,
+   "materials": 3,
+   "textures": 9,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1Rbi_bWbzl4Y_Dtd7m0imFKe3gomJxT42",
+    "originalName": "tree_small_02_4k.blend.zip",
+    "nameNoDrive": "tree_small_02_4k.blend OK.zip",
+    "importedAt": "2026-12-16T22:28:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "C"
    }
   }
  ]
