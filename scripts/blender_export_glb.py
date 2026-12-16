@@ -1,0 +1,53 @@
+import bpy
+import os
+import sys
+
+
+def fail(message):
+    print(f"[BLENDER-EXPORT] ERRO: {message}")
+    raise RuntimeError(message)
+
+
+argv = sys.argv
+if "--" not in argv:
+    fail("Uso: blender -b --python blender_export_glb.py -- entrada.blend saida.glb")
+
+args = argv[argv.index("--") + 1:]
+if len(args) != 2:
+    fail("Uso: blender -b --python blender_export_glb.py -- entrada.blend saida.glb")
+
+input_path = os.path.abspath(args[0])
+output_path = os.path.abspath(args[1])
+
+if not os.path.isfile(input_path):
+    fail(f"Arquivo de entrada não encontrado: {input_path}")
+
+os.makedirs(os.path.dirname(output_path), exist_ok=True)
+
+print(f"[BLENDER-EXPORT] Abrindo: {input_path}")
+bpy.ops.wm.open_mainfile(filepath=input_path, load_ui=False)
+
+objects = [obj for obj in bpy.context.scene.objects if obj.type in {"MESH", "ARMATURE", "EMPTY", "LIGHT", "CAMERA"}]
+meshes = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
+if not meshes:
+    fail("O arquivo não contém objetos de malha")
+
+bpy.ops.object.select_all(action="SELECT")
+for obj in bpy.context.selected_objects:
+    obj.select_set(True)
+
+print(f"[BLENDER-EXPORT] Exportando {len(meshes)} malha(s): {output_path}")
+result = bpy.ops.export_scene.gltf(
+    filepath=output_path,
+    export_format="GLB",
+    use_selection=False,
+    export_apply=True,
+    export_image_format="AUTO",
+    export_materials="EXPORT",
+    export_animations=True,
+)
+
+if result != {"FINISHED"} or not os.path.isfile(output_path) or os.path.getsize(output_path) < 128:
+    fail(f"Exportação não gerou um GLB válido: {result}")
+
+print(f"[BLENDER-EXPORT] OK: {output_path} ({os.path.getsize(output_path)} bytes)")
