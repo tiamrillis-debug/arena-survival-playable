@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-16T18:36:37Z",
+ "updatedAt": "2026-12-16T18:59:28Z",
  "models": [
   {
    "id": "akm_aluminium_double_mag",
@@ -1360,6 +1360,108 @@
     "originalName": "wooden_axe_02_4k.blend.zip",
     "nameNoDrive": "wooden_axe_02_4k OK.blend.zip",
     "importedAt": "2026-12-16T18:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "bolt_cutters_01_4k",
+   "displayName": "BOLT CUTTERS 01 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/bolt_cutters_01_4k_JOGO.glb",
+   "thumb": "thumbs/bolt_cutters_01_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.3704,
+   "size": [
+    1.370394,
+    0.802581,
+    0.170251
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 6719,
+   "materials": 2,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "bolt_cutters_01_4k.blend.zip",
+    "nameNoDrive": "bolt_cutters_01_4k OK.blend.zip",
+    "importedAt": "2026-12-16T19:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "security_camera_02_4k",
+   "displayName": "SECURITY CAMERA 02 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/security_camera_02_4k_JOGO.glb",
+   "thumb": "thumbs/security_camera_02_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.3938,
+   "size": [
+    0.140666,
+    0.208589,
+    0.393785
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 12477,
+   "materials": 2,
+   "textures": 2,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "security_camera_02_4k.blend.zip",
+    "nameNoDrive": "security_camera_02_4k OK.blend.zip",
+    "importedAt": "2026-12-16T19:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "wine_barrel_01_4k",
+   "displayName": "WINE BARREL 01 4K",
+   "category": "caixas",
+   "file": "importados-drive/wine_barrel_01_4k_JOGO.glb",
+   "thumb": "thumbs/wine_barrel_01_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.8713,
+   "size": [
+    0.741902,
+    0.871263,
+    0.756036
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 10820,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "wine_barrel_01_4k.blend.zip",
+    "nameNoDrive": "wine_barrel_01_4k OK.blend.zip",
+    "importedAt": "2026-12-16T19:00:00Z",
     "conversionStatus": "converted-and-published",
     "duplicateSource": false
    }
