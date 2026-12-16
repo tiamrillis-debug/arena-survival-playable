@@ -32,6 +32,8 @@ jobs:
     env:
       DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
       DRIVE_FILE_NAME: ${{ inputs.drive_file_name }}
+      ARENA_OPTIMIZE_TEXTURES: '1'
+      ARENA_MAX_TEXTURE_SIZE: '1024'
     steps:
       - name: Baixar o repositório
         uses: actions/checkout@v4

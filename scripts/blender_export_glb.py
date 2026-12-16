@@ -36,8 +36,22 @@ bpy.ops.object.select_all(action="SELECT")
 for obj in bpy.context.selected_objects:
     obj.select_set(True)
 
+optimize_textures = os.environ.get("ARENA_OPTIMIZE_TEXTURES", "0") == "1"
+if optimize_textures:
+    max_texture_size = int(os.environ.get("ARENA_MAX_TEXTURE_SIZE", "1024"))
+    optimized = 0
+    for image in bpy.data.images:
+        if image.type == "RENDER_RESULT" or image.size[0] <= 0 or image.size[1] <= 0:
+            continue
+        largest = max(image.size[0], image.size[1])
+        if largest > max_texture_size:
+            ratio = max_texture_size / largest
+            image.scale(max(1, int(image.size[0] * ratio)), max(1, int(image.size[1] * ratio)))
+            optimized += 1
+    print(f"[BLENDER-EXPORT] Texturas otimizadas: {optimized} (máximo {max_texture_size}px)")
+
 print(f"[BLENDER-EXPORT] Exportando {len(meshes)} malha(s): {output_path}")
-result = bpy.ops.export_scene.gltf(
+export_options = dict(
     filepath=output_path,
     export_format="GLB",
     use_selection=False,
@@ -46,6 +60,9 @@ result = bpy.ops.export_scene.gltf(
     export_materials="EXPORT",
     export_animations=True,
 )
+if optimize_textures:
+    export_options.update(export_image_format="JPEG", export_jpeg_quality=70)
+result = bpy.ops.export_scene.gltf(**export_options)
 
 if result != {"FINISHED"} or not os.path.isfile(output_path) or os.path.getsize(output_path) < 128:
     fail(f"Exportação não gerou um GLB válido: {result}")
