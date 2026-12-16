@@ -11,6 +11,7 @@ try{execFileSync(process.execPath,['--check',tmp],{stdio:'pipe'})}catch(e){failu
 for(const token of ['BUILD_CATALOG','BUILD_SOCKETS','renderBuildPalette','setBuildPointer','findBuildSnap','buildPlacementValid','createBuildRepository','beginBuildMove','duplicateBuildObject','redoBuildObject','pointercancel'])check(html.includes(token),`ausente: ${token}`);
 check(html.includes('findConnectedFoundation') && html.includes('rawBuildFoundationBaseY'), 'alinhamento vertical das fundações conectadas ausente');
 check(html.includes('new THREE.BoxGeometry(4,.08,4)') && html.includes('targetBase-buildTerrainY(targetMap.x,targetMap.z)'), 'continuidade do topo e herança de altura ausentes');
+check(html.includes('Math.max(BUILD_ELEVATION_MIN,Math.min(BUILD_ELEVATION_MAX,targetBase-buildTerrainY(targetMap.x,targetMap.z)'), 'encaixe conectado ainda arredonda a altura');
 for(const token of ['forestTree01','renderForestTree','FLORESTA','ÁRVORE DE FLORESTA 01'])check(html.includes(token),`recurso de floresta ausente: ${token}`);
 check(html.includes("data-build-tool=\"cancel\""),'cancelamento de construção ausente');
 check(html.includes("data-build-tool=\"redo\""),'redo ausente');
