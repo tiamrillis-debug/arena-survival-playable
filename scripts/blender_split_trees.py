@@ -23,6 +23,14 @@ base_name = args[2]
 output_dir.mkdir(parents=True, exist_ok=True)
 
 bpy.ops.wm.open_mainfile(filepath=input_path, load_ui=False)
+
+def enable_layer_collections(layer_collection):
+    layer_collection.exclude = False
+    layer_collection.hide_viewport = False
+    for child in layer_collection.children:
+        enable_layer_collections(child)
+
+enable_layer_collections(bpy.context.view_layer.layer_collection)
 meshes = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
 if not meshes:
     fail("O arquivo não contém objetos de malha")
