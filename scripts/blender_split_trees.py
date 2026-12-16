@@ -69,7 +69,7 @@ else:
     groups.sort(key=lambda g: min((obj.location.x for obj in g), default=0))
 
 # Reduz texturas antes da exportação.
-max_texture_size = 1024
+max_texture_size = 512
 optimized = 0
 for image in bpy.data.images:
     if image.type == "RENDER_RESULT" or image.size[0] <= 0 or image.size[1] <= 0:
@@ -94,7 +94,7 @@ for index, group in enumerate(groups, 1):
         use_selection=True,
         export_apply=True,
         export_image_format="JPEG",
-        export_jpeg_quality=70,
+        export_jpeg_quality=50,
         export_materials="EXPORT",
         export_animations=True,
     )
