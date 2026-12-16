@@ -31,6 +31,16 @@ on:
         required: false
         default: ''
         type: string
+      max_texture_size:
+        description: 'Maior dimensão das texturas exportadas'
+        required: false
+        default: '512'
+        type: string
+      decimate_ratio:
+        description: 'Fator de redução geométrica'
+        required: false
+        default: '0.35'
+        type: string
 
 permissions:
   contents: write
@@ -44,6 +54,8 @@ jobs:
       DRIVE_FILE_NAME: ${{ inputs.drive_file_name }}
       OUTPUT_BASE_NAME: ${{ inputs.output_base_name }}
       SOURCE_URL: ${{ inputs.source_url }}
+      ARENA_TREE_MAX_TEXTURE_SIZE: ${{ inputs.max_texture_size }}
+      ARENA_TREE_DECIMATE_RATIO: ${{ inputs.decimate_ratio }}
     steps:
       - name: Baixar o repositório
         uses: actions/checkout@v4

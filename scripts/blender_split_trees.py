@@ -69,7 +69,8 @@ else:
     groups.sort(key=lambda g: min((obj.location.x for obj in g), default=0))
 
 # Reduz texturas antes da exportação.
-max_texture_size = 512
+max_texture_size = int(os.environ.get("ARENA_TREE_MAX_TEXTURE_SIZE", "512"))
+decimate_ratio = float(os.environ.get("ARENA_TREE_DECIMATE_RATIO", "0.35"))
 optimized = 0
 for image in bpy.data.images:
     if image.type == "RENDER_RESULT" or image.size[0] <= 0 or image.size[1] <= 0:
@@ -88,7 +89,7 @@ for index, group in enumerate(groups, 1):
         obj.select_set(True)
         if len(group) > 1:
             modifier = obj.modifiers.new(name="ArenaTreeOptimization", type="DECIMATE")
-            modifier.ratio = 0.35
+            modifier.ratio = decimate_ratio
     bpy.context.view_layer.objects.active = group[0]
     output = output_dir / f"{base_name}_{chr(64 + index)}_JOGO.glb"
     result = bpy.ops.export_scene.gltf(
