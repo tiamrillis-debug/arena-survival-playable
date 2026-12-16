@@ -59,7 +59,7 @@ jobs:
 
       - name: Dividir e exportar as árvores
         run: |
-          python3 scripts/blender_split_trees.py "$BLEND" converted-models pine_tree_01
+          blender -b --python scripts/blender_split_trees.py -- "$BLEND" converted-models pine_tree_01
           find converted-models -type f -name '*.glb' -printf '%f %s bytes\n'
           count=$(find converted-models -type f -name '*.glb' | wc -l)
           test "$count" -eq 3
