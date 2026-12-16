@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-16T18:59:28Z",
+ "updatedAt": "2026-12-16T19:32:57Z",
  "models": [
   {
    "id": "akm_aluminium_double_mag",
@@ -1462,6 +1462,40 @@
     "originalName": "wine_barrel_01_4k.blend.zip",
     "nameNoDrive": "wine_barrel_01_4k OK.blend.zip",
     "importedAt": "2026-12-16T19:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "ammo_box_4k",
+   "displayName": "CAIXA DE MUNIÇÃO",
+   "category": "caixas",
+   "file": "importados-drive/ammo_box_4k_JOGO.glb",
+   "thumb": "thumbs/ammo_box_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.2579,
+   "size": [
+    0.086563,
+    0.177477,
+    0.257878
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 4382,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "ammo_box_4k.blend.zip",
+    "nameNoDrive": "ammo_box_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:35:00Z",
     "conversionStatus": "converted-and-published",
     "duplicateSource": false
    }
