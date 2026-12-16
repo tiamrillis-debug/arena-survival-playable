@@ -793,6 +793,66 @@
     "nameNoDrive": "tactical_combat_gloves_3d_model OK.glb",
     "importedAt": "2026-12-16T16:50:00Z"
    }
+  },
+  {
+   "id": "mosin_rifle",
+   "displayName": "MOSIN RIFLE (MODELO EXISTENTE)",
+   "category": "armas",
+   "file": "mosin_rifle.glb",
+   "thumb": "thumbs/mosin_rifle.jpg",
+   "kind": "builtin",
+   "isNew": false,
+   "solid": false,
+   "targetMeters": 1.2,
+   "source": {
+    "type": "existing-project",
+    "originalPath": "prototype/assets/mosin_rifle.glb"
+   }
+  },
+  {
+   "id": "soldado",
+   "displayName": "SOLDADO (MODELO EXISTENTE)",
+   "category": "personagens",
+   "file": "soldado.glb",
+   "thumb": "thumbs/soldado.jpg",
+   "kind": "builtin",
+   "isNew": false,
+   "solid": false,
+   "targetMeters": 1.8,
+   "source": {
+    "type": "existing-project",
+    "originalPath": "prototype/assets/soldado.glb"
+   }
+  },
+  {
+   "id": "carabina_com_maos_fp",
+   "displayName": "CARABINA COM MÃOS FPS (MODELO EXISTENTE)",
+   "category": "armas",
+   "file": "carabina_com_maos_fp.glb",
+   "thumb": "thumbs/carabina_com_maos_fp.jpg",
+   "kind": "builtin",
+   "isNew": false,
+   "solid": false,
+   "targetMeters": 1.0,
+   "source": {
+    "type": "existing-project",
+    "originalPath": "prototype/assets/viewmodel/carabina_com_maos_fp.glb"
+   }
+  },
+  {
+   "id": "carabina_fp",
+   "displayName": "CARABINA FPS (MODELO EXISTENTE)",
+   "category": "armas",
+   "file": "carabina_fp.glb",
+   "thumb": "thumbs/carabina_fp.jpg",
+   "kind": "builtin",
+   "isNew": false,
+   "solid": false,
+   "targetMeters": 1.0,
+   "source": {
+    "type": "existing-project",
+    "originalPath": "prototype/assets/viewmodel/carabina_fp.glb"
+   }
   }
  ]
 }
