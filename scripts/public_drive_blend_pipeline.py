@@ -64,7 +64,13 @@ def main():
         if failures:
             print("Falhas:")
             print("\n".join(failures))
-            raise RuntimeError(f"{len(failures)} arquivo(s) falharam")
+            (output / "FALHAS_CONVERSAO.txt").write_text(
+                "Arquivos que não puderam ser convertidos nesta execução:\n"
+                + "\n".join(failures)
+                + "\n",
+                encoding="utf-8",
+            )
+            print(f"Aviso: {len(failures)} arquivo(s) ficaram pendentes; os GLBs válidos serão preservados.")
 
 
 if __name__ == "__main__":
