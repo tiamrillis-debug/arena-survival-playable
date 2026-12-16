@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-16T19:57:00Z",
+ "updatedAt": "2026-12-16T20:23:00Z",
  "models": [
   {
    "id": "akm_aluminium_double_mag",
@@ -1837,6 +1837,41 @@
     "nameNoDrive": "vintage_lighter_4k.blend OK.zip",
     "importedAt": "2026-12-16T19:57:00Z",
     "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "bolt_action_rifle_7_62_4k",
+   "displayName": "FUZIL BOLT ACTION 7.62",
+   "category": "armas",
+   "file": "importados-drive/bolt_action_rifle_7_62_4k_JOGO.glb",
+   "thumb": "thumbs/bolt_action_rifle_7_62_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.2309749200940132,
+   "size": [
+    1.2309749200940132,
+    0.20451293035231483,
+    0.06658693123608828
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 19985,
+   "materials": 3,
+   "textures": 3,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1i1BttUutAaUytXd1X_gtK27kLMU2sSXd",
+    "originalName": "bolt_action_rifle_7_62_4k.blend.zip",
+    "nameNoDrive": "bolt_action_rifle_7_62_4k.blend OK.zip",
+    "importedAt": "2026-12-16T20:23:00Z",
+    "conversionStatus": "converted-optimized-and-published",
     "duplicateSource": false
    }
   }
