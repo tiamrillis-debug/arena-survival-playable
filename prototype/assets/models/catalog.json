@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-16T22:36:00Z",
+ "updatedAt": "2026-12-16T22:48:00Z",
  "models": [
   {
    "id": "akm_aluminium_double_mag",
@@ -2013,6 +2013,114 @@
     "originalName": "tree_small_02_1k.blend.zip",
     "nameNoDrive": "tree_small_02_1k.blend OK.zip",
     "importedAt": "2026-12-16T22:28:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "C"
+   }
+  },
+  {
+   "id": "fir_tree_01_A",
+   "displayName": "ABETO 01 — PARTE A",
+   "category": "vegetacao",
+   "file": "importados-drive/fir_tree_01_A_JOGO.glb",
+   "thumb": "thumbs/fir_tree_01_A_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 20.4091,
+   "size": [
+    6.4764,
+    20.4091,
+    6.3708
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 375472,
+   "materials": 7,
+   "textures": 18,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1fK18E95oIpCWidi5CId2bNz7sP_vJcP7",
+    "originalName": "fir_tree_01_1k.blend.zip",
+    "nameNoDrive": "fir_tree_01_1k.blend OK.zip",
+    "importedAt": "2026-12-16T22:48:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "A"
+   }
+  },
+  {
+   "id": "fir_tree_01_B",
+   "displayName": "ABETO 01 — PARTE B",
+   "category": "vegetacao",
+   "file": "importados-drive/fir_tree_01_B_JOGO.glb",
+   "thumb": "thumbs/fir_tree_01_B_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 14.7821,
+   "size": [
+    6.2421,
+    14.7821,
+    6.0492
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 249811,
+   "materials": 5,
+   "textures": 15,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1fK18E95oIpCWidi5CId2bNz7sP_vJcP7",
+    "originalName": "fir_tree_01_1k.blend.zip",
+    "nameNoDrive": "fir_tree_01_1k.blend OK.zip",
+    "importedAt": "2026-12-16T22:48:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "B"
+   }
+  },
+  {
+   "id": "fir_tree_01_C",
+   "displayName": "ABETO 01 — PARTE C",
+   "category": "vegetacao",
+   "file": "importados-drive/fir_tree_01_C_JOGO.glb",
+   "thumb": "thumbs/fir_tree_01_C_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.4597,
+   "size": [
+    1.6271,
+    0.4597,
+    2.0266
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 610,
+   "materials": 1,
+   "textures": 3,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1fK18E95oIpCWidi5CId2bNz7sP_vJcP7",
+    "originalName": "fir_tree_01_1k.blend.zip",
+    "nameNoDrive": "fir_tree_01_1k.blend OK.zip",
+    "importedAt": "2026-12-16T22:48:00Z",
     "conversionStatus": "split-converted-optimized-and-published",
     "duplicateSource": false,
     "part": "C"
