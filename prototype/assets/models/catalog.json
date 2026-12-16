@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-16T19:32:57Z",
+ "updatedAt": "2026-12-16T19:57:00Z",
  "models": [
   {
    "id": "akm_aluminium_double_mag",
@@ -1496,6 +1496,346 @@
     "originalName": "ammo_box_4k.blend.zip",
     "nameNoDrive": "ammo_box_4k.blend OK.zip",
     "importedAt": "2026-12-16T19:35:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "cannon_01_4k",
+   "displayName": "CANHÃO 01 4K",
+   "category": "armas",
+   "file": "importados-drive/cannon_01_4k_JOGO.glb",
+   "thumb": "thumbs/cannon_01_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 2.299405849227664,
+   "size": [
+    1.23332679271698,
+    0.7758856153690065,
+    2.299405849227664
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "cannon_01_4k.blend.zip",
+    "nameNoDrive": "cannon_01_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "industrial_caged_sconce_4k",
+   "displayName": "LUMINÁRIA INDUSTRIAL 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/industrial_caged_sconce_4k_JOGO.glb",
+   "thumb": "thumbs/industrial_caged_sconce_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.2101812213659286,
+   "size": [
+    1.2101812213659286,
+    0.9128422513604164,
+    0.3894345611333847
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "industrial_caged_sconce_4k.blend.zip",
+    "nameNoDrive": "industrial_caged_sconce_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "metal_jerrycan_4k",
+   "displayName": "GALÃO METÁLICO 4K",
+   "category": "caixas",
+   "file": "importados-drive/metal_jerrycan_4k_JOGO.glb",
+   "thumb": "thumbs/metal_jerrycan_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.4551599698197606,
+   "size": [
+    0.35032986104488373,
+    0.4551599698197606,
+    0.17174389213323593
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "metal_jerrycan_4k.blend.zip",
+    "nameNoDrive": "metal_jerrycan_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "red_brick_floor_4k",
+   "displayName": "PISO DE TIJOLO VERMELHO 4K",
+   "category": "caixas",
+   "file": "importados-drive/red_brick_floor_4k_JOGO.glb",
+   "thumb": "thumbs/red_brick_floor_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.9200003147125244,
+   "size": [
+    1.9200003147125244,
+    1.9193693399429321,
+    1.9200003147125244
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "red_brick_floor_4k.blend.zip",
+    "nameNoDrive": "red_brick_floor_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "rusted_hacksaw_4k",
+   "displayName": "SERRA ENFERRUJADA 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/rusted_hacksaw_4k_JOGO.glb",
+   "thumb": "thumbs/rusted_hacksaw_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.4963712692260742,
+   "size": [
+    0.4963712692260742,
+    0.10938195511698723,
+    0.03282591328024864
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "rusted_hacksaw_4k.blend.zip",
+    "nameNoDrive": "rusted_hacksaw_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "seadogs_compass_4k",
+   "displayName": "BÚSSOLA SEADOGS 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/seadogs_compass_4k_JOGO.glb",
+   "thumb": "thumbs/seadogs_compass_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.15005109340171346,
+   "size": [
+    0.08129258453845978,
+    0.08721981697835145,
+    0.15005109340171346
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "seadogs_compass_4k.blend.zip",
+    "nameNoDrive": "seadogs_compass_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "service_pistol_4k",
+   "displayName": "PISTOLA DE SERVIÇO 4K",
+   "category": "armas",
+   "file": "importados-drive/service_pistol_4k_JOGO.glb",
+   "thumb": "thumbs/service_pistol_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.3016076199710369,
+   "size": [
+    0.3016076199710369,
+    0.28066838532686234,
+    0.03182433918118477
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "service_pistol_4k.blend.zip",
+    "nameNoDrive": "service_pistol_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "stick_grenade_4k",
+   "displayName": "GRANADA DE HASTE 4K",
+   "category": "armas",
+   "file": "importados-drive/stick_grenade_4k_JOGO.glb",
+   "thumb": "thumbs/stick_grenade_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.38066092133522034,
+   "size": [
+    0.08135628327727318,
+    0.38066092133522034,
+    0.08135703578591347
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "stick_grenade_4k.blend.zip",
+    "nameNoDrive": "stick_grenade_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "vintage_binocular_4k",
+   "displayName": "BINÓCULO VINTAGE 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/vintage_binocular_4k_JOGO.glb",
+   "thumb": "thumbs/vintage_binocular_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.19923493452370167,
+   "size": [
+    0.19399694353342056,
+    0.06844266317784786,
+    0.19923493452370167
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "vintage_binocular_4k.blend.zip",
+    "nameNoDrive": "vintage_binocular_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "vintage_lighter_4k",
+   "displayName": "ISQUEIRO VINTAGE 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/vintage_lighter_4k_JOGO.glb",
+   "thumb": "thumbs/vintage_lighter_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.08188180910293935,
+   "size": [
+    0.08188180910293935,
+    0.06606439689789528,
+    0.014000005554407835
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 2,
+   "textures": 2,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "vintage_lighter_4k.blend.zip",
+    "nameNoDrive": "vintage_lighter_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
     "conversionStatus": "converted-and-published",
     "duplicateSource": false
    }
