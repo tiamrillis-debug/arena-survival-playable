@@ -84,7 +84,7 @@ jobs:
       - name: Publicar somente arquivos pequenos no repositório
         if: ${{ inputs.publish_to_repo == true && inputs.drive_folder_id != '' }}
         run: |
-          find converted-models -type f -name '*.glb' -size +90M -print -exec rm -f {} \;
+          find converted-models -type f -name '*.glb' -size +99M -print -exec rm -f {} \;
           mkdir -p prototype/assets/models/importados-drive
           cp -n converted-models/*.glb prototype/assets/models/importados-drive/ 2>/dev/null || true
           git config user.name 'github-actions[bot]'
