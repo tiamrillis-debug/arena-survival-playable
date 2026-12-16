@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-16T22:28:00Z",
+ "updatedAt": "2026-12-16T22:36:00Z",
  "models": [
   {
    "id": "akm_aluminium_double_mag",
@@ -1937,9 +1937,9 @@
    "source": {
     "type": "google-drive",
     "folder": "MODELOS 3D",
-    "driveId": "1Rbi_bWbzl4Y_Dtd7m0imFKe3gomJxT42",
-    "originalName": "tree_small_02_4k.blend.zip",
-    "nameNoDrive": "tree_small_02_4k.blend OK.zip",
+    "driveId": "1CcQHUHbwURLN0fOjA2Hxk9_WDFsfn02x",
+    "originalName": "tree_small_02_1k.blend.zip",
+    "nameNoDrive": "tree_small_02_1k.blend OK.zip",
     "importedAt": "2026-12-16T22:28:00Z",
     "conversionStatus": "split-converted-optimized-and-published",
     "duplicateSource": false,
@@ -1973,9 +1973,9 @@
    "source": {
     "type": "google-drive",
     "folder": "MODELOS 3D",
-    "driveId": "1Rbi_bWbzl4Y_Dtd7m0imFKe3gomJxT42",
-    "originalName": "tree_small_02_4k.blend.zip",
-    "nameNoDrive": "tree_small_02_4k.blend OK.zip",
+    "driveId": "1CcQHUHbwURLN0fOjA2Hxk9_WDFsfn02x",
+    "originalName": "tree_small_02_1k.blend.zip",
+    "nameNoDrive": "tree_small_02_1k.blend OK.zip",
     "importedAt": "2026-12-16T22:28:00Z",
     "conversionStatus": "split-converted-optimized-and-published",
     "duplicateSource": false,
@@ -2009,9 +2009,9 @@
    "source": {
     "type": "google-drive",
     "folder": "MODELOS 3D",
-    "driveId": "1Rbi_bWbzl4Y_Dtd7m0imFKe3gomJxT42",
-    "originalName": "tree_small_02_4k.blend.zip",
-    "nameNoDrive": "tree_small_02_4k.blend OK.zip",
+    "driveId": "1CcQHUHbwURLN0fOjA2Hxk9_WDFsfn02x",
+    "originalName": "tree_small_02_1k.blend.zip",
+    "nameNoDrive": "tree_small_02_1k.blend OK.zip",
     "importedAt": "2026-12-16T22:28:00Z",
     "conversionStatus": "split-converted-optimized-and-published",
     "duplicateSource": false,
