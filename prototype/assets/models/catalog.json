@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-16T20:23:00Z",
+ "updatedAt": "2026-12-16T20:28:00Z",
  "models": [
   {
    "id": "akm_aluminium_double_mag",
@@ -1871,6 +1871,41 @@
     "originalName": "bolt_action_rifle_7_62_4k.blend.zip",
     "nameNoDrive": "bolt_action_rifle_7_62_4k.blend OK.zip",
     "importedAt": "2026-12-16T20:23:00Z",
+    "conversionStatus": "converted-optimized-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "tool_cart_4k",
+   "displayName": "CARRINHO DE FERRAMENTAS 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/tool_cart_4k_JOGO.glb",
+   "thumb": "thumbs/tool_cart_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.2734254002571106,
+   "size": [
+    1.2734254002571106,
+    0.964644730091095,
+    0.7536306381225586
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 29394,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1Z-tt6JYrRouiRawQbW8Z7A7Vod-kJpro",
+    "originalName": "tool_cart_4k.blend.zip",
+    "nameNoDrive": "tool_cart_4k.blend OK.zip",
+    "importedAt": "2026-12-16T20:28:00Z",
     "conversionStatus": "converted-optimized-and-published",
     "duplicateSource": false
    }
