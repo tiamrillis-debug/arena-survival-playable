@@ -133,6 +133,100 @@ class SpecularGlossinessPlugin {
   }
 }
 
+
+// ---------------------------------------------------------------------------
+// Luneta 3D (modelo e retículo próprios). O corpo da luneta fica na arma; a
+// lente da ocular mostra o mundo de novo, renderizado por uma câmera estreita
+// (o aumento), com o retículo desenhado na própria lente. Olho desalinhado
+// (entrando na mira, balanço, recuo) escurece a borda: sombra da ocular.
+// Medidas em metros, eixo da luneta em z, ocular em z = 0, objetiva para -z.
+const SCOPE_DEFAULTS = {length: .3, tube: .0135, ocular: .0235, objective: .0265, lens: .0185, ringHeight: .03, eyeRelief: .085};
+
+function lathe(points, segments = 40) {
+  // points: [raio, distância à frente da ocular]
+  const g = new THREE.LatheGeometry(points.map(([r, d]) => new THREE.Vector2(r, d)), segments);
+  g.rotateX(-Math.PI / 2); // eixo Y do torno vira -Z (para a frente)
+  return g;
+}
+
+function scopeLensMaterial(rt) {
+  const uniforms = {uOffset: {value: new THREE.Vector2()}, uActive: {value: 0}, uDay: {value: 1}};
+  const m = new THREE.MeshBasicMaterial({map: rt.texture, color: 0xffffff});
+  m.onBeforeCompile = shader => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('void main() {', `uniform vec2 uOffset; uniform float uActive; uniform float uDay;
+float scopeLine(float d, float w) { float a = fwidth(d) * 1.2; return 1. - smoothstep(w - a, w + a, abs(d)); }
+float scopeBox(vec2 p, vec2 lo, vec2 hi) { vec2 a = fwidth(p) * 1.2; vec2 s = smoothstep(lo - a, lo + a, p) * (1. - smoothstep(hi - a, hi + a, p)); return s.x * s.y; }
+void main() {`)
+      .replace('#include <map_fragment>', `#include <map_fragment>
+{
+  vec2 p = vMapUv * 2. - 1.;
+  float r = length(p);
+  // Retículo próprio: cruz fina, três barras grossas (esquerda, direita, baixo) e marcas de queda.
+  float ink = 0.;
+  ink = max(ink, scopeLine(p.x, .0045) * step(p.y, .93) * step(-.93, p.y));
+  ink = max(ink, scopeLine(p.y, .0045) * step(abs(p.x), .93));
+  ink = max(ink, scopeBox(p, vec2(-1., -.022), vec2(-.42, .022)));
+  ink = max(ink, scopeBox(p, vec2(.42, -.022), vec2(1., .022)));
+  ink = max(ink, scopeBox(p, vec2(-.03, -1.), vec2(.03, -.42)));
+  for (int i = 1; i <= 3; i++) { float y = -.09 * float(i); ink = max(ink, scopeBox(p, vec2(-.035 + .01 * float(i), y - .004), vec2(.035 - .01 * float(i), y + .004))); }
+  vec3 world = diffuseColor.rgb;
+  // Vidro: leve tom frio e queda de luz para a borda.
+  world *= vec3(.94, .98, 1.) * (1. - .35 * smoothstep(.55, 1., r));
+  // Ponto central iluminado fraco (ajuda à noite).
+  float dotC = 1. - smoothstep(.006, .014, r);
+  vec3 col = mix(world, vec3(.015), ink * .95) + vec3(.9, .08, .05) * dotC * (1. - uDay) * .6;
+  // Sombra da ocular: o círculo claro acompanha o olho.
+  float eye = length(p + uOffset * .9);
+  col *= 1. - smoothstep(.78, 1.02, eye);
+  // Fora da mira: só o vidro escuro com reflexo.
+  vec3 glass = vec3(.012, .016, .02) + vec3(.09, .11, .13) * pow(max(0., 1. - length(p - vec2(-.35, .4)) * 1.6), 2.);
+  diffuseColor.rgb = mix(glass, col, uActive);
+}`);
+  };
+  m.userData.scopeUniforms = uniforms;
+  return m;
+}
+
+function buildScope(cfg, rt) {
+  const o = {...SCOPE_DEFAULTS, ...(typeof cfg.scopeModel === 'object' ? cfg.scopeModel : {})};
+  const L = o.length, T = o.tube;
+  const group = new THREE.Group(); group.name = 'luneta';
+  const metal = new THREE.MeshStandardMaterial({color: 0x181a1b, metalness: .55, roughness: .42, side: THREE.DoubleSide});
+  const rubber = new THREE.MeshStandardMaterial({color: 0x0c0d0d, metalness: 0, roughness: .85, side: THREE.DoubleSide});
+  const edge = new THREE.MeshStandardMaterial({color: 0x2a2c2c, metalness: .7, roughness: .3});
+  // Corpo: ocular, tubo e objetiva num torno só (perfil de fora e a volta para dentro nas pontas).
+  const body = new THREE.Mesh(lathe([
+    [o.lens + .001, .004], [o.ocular - .002, 0], [o.ocular, .004], [o.ocular, .03], [o.ocular - .002, .034], [o.ocular - .002, .05],
+    [T + .002, .08], [T, .09], [T, L - .085], [T + .001, L - .075], [o.objective, L - .03], [o.objective, L - .004], [o.objective - .003, L], [o.objective - .006, L - .003]]), metal);
+  group.add(body);
+  // Anel de borracha da ocular (o que o olho vê em volta da lente).
+  const eyeCup = new THREE.Mesh(lathe([[o.lens + .0005, .0045], [o.ocular + .0012, -.003], [o.ocular + .0016, .002], [o.ocular + .0008, .03]]), rubber);
+  group.add(eyeCup);
+  // Torres de elevação (em cima) e de deriva (à direita).
+  const mid = -(L * .47);
+  const saddle = new THREE.Mesh(new THREE.CylinderGeometry(T + .004, T + .004, .05, 28), metal); saddle.rotation.x = Math.PI / 2; saddle.position.z = mid; group.add(saddle);
+  const turret = new THREE.CylinderGeometry(.0105, .0105, .02, 24);
+  const up = new THREE.Mesh(turret, edge); up.position.set(0, T + .012, mid); group.add(up);
+  const side = new THREE.Mesh(turret, edge); side.rotation.z = Math.PI / 2; side.position.set(T + .012, 0, mid); group.add(side);
+  const capTop = new THREE.Mesh(new THREE.CylinderGeometry(.0112, .0112, .004, 24), metal); capTop.position.set(0, T + .023, mid); group.add(capTop);
+  // Anéis e base de montagem até a arma.
+  for (const z of [-.075, -(L - .1)]) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(T + .0015, .0035, 8, 28), metal); ring.position.z = z; group.add(ring);
+    const base = new THREE.Mesh(new THREE.BoxGeometry(.018, o.ringHeight, .016), metal); base.position.set(0, -T - o.ringHeight / 2 + .004, z); group.add(base);
+  }
+  // Lente da objetiva (frente): vidro escuro com reflexo.
+  const front = new THREE.Mesh(new THREE.CircleGeometry(o.objective - .004, 32), new THREE.MeshStandardMaterial({color: 0x0a1418, metalness: .9, roughness: .08}));
+  front.rotation.y = Math.PI; front.position.z = -(L - .006); group.add(front);
+  // Lente da ocular: o mundo aumentado.
+  const lensMat = scopeLensMaterial(rt);
+  // Um pouco maior que a abertura: a borda fica escondida atrás do lábio da ocular (sem fresta).
+  const lens = new THREE.Mesh(new THREE.CircleGeometry(o.lens + .0025, 48), lensMat); lens.position.z = -.0045; lens.renderOrder = 1; group.add(lens);
+  group.traverse(m => { if (m.isMesh) { m.frustumCulled = false; m.castShadow = m.receiveShadow = false; } });
+  return {group, lens, uniforms: lensMat.userData.scopeUniforms, options: o};
+}
+
 export async function createArsenal({config, loader, baseUrl, resolveModel}) {
   if (!loader.userData?.specGloss) { loader.register(parser => new SpecularGlossinessPlugin(parser)); loader.userData = {...loader.userData, specGloss: true}; }
   const load = url => loader.loadAsync(url);
@@ -165,6 +259,11 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
   })();
   const flash = new THREE.Sprite(new THREE.SpriteMaterial({map: flashTexture, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true}));
   flash.scale.setScalar(.12); flash.visible = false; flash.renderOrder = 3; root.add(flash);
+
+  // Imagem da luneta: o mundo renderizado por uma câmera estreita (ver renderScope).
+  const scopeTarget = new THREE.WebGLRenderTarget(512, 512, {type: THREE.HalfFloatType, depthBuffer: true});
+  const scopeCamera = new THREE.PerspectiveCamera(10, 1, .3, 4000);
+  let scopeBlend = 0;
 
   const templates = {}, loading = {}, built = {};
   let current = null, token = 0;
@@ -213,14 +312,31 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
       if (Number.isFinite(slices[1])) front = new THREE.Vector3(0, slices[1] - (cfg.frontNotch ?? .001), cfg.front - grip.z);
     }
     if (Array.isArray(cfg.frontPoint)) front = toHand(cfg.frontPoint);
+    const scopeZoom = Number(cfg.scope) || 0;
+    let scope = null;
+    if (scopeZoom > 1 && !cfg.native && cfg.scopeModel !== false) {
+      // Luneta própria sobre a arma: ocular perto do punho, eixo acima do topo da caixa da culatra.
+      scope = buildScope(cfg, scopeTarget);
+      const m = cfg.scopeMount || {}, L = scope.options.length;
+      const ocularZ = Number.isFinite(m.z) ? m.z : grip.z - .02;
+      let axisY = m.y;
+      if (!Number.isFinite(axisY)) {
+        const zs = []; for (let z = ocularZ - .04; z >= ocularZ - L + .03; z -= .015) zs.push(z - grip.z);
+        const tops = sightSlices(object, zs, .02).filter(Number.isFinite);
+        axisY = (tops.length ? Math.max(...tops) + grip.y : 0) + scope.options.tube + scope.options.ringHeight - .006;
+      }
+      scope.group.position.set(0, axisY, ocularZ);
+      object.add(scope.group);
+      sight = new THREE.Vector3(0, axisY, ocularZ).sub(grip);
+      front = null;
+    }
     const aimPitch = front ? Math.atan((front.y - sight.y) / (front.z - sight.z)) : 0;
     const muzzle = cfg.muzzle ? (cfg.native ? v3(cfg.muzzle) : toHand(cfg.muzzle)) : new THREE.Vector3(0, sight.y - (cfg.boreDrop ?? .07), box.min.z - .01);
     let magazine = null;
     if (cfg.magazine) object.traverse(o => { if (!magazine && o.name === cfg.magazine) magazine = o; });
-    const scopeZoom = Number(cfg.scope) || 0;
-    const entry = {id, cfg, object, sight, muzzle, magazine, magazineHome: magazine?.position.clone(), scopeZoom,
+    const entry = {id, scope, cfg, object, sight, muzzle, magazine, magazineHome: magazine?.position.clone(), scopeZoom,
       hip: v3(cfg.hip || defaults.hip, [.11, -.15, -.3]),
-      aimPitch, aim: new THREE.Vector3(0, 0, -(Number(cfg.eyeRelief ?? defaults.eyeRelief ?? .24))).sub(sight.clone().applyAxisAngle(new THREE.Vector3(1, 0, 0), aimPitch)),
+      aimPitch, aim: new THREE.Vector3(0, 0, -(scope ? Number(cfg.scopeEyeRelief ?? scope.options.eyeRelief) : Number(cfg.eyeRelief ?? defaults.eyeRelief ?? .24))).sub(sight.clone().applyAxisAngle(new THREE.Vector3(1, 0, 0), aimPitch)),
       left: cfg.leftHand ? toHand(cfg.leftHand).sub(v3(config.leftRef, [0, 0, -.29])).add(v3(cfg.left)) : v3(cfg.left), leftRot: v3(cfg.leftRot), right: v3(cfg.right), rightRot: v3(cfg.rightRot),
       hideLeft: !!cfg.hideLeft};
     built[id] = entry;
@@ -301,7 +417,42 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     root.position.y += swayY * hip + bobY + breathe - drop * .5 * hip - reloadLift * .05 - drawClock * .5;
     root.position.z += kick * .035 * (1 - .5 * aimBlend);
     root.position.z += wall * .16; root.position.y -= wall * .07; root.position.x += wall * .03;
+    scopeBlend = current.scope ? aimBlend : 0;
     root.rotation.set(-.55 * wall + current.aimPitch * aimBlend + kick * .045 * (1 - .6 * aimBlend) + reloadLift * .28 - .12 * running * hip, swayX * 1.5 + .35 * running * hip + .35 * wall, -.35 * reloadLift + bobX * 2);
+  }
+
+  // Antes de desenhar o quadro: renderiza o mundo na lente (só com a luneta no olho).
+  const lensPos = new THREE.Vector3();
+  function renderScope(renderer, world, worldCamera, {size = 512, day = 1, hide = []} = {}) {
+    const sc = current?.scope;
+    if (!sc) return false;
+    const u = sc.uniforms;
+    u.uActive.value = THREE.MathUtils.smoothstep(scopeBlend, .55, .9);
+    u.uDay.value = day;
+    if (u.uActive.value <= 0) return false;
+    // Onde a ocular está em relação ao olho (para a sombra da ocular).
+    root.updateMatrixWorld(true);
+    sc.lens.getWorldPosition(lensPos); camera.worldToLocal(lensPos);
+    const dist = Math.max(.01, -lensPos.z), angR = sc.options.lens / dist;
+    u.uOffset.value.set(lensPos.x / dist / angR, lensPos.y / dist / angR);
+    // Aumento: a imagem na lente fica `zoom` vezes maior que o mundo em volta.
+    const tanLens = sc.options.lens / dist;
+    const tanWorld = Math.tan(deg(worldCamera.fov / 2)), tanOverlay = Math.tan(deg(camera.fov / 2));
+    const tanTrue = tanLens * tanWorld / (tanOverlay * current.scopeZoom);
+    scopeCamera.fov = 2 * Math.atan(tanTrue) * 180 / Math.PI;
+    scopeCamera.far = worldCamera.far; scopeCamera.updateProjectionMatrix();
+    worldCamera.updateMatrixWorld();
+    worldCamera.matrixWorld.decompose(scopeCamera.position, scopeCamera.quaternion, scopeCamera.scale);
+    scopeCamera.updateMatrixWorld(true);
+    if (scopeTarget.width !== size) scopeTarget.setSize(size, size);
+    const prevTarget = renderer.getRenderTarget(), shadows = renderer.shadowMap.autoUpdate, autoClear = renderer.autoClear;
+    renderer.shadowMap.autoUpdate = false; renderer.autoClear = true;
+    // Objetos presos à câmera do mundo (arma antiga, lanterna...) não entram na imagem da luneta.
+    const hidden = hide.filter(o => o?.visible); for (const o of hidden) o.visible = false;
+    renderer.setRenderTarget(scopeTarget); renderer.render(world, scopeCamera);
+    for (const o of hidden) o.visible = true;
+    renderer.setRenderTarget(prevTarget); renderer.shadowMap.autoUpdate = shadows; renderer.autoClear = autoClear;
+    return true;
   }
 
   const sunDir = new THREE.Vector3(), worldQuat = new THREE.Quaternion();
@@ -317,6 +468,6 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
   }
   function resize() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 
-  return {scene, camera, root, rig, mixer, setWeapon, build, trigger, update, syncLighting, resize, settingsFor,
-    get current() { return current; }, get scopeZoom() { return current?.scopeZoom || 0; }, get ready() { return !!current; }};
+  return {scopeCamera, scopeTarget, scene, camera, root, rig, mixer, setWeapon, build, trigger, update, syncLighting, resize, settingsFor, renderScope,
+    get current() { return current; }, get scopeZoom() { return current?.scopeZoom || 0; }, get hasScope() { return !!current?.scope; }, get scopeActive() { return !!current?.scope && scopeBlend > .55; }, get ready() { return !!current; }};
 }
