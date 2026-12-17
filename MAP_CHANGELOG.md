@@ -1,3 +1,16 @@
+## 1.36.0 — 16/12/2026
+
+### Fase 2 — domínio físico comum e suporte estrutural inicial
+
+- Criado o domínio puro de OBB com rotações válidas em quartos de volta, teste de sobreposição, interseção cápsula/OBB e sweep subdividido contra tunneling.
+- Criado o catálogo compartilhado de volumes para fundação, paredes, aberturas, portas, janelas, escadas, tetos, player, bots e veículos, com dimensões, collider, suporte, caminhada, cobertura e material.
+- Criada a validação pura da cadeia estrutural para detectar conexões ausentes, paredes órfãs, portas/janelas sem parede compatível, tetos sem suporte e escadas sem piso.
+- O modo Construção passou a usar o OBB comum para espaço ocupado e os metadados do catálogo nos colisores renderizados.
+- O movimento do jogador passou a consultar a interseção cápsula/OBB, mantendo o comportamento de colisão alinhado às peças rotacionadas.
+- Adicionado `scripts/test-physics-domain.mjs` aos gates de validação dos dois repositórios.
+
+Esta unidade não declara concluídas ainda as fases de tunneling em runtime, parkour completo, integridade de estruturas importadas, escadas físicas por degrau ou preset de casa; elas continuam como próximas tarefas da Fase 2/3.
+
 ## 1.35.0 — 16/12/2026
 
 ### Fase 1 — save determinístico de munição e gate de recuperação

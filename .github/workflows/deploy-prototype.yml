@@ -33,6 +33,8 @@ jobs:
         run: node scripts/validate-build-editor.mjs
       - name: Check local save and world data
         run: node scripts/test-local-save.mjs && node scripts/validate-world-data.mjs
+      - name: Test physics domain
+        run: node scripts/test-physics-domain.mjs
       - name: Validate public repository scope
         run: node scripts/validate-repository-scope.mjs
       - name: Configure Pages
