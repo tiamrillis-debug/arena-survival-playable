@@ -72,6 +72,7 @@ check(html.includes('id="doorTouch"') && html.includes("$('doorTouch').addEventL
 const architectureSource = fs.readFileSync(path.join(prototype, 'region-architecture.js'), 'utf8');
 check(architectureSource.includes('native-door-${stableName}-') && html.includes('state.world.doorStates?.[door.id]') && html.includes('state.world.doorStates[door.id]=door.open'), 'estado de portas nativas não possui ID estável e persistência');
 check(html.includes('glass.userData.buildWindowPane=true') && html.includes('glass.visible=!edit.broken') && html.includes('broken:edit.broken===true') && html.includes('function breakBuildWindowPane') && html.includes('edit.broken=true'), 'janela construída não possui estado de vidro quebrável persistido');
+check(html.includes('function updateDoorAnimations(dt)') && html.includes('stepDoorRotation(object.rotation.y,target,dt)') && html.includes('door.targetRotation=door.open?door.openRotation:door.closedRotation') && html.includes('hinge.userData.buildDoor=true') && fs.existsSync(path.join(prototype, 'physics/door-motion.js')), 'portas não animam em torno da dobradiça');
 check(html.includes('pane.windowPane=true') && html.includes('collider.active=false') && html.includes('buildRepository.flush(buildEdits.map'), 'quebra de vidro não libera o collider do painel nem força o save');
 check(html.includes('saveState=localSave.load();syncWeaponAmmoFromSave();updateWeaponHud()'), 'importação de save não sincroniza a reserva do HUD');
 check(html.includes('const WEAPON_CATALOG=') && html.includes("mosin:{id:'mosin'") && html.includes('weaponProfile.fireInterval') && html.includes('weaponProfile.damage'), 'parâmetros da arma não estão centralizados');
@@ -101,7 +102,7 @@ if (fs.existsSync(viewmodelConfigPath)) {
     check(typeof vm.hands === 'string' && fs.existsSync(path.join(prototype, 'assets/viewmodel', vm.hands)), `viewmodel.json aponta para um arquivo que não existe (${vm.hands})`);
   } catch (error) { failures.push(`viewmodel.json inválido: ${error.message}`); }
 }
-for (const file of ['world/terrain.js', 'world/vegetation.js', 'world/map-chunks.js', 'weapons/viewmodel.js', 'region-terrain.js', 'region-architecture.js', 'physics/obb.js', 'physics/volumes.js', 'physics/structure.js']) {
+for (const file of ['world/terrain.js', 'world/vegetation.js', 'world/map-chunks.js', 'weapons/viewmodel.js', 'region-terrain.js', 'region-architecture.js', 'physics/obb.js', 'physics/volumes.js', 'physics/structure.js', 'physics/door-motion.js']) {
   try { execFileSync(process.execPath, ['--check', path.join(prototype, file)], {stdio: 'pipe'}); } catch (error) { failures.push(`sintaxe de ${file} inválida: ${error.stderr?.toString().trim() || error.message}`); }
 }
 check(islandMap.includes('buildMinimapCanvas(512, terrainHeight'), 'minimapa não usa a mesma altura de relevo da física');

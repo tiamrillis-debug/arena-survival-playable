@@ -55,4 +55,4 @@ Para cada teste manual, registrar data, commit, build, ambiente, passos, resulta
 
 ## Fase 4 — portas e janelas
 
-Estados de portas nativas são identificados por IDs determinísticos e persistidos no save; portas construídas e o estado de vidro quebrado são gravados no repositório de construção. Validar abrir/fechar, bloqueio físico e de tiros com a porta fechada, e confirmar após recarregar que porta e janela mantêm o mesmo estado. O primeiro tiro no vidro intacto deve quebrar o painel; a moldura continua com colisores próprios.
+Estados de portas nativas são identificados por IDs determinísticos e persistidos no save; portas construídas e o estado de vidro quebrado são gravados no repositório de construção. Validar abrir/fechar, bloqueio físico e de tiros com a porta fechada, e confirmar após recarregar que porta e janela mantêm o mesmo estado. O primeiro tiro no vidro intacto deve quebrar o painel; a moldura continua com colisores próprios. A abertura de portas nativas e construídas deve interpolar a folha em torno da dobradiça, sem alterar o estado persistido e a liberação/bloqueio dos colisores.

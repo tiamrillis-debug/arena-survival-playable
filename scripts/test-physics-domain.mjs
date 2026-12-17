@@ -3,10 +3,15 @@ import assert from 'node:assert/strict';
 import {createObb, obbOverlap, circleIntersectsObb, resolveCircleObb, normalizeObbRotation, sweepPath} from '../prototype/physics/obb.js';
 import {PHYSICS_VOLUMES, getPhysicsVolume} from '../prototype/physics/volumes.js';
 import {validateStructure, connectStructureGraph} from '../prototype/physics/structure.js';
+import {stepDoorRotation} from '../prototype/physics/door-motion.js';
 
 assert.equal(normalizeObbRotation(0), 0, 'rotação 0 deveria ser válida');
 assert.equal(normalizeObbRotation(Math.PI / 2), Math.PI / 2, 'rotação 90 deveria ser válida');
 assert.equal(normalizeObbRotation(Math.PI / 4), null, 'rotação inválida foi aceita');
+assert.ok(Math.abs(stepDoorRotation(0, 1.2, .1) - .32) < 1e-12, 'porta não respeitou velocidade angular');
+assert.equal(stepDoorRotation(1, 1.1, .25), 1.1, 'animação da porta ultrapassou o alvo');
+assert.equal(stepDoorRotation(0, 1, -.1), 0, 'delta-time inválido moveu a porta');
+assert.equal(stepDoorRotation(.4, NaN, .1), .4, 'alvo inválido corrompeu a rotação');
 const wall0 = createObb({x: 0, z: 0, width: 4, depth: .24, rotation: 0});
 const wall90 = createObb({x: 0, z: 0, width: 4, depth: .24, rotation: Math.PI / 2});
 const far = createObb({x: 5, z: 5, width: 1, depth: 1, rotation: 0});
