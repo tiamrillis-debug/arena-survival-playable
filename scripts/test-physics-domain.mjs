@@ -6,7 +6,7 @@ import {validateStructure, connectStructureGraph} from '../prototype/physics/str
 import {stepDoorRotation} from '../prototype/physics/door-motion.js';
 import {classifyHitZone, calculateHitDamage} from '../prototype/physics/ballistics.js';
 import {isWithinViewCone, updateTargetMemory, perceptionProfile, updateReactionState} from '../prototype/physics/perception.js';
-import {updateStuckState} from '../prototype/physics/navigation.js';
+import {updateStuckState, botSeparationVector} from '../prototype/physics/navigation.js';
 
 assert.equal(normalizeObbRotation(0), 0, 'rotação 0 deveria ser válida');
 assert.equal(normalizeObbRotation(Math.PI / 2), Math.PI / 2, 'rotação 90 deveria ser válida');
@@ -51,6 +51,11 @@ assert.deepEqual(stuck,{x:.3,z:0,elapsed:0,replan:false},'progresso não reinici
 stuck=updateStuckState(stuck,{x:.3,z:0},1.5);
 assert.equal(stuck.replan,true,'bot parado não acionou replanejamento');
 assert.equal(updateStuckState(stuck,{x:NaN,z:0},1).replan,false,'posição inválida solicitou replanejamento');
+assert.deepEqual(botSeparationVector({x:0,z:0},[]),{x:0,z:0},'separação sem vizinhos não é neutra');
+const separation=botSeparationVector({x:0,z:0},[{x:1,z:0,alive:true}],1.5);
+assert.ok(separation.x<0&&Math.abs(separation.z)<1e-12,'bot não se afasta do vizinho próximo');
+assert.deepEqual(botSeparationVector({x:0,z:0},[{x:2,z:0,alive:true}],1.5),{x:0,z:0},'vizinho distante alterou a direção');
+assert.deepEqual(botSeparationVector({x:0,z:0},[{x:.5,z:0,alive:false}],1.5),{x:0,z:0},'bot morto influenciou a separação');
 const wall0 = createObb({x: 0, z: 0, width: 4, depth: .24, rotation: 0});
 const wall90 = createObb({x: 0, z: 0, width: 4, depth: .24, rotation: Math.PI / 2});
 const far = createObb({x: 5, z: 5, width: 1, depth: 1, rotation: 0});

@@ -71,4 +71,4 @@ O alcance dos bots varia de 45% a 100% do alcance-base e o campo de visão de 80
 
 ## Fase 6.2 — replanejamento local
 
-Bots que acumulam 1,5 s sem avançar pelo menos 0,22 m escolhem um destino novo em torno da posição atual. O temporizador de falta de progresso é uma heurística local testada; não substitui navmesh/A*, planejamento ao redor de portas/escadas nem navegação completa em água.
+Bots que acumulam 1,5 s sem avançar pelo menos 0,22 m escolhem um destino novo em torno da posição atual; vizinhos vivos a menos de 1,3 m contribuem com uma direção de separação suave. As duas são heurísticas locais testadas; não substituem navmesh/A*, colisão rígida entre bots, planejamento ao redor de portas/escadas nem navegação completa em água.

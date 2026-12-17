@@ -86,6 +86,7 @@ check(html.includes('perceptionProfile(b.range,graphics?.daylight??1)') && html.
 check(html.includes('updateTargetMemory(b.lastSeen') && html.includes('b.targetX=b.lastSeen.x') && fs.readFileSync(path.join(prototype, 'physics/perception.js'), 'utf8').includes('export function updateTargetMemory'), 'bots não investigam temporariamente a última posição observada');
 check(html.includes('updateReactionState(b.visibleLastFrame,b.reactionTimer,visible,dt,b.reactionDelay)') && html.includes('reaction.canAttack&&b.fireTimer<=0'), 'bots atacam sem tempo de reação após adquirir o jogador');
 check(html.includes('updateStuckState(b.navState') && html.includes('chooseBotTarget(b,false,{x:b.root.position.x,z:b.root.position.z})') && fs.existsSync(path.join(prototype, 'physics/navigation.js')), 'bots presos não acionam replanejamento local');
+check(html.includes('botSeparationVector({x:b.root.position.x,z:b.root.position.z},bots.filter(other=>other!==b&&other.alive))'), 'bots não aplicam separação de vizinhos próximos');
 check(html.includes('for(let attempt=0;attempt<8;attempt++)') && html.includes('if(!blocked(tx,tz))'), 'destinos aleatórios dos bots não são validados contra colisores');
 check(html.includes('if(health<=0){recordDeath();started=false;cancelReload();'), 'morte não cancela uma recarga pendente');
 check(html.includes("renderer.domElement.addEventListener('pointercancel'"), 'gesto touch da câmera não trata pointercancel');
