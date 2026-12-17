@@ -76,5 +76,16 @@ checkOverlap();
 inv.takeOut({slot: 'primary1'});
 inv.resetKit();
 assert.equal(inv.slots.primary1.ref, 'mosin');
+
+// 5. Cartucho a cartucho: Mosin vazia recebe 1 bala por vez das soltas; não passa da capacidade.
+inv.setRounds('primary1', 0);
+const loose0 = inv.looseAmmo('762x54');
+assert.equal(inv.loadRounds('primary1', 1), 1);
+assert.equal(inv.roundsIn('primary1'), 1);
+assert.equal(inv.looseAmmo('762x54'), loose0 - 1);
+assert.equal(inv.loadRounds('primary1', 99), 4, 'para na capacidade (5)');
+assert.equal(inv.loadRounds('primary1', 1), 0, 'cheia');
+assert.equal(inv.loadRounds('primary2', 1), 0, 'AKM usa carregador, não cartucho a cartucho');
+inv.resetKit();
 const free = inv.containers.filter(c => c.group === 'backpack').reduce((s, c) => s + c.w * c.h, 0) - inv.items.filter(it => it.container?.startsWith('mochila')).reduce((s, it) => s + it.w * it.h, 0);
 console.log('backpack ok · células livres na mochila:', free);

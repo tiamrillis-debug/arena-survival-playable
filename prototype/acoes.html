@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arena Survival — animações em primeira pessoa</title>
+<style>html,body{margin:0;height:100%;background:#3d4650;color:#eee;font:14px system-ui;overflow:hidden}#ui{position:fixed;left:8px;top:8px;display:flex;flex-wrap:wrap;gap:6px;max-width:96vw;z-index:2}button,select{background:#1d232a;color:#eee;border:1px solid #6b7785;padding:6px 10px;border-radius:4px}#log{position:fixed;left:8px;bottom:8px;white-space:pre;font:12px monospace;z-index:2;text-shadow:0 1px 2px #000}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head><body><div id="ui"><select id="arma"></select><span id="botoes"></span><label><input type="checkbox" id="mira"> mira</label><button id="lento">velocidade 1×</button></div><div id="log"></div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {loadArsenalConfig, createArsenal} from './weapons/fp-arsenal.js';
+const params = new URLSearchParams(location.search);
+const renderer = new THREE.WebGLRenderer({antialias: true}); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight); renderer.autoClear = false; document.body.appendChild(renderer.domElement);
+const world = new THREE.Scene(); world.background = new THREE.Color(0x56626e);
+const worldCam = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, .1, 100);
+const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+const catalog = await (await fetch('./assets/models/catalog.json')).json();
+const byId = Object.fromEntries(catalog.models.map(m => [m.id, m]));
+const config = await loadArsenalConfig('./assets/viewmodel/armas.json');
+const arsenal = await createArsenal({config, loader, baseUrl: new URL('./assets/viewmodel/', location.href), resolveModel: id => byId[id] ? new URL('./assets/models/' + byId[id].file, location.href).href : null});
+window.arsenal = arsenal;
+const sel = document.getElementById('arma');
+for (const id of Object.keys(config.weapons)) sel.add(new Option(id, id));
+sel.value = params.get('arma') || 'mosin';
+let speed = Number(params.get('vel')) || 1;
+const log = document.getElementById('log'), botoes = document.getElementById('botoes');
+function refreshButtons() {
+  botoes.innerHTML = '';
+  for (const name of arsenal.actionsFor?.(sel.value) || []) {
+    const b = document.createElement('button'); b.textContent = name; b.onclick = () => play(name); botoes.appendChild(b);
+  }
+}
+const events = [];
+function play(name, opts) { arsenal.play?.(name, {...opts, onEvent: e => { events.push(e.event + ' (' + e.action + ' ' + e.time.toFixed(2) + ' s)'); log.textContent = events.slice(-12).join('\n'); }}); }
+window.play = play;
+sel.onchange = async () => { await arsenal.setWeapon(sel.value); refreshButtons(); };
+document.getElementById('lento').onclick = e => { speed = speed === 1 ? .25 : 1; e.target.textContent = 'velocidade ' + speed + '×'; };
+await arsenal.setWeapon(sel.value); refreshButtons();
+window.ready = true;
+let aim = 0, last = performance.now(), fixed = params.has('t');
+window.step = dt => tick(dt);
+// Vista de conferência: ?vista=fp (padrão), perto, lado, cima. Só nesta página.
+const VIEWS = {perto: [[.35, .12, .25], 30], lado: [[.75, .05, -.15], 38], cima: [[.08, .8, -.15], 38], frente: [[.25, .15, -1.1], 40]};
+const dcam = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, .01, 10);
+const vista = document.createElement('select'); for (const v of ['fp', ...Object.keys(VIEWS)]) vista.add(new Option('vista: ' + v, v));
+vista.value = params.get('vista') || 'fp'; document.getElementById('ui').appendChild(vista);
+const target = new THREE.Vector3();
+function debugCam() {
+  const v = VIEWS[vista.value]; if (!v) return arsenal.camera;
+  arsenal.camera.updateMatrixWorld(true);
+  const r = arsenal.root; r.updateMatrixWorld(true);
+  target.set(0, 0, -.12).applyMatrix4(r.matrixWorld);
+  dcam.position.fromArray(v[0]).applyMatrix4(arsenal.camera.matrixWorld).add(target).sub(arsenal.camera.position);
+  dcam.fov = v[1]; dcam.aspect = innerWidth / innerHeight; dcam.updateProjectionMatrix();
+  dcam.up.set(0, 1, 0); dcam.lookAt(target); return dcam;
+}
+function tick(dt) {
+  aim += ((document.getElementById('mira').checked ? 1 : 0) - aim) * Math.min(1, dt * 10);
+  arsenal.update(dt * speed, {aimBlend: aim});
+  renderer.clear(); renderer.render(world, worldCam); renderer.clearDepth();
+  arsenal.syncLighting(world, worldCam, {}); renderer.render(arsenal.scene, debugCam());
+}
+function loop(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; if (!window.manual) tick(dt); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); worldCam.aspect = innerWidth / innerHeight; worldCam.updateProjectionMatrix(); arsenal.resize(); });
+</script></body></html>
