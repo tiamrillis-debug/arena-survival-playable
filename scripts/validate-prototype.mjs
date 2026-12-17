@@ -79,6 +79,7 @@ check(html.includes("pistol:{id:'pistol'") && html.includes("romero:{id:'romero'
 check(html.includes('WEAPON_SLOT_ORDER') && html.includes('weaponSlotAccepts') && html.includes('drawWeaponSlot') && html.includes('stowWeapon'), 'slots e estados de transporte das armas ausentes');
 check(html.includes('data-weapon-drag') && html.includes('data-weapon-slot') && html.includes("dataTransfer?.setData('text/plain'"), 'inventário de armas não possui arrastar e soltar');
 check(fs.readFileSync(savePath, 'utf8').includes('weaponSlots') && fs.readFileSync(savePath, 'utf8').includes('weaponAmmo'), 'save não possui slots e munição por arma');
+check(html.includes("if(mode==='map')syncWeaponAmmoFromSave();else{ammo=weaponProfile.capacity;reserve=20;}"), 'início do modo mapa sobrescreve a munição persistida da arma equipada');
 check(html.includes('function botCanSeePlayer') && html.includes('BOT_VISION_COS') && html.includes('damagePlayer(8)') && html.includes('b.fireTimer=2.5'), 'bots não possuem combate limitado por cone de visão, obstáculos e cadência');
 check(html.includes('for(let attempt=0;attempt<8;attempt++)') && html.includes('if(!blocked(tx,tz))' ) && html.includes('b.stuckClock>1.2') && html.includes('chooseBotTarget(b,dToPlayer<70'), 'navegação dos bots não valida destinos ou não recupera bloqueio persistente');
 check(html.includes('if(health<=0){recordDeath();started=false;cancelReload();'), 'morte não cancela uma recarga pendente');
