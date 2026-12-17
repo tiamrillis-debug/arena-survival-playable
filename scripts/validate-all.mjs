@@ -10,7 +10,8 @@ const checks = [
   {name: 'executable/domain', script: 'tests/domain/physics-domain.test.mjs', kind: 'executável'},
   {name: 'executable/terrain-relief', script: 'tests/domain/mountain-relief.test.mjs', kind: 'executável'},
   {name: 'executable/build-info', script: 'tests/domain/build-info.test.mjs', kind: 'executável'},
-  {name: 'executable/build-placement', script: 'tests/domain/build-placement.test.mjs', kind: 'executável'}
+  {name: 'executable/build-placement', script: 'tests/domain/build-placement.test.mjs', kind: 'executável'},
+  {name: 'executable/ballistics', script: 'tests/domain/ballistics.test.mjs', kind: 'executável'}
 ];
 
 const failures = [];
