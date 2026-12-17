@@ -1,3 +1,13 @@
+## 1.38.0 — 16/12/2026
+
+### Fase 3.4 — escadas físicas e suporte entre níveis
+
+- Escadas agora usam seis colisores OBB, um por degrau, com altura progressiva e orientação compatível com a rotação da peça.
+- O collider de cada degrau é caminhável e bloqueia atravessamento lateral conforme a geometria do degrau.
+- A validação estrutural passou a exigir que uma escada tenha dois pisos conectados em níveis diferentes, cobrindo origem e destino.
+- A inferência determinística de conexões seleciona os pisos inferior e superior mais próximos dentro do limite estrutural.
+- Foram adicionados testes para rejeitar escada sem destino, aceitar escada entre níveis e inferir as duas conexões.
+
 ## 1.37.0 — 16/12/2026
 
 ### Fase 2/3 — movimento subdividido, parkour e grafo de construção
