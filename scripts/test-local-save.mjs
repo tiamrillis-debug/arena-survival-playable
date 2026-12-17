@@ -67,6 +67,25 @@ const boundedState = bounded.load();
 assert.equal(boundedState.player.inventory.weaponAmmo.mosin.magazine, 5, 'carregador acima da capacidade não foi limitado');
 assert.equal(boundedState.player.inventory.weaponAmmo.mosin.reserve, 0, 'reserva negativa não foi limitada');
 
+// Estados de portas usam IDs estáveis, aceitam somente booleanos e sobrevivem ao reload.
+data.clear();
+const doorSave = createLocalSave(storage);
+doorSave.load();
+doorSave.update(state => {
+  state.world.doorStates = {
+    'native-door-entrada-casa-1-200': true,
+    'native-door-portao-3-400': false,
+    'native-door-invalid-value': 'open',
+    'other-key': true
+  };
+});
+const expectedDoorStates = {
+  'native-door-entrada-casa-1-200': true,
+  'native-door-portao-3-400': false
+};
+assert.deepEqual(doorSave.get().world.doorStates, expectedDoorStates, 'normalização aceitou ID ou estado de porta inválido');
+assert.deepEqual(createLocalSave(storage).load().world.doorStates, expectedDoorStates, 'estado de portas não persistiu após reload');
+
 // Autosave/flush e storage indisponível.
 const scheduled = createLocalSave(storage);
 scheduled.load();

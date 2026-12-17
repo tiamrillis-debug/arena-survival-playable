@@ -85,7 +85,9 @@ function addDoor(group, doors, colliders, name, prompt, x, z, w, h, material, sc
   const hinge = new THREE.Group(); hinge.position.set(x - w / 2, .05, z); group.add(hinge);
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, .14), material); mesh.position.set(w / 2, h / 2, 0); mesh.castShadow = true; hinge.add(mesh);
   const collider = {x: scenePosition.x, z: scenePosition.z, w: colliderWidth, d: .72, active: true, door: true}; colliders.push(collider);
-  doors.push({name, prompt, group: hinge, collider, open: false, closedRotation: 0, openRotation: -openAngle});
+  const stableName = String(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const id = `native-door-${stableName}-${Math.round(scenePosition.x * 100)}-${Math.round(scenePosition.z * 100)}`;
+  doors.push({id, name, prompt, group: hinge, collider, open: false, closedRotation: 0, openRotation: -openAngle});
 }
 
 function addInteriorLight(group, lights, x, y, z, color, distance) { const light = new THREE.PointLight(color, 3.2, distance, 2); light.position.set(x, y, z); light.castShadow = false; group.add(light); lights.push(light); }

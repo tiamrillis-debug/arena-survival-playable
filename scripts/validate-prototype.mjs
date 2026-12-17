@@ -69,6 +69,10 @@ check(html.includes('joystickSprint') && html.includes('moveY<-.72') && html.inc
 check(html.includes("Math.hypot(player.x-corpse.root.position.x,player.z-corpse.root.position.z)>2"), 'transferência de cadáver não revalida proximidade');
 check(html.includes("if(loot.kind==='ammo')reserve=Math.min(weaponProfile.maxReserve,reserve+loot.amount);else transferLootItem") && !html.includes('transferLootItem(loot.label,loot.amount);reserve='), 'loot ambiental de munição pode duplicar inventário e reserva');
 check(html.includes('id="doorTouch"') && html.includes("$('doorTouch').addEventListener('pointerdown'"), 'portas não possuem ação touch dedicada');
+const architectureSource = fs.readFileSync(path.join(prototype, 'region-architecture.js'), 'utf8');
+check(architectureSource.includes('native-door-${stableName}-') && html.includes('state.world.doorStates?.[door.id]') && html.includes('state.world.doorStates[door.id]=door.open'), 'estado de portas nativas não possui ID estável e persistência');
+check(html.includes('glass.userData.buildWindowPane=true') && html.includes('glass.visible=!edit.broken') && html.includes('broken:edit.broken===true') && html.includes('function breakBuildWindowPane') && html.includes('edit.broken=true'), 'janela construída não possui estado de vidro quebrável persistido');
+check(html.includes('pane.windowPane=true') && html.includes('collider.active=false') && html.includes('buildRepository.flush(buildEdits.map'), 'quebra de vidro não libera o collider do painel nem força o save');
 check(html.includes('saveState=localSave.load();syncWeaponAmmoFromSave();updateWeaponHud()'), 'importação de save não sincroniza a reserva do HUD');
 check(html.includes('const WEAPON_CATALOG=') && html.includes("mosin:{id:'mosin'") && html.includes('weaponProfile.fireInterval') && html.includes('weaponProfile.damage'), 'parâmetros da arma não estão centralizados');
 check(html.includes("pistol:{id:'pistol'") && html.includes("romero:{id:'romero'") && html.includes('weaponProfile.recoilCamera'), 'perfis individuais de armas ausentes');
