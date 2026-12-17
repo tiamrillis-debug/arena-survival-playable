@@ -72,3 +72,8 @@ O alcance dos bots varia de 45% a 100% do alcance-base e o campo de visão de 80
 ## Fase 6.2 — replanejamento local
 
 Bots que acumulam 1,5 s sem avançar pelo menos 0,22 m escolhem um destino novo em torno da posição atual; vizinhos vivos a menos de 1,3 m contribuem com uma direção de separação suave. As duas são heurísticas locais testadas; não substituem navmesh/A*, colisão rígida entre bots, planejamento ao redor de portas/escadas nem navegação completa em água.
+
+
+## Fase 7.2 — inclinação do terreno
+
+Nos modos mapa e construção, a velocidade a pé diminui proporcionalmente ao seno da inclinação local; corrida é bloqueada a partir de 0,7 rad. O helper puro é coberto em terreno plano, declive, limite e entrada inválida; o cálculo de inclinação por diferenças centrais de altura está conectado aos mapas procedural e Blender. Ainda é necessário validar movimento real em encostas nos dois caminhos de carregamento.

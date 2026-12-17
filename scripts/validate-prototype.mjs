@@ -87,6 +87,7 @@ check(html.includes('updateTargetMemory(b.lastSeen') && html.includes('b.targetX
 check(html.includes('updateReactionState(b.visibleLastFrame,b.reactionTimer,visible,dt,b.reactionDelay)') && html.includes('reaction.canAttack&&b.fireTimer<=0'), 'bots atacam sem tempo de reação após adquirir o jogador');
 check(html.includes('updateStuckState(b.navState') && html.includes('chooseBotTarget(b,false,{x:b.root.position.x,z:b.root.position.z})') && fs.existsSync(path.join(prototype, 'physics/navigation.js')), 'bots presos não acionam replanejamento local');
 check(html.includes('botSeparationVector({x:b.root.position.x,z:b.root.position.z},bots.filter(other=>other!==b&&other.alive))'), 'bots não aplicam separação de vizinhos próximos');
+check(html.includes('slopeMovementProfile(mapState?.terrainSlope?.(player.x+5000,5000-player.z)??0)') && html.includes('sprint=sprintRequested&&slopeProfile.canSprint') && fs.existsSync(path.join(prototype, 'physics/movement.js')), 'inclinação do terreno não modula movimento e corrida');
 check(html.includes('for(let attempt=0;attempt<8;attempt++)') && html.includes('if(!blocked(tx,tz))'), 'destinos aleatórios dos bots não são validados contra colisores');
 check(html.includes('if(health<=0){recordDeath();started=false;cancelReload();'), 'morte não cancela uma recarga pendente');
 check(html.includes("renderer.domElement.addEventListener('pointercancel'"), 'gesto touch da câmera não trata pointercancel');
@@ -96,6 +97,8 @@ const islandMap = fs.readFileSync(path.join(prototype, 'island-map.js'), 'utf8')
 const terrainModule = fs.readFileSync(path.join(prototype, 'world/terrain.js'), 'utf8');
 check(terrainModule.includes('const z = size - gz * step') && terrainModule.includes('-half + gz * step'), 'malha do terreno com eixo Z espelhado em relação à física (personagem cai perto da água)');
 check(terrainModule.includes('const h00 = heights[base]') && terrainModule.includes('index.push(a, b, d, b, c, d)') && islandMap.includes('const terrainHeight = grid.terrainHeight'), 'física do terreno não interpola a mesma grade da malha renderizada');
+const chunkMapSource = fs.readFileSync(path.join(prototype, 'world/map-chunks.js'), 'utf8');
+check(islandMap.includes('slopeRadiansFromHeight(heightAt') && chunkMapSource.includes('slopeRadiansFromHeight(worldHeight') && !chunkMapSource.includes('terrainSlope: () => 0'), 'inclinação não é calculada a partir de altura nos mapas procedural e Blender');
 const graphicsSource = fs.readFileSync(path.join(prototype, 'render/graphics.js'), 'utf8');
 check(html.includes('graphics.clockLabel') && graphicsSource.includes('DAY_MINUTES') && graphicsSource.includes('applyDayNight'), 'ciclo de dia e noite não está conectado');
 check(html.includes("from './world/map-chunks.js'") && html.includes("./assets/map/manifest.json"), 'carregador do mapa do Blender (world/map-chunks.js) não está conectado');
@@ -108,7 +111,7 @@ if (fs.existsSync(viewmodelConfigPath)) {
     check(typeof vm.hands === 'string' && fs.existsSync(path.join(prototype, 'assets/viewmodel', vm.hands)), `viewmodel.json aponta para um arquivo que não existe (${vm.hands})`);
   } catch (error) { failures.push(`viewmodel.json inválido: ${error.message}`); }
 }
-for (const file of ['world/terrain.js', 'world/vegetation.js', 'world/map-chunks.js', 'weapons/viewmodel.js', 'region-terrain.js', 'region-architecture.js', 'physics/obb.js', 'physics/volumes.js', 'physics/structure.js', 'physics/door-motion.js', 'physics/ballistics.js', 'physics/perception.js', 'physics/navigation.js']) {
+for (const file of ['world/terrain.js', 'world/vegetation.js', 'world/map-chunks.js', 'weapons/viewmodel.js', 'region-terrain.js', 'region-architecture.js', 'physics/obb.js', 'physics/volumes.js', 'physics/structure.js', 'physics/door-motion.js', 'physics/ballistics.js', 'physics/perception.js', 'physics/navigation.js', 'physics/movement.js']) {
   try { execFileSync(process.execPath, ['--check', path.join(prototype, file)], {stdio: 'pipe'}); } catch (error) { failures.push(`sintaxe de ${file} inválida: ${error.stderr?.toString().trim() || error.message}`); }
 }
 check(islandMap.includes('buildMinimapCanvas(512, terrainHeight'), 'minimapa não usa a mesma altura de relevo da física');

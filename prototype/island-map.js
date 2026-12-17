@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {createTerrainGrid, createTerrainMesh, createTerrainMaterial} from './world/terrain.js';
 import {createRegionTerrain} from './region-terrain.js';
 import {createRegionArchitecture} from './region-architecture.js';
+import {slopeRadiansFromHeight} from './physics/movement.js';
 
 // Terreno topográfico original do Arena Survival. As coordenadas continuam em metros,
 // com origem lógica no sudoeste e norte apontando para -Z no espaço local.
@@ -113,11 +114,7 @@ function surfaceAt(x, z, h) {
   return [clamp(sand, 0, 1), clamp(Math.max(bank * .85, pad * .7), 0, 1), clamp(wet * .9, 0, 1)];
 }
 
-function slopeAt(x, z) {
-  const dx = (heightAt(x + 8, z) - heightAt(x - 8, z)) / 16;
-  const dz = (heightAt(x, z + 8) - heightAt(x, z - 8)) / 16;
-  return Math.atan(Math.hypot(dx, dz));
-}
+function slopeAt(x, z) { return slopeRadiansFromHeight(heightAt, x, z, 8); }
 
 function terrainNormal(x, z) {
   const dx = (heightAt(x + 4, z) - heightAt(x - 4, z)) / 8;

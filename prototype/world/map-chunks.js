@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {slopeRadiansFromHeight} from '../physics/movement.js';
 
 // Mapa feito no Blender, exportado em blocos .glb e carregado por distância.
 // O formato está descrito em docs/MAPA_BLENDER_EXPORTACAO.md.
@@ -199,7 +200,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
   const spawn = manifest.spawn ? {x: Number(manifest.spawn.x) || 0, z: Number(manifest.spawn.z) || 0, yaw: Number(manifest.spawn.yaw) || 0} : null;
   return {
     root, terrainHeight, worldHeight, buildingColliders, minimapCanvas, spawn, preload, chunks, isBlenderMap: true,
-    terrainMask: () => 1, terrainSlope: () => 0, surfaceNormal: () => new THREE.Vector3(0, 1, 0),
+    terrainMask: () => 1, terrainSlope: (x, z) => { const wx = x - 5000, wz = 5000 - z; if (![[-1, 0], [1, 0], [0, -1], [0, 1]].every(([dx, dz]) => chunkAt(wx + dx, wz + dz))) return 0; return slopeRadiansFromHeight(worldHeight, wx, wz, 1); }, surfaceNormal: () => new THREE.Vector3(0, 1, 0),
     isWalkable: () => true, poiById: new Map(), sectors: manifest.sectors || null, manifest,
     region: {colliders: [], updateAmbientVisibility() {}}, architecture: {colliders: [], doors: []},
     updateWater() {}, updateView,
