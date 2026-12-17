@@ -78,7 +78,7 @@ check(html.includes('g.rotate(Math.atan2(dirY,dirX))') && html.includes('createR
 check(html.includes("if((gameMode!=='map'&&gameMode!=='build')||!canvas)return") && html.includes("if(gameMode==='map'||gameMode==='build'){minimapClock-=dt"), 'minimapa não atualiza nos modos mapa e construção');
 check(html.includes('sprint=keys.ShiftLeft||keys.ShiftRight||runTouch') && html.includes('PLAYER_RUN_SPEED') && html.includes('PLAYER_WALK_SPEED') && html.includes('function updateCameraBob'), 'caminhada lenta, corrida segurando o botão e balanço da câmera não estão implementados');
 check(html.includes("Math.hypot(player.x-corpse.root.position.x,player.z-corpse.root.position.z)>2"), 'transferência de cadáver não revalida proximidade');
-check(html.includes('function addAmmoToWeapon(weaponId,amount)') && html.includes("p.weaponId||'mosin'") && html.includes("loot.ammoWeapon||'mosin'") && html.includes('weaponAmmo?.mosin?.reserve') && !html.includes("if(loot.kind==='ammo')reserve=Math.min(weaponProfile.maxReserve,reserve+loot.amount)"), 'loot de munição não usa a arma/calibre canônico');
+check(html.includes('function addAmmoToWeapon(weaponId,amount)') && html.includes("p.weaponId||'mosin'") && html.includes("loot.ammoWeapon||'mosin'") && html.includes('backpack.addAmmo(cal,amount)') && !html.includes("if(loot.kind==='ammo')reserve=Math.min(weaponProfile.maxReserve,reserve+loot.amount)"), 'loot de munição não usa a arma/calibre canônico');
 check(html.includes('id="doorTouch"') && html.includes("$('doorTouch').addEventListener('pointerdown'"), 'portas não possuem ação touch dedicada');
 check(html.includes('saveState=localSave.load();syncWeaponAmmoFromSave();updateWeaponHud()'), 'importação de save não sincroniza a reserva do HUD');
 check(html.includes('function exportSave()') && html.includes('JSON.stringify(localSave.get(),null,2)'), 'exportação do save não serializa o estado normalizado');
@@ -90,7 +90,8 @@ check(html.includes("pistol:{id:'pistol'") && html.includes("romero:{id:'romero'
 check(html.includes('WEAPON_SLOT_ORDER') && html.includes('weaponSlotAccepts') && html.includes('drawWeaponSlot') && html.includes('stowWeapon'), 'slots e estados de transporte das armas ausentes');
 check(html.includes('data-weapon-drag') && html.includes('data-weapon-slot') && html.includes("dataTransfer?.setData('text/plain'"), 'inventário de armas não possui arrastar e soltar');
 check(fs.readFileSync(savePath, 'utf8').includes('weaponSlots') && fs.readFileSync(savePath, 'utf8').includes('weaponAmmo'), 'save não possui slots e munição por arma');
-check(html.includes("if(mode==='map')syncWeaponAmmoFromSave();else{ammo=weaponProfile.capacity;reserve=20;}"), 'início do modo mapa sobrescreve a munição persistida da arma equipada');
+check(html.includes("bpClearGround();bpResetKit();") && html.includes("from './inventory/backpack.js'"), 'entrar no jogo não recarrega o kit da mochila (Especificação 03)');
+check(html.includes('backpack.reloadPlan(activeWeaponSlot)') && html.includes('backpack.performReload(slot)'), 'recarga não passa pelo carregador da mochila (Especificação 03)');
 check(html.includes('function botCanSeePlayer') && html.includes('BOT_VISION_COS') && html.includes('damagePlayer(8)') && html.includes('b.fireTimer=2.5'), 'bots não possuem combate limitado por cone de visão, obstáculos e cadência');
 check(html.includes('for(let attempt=0;attempt<8;attempt++)') && html.includes('if(!blocked(tx,tz))' ) && html.includes('b.stuckClock>1.2') && html.includes('chooseBotTarget(b,dToPlayer<70'), 'navegação dos bots não valida destinos ou não recupera bloqueio persistente');
 check(html.includes('if(health<=0){recordDeath();started=false;cancelReload();'), 'morte não cancela uma recarga pendente');
