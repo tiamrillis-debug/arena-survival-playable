@@ -285,7 +285,7 @@ async function buildMinimapCanvas(size = 512, sampleHeight = heightAt, roads = [
   return canvas;
 }
 
-export function createIslandMap(scene, {manifest, sectors, roads = [], pois = []}) {
+export async function createIslandMap(scene, {manifest, sectors, roads = [], pois = [], onProgress = () => {}}) {
   const root = new THREE.Group();
   root.name = 'Arquipélago de Várzea — terreno topográfico';
   const surfaceTexture = file => {
@@ -308,7 +308,7 @@ export function createIslandMap(scene, {manifest, sectors, roads = [], pois = []
   ocean.rotation.x = -Math.PI / 2; ocean.position.y = -1.8; ocean.renderOrder = -10; root.add(ocean);
 
   // Etapa 2: grade de 15,6 m (antes 62,5 m), blocos de 1 km com LOD e material em camadas.
-  const grid = createTerrainGrid({size: 10000, resolution: 640, heightAt, surfaceAt});
+  const grid = await createTerrainGrid({size: 10000, resolution: 640, heightAt, surfaceAt, onProgress});
   const terrainMaterial = createTerrainMaterial(new URL('./assets/terrain/', import.meta.url));
   const terrain = createTerrainMesh(root, grid, terrainMaterial);
   const terrainHeight = grid.terrainHeight;

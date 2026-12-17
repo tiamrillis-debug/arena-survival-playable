@@ -1,3 +1,12 @@
+## 1.40.0 — 17/12/2026
+
+### Carregamento progressivo antes do Mapa
+
+- A entrada em MAPA/CONSTRUÇÃO agora mostra uma tela de carregamento antes da preparação do mundo, com porcentagem baseada nas linhas de terreno e nas células de vegetação processadas.
+- A geração da grade de terreno e a enumeração das árvores foram divididas em lotes que cedem frames ao navegador, evitando que o overlay fique invisível enquanto o thread principal está ocupado.
+- O jogo só libera os controles depois que terreno, vegetação e assets de vegetação terminaram; falhas removem a cena temporária e permitem tentar novamente.
+- A validação em Android físico e o E2E interativo do clique em MAPA ainda estão pendentes.
+
 ## 1.39.0 — 16/12/2026
 
 ### Fase 2.3 — resolução de penetração em OBB

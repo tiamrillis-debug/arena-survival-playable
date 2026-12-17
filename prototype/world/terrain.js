@@ -12,7 +12,7 @@ const CHUNK_CELLS = 64;
 const LOD_DISTANCES = [700, 1500, 3200];
 const LOD_STEPS = [1, 2, 4, 8];
 
-export function createTerrainGrid({size = 10000, resolution = 640, heightAt, surfaceAt}) {
+export async function createTerrainGrid({size = 10000, resolution = 640, heightAt, surfaceAt, onProgress = () => {}}) {
   const verts = resolution + 1, step = size / resolution;
   const heights = new Float32Array(verts * verts);
   const surfaces = new Uint8Array(verts * verts * 3);
@@ -24,6 +24,10 @@ export function createTerrainGrid({size = 10000, resolution = 640, heightAt, sur
       heights[k] = heightAt(x, z);
       const s = surfaceAt(x, z, heights[k]);
       surfaces[k * 3] = s[0] * 255; surfaces[k * 3 + 1] = s[1] * 255; surfaces[k * 3 + 2] = s[2] * 255;
+    }
+    if (gz % 8 === 0 || gz === verts - 1) {
+      onProgress(gz / (verts - 1));
+      await new Promise(resolve => requestAnimationFrame(resolve));
     }
   }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
