@@ -61,7 +61,34 @@
     "lens": 0.0125,
     "eyeRelief": 0.05
    },
-   "reticle": "german1"
+   "reticle": "german1",
+   "parts": {
+    "bolt": {
+     "nodes": [
+      "zatvor1_1"
+     ],
+     "pivot": [
+      0.005,
+      0.03,
+      -0.1
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ]
+    },
+    "cock": {
+     "nodes": [
+      "Zatvor2_1"
+     ]
+    }
+   },
+   "actions": {
+    "bolt": "mosin_ferrolho",
+    "reload": "mosin_recarga",
+    "reload_clip": "mosin_recarga_pente"
+   }
   },
   "pistol": {
    "modelId": "pistol_43_tactical__fps_animations",
@@ -146,7 +173,18 @@
     0
    ],
    "rear": 0.4,
-   "front": 0.18
+   "front": 0.18,
+   "parts": {
+    "mag": {
+     "nodes": [
+      "mag1_053"
+     ]
+    }
+   },
+   "actions": {
+    "reload": "fuzil_troca",
+    "reload_empty": "fuzil_troca_vazio"
+   }
   },
   "animated_shotgun": {
    "modelId": "animated_shotgun",
@@ -174,7 +212,19 @@
     0.35
    ],
    "rear": 0.585,
-   "front": 0.01
+   "front": 0.01,
+   "parts": {
+    "pump": {
+     "nodes": [
+      "Pump_061"
+     ]
+    }
+   },
+   "actions": {
+    "pump": "espingarda_bomba",
+    "reload": "espingarda_recarga",
+    "reload_empty": "espingarda_recarga_vazia"
+   }
   },
   "awm": {
    "modelId": "awm_rifle",
@@ -291,7 +341,23 @@
     -0.36
    ],
    "eyeRelief": 0.36,
-   "rail": "pistol"
+   "rail": "pistol",
+   "parts": {
+    "mag": {
+     "nodes": [
+      "mag_full"
+     ]
+    },
+    "slide": {
+     "nodes": [
+      "g17_gen5_g17_gen5_slide_0"
+     ]
+    }
+   },
+   "actions": {
+    "reload": "pistola_troca",
+    "reload_empty": "pistola_troca_vazio"
+   }
   },
   "spas12": {
    "modelId": "half-life_2_rtx_shotgun_spas-12",

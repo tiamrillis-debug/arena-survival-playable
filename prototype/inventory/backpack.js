@@ -331,6 +331,18 @@ export function createBackpack({catalog, optics = {}, acceptsOptic = opticFits} 
     return {ok: true};
   }
 
+  // Cartucho a cartucho (ferrolho, espingarda): põe até `count` balas soltas direto na arma. Devolve quantas entraram.
+  function loadRounds(slot, count = 1) {
+    const w = slots[slot];
+    if (!w) return 0;
+    const info = ammoInfo(w.ref);
+    if (info.feed !== 'internal') return 0;
+    const room = magCap(w.ref) - (w.rounds || 0);
+    const got = takeAmmo(info.caliber, Math.max(0, Math.min(room, count)));
+    w.rounds = (w.rounds || 0) + got;
+    return got;
+  }
+
   // Miras: viram itens; acoplar tira a mira da grade e guarda na arma.
   function attachOptic(source, opticUid) {
     const w = source?.slot ? slots[source.slot] : byUid(source);
@@ -395,7 +407,7 @@ export function createBackpack({catalog, optics = {}, acceptsOptic = opticFits} 
     byUid, fits, place: placeAt, moveTo, rotate, equip, unequip, swapSlots, slotAccepts, takeOut, putBack,
     addAmmo, takeAmmo, looseAmmo, addWeapon, addMisc,
     fillMagStep, unloadMag, removeMagFromWeapon, insertMag, compatibleMags,
-    roundsIn, setRounds, reserveFor, reloadPlan, performReload,
+    roundsIn, setRounds, reserveFor, reloadPlan, performReload, loadRounds,
     attachOptic, detachOptic, resetKit, snapshot,
     ammoInfo, magCap, makeWeapon
   };
