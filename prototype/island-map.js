@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {createTerrainGrid, createTerrainMesh, createTerrainMaterial} from './world/terrain.js';
+import {mountainHeightAt} from './world/mountain-relief.js';
 import {createRegionTerrain} from './region-terrain.js';
 import {createRegionArchitecture} from './region-architecture.js';
 
@@ -8,7 +9,7 @@ import {createRegionArchitecture} from './region-architecture.js';
 const world = (x, z) => new THREE.Vector3(x - 5000, 0, 5000 - z);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const smoothstep = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-const gaussian = (x, z, cx, cz, rx, rz) => Math.exp(-(((x - cx) ** 2) / (2 * rx * rx) + ((z - cz) ** 2) / (2 * rz * rz)));
+const WALKABLE_SLOPE_LIMIT = Math.PI / 6; // 30°: encostas mais fortes exigem trilha ou rota alternativa.
 
 // Silhueta cartográfica do arquipélago: ilha principal larga e irregular ao norte,
 // com a ilha separada ao sul, seguindo a proporção e a composição da referência.
@@ -27,17 +28,6 @@ function terrainMask(x, z) {
   mask -= .12 * gaussian(x, z, 8200, 3600, 420, 470);
   return clamp(mask, -1, 1);
 }
-
-const mountainHeight = (x, z) =>
-  178 * gaussian(x, z, 2750, 2050, 650, 900) +
-  215 * gaussian(x, z, 4050, 1750, 720, 880) +
-  190 * gaussian(x, z, 5450, 2200, 760, 940) +
-  150 * gaussian(x, z, 6800, 2700, 880, 980) +
-  112 * gaussian(x, z, 7550, 4300, 900, 1050) +
-  92 * gaussian(x, z, 3300, 4700, 1050, 1250) +
-  120 * gaussian(x, z, 7550, 6200, 1000, 1150) +
-  82 * gaussian(x, z, 4750, 7400, 1250, 1000) +
-  74 * gaussian(x, z, 6150, 8500, 900, 700);
 
 const valleyDepth = (x, z) =>
   26 * gaussian(x, z, 4700, 3900, 920, 2100) +
@@ -67,7 +57,7 @@ function baseHeightAt(x, z) {
   const mask = terrainMask(x, z);
   if (mask < 0) return -14 + mask * 4;
   const land = smoothstep(0, .22, mask);
-  const mountain = mountainHeight(x, z) * smoothstep(.08, .62, mask);
+  const mountain = mountainHeightAt(x, z) * smoothstep(.08, .62, mask);
   const basin = valleyDepth(x, z) + riverBasin(x, z);
   const rolling = (6 * Math.sin(x * .00125 + z * .0006) + 4 * Math.sin(z * .0017 - x * .0008)) * land;
   return clamp(1.2 + land * 16 + mountain - basin + rolling, 0, 360);
@@ -348,7 +338,7 @@ export async function createIslandMap(scene, {manifest, sectors, roads = [], poi
   scene.add(root);
   const state = {
     root, terrainHeight, terrainMask, surfaceNormal: terrainNormal, terrainSlope: slopeAt,
-    isWalkable: (x, z) => terrainMask(x + 5000, 5000 - z) >= 0 && slopeAt(x + 5000, 5000 - z) < Math.PI * .47,
+    isWalkable: (x, z) => terrainMask(x + 5000, 5000 - z) >= 0 && slopeAt(x + 5000, 5000 - z) < WALKABLE_SLOPE_LIMIT,
     buildingColliders: [...regionState.colliders, ...architectureState.colliders], poiById: new Map(), sectors, manifest, minimapCanvas: null,
     region: regionState, architecture: architectureState, terrain, densityAt,
     updateView(cameraPosition) { terrain.update(cameraPosition); },
