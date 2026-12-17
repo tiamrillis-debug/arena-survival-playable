@@ -1,3 +1,12 @@
+## 1.39.0 — 16/12/2026
+
+### Fase 2.3 — resolução de penetração em OBB
+
+- Criada `resolveCircleObb`, que calcula a menor saída de uma cápsula circular penetrando em um OBB, inclusive com rotação de 90 graus e quando o centro está dentro da parede.
+- O movimento do jogador agora aplica até quatro passagens de depenetração para resolver colisores empilhados e casos extremos após carga de save ou deslocamento grande.
+- A resolução usa a mesma geometria rotacionada do bloqueio horizontal, evitando o desencaixe axis-aligned que deixava o jogador preso ou apoiado dentro da parede.
+- Adicionados testes para penetração interna e OBB rotacionado.
+
 ## 1.38.0 — 16/12/2026
 
 ### Fase 3.4 — escadas físicas e suporte entre níveis

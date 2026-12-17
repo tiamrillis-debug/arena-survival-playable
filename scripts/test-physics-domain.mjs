@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
-import {createObb, obbOverlap, circleIntersectsObb, normalizeObbRotation, sweepPath} from '../prototype/physics/obb.js';
+import {createObb, obbOverlap, circleIntersectsObb, resolveCircleObb, normalizeObbRotation, sweepPath} from '../prototype/physics/obb.js';
 import {PHYSICS_VOLUMES, getPhysicsVolume} from '../prototype/physics/volumes.js';
 import {validateStructure, connectStructureGraph} from '../prototype/physics/structure.js';
 
@@ -14,6 +14,12 @@ assert.equal(obbOverlap(wall0, wall90), true, 'paredes cruzadas deveriam colidir
 assert.equal(obbOverlap(wall0, far), false, 'OBBs distantes não deveriam colidir');
 assert.equal(circleIntersectsObb({x: 0, z: 1, radius: .42}, wall0), false, 'cápsula distante da parede foi bloqueada');
 assert.equal(circleIntersectsObb({x: 0, z: .2, radius: .42}, wall0), true, 'cápsula atravessou a parede');
+const embedded = resolveCircleObb({x: 0, z: 0, radius: .42}, wall0);
+assert.equal(embedded.hit, true, 'penetração dentro da parede não foi detectada');
+assert.ok(Math.hypot(embedded.x, embedded.z) > .4, 'resolução não retirou a cápsula da parede');
+const rotatedEmbedded = resolveCircleObb({x: .1, z: .1, radius: .42}, wall90);
+assert.equal(rotatedEmbedded.hit, true, 'penetração em OBB rotacionado não foi detectada');
+assert.equal(circleIntersectsObb({x: rotatedEmbedded.x, z: rotatedEmbedded.z, radius: .42}, wall90, -.001), false, 'cápsula continuou dentro após resolução');
 
 const obstacle = createObb({x: 2, z: 0, width: .4, depth: 4, rotation: 0});
 const sweep = sweepPath({x: 0, z: 0}, {x: 4, z: 0}, {maxStep: .35, collides: point => circleIntersectsObb({...point, radius: .42}, obstacle)});

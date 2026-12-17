@@ -40,6 +40,31 @@ export function circleIntersectsObb(circle, box, padding = 0) {
   return tx * tx + tz * tz <= (circle.radius + padding) ** 2 + EPSILON;
 }
 
+export function resolveCircleObb(circle, box, padding = 0) {
+  const obb = box?.halfWidth === undefined ? createObb(box) : box;
+  if (!obb || !circle || !Number.isFinite(circle.x) || !Number.isFinite(circle.z) || !Number.isFinite(circle.radius) || circle.radius < 0 || !Number.isFinite(padding) || padding < 0) return {hit: false, x: circle?.x, z: circle?.z, depth: 0, normal: {x: 0, z: 0}};
+  const dx = circle.x - obb.x, dz = circle.z - obb.z;
+  const localX = dx * obb.axisX.x + dz * obb.axisX.z, localZ = dx * obb.axisZ.x + dz * obb.axisZ.z;
+  const limitX = obb.halfWidth + circle.radius + padding, limitZ = obb.halfDepth + circle.radius + padding;
+  if (Math.abs(localX) > limitX + EPSILON || Math.abs(localZ) > limitZ + EPSILON) return {hit: false, x: circle.x, z: circle.z, depth: 0, normal: {x: 0, z: 0}};
+  let nxLocal = 0, nzLocal = 0, depth;
+  const closestX = Math.max(-obb.halfWidth, Math.min(obb.halfWidth, localX));
+  const closestZ = Math.max(-obb.halfDepth, Math.min(obb.halfDepth, localZ));
+  const deltaX = localX - closestX, deltaZ = localZ - closestZ;
+  if (deltaX * deltaX + deltaZ * deltaZ > EPSILON) {
+    const length = Math.hypot(deltaX, deltaZ);
+    depth = circle.radius + padding - length;
+    nxLocal = deltaX / length; nzLocal = deltaZ / length;
+  } else {
+    const escapeX = limitX - Math.abs(localX), escapeZ = limitZ - Math.abs(localZ);
+    if (escapeX <= escapeZ) { nxLocal = localX >= 0 ? 1 : -1; depth = escapeX; }
+    else { nzLocal = localZ >= 0 ? 1 : -1; depth = escapeZ; }
+  }
+  if (depth <= EPSILON) return {hit: false, x: circle.x, z: circle.z, depth: 0, normal: {x: 0, z: 0}};
+  const nx = nxLocal * obb.axisX.x + nzLocal * obb.axisZ.x, nz = nxLocal * obb.axisX.z + nzLocal * obb.axisZ.z;
+  return {hit: true, x: circle.x + nx * depth, z: circle.z + nz * depth, depth, normal: {x: nx, z: nz}};
+}
+
 export function sweepPath(start, end, {maxStep = 0.35, collides = () => false} = {}) {
   if (![start?.x, start?.z, end?.x, end?.z].every(Number.isFinite) || !Number.isFinite(maxStep) || maxStep <= 0) return {hit: true, x: start?.x, z: start?.z, steps: 0};
   const distance = Math.hypot(end.x - start.x, end.z - start.z);
