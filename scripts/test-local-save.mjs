@@ -135,4 +135,37 @@ scheduled.dispose();
 const unavailable = createLocalSave(null);
 assert.equal(unavailable.persist(), false, 'storage indisponível deveria falhar');
 assert.equal(unavailable.lastPersistOk(), false, 'falha de persistência não foi registrada');
+
+// Falhas de escrita não podem destruir o último save válido.
+const failureData = new Map();
+const failureStorage = {
+  getItem: key => failureData.get(key) ?? null,
+  setItem: (key, value) => {
+    if (key === SAVE_BACKUP_KEY) throw new Error('falha simulada no backup');
+    failureData.set(key, String(value));
+  },
+  removeItem: key => failureData.delete(key)
+};
+const stable = createLocalSave(failureStorage);
+stable.load();
+stable.update(state => { state.player.inventory.ammoReserve = 26; });
+const backupFailure = createLocalSave(failureStorage);
+backupFailure.load();
+assert.equal(backupFailure.update(state => { state.player.inventory.ammoReserve = 99; }), false, 'falha no backup deveria ser reportada');
+assert.equal(createLocalSave(failureStorage).load().player.inventory.ammoReserve, 26, 'falha no backup alterou o save principal');
+
+const mainFailureData = new Map();
+const mainFailureStorage = {
+  getItem: key => mainFailureData.get(key) ?? null,
+  setItem: (key, value) => {
+    if (key === SAVE_KEY) throw new Error('falha simulada no save principal');
+    mainFailureData.set(key, String(value));
+  },
+  removeItem: key => mainFailureData.delete(key)
+};
+mainFailureData.set(SAVE_KEY, JSON.stringify({version: 1, player: {inventory: {ammoReserve: 31}}}));
+const mainFailure = createLocalSave(mainFailureStorage);
+mainFailure.load();
+assert.equal(mainFailure.update(state => { state.player.inventory.ammoReserve = 88; }), false, 'falha no save principal deveria ser reportada');
+assert.equal(createLocalSave(mainFailureStorage).load().player.inventory.ammoReserve, 31, 'falha no save principal perdeu o estado anterior');
 console.log('test-local-save: PASS');
