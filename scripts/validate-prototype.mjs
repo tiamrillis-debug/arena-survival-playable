@@ -9,11 +9,20 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const prototype = path.join(root, 'prototype');
 const htmlPath = path.join(prototype, 'index.html');
 const savePath = path.join(prototype, 'local-save.js');
+const releaseInfoPath = path.join(prototype, 'release-info.js');
 const html = fs.readFileSync(htmlPath, 'utf8');
 const failures = [];
 const check = (condition, message) => { if (!condition) failures.push(message); };
 const mountainReliefPath = path.join(prototype, 'world/mountain-relief.js');
 check(fs.existsSync(mountainReliefPath), 'dados determinísticos de montanhas ausentes');
+check(fs.existsSync(releaseInfoPath), 'módulo de versão/publicação ausente');
+check(html.includes('id="releaseInfo"') && html.includes('data-release-info') && html.includes("import {loadReleaseInfo} from './release-info.js'") && html.includes('void loadReleaseInfo();'), 'identificação de versão/publicação não está conectada à tela');
+if (fs.existsSync(releaseInfoPath)) {
+  const releaseSource = fs.readFileSync(releaseInfoPath, 'utf8');
+  check(releaseSource.includes('DESENVOLVIMENTO · SEM PUBLICAÇÃO') && releaseSource.includes('America/Sao_Paulo'), 'fallback local ou fuso horário de Brasília ausente');
+  try { execFileSync(process.execPath, ['--check', releaseInfoPath], {stdio: 'pipe'}); }
+  catch (error) { failures.push(`sintaxe de release-info.js inválida: ${error.stderr?.toString().trim() || error.message}`); }
+}
 
 const modules = [...html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)];
 check(modules.length > 0, 'index.html precisa conter um módulo JavaScript embutido');

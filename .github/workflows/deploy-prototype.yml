@@ -6,6 +6,9 @@ on:
     paths:
       - 'prototype/**'
       - '.github/workflows/deploy-prototype.yml'
+      - 'MAP_CHANGELOG.md'
+      - 'scripts/generate-build-info.mjs'
+      - 'tests/domain/build-info.test.mjs'
   workflow_dispatch:
 
 permissions:
@@ -37,8 +40,15 @@ jobs:
         run: node scripts/test-physics-domain.mjs
       - name: Validate public repository scope
         run: node scripts/validate-repository-scope.mjs
+      - name: Test publication metadata
+        run: node tests/domain/build-info.test.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Generate publication metadata
+        env:
+          ARENA_BUILD_NUMBER: ${{ github.run_number }}
+          ARENA_COMMIT_SHA: ${{ github.sha }}
+        run: node scripts/generate-build-info.mjs ./prototype/build-info.json
       - name: Upload prototype
         uses: actions/upload-pages-artifact@v3
         with:
