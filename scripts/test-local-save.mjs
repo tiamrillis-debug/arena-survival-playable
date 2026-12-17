@@ -67,6 +67,23 @@ const boundedState = bounded.load();
 assert.equal(boundedState.player.inventory.weaponAmmo.mosin.magazine, 5, 'carregador acima da capacidade não foi limitado');
 assert.equal(boundedState.player.inventory.weaponAmmo.mosin.reserve, 0, 'reserva negativa não foi limitada');
 
+// Slots duplicados devem ser resolvidos em ordem determinística e continuar coerentes com weapons.
+const duplicateSlots = createLocalSave(storage);
+duplicateSlots.replace({
+  version: 1,
+  player: {inventory: {
+    equippedWeapon: 'pistol',
+    weapons: ['pistol'],
+    weaponSlots: {primary1: 'mosin', primary2: 'mosin', sidearm: 'pistol'},
+    weaponAmmo: {mosin: {magazine: 4, reserve: 10}, pistol: {magazine: 6, reserve: 20}},
+    ammoReserve: 20,
+    items: []
+  }}
+});
+const duplicateState = duplicateSlots.get();
+assert.deepEqual(duplicateState.player.inventory.weaponSlots, {primary1: 'mosin', primary2: null, sidearm: 'pistol'}, 'slots duplicados não foram resolvidos');
+assert.ok(duplicateState.player.inventory.weapons.includes('mosin'), 'arma atribuída ao slot não foi preservada na lista');
+
 // Autosave/flush e storage indisponível.
 const scheduled = createLocalSave(storage);
 scheduled.load();

@@ -44,6 +44,16 @@ function normalizeState(value) {
     primary2: validWeapons.has(oldSlots.primary2) && oldSlots.primary2 !== 'pistol' ? oldSlots.primary2 : null,
     sidearm: validWeapons.has(oldSlots.sidearm) && oldSlots.sidearm === 'pistol' ? oldSlots.sidearm : (oldEquipped === 'pistol' ? 'pistol' : null)
   };
+  const assignedWeapons = new Set();
+  for (const slot of ['primary1', 'primary2', 'sidearm']) {
+    const weapon = weaponSlots[slot];
+    if (!weapon || assignedWeapons.has(weapon)) weaponSlots[slot] = null;
+    else assignedWeapons.add(weapon);
+  }
+  if (!weaponSlots.primary1) weaponSlots.primary1 = weapons.find(weapon => weapon !== 'pistol') || 'mosin';
+  for (const weapon of Object.values(weaponSlots)) {
+    if (weapon && !weapons.includes(weapon)) weapons.push(weapon);
+  }
   const oldAmmo = inventory.weaponAmmo && typeof inventory.weaponAmmo === 'object' ? inventory.weaponAmmo : {};
   const legacyReserve = Number.isFinite(inventory.ammoReserve) ? Math.max(0, Math.min(120, Math.floor(inventory.ammoReserve))) : base.player.inventory.ammoReserve;
   const weaponAmmo = {
