@@ -141,7 +141,9 @@ Respeita a regra do inventário já aprovada: munição solta → carregador →
 - `prototype/acoes.html`: página de conferência (escolhe arma e ação, câmera lateral/perto, velocidade 0,25×).
 - Os objetos de mão (bala, pente, cartucho, cápsula) são gerados no código.
 
-Falta: municiar carregador com animação (hoje é só pela mochila), ajuste fino das mãos (dedos), demais armas, corpo inteiro (Mixamo).
+- Encher carregador (proposta, aguardando a escolha da pessoa): 0,5 s por bala; com a mochila fechada as mãos aparecem segurando o carregador e empurrando bala a bala (`municiar`); atirar ou mirar interrompe.
+
+Falta: ajuste fino das mãos (dedos), demais armas, corpo inteiro (Mixamo).
 
 ## 9. Perguntas em aberto
 

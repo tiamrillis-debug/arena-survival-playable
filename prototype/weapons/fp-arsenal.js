@@ -582,11 +582,36 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     clip.add(strip);
     for (let i = 0; i < 5; i++) { const r = round(); r.rotation.y = Math.PI / 2; r.position.set(.0, .012 + i * .0125, .03); r.rotation.set(0, 0, 0); r.position.set(i * .0125 - .025, .01, 0); clip.add(r); }
     props.clip = clip;
+    // Carregador genérico (curvo) para a animação de encher carregador.
+    const mag = new THREE.Group();
+    const dark = new THREE.MeshStandardMaterial({color: 0x2b2d2a, metalness: .35, roughness: .6});
+    for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.026, .045, .06), dark); b.position.set(0, -i * .04, i * i * .004 + i * .006); b.rotation.x = -i * .12; mag.add(b); }
+    const top = round(); top.position.set(0, .026, -.005); mag.add(top);
+    props.mag = mag;
     for (const [name, o] of Object.entries(props)) { o.name = 'objeto de mão: ' + name; o.visible = false; finish(o); root.add(o); }
   }
 
   const ZERO = [0, 0, 0];
-  function applyPose(entry, pose) {
+  // Pontos com "cam" (cam.armL.to, cam.prop.mag.p) vêm no espaço da câmera: iguais em todas as armas.
+  const mCam = new THREE.Matrix4();
+  function camToRoot(pose) {
+    if (!pose) return pose;
+    let any = false;
+    for (const k in pose) if (k.startsWith('cam.')) { any = true; break; }
+    if (!any) return pose;
+    root.updateMatrix(); mCam.copy(root.matrix).invert();
+    const out = {...pose};
+    for (const [k, v] of Object.entries(pose)) {
+      if (!k.startsWith('cam.')) continue;
+      const key = k.slice(4);
+      if (key.endsWith('.r')) { out[key] = v; continue; }
+      out[key] = tmpC.fromArray(v).applyMatrix4(mCam).toArray();
+    }
+    return out;
+  }
+  const tmpC = new THREE.Vector3();
+  function applyPose(entry, rawPose) {
+    const pose = camToRoot(rawPose);
     for (const [name, part] of Object.entries(entry.parts || {})) applyPart(part, pose?.['part.' + name + '.p'], pose?.['part.' + name + '.r']);
     for (const [name, o] of Object.entries(props)) {
       const v = pose?.['prop.' + name + '.v'];
@@ -595,7 +620,14 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
       o.position.fromArray(pose['prop.' + name + '.p'] || ZERO);
       const r = pose['prop.' + name + '.r'] || ZERO; o.rotation.set(deg(r[0]), deg(r[1]), deg(r[2]));
     }
-    const lp = pose?.['armL.p'], lr = pose?.['armL.r'], rp = pose?.['armR.p'], rr = pose?.['armR.r'];
+    // Arma inteira (ex.: baixa e some para encher carregador). weapon.v = 0 esconde.
+    const wp = pose?.['weapon.p'];
+    entry.object.position.copy(entry.grip).negate(); if (wp) entry.object.position.add(tmpV.fromArray(wp));
+    entry.object.visible = !pose || pose['weapon.v'] === undefined || pose.weight <= .5 || !!pose['weapon.v'];
+    let lp = pose?.['armL.p'], lr = pose?.['armL.r'], rp = pose?.['armR.p'], rr = pose?.['armR.r'];
+    // armX.to: ponto absoluto (quadro da mão direita da arma) para onde vai a mão, igual em todas as armas.
+    if (pose?.['armL.to'] && entry.handL) lp = tmpV.fromArray(pose['armL.to']).sub(entry.handL).multiplyScalar(pose.weight).toArray();
+    if (pose?.['armR.to'] && entry.handR) rp = tmpV.fromArray(pose['armR.to']).sub(entry.handR).multiplyScalar(pose.weight).toArray();
     placeArm(armL, armLHome, lp ? entry.left.clone().add(v3(lp)) : entry.left, lr ? entry.leftRot.clone().add(v3(lr)) : entry.leftRot, entry.hideLeft && !pose?.['armL.show']);
     placeArm(armR, armRHome, rp ? entry.right.clone().add(v3(rp)) : entry.right, rr ? entry.rightRot.clone().add(v3(rr)) : entry.rightRot, false);
   }
@@ -633,6 +665,11 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     root.add(entry.object);
     placeArm(armL, armLHome, entry.left, entry.leftRot, entry.hideLeft);
     placeArm(armR, armRHome, entry.right, entry.rightRot, false);
+    if (!entry.handL) {
+      root.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
+      const handOf = arm => { let h = null; arm?.traverse(o => { if (!h && /^hand(_\d+)?$/.test(o.name)) h = o; }); return h ? h.getWorldPosition(new THREE.Vector3()).applyMatrix4(inv) : null; };
+      entry.handL = handOf(armL); entry.handR = handOf(armR) || new THREE.Vector3();
+    }
     flash.position.copy(entry.muzzle);
     reloadClock = -1; kick = 0;
     actionPlayer.cancel(); applyPose(entry, null);
@@ -654,7 +691,6 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     // Ação tocando: tira a mira (o ferrolho e a recarga baixam a arma do olho) e aplica a pose.
     const acted = actionPlayer.update(dt);
     const weight = acted?.weight || 0, pose = acted ? weighPose(acted.pose, weight) : null;
-    if (acted || current.posed) { applyPose(current, pose); current.posed = !!acted; }
     if (pose) aimBlend *= 1 - (pose['aim'] ?? weight);
     kick = Math.max(0, kick - dt * 6);
     flashClock -= dt; flash.visible = flashClock > 0;
@@ -688,6 +724,7 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     root.rotation.set(-.55 * wall + current.aimPitch * aimBlend + kick * .045 * (1 - .6 * aimBlend) + reloadLift * .28 - .12 * running * hip, swayX * 1.5 + .35 * running * hip + .35 * wall, -.35 * reloadLift + bobX * 2);
     const rr = pose?.['root.r'];
     if (rr) { root.rotation.x += deg(rr[0]); root.rotation.y += deg(rr[1]); root.rotation.z += deg(rr[2]); }
+    if (acted || current.posed) { applyPose(current, pose); current.posed = !!acted; }
   }
   const tmpV = new THREE.Vector3();
 
@@ -738,6 +775,6 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
   }
   function resize() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 
-  return {scopeCamera, scopeTarget, scene, camera, root, rig, mixer, setWeapon, build, trigger, update, syncLighting, resize, settingsFor, renderScope, setOptic, opticsFor, play, hasAction, actionsFor, stopAction: () => actionPlayer.stopAfterCurrent(), cancelAction: () => actionPlayer.cancel(), get acting() { return actionPlayer.playing; }, get actionLibrary() { return actionLibrary; }, opticOf: id => opticChoice[id] || null, hasFixedScope: id => Number(settingsFor(id).scope) > 1,
+  return {scopeCamera, scopeTarget, scene, camera, root, rig, mixer, setWeapon, build, trigger, update, syncLighting, resize, settingsFor, renderScope, setOptic, opticsFor, play, hasAction, actionsFor, stopAction: () => actionPlayer.stopAfterCurrent(), cancelAction: () => actionPlayer.cancel(), get acting() { return actionPlayer.playing; }, get actionName() { return actionPlayer.name; }, get actionLibrary() { return actionLibrary; }, opticOf: id => opticChoice[id] || null, hasFixedScope: id => Number(settingsFor(id).scope) > 1,
     get current() { return current; }, get scopeZoom() { return current?.scopeZoom || 0; }, get hasScope() { return !!current?.scope; }, get hasReflex() { return !!current?.optic?.reflex; }, get scopeActive() { return !!current?.scope && scopeBlend > .55; }, get ready() { return !!current; }};
 }
