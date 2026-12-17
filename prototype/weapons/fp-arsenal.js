@@ -296,7 +296,7 @@ export function buildScope(spec, rt) {
     front.rotation.y = Math.PI; front.position.z = -(L - .006); group.add(front);
   } else {
     // Só a lente, na ponta da luneta do próprio modelo, com um lábio fino em volta.
-    const lip = new THREE.Mesh(new THREE.TorusGeometry(o.lens + .0008, .0014, 8, 40), M.rubber); lip.position.z = .0012; group.add(lip);
+    const lipW = Math.min(.0014, o.lens * .12), lip = new THREE.Mesh(new THREE.TorusGeometry(o.lens + lipW * .6, lipW, 8, 40), M.rubber); lip.position.z = .0012; group.add(lip);
   }
   // Lente da ocular: o mundo aumentado. Um pouco maior que a abertura: a borda fica escondida atrás do lábio (sem fresta).
   const lensMat = scopeLensMaterial(rt, o.reticle);

@@ -51,7 +51,7 @@ arma e o braço continuam visíveis em volta, e só a lente mostra o mundo aumen
   À noite acende um ponto vermelho fraco no centro.
 - Olho fora do eixo (entrando na mira, balanço, recuo) escurece a borda: sombra da ocular.
 - O mundo em volta aproxima pouco (FOV 54°); a roda do mouse não muda o FOV com luneta.
-- AWM e ferrolho têm `scopeMount`/`scopeModel` para a luneta própria cobrir a do modelo.
+- Mosin, AWM e ferrolho usam a luneta do próprio modelo: `scopeModel.body: false` põe só a lente na ocular dela (`scopeMount` x/y/z medidos da malha). A SVD vem sem luneta montada (a do arquivo é um objeto solto), então usa a luneta 3D própria.
 
 ## Miras acopláveis
 
