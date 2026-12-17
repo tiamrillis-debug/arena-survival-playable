@@ -13,6 +13,9 @@ const GROUND_NAME = /^(ground|terrain|terreno|chao|chão)/i;
 const COLLIDER_NAME = /^(col|colisao|colisão)[_\-. ]/i;
 const WATER_NAME = /^(water|agua|água)[_\-. ]/i;
 const LOOT_NAME = /^loot[_\-. ]/i;
+const ROAD_NAME = /^(road|bridge|estrada|ponte)[_\-. ]/i;
+// Máscara por célula de 1 m: onde não nasce grama.
+const MASK_ROAD = 1, MASK_STRUCTURE = 2;
 const HEIGHT_CELL = 1;            // m: resolução da grade de altura extraída do chão
 const MAX_PARALLEL_LOADS = 2;
 
@@ -91,6 +94,27 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
   // Altura da superfície da água no ponto (ou -Infinity onde não há água).
   function waterLevel(x, z) { return sampleGrid(x, z, 'water', -Infinity); }
   function waterDepth(x, z) { const level = waterLevel(x, z); return level === -Infinity ? 0 : Math.max(0, level - worldHeight(x, z)); }
+  // Grama no ponto (mundo): 0 onde não nasce (rua, casa, água, fora dos blocos
+  // completos); senão a densidade, pela cor do chão, e a cor para tingir o tufo.
+  const grassSample = {density: 0, r: 1, g: 1, b: 1};
+  function grassAt(x, z) {
+    grassSample.density = 0;
+    const chunk = chunkAt(x, z);
+    if (!chunk?.mask) return grassSample;
+    const h = chunk.heights, gx = Math.round((x - chunk.bounds[0]) / HEIGHT_CELL), gz = Math.round((z - chunk.bounds[1]) / HEIGHT_CELL);
+    if (gx < 0 || gz < 0 || gx >= h.w || gz >= h.d) return grassSample;
+    const k = gz * h.w + gx;
+    if (chunk.mask[k]) return grassSample;
+    if (chunk.water && chunk.water.data[k] > h.data[k] - .1) return grassSample;
+    const color = chunk.groundColor;
+    if (!color) { grassSample.density = .7; return grassSample; }
+    const r = color[k * 3] / 255, g = color[k * 3 + 1] / 255, b = color[k * 3 + 2] / 255;
+    // Verde e claro o bastante = campo; marrom/escuro = terra, cascalho, chão de mata.
+    const green = g - Math.max(r * .92, b), light = (r + g + b) / 3;
+    grassSample.density = Math.max(0, Math.min(1, green * 9 + .15)) * Math.min(1, Math.max(0, (light - .08) * 8));
+    grassSample.r = r; grassSample.g = g; grassSample.b = b;
+    return grassSample;
+  }
   function sampleGrid(x, z, key, fallback) {
     const chunk = chunkAt(x, z);
     if (!chunk || !chunk[key]) return fallback;
@@ -109,7 +133,8 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
     const [minX, minZ, maxX, maxZ] = chunk.bounds;
     const w = Math.round((maxX - minX) / HEIGHT_CELL) + 1, d = Math.round((maxZ - minZ) / HEIGHT_CELL) + 1;
     const data = new Float32Array(w * d).fill(-Infinity);
-    let water = null;
+    let water = null, groundUv = null;
+    const mask = new Uint8Array(w * d), groundObjects = [];
     const colliders = [], loot = [];
     const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
     const position3 = new THREE.Vector3(), quaternion = new THREE.Quaternion(), scale3 = new THREE.Vector3(), euler = new THREE.Euler();
@@ -140,12 +165,16 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
       object.castShadow = extras.arena_cast_shadow !== false; object.receiveShadow = true;
       const isWater = WATER_NAME.test(name);
       if (isWater) { object.castShadow = false; if (!water) water = new Float32Array(w * d).fill(-Infinity); rasterize(object, water); return; }
+      if (ROAD_NAME.test(name)) { rasterize(object, null, null, MASK_ROAD); return; }
       if (!(GROUND_NAME.test(name) || extras.arena_ground)) return;
-      rasterize(object, data);
+      if (!groundUv && object.geometry.attributes.uv) groundUv = new Float32Array(w * d * 2).fill(-1);
+      groundObjects.push(object);
+      rasterize(object, data, object.geometry.attributes.uv ? groundUv : null);
     });
     // Rasteriza os triângulos vistos de cima, guardando a maior altura por célula.
-    function rasterize(object, data) {
-      const geometry = object.geometry, position = geometry.attributes.position, idx = geometry.index;
+    // data: grade de altura (guarda a maior); uvOut: UV do chão na célula; maskBit: só marca a máscara.
+    function rasterize(object, data, uvOut = null, maskBit = 0) {
+      const geometry = object.geometry, position = geometry.attributes.position, idx = geometry.index, uv = geometry.attributes.uv;
       const count = idx ? idx.count : position.count;
       for (let i = 0; i < count; i += 3) {
         const i0 = idx ? idx.getX(i) : i, i1 = idx ? idx.getX(i + 1) : i + 1, i2 = idx ? idx.getX(i + 2) : i + 2;
@@ -162,8 +191,13 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
           const l2 = ((c.z - a.z) * (px - c.x) + (a.x - c.x) * (pz - c.z)) / det;
           const l3 = 1 - l1 - l2;
           if (l1 < -1e-4 || l2 < -1e-4 || l3 < -1e-4) continue;
-          const y = l1 * a.y + l2 * b.y + l3 * c.y, k = gz * w + gx;
-          if (y > data[k]) data[k] = y;
+          const k = gz * w + gx;
+          if (maskBit) { mask[k] |= maskBit; continue; }
+          const y = l1 * a.y + l2 * b.y + l3 * c.y;
+          if (y > data[k]) {
+            data[k] = y;
+            if (uvOut) { uvOut[k * 2] = l1 * uv.getX(i0) + l2 * uv.getX(i1) + l3 * uv.getX(i2); uvOut[k * 2 + 1] = l1 * uv.getY(i0) + l2 * uv.getY(i1) + l3 * uv.getY(i2); }
+          }
         }
       }
     }
@@ -181,7 +215,38 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
       }
     }
     for (let i = 0; i < data.length; i++) if (data[i] === -Infinity) data[i] = fallbackHeight;
-    return {heights: {w, d, data}, water: water ? {w, d, data: water} : null, colliders, loot};
+    // Pisos e paredes no nível do chão: sem grama dentro das casas.
+    for (const col of colliders) {
+      const ground = data[Math.max(0, Math.min(d - 1, Math.round((col.z - minZ) / HEIGHT_CELL))) * w + Math.max(0, Math.min(w - 1, Math.round((col.x - minX) / HEIGHT_CELL)))];
+      if (col.y > ground + 1.2) continue;
+      const reach = Math.hypot(col.w, col.d) / 2 + .5, cos = col.cos ?? 1, sin = col.sin ?? 0;
+      const gx0 = Math.max(0, Math.floor((col.x - reach - minX) / HEIGHT_CELL)), gx1 = Math.min(w - 1, Math.ceil((col.x + reach - minX) / HEIGHT_CELL));
+      const gz0 = Math.max(0, Math.floor((col.z - reach - minZ) / HEIGHT_CELL)), gz1 = Math.min(d - 1, Math.ceil((col.z + reach - minZ) / HEIGHT_CELL));
+      for (let gz = gz0; gz <= gz1; gz++) for (let gx = gx0; gx <= gx1; gx++) {
+        const dx = minX + gx * HEIGHT_CELL - col.x, dz = minZ + gz * HEIGHT_CELL - col.z;
+        if (Math.abs(dx * cos - dz * sin) <= col.w / 2 + .35 && Math.abs(dx * sin + dz * cos) <= col.d / 2 + .35) mask[gz * w + gx] |= MASK_STRUCTURE;
+      }
+    }
+    return {heights: {w, d, data}, water: water ? {w, d, data: water} : null, colliders, loot, mask, color: groundColor(groundObjects, groundUv, w * d)};
+  }
+
+  // Cor do chão em cada célula (lida da textura do próprio bloco): define onde
+  // a grama nasce e de que cor ela fica.
+  function groundColor(objects, uvs, cells) {
+    const image = objects.map(o => (Array.isArray(o.material) ? o.material[0] : o.material)?.map?.image).find(Boolean);
+    if (!image || !uvs) return null;
+    try {
+      const iw = image.width, ih = image.height, canvas = document.createElement('canvas'); canvas.width = iw; canvas.height = ih;
+      const g = canvas.getContext('2d', {willReadFrequently: true}); g.drawImage(image, 0, 0);
+      const pixels = g.getImageData(0, 0, iw, ih).data, color = new Uint8Array(cells * 3);
+      for (let k = 0; k < cells; k++) {
+        const u = uvs[k * 2], v = uvs[k * 2 + 1];
+        if (u < -.5) continue;
+        const px = Math.max(0, Math.min(iw - 1, Math.floor((u - Math.floor(u)) * iw))), py = Math.max(0, Math.min(ih - 1, Math.floor((v - Math.floor(v)) * ih))), p = (py * iw + px) * 4;
+        color[k * 3] = pixels[p]; color[k * 3 + 1] = pixels[p + 1]; color[k * 3 + 2] = pixels[p + 2];
+      }
+      return color;
+    } catch (error) { console.warn('[mapa] cor do chão indisponível', error); return null; }
   }
 
   const fileFor = (chunk, lod) => lod === 1 && chunk.lod1 ? chunk.lod1 : chunk.file;
@@ -194,9 +259,9 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
       // Só o LOD0 tem chão detalhado, colisões e loot; longe, o bloco é só visual.
       if (lod === 0 && !chunk.heights) {
         const extracted = extractChunkData(chunk, gltf.scene);
-        chunk.heights = extracted.heights; chunk.water = extracted.water; chunk.loot = extracted.loot;
+        chunk.heights = extracted.heights; chunk.water = extracted.water; chunk.loot = extracted.loot; chunk.mask = extracted.mask; chunk.groundColor = extracted.color;
         setColliders(chunk, extracted.colliders);
-      } else if (lod !== 0 && chunk.heights) { chunk.heights = null; chunk.water = null; chunk.loot = []; setColliders(chunk, []); }
+      } else if (lod !== 0 && chunk.heights) { chunk.heights = null; chunk.water = null; chunk.mask = null; chunk.groundColor = null; chunk.loot = []; setColliders(chunk, []); }
       if (chunk.state !== 'loading') { disposeObject(gltf.scene); chunk.state = chunk.group ? 'ready' : 'idle'; return; }
       gltf.scene.traverse(o => {
         if (!o.isMesh) return;
@@ -225,7 +290,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
   function unloadChunk(chunk) {
     if (chunk.group) { root.remove(chunk.group); disposeObject(chunk.group); }
     chunk.group = null; chunk.lod = -1; chunk.state = 'idle';
-    chunk.heights = null; chunk.water = null; chunk.loot = []; setColliders(chunk, []);
+    chunk.heights = null; chunk.water = null; chunk.mask = null; chunk.groundColor = null; chunk.loot = []; setColliders(chunk, []);
   }
 
   let envIntensity = .85;
@@ -274,7 +339,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
 
   const spawn = manifest.spawn ? {x: Number(manifest.spawn.x) || 0, z: Number(manifest.spawn.z) || 0, yaw: Number(manifest.spawn.yaw) || 0} : null;
   return {
-    root, terrainHeight, worldHeight, waterLevel, waterDepth, limits, buildingColliders,
+    root, terrainHeight, worldHeight, waterLevel, waterDepth, grassAt, limits, buildingColliders,
     // Área do minimapa em coordenadas lógicas (x + 5000, 5000 - z): a imagem cobre exatamente os limites.
     mapView: {minX: limits[0] + 5000, maxX: limits[2] + 5000, minZ: 5000 - limits[3], maxZ: 5000 - limits[1]},
     fogDensity: Number(manifest.fogDensity) || null,

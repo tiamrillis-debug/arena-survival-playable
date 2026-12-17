@@ -188,12 +188,16 @@ if (fs.existsSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..
     const lim = mapState.limits;
     return {blender: !!mapState.isBlenderMap, feet: player.verticalPosition, ground: mapState.worldHeight(player.x, player.z),
       colliders: mapState.buildingColliders.length, walls: walls.length, wallsBlocked: walls.filter(c => blocked(c.x, c.z)).length,
-      edgeBlocked: blocked(lim[2] - 1, player.z), loot: mapState.lootPoints.length, title: document.getElementById('brand').textContent};
+      edgeBlocked: blocked(lim[2] - 1, player.z), loot: mapState.lootPoints.length, title: document.getElementById('brand').textContent,
+      grass: mapState.vegetation?.count || 0, grassOnBlocked: (() => { const g = mapState.vegetation?.mesh; if (!g) return -1; let bad = 0;
+        for (let i = 0; i < g.count; i++) { const e = g.instanceMatrix.array, x = e[i * 16 + 12], z = e[i * 16 + 14]; if (mapState.grassAt(x, z).density === 0) bad++; } return bad; })()};
   });
   check(m.blender, `mapa do Blender carregado (${m.title})`);
   check(Math.abs(m.feet - m.ground) < .3, `jogador nasce no chão do mapa real (${m.feet.toFixed(2)} / ${m.ground.toFixed(2)})`);
   check(m.walls > 0 && m.wallsBlocked === m.walls, `paredes giradas bloqueiam (${m.wallsBlocked}/${m.walls})`);
   check(m.edgeBlocked, 'borda do mapa bloqueia');
+  check(m.grass > 100, `grama de perto em volta do jogador (${m.grass} tufos)`);
+  check(m.grassOnBlocked === 0, `nenhum tufo em rua, casa ou água (${m.grassOnBlocked})`);
   check(!mapErrors.length, 'sem erros JavaScript no mapa real' + (mapErrors.length ? ': ' + mapErrors.slice(0, 3).join(' | ') : ''));
   await map.close();
 }

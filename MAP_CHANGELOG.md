@@ -1,3 +1,13 @@
+## 1.47.0 — 17/12/2026
+
+### Vila Esperança: grama de perto
+
+- Tufos de grama 3D em volta do jogador nos campos da Vila Esperança, balançando com o vento.
+- A grama só nasce onde o chão é campo verde. Não aparece em ruas, pontes, pisos de casas nem na água.
+- A cor de cada tufo segue a cor do chão embaixo dele, e a mesma posição sempre gera a mesma grama.
+- O raio depende da qualidade gráfica: 20 m no baixo, 28 m no médio e 40 m no alto. A grama fica mais rala na borda do raio, sem uma linha onde ela acaba.
+- Novos testes: a grama aparece em volta do jogador e nenhum tufo fica em rua, casa ou água.
+
 ## 1.46.0 — 17/12/2026
 
 ### Região 1: Vila Esperança, o primeiro mapa feito no Blender
