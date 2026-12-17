@@ -1,3 +1,12 @@
+## 1.43.0 — 17/12/2026
+
+### Mira ADS no botão direito
+
+- Corrigido o botão direito do mouse para abrir a mira ADS enquanto uma arma estiver na mão.
+- Ao soltar o botão direito, a mira retorna ao modo normal.
+- O menu de contexto do navegador é bloqueado durante a partida para não interromper o controle.
+- A causa era a ausência de qualquer listener para `button === 2`; a função `setAim()` existia, mas só era acionada pelo teclado, pelo botão visual e pelo touch.
+
 ## 1.42.0 — 17/12/2026
 
 ### Correção do saque de arma no modo Construção
