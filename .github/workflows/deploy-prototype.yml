@@ -9,6 +9,7 @@ on:
       - 'MAP_CHANGELOG.md'
       - 'scripts/generate-build-info.mjs'
       - 'tests/domain/build-info.test.mjs'
+      - 'tests/domain/build-placement.test.mjs'
   workflow_dispatch:
 
 permissions:
@@ -42,6 +43,8 @@ jobs:
         run: node scripts/validate-repository-scope.mjs
       - name: Test publication metadata
         run: node tests/domain/build-info.test.mjs
+      - name: Test build placement geometry
+        run: node tests/domain/build-placement.test.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Generate publication metadata
