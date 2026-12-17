@@ -177,7 +177,7 @@ if (fs.existsSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..
   map.on('console', m => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) mapErrors.push(m.text()); });
   await map.route(/\/index\.html(\?.*)?$/, async route => {
     const response = await route.fetch();
-    const body = (await response.text()).replace('function reset(){', 'window.__arena=()=>({mapState,player,blocked});function reset(){');
+    const body = (await response.text()).replace('function reset(){', 'window.__arena=()=>({mapState,player,blocked,movePlayer,maintainPlayerSupport,toggleNearestDoor,playerFeetY});function reset(){');
     await route.fulfill({response, body});
   });
   await map.goto(url + '?mapa=blender'); await map.waitForTimeout(6000);
@@ -196,6 +196,27 @@ if (fs.existsSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..
   check(Math.abs(m.feet - m.ground) < .3, `jogador nasce no chão do mapa real (${m.feet.toFixed(2)} / ${m.ground.toFixed(2)})`);
   check(m.walls > 0 && m.wallsBlocked === m.walls, `paredes giradas bloqueiam (${m.wallsBlocked}/${m.walls})`);
   check(m.edgeBlocked, 'borda do mapa bloqueia');
+  // Portas: fechada bloqueia; aberta deixa entrar subindo o degrau do piso.
+  const doorRun = await map.evaluate(() => {
+    const A = window.__arena(), P = A.player, doors = A.mapState.architecture.doors;
+    let entered = 0, blockedClosed = 0;
+    const sample = doors.slice(0, 30);
+    for (const d of sample) {
+      const c = d.collider, yaw = c.yaw || 0, inside = d.openRotation < 0 ? 1 : -1, nx = Math.sin(yaw) * inside, nz = Math.cos(yaw) * inside;
+      const start = () => { P.x = c.x - nx * 1.1; P.z = c.z - nz * 1.1; P.yaw = Math.atan2(-nx, -nz); P.verticalPosition = A.playerFeetY(P.x, P.z); P.isGrounded = true; };
+      const walk = () => { for (let i = 0; i < 45; i++) { A.maintainPlayerSupport(); A.movePlayer(nx * .08, nz * .08); A.maintainPlayerSupport(); } return (P.x - c.x) * nx + (P.z - c.z) * nz; };
+      if (d.open) { d.open = false; c.active = true; d.group.rotation.y = 0; }
+      start(); if (walk() < 0) blockedClosed++;
+      start(); A.toggleNearestDoor(); if (d.open && walk() > 1.2) entered++;
+      if (d.open) { d.open = false; c.active = true; d.group.rotation.y = 0; }
+    }
+    let roadDown = 0; A.mapState.root.traverse(o => { if (o.isMesh && /^ROAD/.test(o.name)) { const n = o.geometry.attributes.normal; for (let i = 0; i < n.count; i++) if (n.getY(i) < .5) roadDown++; } });
+    return {doors: doors.length, tested: sample.length, entered, blockedClosed, roadDown};
+  });
+  check(doorRun.doors > 20, `portas nas casas do mapa real (${doorRun.doors})`);
+  check(doorRun.blockedClosed === doorRun.tested, `porta fechada bloqueia (${doorRun.blockedClosed}/${doorRun.tested})`);
+  check(doorRun.entered === doorRun.tested, `porta aberta deixa entrar na casa (${doorRun.entered}/${doorRun.tested})`);
+  check(doorRun.roadDown === 0, `asfalto com a face para cima (${doorRun.roadDown} normais erradas)`);
   check(m.grass > 100, `grama de perto em volta do jogador (${m.grass} tufos)`);
   check(m.grassOnBlocked === 0, `nenhum tufo em rua, casa ou água (${m.grassOnBlocked})`);
   check(!mapErrors.length, 'sem erros JavaScript no mapa real' + (mapErrors.length ? ': ' + mapErrors.slice(0, 3).join(' | ') : ''));

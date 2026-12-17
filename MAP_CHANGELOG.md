@@ -1,3 +1,13 @@
+## 1.48.0 — 17/12/2026
+
+### Vila Esperança: asfalto e portas
+
+- **Asfalto:** as ruas e a rodovia tinham saído do Blender com a face virada para baixo. O jogo mostrava o chão por baixo, borrado, e só a lateral da pista aparecia, como uma linha preta. Agora a malha é desvirada ao carregar: aparecem o asfalto, as faixas brancas e a faixa amarela, com um detalhe de asfalto de perto.
+- **Portas:** cada vão de porta das casas, galpões e do posto policial ganhou uma porta de madeira (273 no mapa). Ela abre e fecha com **E** no PC, ou tocando no aviso **ABRIR PORTA** / no botão **PORTA** no celular. Fechada, ela bloqueia a passagem; aberta, gira para dentro da casa. A porta continua do jeito que você deixou quando o bloco sai e volta.
+- **Entrar nas casas:** o jogador agora sobe andando degraus de até 44 cm. Antes, o piso das casas (40 cm acima do chão) barrava a entrada mesmo com o vão aberto. A colisão das paredes ao lado do vão também ficou 15 cm mais curta de cada lado, para passar sem enroscar no batente.
+- A grama de perto fica a 75 cm das paredes, para não atravessar para dentro das casas.
+- Novos testes: porta fechada bloqueia, porta aberta deixa entrar e asfalto com a face para cima.
+
 ## 1.47.0 — 17/12/2026
 
 ### Vila Esperança: grama de perto
