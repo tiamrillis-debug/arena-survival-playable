@@ -61,7 +61,7 @@ Estados de portas nativas são identificados por IDs determinísticos e persisti
 Os testes de domínio cobrem zonas (cabeça, torso e membros), multiplicadores por zona e redução linear de dano após o alcance específico de cada arma. No protótipo, validar no mapa um tiro em obstáculo, um acerto no corpo e um tiro de longa distância; feedback de cabeça deve ser distinto quando a hitbox alta for atingida.
 ## Fase 6 — percepção dos bots
 
-Aquisição do jogador respeita cone frontal de 110°, alcance por bot e a verificação de obstrução já existente. Sem visão, o bot investiga por até três segundos a última posição observada, sem continuar causando dano; testes puros cobrem cone, rotação e expiração da memória. O smoke test deve verificar que um bot não causa dano enquanto o jogador está atrás dele nem após perder linha de visão.
+Aquisição do jogador respeita cone frontal de 110°, alcance por bot e a verificação de obstrução já existente. Sem visão, o bot investiga por até três segundos a última posição observada, sem continuar causando dano; ao adquirir o jogador, aguarda de 0,65 a 1,15 s antes de atacar. Testes puros cobrem cone, rotação, expiração da memória e relógio de reação; o smoke test deve verificar que não causa dano atrás de obstáculos ou antes de reagir.
 
 
 ## Fase 10 — percepção por iluminação

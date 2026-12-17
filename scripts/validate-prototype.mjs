@@ -84,6 +84,7 @@ check(fs.readFileSync(savePath, 'utf8').includes('weaponSlots') && fs.readFileSy
 check(html.includes('function botCanSeePlayer') && html.includes('damagePlayer(8)') && html.includes('b.fireTimer=2.5'), 'bots não possuem combate limitado por visão e cadência');
 check(html.includes('perceptionProfile(b.range,graphics?.daylight??1)') && html.includes('perception.fieldOfViewDegrees') && fs.existsSync(path.join(prototype, 'physics/perception.js')), 'percepção dos bots não varia com iluminação');
 check(html.includes('updateTargetMemory(b.lastSeen') && html.includes('b.targetX=b.lastSeen.x') && fs.readFileSync(path.join(prototype, 'physics/perception.js'), 'utf8').includes('export function updateTargetMemory'), 'bots não investigam temporariamente a última posição observada');
+check(html.includes('updateReactionState(b.visibleLastFrame,b.reactionTimer,visible,dt,b.reactionDelay)') && html.includes('reaction.canAttack&&b.fireTimer<=0'), 'bots atacam sem tempo de reação após adquirir o jogador');
 check(html.includes('for(let attempt=0;attempt<8;attempt++)') && html.includes('if(!blocked(tx,tz))'), 'destinos aleatórios dos bots não são validados contra colisores');
 check(html.includes('if(health<=0){recordDeath();started=false;cancelReload();'), 'morte não cancela uma recarga pendente');
 check(html.includes("renderer.domElement.addEventListener('pointercancel'"), 'gesto touch da câmera não trata pointercancel');

@@ -5,7 +5,7 @@ import {PHYSICS_VOLUMES, getPhysicsVolume} from '../prototype/physics/volumes.js
 import {validateStructure, connectStructureGraph} from '../prototype/physics/structure.js';
 import {stepDoorRotation} from '../prototype/physics/door-motion.js';
 import {classifyHitZone, calculateHitDamage} from '../prototype/physics/ballistics.js';
-import {isWithinViewCone, updateTargetMemory, perceptionProfile} from '../prototype/physics/perception.js';
+import {isWithinViewCone, updateTargetMemory, perceptionProfile, updateReactionState} from '../prototype/physics/perception.js';
 
 assert.equal(normalizeObbRotation(0), 0, 'rotação 0 deveria ser válida');
 assert.equal(normalizeObbRotation(Math.PI / 2), Math.PI / 2, 'rotação 90 deveria ser válida');
@@ -36,6 +36,13 @@ assert.deepEqual(perceptionProfile(20,1),{range:20,fieldOfViewDegrees:110},'perf
 assert.deepEqual(perceptionProfile(20,0),{range:9,fieldOfViewDegrees:80},'perfil noturno não reduziu alcance e cone');
 assert.deepEqual(perceptionProfile(20,2),{range:20,fieldOfViewDegrees:110},'luminosidade acima do limite não foi normalizada');
 assert.equal(perceptionProfile(-2,0).range,0,'alcance negativo não foi neutralizado');
+let reaction=updateReactionState(false,0,true,0,.8);
+assert.deepEqual(reaction,{visible:true,remaining:.8,canAttack:false},'bot atacou sem tempo de reação');
+reaction=updateReactionState(reaction.visible,reaction.remaining,true,.3,.8);
+assert.deepEqual(reaction,{visible:true,remaining:.5,canAttack:false},'tempo de reação não avançou com dt');
+reaction=updateReactionState(reaction.visible,reaction.remaining,true,.6,.8);
+assert.deepEqual(reaction,{visible:true,remaining:0,canAttack:true},'bot não liberou ataque após reação');
+assert.deepEqual(updateReactionState(true,0,false,.1,.8),{visible:false,remaining:0,canAttack:false},'bot manteve ataque após perder visão');
 const wall0 = createObb({x: 0, z: 0, width: 4, depth: .24, rotation: 0});
 const wall90 = createObb({x: 0, z: 0, width: 4, depth: .24, rotation: Math.PI / 2});
 const far = createObb({x: 5, z: 5, width: 1, depth: 1, rotation: 0});

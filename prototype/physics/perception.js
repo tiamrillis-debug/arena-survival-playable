@@ -43,3 +43,17 @@ export function perceptionProfile(baseRange, daylight) {
     fieldOfViewDegrees: 80 + 30 * light
   };
 }
+
+export function updateReactionState(wasVisible, remainingSeconds, visible, deltaSeconds, initialDelaySeconds = 0.8) {
+  if (!visible) return {visible: false, remaining: 0, canAttack: false};
+  if (!wasVisible) {
+    const delay = Number(initialDelaySeconds);
+    const remaining = Number.isFinite(delay) ? Math.max(0, delay) : 0;
+    return {visible: true, remaining, canAttack: remaining <= 0};
+  }
+  const previous = Number(remainingSeconds);
+  const dt = Number(deltaSeconds);
+  const elapsed = Number.isFinite(dt) && dt > 0 ? dt : 0;
+  const remaining = Math.max(0, (Number.isFinite(previous) ? previous : 0) - elapsed);
+  return {visible: true, remaining, canAttack: remaining <= 0};
+}
