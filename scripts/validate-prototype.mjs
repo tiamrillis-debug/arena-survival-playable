@@ -85,6 +85,7 @@ check(html.includes('function botCanSeePlayer') && html.includes('damagePlayer(8
 check(html.includes('perceptionProfile(b.range,graphics?.daylight??1)') && html.includes('perception.fieldOfViewDegrees') && fs.existsSync(path.join(prototype, 'physics/perception.js')), 'percepção dos bots não varia com iluminação');
 check(html.includes('updateTargetMemory(b.lastSeen') && html.includes('b.targetX=b.lastSeen.x') && fs.readFileSync(path.join(prototype, 'physics/perception.js'), 'utf8').includes('export function updateTargetMemory'), 'bots não investigam temporariamente a última posição observada');
 check(html.includes('updateReactionState(b.visibleLastFrame,b.reactionTimer,visible,dt,b.reactionDelay)') && html.includes('reaction.canAttack&&b.fireTimer<=0'), 'bots atacam sem tempo de reação após adquirir o jogador');
+check(html.includes('updateStuckState(b.navState') && html.includes('chooseBotTarget(b,false,{x:b.root.position.x,z:b.root.position.z})') && fs.existsSync(path.join(prototype, 'physics/navigation.js')), 'bots presos não acionam replanejamento local');
 check(html.includes('for(let attempt=0;attempt<8;attempt++)') && html.includes('if(!blocked(tx,tz))'), 'destinos aleatórios dos bots não são validados contra colisores');
 check(html.includes('if(health<=0){recordDeath();started=false;cancelReload();'), 'morte não cancela uma recarga pendente');
 check(html.includes("renderer.domElement.addEventListener('pointercancel'"), 'gesto touch da câmera não trata pointercancel');
@@ -106,7 +107,7 @@ if (fs.existsSync(viewmodelConfigPath)) {
     check(typeof vm.hands === 'string' && fs.existsSync(path.join(prototype, 'assets/viewmodel', vm.hands)), `viewmodel.json aponta para um arquivo que não existe (${vm.hands})`);
   } catch (error) { failures.push(`viewmodel.json inválido: ${error.message}`); }
 }
-for (const file of ['world/terrain.js', 'world/vegetation.js', 'world/map-chunks.js', 'weapons/viewmodel.js', 'region-terrain.js', 'region-architecture.js', 'physics/obb.js', 'physics/volumes.js', 'physics/structure.js', 'physics/door-motion.js', 'physics/ballistics.js', 'physics/perception.js']) {
+for (const file of ['world/terrain.js', 'world/vegetation.js', 'world/map-chunks.js', 'weapons/viewmodel.js', 'region-terrain.js', 'region-architecture.js', 'physics/obb.js', 'physics/volumes.js', 'physics/structure.js', 'physics/door-motion.js', 'physics/ballistics.js', 'physics/perception.js', 'physics/navigation.js']) {
   try { execFileSync(process.execPath, ['--check', path.join(prototype, file)], {stdio: 'pipe'}); } catch (error) { failures.push(`sintaxe de ${file} inválida: ${error.stderr?.toString().trim() || error.message}`); }
 }
 check(islandMap.includes('buildMinimapCanvas(512, terrainHeight'), 'minimapa não usa a mesma altura de relevo da física');

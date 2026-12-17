@@ -67,3 +67,8 @@ Aquisição do jogador respeita cone frontal de 110°, alcance por bot e a verif
 ## Fase 10 — percepção por iluminação
 
 O alcance dos bots varia de 45% a 100% do alcance-base e o campo de visão de 80° a 110° conforme a luz do ciclo dia/noite. A função pura de perfil é coberta por testes de dia, noite, limites e entradas inválidas; ainda é necessário validar visualmente os extremos no mapa.
+
+
+## Fase 6.2 — replanejamento local
+
+Bots que acumulam 1,5 s sem avançar pelo menos 0,22 m escolhem um destino novo em torno da posição atual. O temporizador de falta de progresso é uma heurística local testada; não substitui navmesh/A*, planejamento ao redor de portas/escadas nem navegação completa em água.

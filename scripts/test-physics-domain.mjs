@@ -6,6 +6,7 @@ import {validateStructure, connectStructureGraph} from '../prototype/physics/str
 import {stepDoorRotation} from '../prototype/physics/door-motion.js';
 import {classifyHitZone, calculateHitDamage} from '../prototype/physics/ballistics.js';
 import {isWithinViewCone, updateTargetMemory, perceptionProfile, updateReactionState} from '../prototype/physics/perception.js';
+import {updateStuckState} from '../prototype/physics/navigation.js';
 
 assert.equal(normalizeObbRotation(0), 0, 'rotação 0 deveria ser válida');
 assert.equal(normalizeObbRotation(Math.PI / 2), Math.PI / 2, 'rotação 90 deveria ser válida');
@@ -43,6 +44,13 @@ assert.deepEqual(reaction,{visible:true,remaining:.5,canAttack:false},'tempo de 
 reaction=updateReactionState(reaction.visible,reaction.remaining,true,.6,.8);
 assert.deepEqual(reaction,{visible:true,remaining:0,canAttack:true},'bot não liberou ataque após reação');
 assert.deepEqual(updateReactionState(true,0,false,.1,.8),{visible:false,remaining:0,canAttack:false},'bot manteve ataque após perder visão');
+let stuck=updateStuckState({x:0,z:0,elapsed:0},{x:0,z:0},.7);
+assert.deepEqual(stuck,{x:0,z:0,elapsed:.7,replan:false},'temporizador de bot preso iniciou incorretamente');
+stuck=updateStuckState(stuck,{x:.3,z:0},.2);
+assert.deepEqual(stuck,{x:.3,z:0,elapsed:0,replan:false},'progresso não reiniciou o temporizador de bot preso');
+stuck=updateStuckState(stuck,{x:.3,z:0},1.5);
+assert.equal(stuck.replan,true,'bot parado não acionou replanejamento');
+assert.equal(updateStuckState(stuck,{x:NaN,z:0},1).replan,false,'posição inválida solicitou replanejamento');
 const wall0 = createObb({x: 0, z: 0, width: 4, depth: .24, rotation: 0});
 const wall90 = createObb({x: 0, z: 0, width: 4, depth: .24, rotation: Math.PI / 2});
 const far = createObb({x: 5, z: 5, width: 1, depth: 1, rotation: 0});
