@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arena Survival — animações dos personagens</title>
+<style>html,body{margin:0;height:100%;background:#56626e;color:#eee;font:14px system-ui;overflow:hidden}#ui{position:fixed;left:8px;top:8px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;max-width:96vw}button{background:#1d232a;color:#eee;border:1px solid #6b7785;padding:5px 8px;border-radius:4px}button.on{border-color:#e8b04a}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head><body><div id="ui"></div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+const params = new URLSearchParams(location.search);
+const renderer = new THREE.WebGLRenderer({antialias: true}); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight); document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x56626e);
+scene.add(new THREE.HemisphereLight(0xdde6ee, 0x3a3a30, 1.2)); const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(3, 5, 4); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({color: 0x6d7466})); ground.rotation.x = -Math.PI / 2; scene.add(ground);
+scene.add(new THREE.GridHelper(20, 20, 0x333333, 0x444444));
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, .05, 100);
+const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+const gltf = await loader.loadAsync(params.get('arquivo') || './assets/soldado_animado.glb');
+const model = gltf.scene; scene.add(model);
+// Malhas com esqueleto: a caixa precisa ser a da pose (precise), não a da geometria crua.
+model.updateMatrixWorld(true);
+const box = new THREE.Box3().setFromObject(model, true), size = box.getSize(new THREE.Vector3());
+const s = 1.8 / size.y; model.scale.setScalar(s); model.updateMatrixWorld(true); box.setFromObject(model, true);
+model.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
+const vistas = {frente: [0, 1.1, 4.2], lado: [4.2, 1.1, 0], tres: [2.8, 1.5, 3.2]};
+const v = vistas[params.get('vista') || 'tres']; camera.position.set(...v); camera.lookAt(0, .9, 0);
+const mixer = new THREE.AnimationMixer(model); let current = null;
+const ui = document.getElementById('ui');
+function play(name) {
+  const clip = gltf.animations.find(c => c.name === name); if (!clip) return;
+  current?.stop(); current = mixer.clipAction(clip).reset().play();
+  for (const b of ui.children) b.classList.toggle('on', b.textContent === name);
+}
+for (const c of gltf.animations) { const b = document.createElement('button'); b.textContent = c.name; b.onclick = () => play(c.name); ui.appendChild(b); }
+window.play = play; window.mixer = mixer; window.clips = gltf.animations.map(c => c.name + ' ' + c.duration.toFixed(2));
+play(params.get('clipe') || gltf.animations[0]?.name);
+window.step = dt => { mixer.update(dt); renderer.render(scene, camera); };
+window.ready = true;
+let last = performance.now();
+renderer.setAnimationLoop(now => { const dt = Math.min(.05, (now - last) / 1000); last = now; if (!window.manual) { mixer.update(dt); renderer.render(scene, camera); } });
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
+</script></body></html>

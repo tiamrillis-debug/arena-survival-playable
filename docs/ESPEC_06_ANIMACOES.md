@@ -143,7 +143,9 @@ Respeita a regra do inventário já aprovada: munição solta → carregador →
 
 - Encher carregador (proposta, aguardando a escolha da pessoa): 0,5 s por bala; com a mochila fechada as mãos aparecem segurando o carregador e empurrando bala a bala (`municiar`); atirar ou mirar interrompe.
 
-Falta: ajuste fino das mãos (dedos), demais armas, corpo inteiro (Mixamo).
+- Corpo inteiro (17/12): o login Google recusou o navegador automatizado do mixamo-mcp. A pessoa escolheu usar os dois caminhos: pacote Quaternius CC0 agora e Mixamo pelo Chrome dela depois (fuzil e zumbis). `soldado_animado.glb` tem 21 animações (parado, andar, trotar, correr, agachado, morrer, levar tiro, pular, pistola...). Os bots tocam por estado (parado/andando/correndo/agachado), reagem ao tiro e morrem com animação; longe da câmera a animação atualiza menos vezes. Página `prototype/bonecos.html`.
+
+Falta: ajuste fino das mãos (dedos), demais armas, animações de fuzil e zumbis (Mixamo), arma presa na mão do bot.
 
 ## 9. Perguntas em aberto
 

@@ -19,3 +19,10 @@ Este protótipo não é endossado pelo autor do modelo.
 - **Adaptação:** versão WebP/Meshopt otimizada para web e celulares; animações de caminhada, agachamento e pulo são procedurais porque o rig ValveBiped do modelo não é compatível com o rig Mixamo do arquivo `Strafing.fbx`.
 
 Este protótipo não é endossado pelo autor do modelo.
+
+## Animações dos personagens (bots e jogadores vistos de fora)
+
+- **Pacote:** Universal Animation Library (versão Standard gratuita), por **Quaternius**
+- **Fonte:** [quaternius.com](https://quaternius.com/packs/universalanimationlibrary.html) · cópia glTF em [J-Ponzo/gltf-universal-animation-library](https://github.com/J-Ponzo/gltf-universal-animation-library)
+- **Licença:** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (domínio público)
+- **Arquivo:** `soldado_animado.glb` = `soldado.glb` + 21 animações passadas para o esqueleto do soldado no Blender (`scripts/animacoes/`).
