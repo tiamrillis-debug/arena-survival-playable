@@ -1,3 +1,14 @@
+## 1.35.0 — 16/12/2026
+
+### Fase 1 — save determinístico de munição e gate de recuperação
+
+- `weaponAmmo` passou a ser a fonte canônica por arma; `ammoReserve` permanece somente como reflexo de compatibilidade da arma equipada.
+- Atualizações legadas que alteram apenas `ammoReserve` são migradas para `weaponAmmo` sem criar duas reservas independentes; em conflito explícito, o bloco canônico vence.
+- Saves antigos sem `weaponAmmo` migram a reserva única para a arma equipada, preservando slots válidos.
+- Limites de carregador e reservas negativas/acima da capacidade são normalizados.
+- O teste local agora cobre save novo, migração legada, três slots, recarga parcial, conflito de fontes, backup, backup corrompido, fallback, autosave/flush e storage indisponível.
+- Validadores de protótipo, editor, mundo e escopo passaram nos repositórios principal e jogável.
+
 ## 1.34.0 — 15/12/2026
 
 ### Mapa do Blender, mãos e carabina do Blender e ciclo de dia e noite

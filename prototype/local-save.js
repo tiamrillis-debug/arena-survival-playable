@@ -51,6 +51,11 @@ function normalizeState(value) {
     romero: {magazine: Number.isFinite(oldAmmo.romero?.magazine) ? Math.max(0, Math.min(2, Math.floor(oldAmmo.romero.magazine))) : 2, reserve: Number.isFinite(oldAmmo.romero?.reserve) ? Math.max(0, Math.min(40, Math.floor(oldAmmo.romero.reserve))) : 0},
     pistol: {magazine: Number.isFinite(oldAmmo.pistol?.magazine) ? Math.max(0, Math.min(12, Math.floor(oldAmmo.pistol.magazine))) : 12, reserve: Number.isFinite(oldAmmo.pistol?.reserve) ? Math.max(0, Math.min(180, Math.floor(oldAmmo.pistol.reserve))) : 0}
   };
+  // Saves antigos guardavam uma única reserva; ela migra para a arma equipada
+  // somente quando essa arma ainda não possui um valor canônico próprio.
+  if (!Object.prototype.hasOwnProperty.call(oldAmmo, oldEquipped) && weaponAmmo[oldEquipped]) {
+    weaponAmmo[oldEquipped].reserve = legacyReserve;
+  }
   return {
     version: SAVE_VERSION,
     settings: {quality: ['auto', 'low', 'medium', 'high'].includes(value.settings?.quality) ? value.settings.quality : 'auto'},
@@ -104,8 +109,25 @@ export function createLocalSave(storage = globalThis.localStorage) {
     get() { return structuredClone(state); },
     replace(nextState) { state = normalizeState(nextState); return this.persist(); },
     update(mutator) {
+      const previous = structuredClone(state);
       const draft = structuredClone(state);
       mutator(draft);
+      // Compatibilidade com o protótipo legado: durante a transição, alguns
+      // fluxos ainda escrevem somente ammoReserve. Sincronizamos essa escrita
+      // apenas quando o bloco canônico weaponAmmo não foi alterado. Se os dois
+      // forem alterados em conflito, weaponAmmo vence deterministicamente.
+      const previousInventory = previous.player?.inventory || {};
+      const nextInventory = draft.player?.inventory || {};
+      const equipped = typeof nextInventory.equippedWeapon === 'string' ? nextInventory.equippedWeapon : 'mosin';
+      const previousCanonical = previousInventory.weaponAmmo?.[equipped]?.reserve;
+      const nextCanonical = nextInventory.weaponAmmo?.[equipped]?.reserve;
+      const legacyChanged = Number.isFinite(nextInventory.ammoReserve) && nextInventory.ammoReserve !== previousInventory.ammoReserve;
+      const canonicalChanged = Number.isFinite(nextCanonical) && nextCanonical !== previousCanonical;
+      if (legacyChanged && !canonicalChanged && nextInventory.weaponAmmo?.[equipped]) {
+        nextInventory.weaponAmmo[equipped].reserve = nextInventory.ammoReserve;
+      } else if (canonicalChanged && !legacyChanged) {
+        nextInventory.ammoReserve = nextCanonical;
+      }
       state = normalizeState(draft);
       return this.persist();
     },
