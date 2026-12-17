@@ -165,6 +165,7 @@ import {clone as cloneSkinnedModel} from 'three/addons/utils/SkeletonUtils.js';
 import {createIslandMap} from './island-map.js';
 import {createVegetation} from './world/vegetation.js';
 import {loadMapManifest,createChunkedMap} from './world/map-chunks.js';
+import {createNearGrass} from './world/near-grass.js';
 import {loadViewmodelConfig,createViewmodel} from './weapons/viewmodel.js';
 import {createGraphics,QUALITY_ORDER,resolveQuality,QUALITY_PRESETS} from './render/graphics.js';
 import {createLocalSave} from './local-save.js';
@@ -387,6 +388,8 @@ async function loadBlenderMap(){
  mapState=createChunkedMap(scene,manifest,{baseUrl:new URL('./assets/map/',document.baseURI)});
  mapState.root.visible=false;
  if(mapState.fogDensity)graphics?.setMapFogDensity(mapState.fogDensity);
+ // Grama de perto, onde o chão do bloco é campo (world/near-grass.js).
+ try{mapState.vegetation=createNearGrass({mapState,textureUrl:new URL('./assets/terrain/grass_tuft.png',document.baseURI).href,quality:()=>graphics?.presetName||'medium'})}catch(error){console.warn('[mapa] grama de perto indisponível',error)}
  const sp=mapSpawn();
  await mapState.preload(new THREE.Vector3(sp.x,0,sp.z));
 }

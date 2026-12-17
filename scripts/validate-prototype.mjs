@@ -104,6 +104,7 @@ check(terrainModule.includes('const h00 = heights[base]') && terrainModule.inclu
 const graphicsSource = fs.readFileSync(path.join(prototype, 'render/graphics.js'), 'utf8');
 check(html.includes('graphics.clockLabel') && graphicsSource.includes('DAY_MINUTES') && graphicsSource.includes('applyDayNight'), 'ciclo de dia e noite não está conectado');
 check(html.includes("from './world/map-chunks.js'") && html.includes("./assets/map/manifest.json"), 'carregador do mapa do Blender (world/map-chunks.js) não está conectado');
+check(html.includes("from './world/near-grass.js'") && fs.existsSync(path.join(prototype, 'assets/terrain/grass_tuft.png')), 'grama de perto do mapa do Blender (world/near-grass.js) não está conectada');
 check(html.includes("from './weapons/viewmodel.js'") && html.includes('graphics.setOverlay('), 'mãos/arma do Blender (weapons/viewmodel.js) não estão conectadas');
 for (const doc of ['MAPA_BLENDER_EXPORTACAO.md', 'MAOS_ARMA_BLENDER_EXPORTACAO.md']) check(fs.existsSync(path.join(root, 'docs', doc)), `docs/${doc} ausente`);
 const viewmodelConfigPath = path.join(prototype, 'assets/viewmodel/viewmodel.json');
@@ -113,7 +114,7 @@ if (fs.existsSync(viewmodelConfigPath)) {
     check(typeof vm.hands === 'string' && fs.existsSync(path.join(prototype, 'assets/viewmodel', vm.hands)), `viewmodel.json aponta para um arquivo que não existe (${vm.hands})`);
   } catch (error) { failures.push(`viewmodel.json inválido: ${error.message}`); }
 }
-for (const file of ['world/terrain.js', 'world/mountain-relief.js', 'world/vegetation.js', 'world/map-chunks.js', 'weapons/viewmodel.js', 'region-terrain.js', 'region-architecture.js', 'physics/obb.js', 'physics/volumes.js', 'physics/structure.js']) {
+for (const file of ['world/terrain.js', 'world/mountain-relief.js', 'world/vegetation.js', 'world/map-chunks.js', 'world/near-grass.js', 'weapons/viewmodel.js', 'region-terrain.js', 'region-architecture.js', 'physics/obb.js', 'physics/volumes.js', 'physics/structure.js']) {
   try { execFileSync(process.execPath, ['--check', path.join(prototype, file)], {stdio: 'pipe'}); } catch (error) { failures.push(`sintaxe de ${file} inválida: ${error.stderr?.toString().trim() || error.message}`); }
 }
 check(islandMap.includes('buildMinimapCanvas(512, mapHeightAt'), 'minimapa não usa a mesma altura de relevo da física e das pontes');
