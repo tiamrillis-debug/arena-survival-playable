@@ -187,7 +187,19 @@
     0,
     -0.17,
     0.55
-   ]
+   ],
+   "scopeMount": {
+    "y": -0.035,
+    "z": 0.945
+   },
+   "scopeModel": {
+    "length": 0.4,
+    "tube": 0.017,
+    "ocular": 0.026,
+    "objective": 0.034,
+    "lens": 0.02,
+    "ringHeight": 0.02
+   }
   },
   "beretta92": {
    "modelId": "beretta_92_fs",
@@ -525,7 +537,11 @@
     0,
     -0.11,
     0.5
-   ]
+   ],
+   "scopeMount": {
+    "y": -0.012,
+    "z": 0.8
+   }
   }
  },
  "leftRef": [
