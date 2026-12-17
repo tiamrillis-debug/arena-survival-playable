@@ -1,3 +1,11 @@
+## 1.42.0 — 17/12/2026
+
+### Correção do saque de arma no modo Construção
+
+- Corrigido o caso mostrado no print em que o slot MOSIN ficava ativo no modo Construção, mas a arma permanecia invisível.
+- A raiz da arma agora fica visível sempre que existe uma arma efetivamente sacada (`weaponCarryState === 'held'`), inclusive no modo Construção.
+- A arma continua oculta quando está guardada ou enquanto uma peça de construção está sendo posicionada.
+
 ## 1.41.0 — 17/12/2026
 
 ### Correção de visibilidade ao sacar armas pelos slots
