@@ -1,3 +1,27 @@
+## 1.35.0 — 17/12/2026
+
+### Região 1: Vila Esperança, o primeiro mapa feito no Blender
+
+- O modo Mapa abre na **Vila Esperança**, uma área de 2 × 2 km com:
+  - a vila (igreja, mercado, escola e casas com interior);
+  - um posto de combustível e um posto policial na ponte;
+  - uma fazenda com silo, uma serraria, o morro da antena, uma lagoa, um rio e florestas.
+- O mapa vem em 64 blocos de 250 m:
+  - completos no bloco do jogador e nos vizinhos;
+  - versão leve até 540 m;
+  - descartados depois disso.
+  - A neblina esconde a borda.
+- Colisões:
+  - As caixas de colisão do Blender giram em Y.
+  - Paredes e portas das casas funcionam, e dá para subir nos pisos.
+  - A borda do mapa bloqueia.
+  - Água funda bloqueia, porque ainda não há natação.
+- O chão ganha um detalhe de grama de perto.
+- Minimapa gerado a partir do próprio mapa, com os nomes dos lugares (`scripts/render-map-minimap.mjs`).
+- Os 120 pontos de loot do Blender ficam disponíveis no código (`mapState.lootPoints`), mas ainda não geram itens.
+- O mapa procedural antigo continua acessível com `?mapa=procedural`.
+- Não testado em Android físico.
+
 ## 1.34.0 — 15/12/2026
 
 ### Mapa do Blender, mãos e carabina do Blender e ciclo de dia e noite

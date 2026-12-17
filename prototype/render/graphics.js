@@ -261,7 +261,9 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
   const moonDirection = new THREE.Vector3(), daySun = new THREE.Color(0xffeed6), lowSun = new THREE.Color(0xff9a52), moonColor = new THREE.Color(0x8aa4d6);
   const dayHemiSky = new THREE.Color(0xc4d6e4), dayHemiGround = new THREE.Color(0x4d4a39), nightHemiSky = new THREE.Color(0x2a3a5a), nightHemiGround = new THREE.Color(0x101410);
   const fogTarget = new THREE.Color(), nightFog = new THREE.Color(NIGHT_FOG_COLOR);
-  let nightFactor = 0;
+  let nightFactor = 0, mapFogDensity = MAP_FOG_DENSITY;
+  // Mapas menores (o do Blender) usam neblina mais densa para esconder a borda e poupar o celular.
+  function setMapFogDensity(value) { mapFogDensity = Number(value) > 0 ? Number(value) : MAP_FOG_DENSITY; if (mode === 'map' && scene.fog?.isFogExp2) scene.fog.density = mapFogDensity; }
   function applyDayNight(force) {
     directionFor(hour, sunDirection);
     skyUniforms.sunPosition.value.copy(sunDirection);
@@ -302,7 +304,7 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
     sky.visible = outdoor;
     if (outdoor) {
       scene.background = null;
-      scene.fog = new THREE.FogExp2(new THREE.Color(MAP_FOG_COLOR), MAP_FOG_DENSITY);
+      scene.fog = new THREE.FogExp2(new THREE.Color(MAP_FOG_COLOR), mapFogDensity);
       applyDayNight(true);
     } else {
       scene.environment = preset.envMap ? roomEnvironment() : null;
@@ -375,7 +377,7 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
 
   if (!sun.target.parent) scene.add(sun.target);
   return {
-    setMode, setQuality, resize, render, applyResolution, setOverlay, lights: {sun, hemi}, setTimeOfDay,
+    setMode, setQuality, resize, render, applyResolution, setOverlay, lights: {sun, hemi}, setTimeOfDay, setMapFogDensity,
     get timeOfDay() { return hour; }, get clockLabel() { return clockLabel(); }, get isNight() { return nightFactor > .5; }, get daylight() { return .12 + .88 * (1 - nightFactor); },
     get daySpeed() { return daySpeed; }, set daySpeed(v) { daySpeed = Math.max(0, Number(v) || 0); },
     get quality() { return quality; },
