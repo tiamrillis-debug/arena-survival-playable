@@ -32,3 +32,14 @@ export function updateTargetMemory(previous, target, visible, deltaSeconds, dura
   const remaining = Math.max(0, previous.remaining - elapsed);
   return remaining > 0 ? {x: previous.x, z: previous.z, remaining} : null;
 }
+
+export function perceptionProfile(baseRange, daylight) {
+  const range = Number(baseRange);
+  const rawLight = Number(daylight);
+  const light = Math.min(1, Math.max(0, Number.isFinite(rawLight) ? rawLight : 1));
+  const safeRange = Number.isFinite(range) ? Math.max(0, range) : 0;
+  return {
+    range: safeRange * (0.45 + 0.55 * light),
+    fieldOfViewDegrees: 80 + 30 * light
+  };
+}

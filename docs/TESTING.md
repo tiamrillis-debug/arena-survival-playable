@@ -62,3 +62,8 @@ Os testes de domínio cobrem zonas (cabeça, torso e membros), multiplicadores p
 ## Fase 6 — percepção dos bots
 
 Aquisição do jogador respeita cone frontal de 110°, alcance por bot e a verificação de obstrução já existente. Sem visão, o bot investiga por até três segundos a última posição observada, sem continuar causando dano; testes puros cobrem cone, rotação e expiração da memória. O smoke test deve verificar que um bot não causa dano enquanto o jogador está atrás dele nem após perder linha de visão.
+
+
+## Fase 10 — percepção por iluminação
+
+O alcance dos bots varia de 45% a 100% do alcance-base e o campo de visão de 80° a 110° conforme a luz do ciclo dia/noite. A função pura de perfil é coberta por testes de dia, noite, limites e entradas inválidas; ainda é necessário validar visualmente os extremos no mapa.

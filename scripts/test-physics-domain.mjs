@@ -5,7 +5,7 @@ import {PHYSICS_VOLUMES, getPhysicsVolume} from '../prototype/physics/volumes.js
 import {validateStructure, connectStructureGraph} from '../prototype/physics/structure.js';
 import {stepDoorRotation} from '../prototype/physics/door-motion.js';
 import {classifyHitZone, calculateHitDamage} from '../prototype/physics/ballistics.js';
-import {isWithinViewCone, updateTargetMemory} from '../prototype/physics/perception.js';
+import {isWithinViewCone, updateTargetMemory, perceptionProfile} from '../prototype/physics/perception.js';
 
 assert.equal(normalizeObbRotation(0), 0, 'rotação 0 deveria ser válida');
 assert.equal(normalizeObbRotation(Math.PI / 2), Math.PI / 2, 'rotação 90 deveria ser válida');
@@ -32,6 +32,10 @@ targetMemory=updateTargetMemory(targetMemory,{x:9,z:10},false,1,3);
 assert.deepEqual(targetMemory,{x:4,z:5,remaining:2},'bot atualizou posição sem visão ou não reduziu memória');
 assert.equal(updateTargetMemory(targetMemory,{x:9,z:10},false,2,3),null,'memória do bot não expirou');
 assert.equal(updateTargetMemory(null,{x:4,z:5},false,1,3),null,'bot ganhou memória sem ter observado o jogador');
+assert.deepEqual(perceptionProfile(20,1),{range:20,fieldOfViewDegrees:110},'perfil diurno não manteve percepção máxima');
+assert.deepEqual(perceptionProfile(20,0),{range:9,fieldOfViewDegrees:80},'perfil noturno não reduziu alcance e cone');
+assert.deepEqual(perceptionProfile(20,2),{range:20,fieldOfViewDegrees:110},'luminosidade acima do limite não foi normalizada');
+assert.equal(perceptionProfile(-2,0).range,0,'alcance negativo não foi neutralizado');
 const wall0 = createObb({x: 0, z: 0, width: 4, depth: .24, rotation: 0});
 const wall90 = createObb({x: 0, z: 0, width: 4, depth: .24, rotation: Math.PI / 2});
 const far = createObb({x: 5, z: 5, width: 1, depth: 1, rotation: 0});

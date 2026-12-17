@@ -82,7 +82,7 @@ check(html.includes('WEAPON_SLOT_ORDER') && html.includes('weaponSlotAccepts') &
 check(html.includes('data-weapon-drag') && html.includes('data-weapon-slot') && html.includes("dataTransfer?.setData('text/plain'"), 'inventário de armas não possui arrastar e soltar');
 check(fs.readFileSync(savePath, 'utf8').includes('weaponSlots') && fs.readFileSync(savePath, 'utf8').includes('weaponAmmo'), 'save não possui slots e munição por arma');
 check(html.includes('function botCanSeePlayer') && html.includes('damagePlayer(8)') && html.includes('b.fireTimer=2.5'), 'bots não possuem combate limitado por visão e cadência');
-check(html.includes('isWithinViewCone({x:b.root.position.x,z:b.root.position.z},{x:player.x,z:player.z},b.root.rotation.y,110)') && fs.existsSync(path.join(prototype, 'physics/perception.js')), 'bots não respeitam o campo de visão angular');
+check(html.includes('perceptionProfile(b.range,graphics?.daylight??1)') && html.includes('perception.fieldOfViewDegrees') && fs.existsSync(path.join(prototype, 'physics/perception.js')), 'percepção dos bots não varia com iluminação');
 check(html.includes('updateTargetMemory(b.lastSeen') && html.includes('b.targetX=b.lastSeen.x') && fs.readFileSync(path.join(prototype, 'physics/perception.js'), 'utf8').includes('export function updateTargetMemory'), 'bots não investigam temporariamente a última posição observada');
 check(html.includes('for(let attempt=0;attempt<8;attempt++)') && html.includes('if(!blocked(tx,tz))'), 'destinos aleatórios dos bots não são validados contra colisores');
 check(html.includes('if(health<=0){recordDeath();started=false;cancelReload();'), 'morte não cancela uma recarga pendente');
