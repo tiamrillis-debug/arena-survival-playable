@@ -26,3 +26,9 @@ Este protótipo não é endossado pelo autor do modelo.
 - **Fonte:** [quaternius.com](https://quaternius.com/packs/universalanimationlibrary.html) · cópia glTF em [J-Ponzo/gltf-universal-animation-library](https://github.com/J-Ponzo/gltf-universal-animation-library)
 - **Licença:** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (domínio público)
 - **Arquivo:** `soldado_animado.glb` = `soldado.glb` + 21 animações passadas para o esqueleto do soldado no Blender (`scripts/animacoes/`).
+
+## Animações de fuzil e zumbi do soldado
+
+- **Fonte:** [Mixamo](https://www.mixamo.com) (Adobe), baixadas pela conta do dono do projeto, sem malha (só esqueleto), 30 fps
+- **Licença:** uso livre de royalties em jogos, inclusive comerciais; os arquivos de animação não podem ser redistribuídos soltos ([FAQ Adobe](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html)). Por isso os FBX originais não ficam no repositório: só o resultado embutido no modelo.
+- **Arquivo:** `soldado_animado.glb` recebeu mais 20 animações passadas para o esqueleto do soldado (`scripts/animacoes/retarget_mixamo_para_soldado.py`): `fuzil_parado`, `fuzil_mirando`, `fuzil_andar`, `fuzil_andar_mira`, `fuzil_correr`, `fuzil_agachado_andar`, `fuzil_agachado_parado`, `fuzil_atirar`, `fuzil_recarregar`, `fuzil_morte`, `fuzil_morte_correndo`, `fuzil_impacto`, `zumbi_parado`, `zumbi_andar`, `zumbi_correr`, `zumbi_ataque`, `zumbi_morder`, `zumbi_grito`, `zumbi_morte`, `zumbi_morte_frente`.
