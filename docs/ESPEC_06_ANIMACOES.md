@@ -1,6 +1,6 @@
 # ESPEC 06 — Animações de personagens e recargas
 
-Versão 0.2 · 17/12/2026 · Status: fase 1 (primeira pessoa) implementada; corpo inteiro aguardando o Mixamo
+Versão 0.2 · 17/12/2026 · Status: primeira pessoa e corpo inteiro (Quaternius + Mixamo) implementados
 
 Legenda: **[O]** Observado (fonte pública) · **[I]** Inferido (nossa proposta, pode mudar) · **[D]** A definir (pergunta para a pessoa)
 
@@ -145,7 +145,9 @@ Respeita a regra do inventário já aprovada: munição solta → carregador →
 
 - Corpo inteiro (17/12): o login Google recusou o navegador automatizado do mixamo-mcp. A pessoa escolheu usar os dois caminhos: pacote Quaternius CC0 agora e Mixamo pelo Chrome dela depois (fuzil e zumbis). `soldado_animado.glb` tem 21 animações (parado, andar, trotar, correr, agachado, morrer, levar tiro, pular, pistola...). Os bots tocam por estado (parado/andando/correndo/agachado), reagem ao tiro e morrem com animação; longe da câmera a animação atualiza menos vezes. Página `prototype/bonecos.html`.
 
-Falta: ajuste fino das mãos (dedos), demais armas, animações de fuzil e zumbis (Mixamo), arma presa na mão do bot.
+- Mixamo (17/12): 20 animações baixadas pelo Chrome da pessoa (12 de fuzil e 8 de zumbi) e passadas para o esqueleto do soldado (`retarget_mixamo_para_soldado.py`). `soldado_animado.glb` agora tem 41 clipes (5,7 MB). Os bots usam as de fuzil: parado, andar, correr, agachado, mira quando estão em combate, tiro quando disparam, impacto e morte. O fuzil do bot agora fica preso na mão direita (calibrado na pose de tiro) e acompanha a animação, inclusive ao morrer.
+
+Falta: ajuste fino das mãos (dedos), demais armas, inimigo zumbi (as animações já estão no arquivo; falta o modelo e o comportamento).
 
 ## 9. Perguntas em aberto
 

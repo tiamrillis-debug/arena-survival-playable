@@ -10,3 +10,10 @@ Como `prototype/assets/soldado_animado.glb` é feito (Blender 5.3.1 como módulo
 
 Dependências do Node: `@gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer`.
 Conferência visual: `prototype/bonecos.html` (botão por animação; `?vista=frente|lado|tres`).
+
+## Animações do Mixamo (fuzil e zumbi)
+
+1. Baixar do Mixamo em FBX, **sem malha** (Without Skin), 30 fps, "In Place" nas de locomoção. O nome do arquivo vira o nome do clipe (ex.: `fuzil_andar.fbx`). Os FBX não vão para o repositório (licença do Mixamo).
+2. `python retarget_mixamo_para_soldado.py /tmp/soldado_raw.glb /tmp/soldado_mixamo_raw.glb pasta/*.fbx`
+   Mesmo método do Quaternius, com o mapa `mixamorig:*` → `ValveBiped.Bip01_*`.
+3. `node enxertar_animacoes.mjs prototype/assets/soldado_animado.glb /tmp/soldado_mixamo_raw.glb prototype/assets/soldado_animado.glb` (soma os clipes novos aos que já existem).
