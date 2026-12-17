@@ -123,6 +123,18 @@ weaponState.update(state => {
 assert.equal(weaponState.get().player.inventory.weaponAmmo.pistol.reserve, 7, 'conflito não priorizou weaponAmmo');
 assert.equal(weaponState.get().player.inventory.ammoReserve, 7, 'reflexo legado divergiu após conflito');
 
+// Exportação JSON e importação devem preservar o estado normalizado.
+const exportedSave = JSON.stringify(weaponState.get());
+const importData = new Map();
+const importStorage = {
+  getItem: key => importData.get(key) ?? null,
+  setItem: (key, value) => importData.set(key, String(value)),
+  removeItem: key => importData.delete(key)
+};
+const importedSave = createLocalSave(importStorage);
+assert.equal(importedSave.replace(JSON.parse(exportedSave)), true, 'importação do JSON exportado falhou');
+assert.deepEqual(importedSave.load().player.inventory.weaponAmmo, weaponState.get().player.inventory.weaponAmmo, 'round-trip alterou munição por arma');
+
 // Autosave/flush e storage indisponível.
 const scheduled = createLocalSave(storage);
 scheduled.load();

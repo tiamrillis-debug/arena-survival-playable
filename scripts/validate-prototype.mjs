@@ -70,6 +70,8 @@ check(html.includes("Math.hypot(player.x-corpse.root.position.x,player.z-corpse.
 check(html.includes("if(loot.kind==='ammo')reserve=Math.min(weaponProfile.maxReserve,reserve+loot.amount);else transferLootItem") && !html.includes('transferLootItem(loot.label,loot.amount);reserve='), 'loot ambiental de munição pode duplicar inventário e reserva');
 check(html.includes('id="doorTouch"') && html.includes("$('doorTouch').addEventListener('pointerdown'"), 'portas não possuem ação touch dedicada');
 check(html.includes('saveState=localSave.load();syncWeaponAmmoFromSave();updateWeaponHud()'), 'importação de save não sincroniza a reserva do HUD');
+check(html.includes('function exportSave()') && html.includes('JSON.stringify(localSave.get(),null,2)'), 'exportação do save não serializa o estado normalizado');
+check(html.includes('function importSave(file)') && html.includes('localSave.replace(JSON.parse(reader.result))') && html.includes("say('SAVE IMPORTADO')"), 'importação do save não usa a transação de normalização');
 check(html.includes('const WEAPON_CATALOG=') && html.includes("mosin:{id:'mosin'") && html.includes('weaponProfile.fireInterval') && html.includes('weaponProfile.damage'), 'parâmetros da arma não estão centralizados');
 check(html.includes("pistol:{id:'pistol'") && html.includes("romero:{id:'romero'") && html.includes('weaponProfile.recoilCamera'), 'perfis individuais de armas ausentes');
 check(html.includes('WEAPON_SLOT_ORDER') && html.includes('weaponSlotAccepts') && html.includes('drawWeaponSlot') && html.includes('stowWeapon'), 'slots e estados de transporte das armas ausentes');
