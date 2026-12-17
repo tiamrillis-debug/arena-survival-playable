@@ -51,7 +51,7 @@ assert.deepEqual(events, ['bolt_open', 'round_in', 'round_in', 'bolt_close']);
 assert.equal(player.playing, false);
 
 // 5. Peso: vetores escalam, visibilidade só com peso > 0,5.
-assert.deepEqual(weighPose({'root.p': [2, 4, 0], 'prop.round.v': 1}, .5), {'root.p': [1, 2, 0], 'prop.round.v': 0});
+assert.deepEqual(weighPose({'root.p': [2, 4, 0], 'prop.round.v': 1, 'cam.armL.to': [1, 1, 1]}, .5), {weight: .5, 'root.p': [1, 2, 0], 'prop.round.v': 0, 'cam.armL.to': [1, 1, 1]});
 
 // 6. O acoes.json do jogo carrega e as sequências apontam para ações que existem; cada arma com ações aponta para nomes válidos.
 const acoes = JSON.parse(readFileSync(new URL('../../prototype/assets/viewmodel/acoes.json', import.meta.url))).acoes;

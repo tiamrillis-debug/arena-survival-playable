@@ -133,9 +133,10 @@ export function createActionPlayer(library) {
 
 // Mistura a pose com o peso (0 = pose base, 1 = ação inteira). Vetores somam; visibilidade arredonda.
 export function weighPose(pose, weight) {
-  const out = {};
+  const out = {weight};
   for (const [track, value] of Object.entries(pose || {})) {
     if (track.endsWith('.v')) out[track] = weight > .5 ? value : 0;
+    else if (track.endsWith('.to') || track.startsWith('cam.')) out[track] = value; // alvo absoluto: quem aplica mistura com o peso
     else if (typeof value === 'number') out[track] = value * weight;
     else out[track] = value.map(v => v * weight);
   }

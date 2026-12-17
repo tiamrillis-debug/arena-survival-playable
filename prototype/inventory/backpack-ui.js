@@ -250,7 +250,7 @@ export function createBackpackUI({panel, inv, catalog, optics = {}, hooks}) {
       const m = inv.byUid(uid);
       if (el && m) { el.querySelector('.bp-c').textContent = `${m.rounds}/${m.cap}`; const f = el.querySelector('.bp-fill'); if (f) f.style.width = Math.round(100 * m.rounds / m.cap) + '%'; }
       hooks.actions.ammoChanged();
-    }, 120);
+    }, hooks.fillMs?.() ?? 120);
     filling.set(uid, t);
   }
   function stopFill(uid) { const t = filling.get(uid); if (t) clearInterval(t); filling.delete(uid); }
@@ -462,7 +462,7 @@ export function createBackpackUI({panel, inv, catalog, optics = {}, hooks}) {
   return {
     render: () => refresh(false),
     clearSelection() { selected = null; },
-    stopAllFill,
+    stopAllFill, get filling() { return filling.size > 0; },
     itemName
   };
 }
