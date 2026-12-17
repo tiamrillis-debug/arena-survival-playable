@@ -269,7 +269,9 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     return true;
   }
 
-  function update(dt, {moving = false, sprint = false, aimBlend = 0, lookX = 0, lookY = 0, drop = 0} = {}) {
+  function update(dt, {moving = false, sprint = false, aimBlend = 0, lookX = 0, lookY = 0, drop = 0, wall = 0} = {}) {
+    // Parede à frente: a mira sai e a arma recua e abaixa (wall de 0 a 1).
+    aimBlend *= 1 - wall;
     time += dt; mixer.update(dt);
     if (!current) return;
     kick = Math.max(0, kick - dt * 6);
@@ -298,7 +300,8 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     root.position.x += swayX * hip + bobX;
     root.position.y += swayY * hip + bobY + breathe - drop * .5 * hip - reloadLift * .05 - drawClock * .5;
     root.position.z += kick * .035 * (1 - .5 * aimBlend);
-    root.rotation.set(current.aimPitch * aimBlend + kick * .045 * (1 - .6 * aimBlend) + reloadLift * .28 - .12 * running * hip, swayX * 1.5 + .35 * running * hip, -.35 * reloadLift + bobX * 2);
+    root.position.z += wall * .16; root.position.y -= wall * .07; root.position.x += wall * .03;
+    root.rotation.set(-.55 * wall + current.aimPitch * aimBlend + kick * .045 * (1 - .6 * aimBlend) + reloadLift * .28 - .12 * running * hip, swayX * 1.5 + .35 * running * hip + .35 * wall, -.35 * reloadLift + bobX * 2);
   }
 
   const sunDir = new THREE.Vector3(), worldQuat = new THREE.Quaternion();
