@@ -1,9 +1,9 @@
 # Mapa do Blender → jogo (blocos .glb)
 
-O jogo procura `prototype/assets/map/manifest.json` ao abrir o modo mapa.
-Se o arquivo existir, o mapa do Blender substitui o mapa procedural. Se não
-existir, o jogo usa o mapa procedural de sempre. Para forçar o procedural mesmo
-com o manifesto presente, abra o jogo com `?mapa=procedural`.
+O mapa do Blender abre pelo botão **VILA ESPERANÇA** do menu inicial, ou pelo
+endereço com `?mapa=blender`. Nesse caso o jogo lê
+`prototype/assets/map/manifest.json` e o botão MAPA passa a abrir esse mapa.
+Sem o parâmetro, o botão MAPA abre o Arquipélago de Várzea, que é procedural.
 
 Código: `prototype/world/map-chunks.js`. Teste: `scripts/test-blender-assets.mjs`.
 
