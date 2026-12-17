@@ -1,0 +1,54 @@
+# Estratégia de testes — Arena Survival
+
+## Princípio
+
+Código escrito não equivale a funcionalidade validada. Toda entrega deve indicar o nível de validação alcançado. O comando agregado local e o CI usam a mesma sequência: `node scripts/validate-all.mjs`.
+
+## Gate principal
+
+O gate executa primeiro os testes comportamentais (`test-local-save.mjs` e `test-physics-domain.mjs`). Se um deles falhar, as validações estáticas são ignoradas e o resultado agregado termina em `FAIL`. Em seguida são executadas as validações de protótipo, editor de construção, dados do mundo e escopo do repositório. Os validadores identificam o arquivo ou regra que falhou; um `PASS` agregado só é emitido após todos os grupos terminarem com sucesso.
+
+## Política de versão de estado
+
+- `SAVE_VERSION` identifica o formato persistido em `prototype/local-save.js`. Uma mudança incompatível exige aumentar a versão e implementar uma migração determinística para cada versão antiga ainda suportada.
+- Dados sem versão ou com versão futura não devem ser reinterpretados silenciosamente como estado válido. O comportamento de recuperação precisa preservar o último save válido e ser coberto por teste.
+- `BUILD_SYSTEM_VERSION` identifica o formato de peças/edições de construção. Ao alterá-lo, adicionar migração testada; importações inválidas devem ser recusadas sem substituir o mapa válido atual.
+- Qualquer mudança na normalização precisa adicionar casos de teste para estado antigo, conflitos entre campos legados e canônicos, limites de valores e round-trip de persistência.
+
+## Estados de validação
+
+- **Planejado:** ainda não implementado.
+- **Implementado:** código foi criado/alterado, mas não necessariamente executado.
+- **Testado localmente:** a funcionalidade foi executada no ambiente local e os resultados foram verificados.
+- **Testado em Android:** executada em dispositivo ou emulador identificado.
+- **Testado em desempenho local:** métricas documentadas de FPS, CPU, memória, quantidade de bots e hardware.
+
+Sempre informar ambiente e evidência. Não usar um estado mais forte do que o comprovado.
+
+## Testes mínimos por sistema
+
+### Movimento
+- Movimento em todas as direções, câmera, corrida, agachamento e colisão.
+- Consistência em diferentes taxas de quadros e resoluções.
+
+### Combate e bots
+- Equipar, disparar, bloquear disparo sem munição e recarregar.
+- Validar cadência e dano pela lógica local.
+- Verificar percepção, navegação, combate, reação a dano e persistência de bots.
+
+### Inventário, morte e persistência
+- Coletar item válido e bloquear coleta fora de alcance.
+- Transferir/equipar item, aplicar a regra de morte e impedir duplicações.
+- Tratar save ausente, inválido, antigo, falha de gravação e recuperação após reabrir o aplicativo.
+
+### Camas e respawn
+- Impedir terceira cama, respeitar cooldown de 10 minutos e persistir o cooldown.
+- Respawn em ponto seguro ou aleatório quando não houver cama elegível.
+
+## Desempenho local
+
+A primeira versão é offline e single-player. Registrar dispositivo/hardware, build/commit, quantidade de bots e entidades, FPS, CPU, memória, tempo de carregamento, duração e falhas encontradas. Não declarar desempenho Android sem teste no dispositivo/emulador indicado.
+
+## Registro de testes
+
+Para cada teste manual, registrar data, commit, build, ambiente, passos, resultado esperado e observado, logs/evidência, falhas conhecidas e responsável.

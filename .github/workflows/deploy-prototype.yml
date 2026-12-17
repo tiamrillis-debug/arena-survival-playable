@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'prototype/**'
+      - 'scripts/**'
       - '.github/workflows/deploy-prototype.yml'
   workflow_dispatch:
 
@@ -27,16 +28,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Validate prototype
-        run: node scripts/validate-prototype.mjs
-      - name: Validate build editor
-        run: node scripts/validate-build-editor.mjs
-      - name: Check local save and world data
-        run: node scripts/test-local-save.mjs && node scripts/validate-world-data.mjs
-      - name: Test physics domain
-        run: node scripts/test-physics-domain.mjs
-      - name: Validate public repository scope
-        run: node scripts/validate-repository-scope.mjs
+      - name: Run complete validation gate
+        run: node scripts/validate-all.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload prototype
