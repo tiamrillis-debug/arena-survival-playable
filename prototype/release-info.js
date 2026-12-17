@@ -29,7 +29,7 @@ export async function loadReleaseInfo() {
     }).format(publishedAt);
     const label = `VERSÃO ${version} · BUILD #${build} · ${commit.slice(0, 7)}\nPUBLICADA ${formatted} (BRASÍLIA)`;
     setReleaseText(label);
-    document.title = `ARENA SURVIVAL — Ilha de Várzea v${version}`;
+    document.title = `ARENA SURVIVAL — Arquipélago de Várzea v${version}`;
     return info;
   } catch {
     setReleaseText(FALLBACK_TEXT);

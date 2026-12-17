@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {MOUNTAIN_CHAINS, MOUNTAIN_LOWLANDS, MOUNTAIN_PASSES, mountainHeightAt, mountainLowlandFactorAt} from '../../prototype/world/mountain-relief.js';
+import {BROAD_UPLANDS, MOUNTAIN_CHAINS, MOUNTAIN_LOWLANDS, MOUNTAIN_PASSES, mountainHeightAt, mountainLowlandFactorAt} from '../../prototype/world/mountain-relief.js';
 
 const peaks = MOUNTAIN_CHAINS.flatMap(chain => chain.peaks.map(peak => ({chain: chain.id, ...peak})));
 const previousWidths = new Map([
@@ -11,6 +11,7 @@ assert.ok(MOUNTAIN_CHAINS.length >= 4, 'o relevo precisa de várias cadeias de m
 assert.ok(peaks.length >= 30, `esperados pelo menos 30 picos; encontrados ${peaks.length}`);
 assert.ok(MOUNTAIN_LOWLANDS.length >= 8, 'assentamentos e infraestrutura precisam de áreas baixas protegidas');
 assert.ok(MOUNTAIN_PASSES.length >= 2, 'o relevo precisa preservar corredores entre montanhas');
+assert.ok(BROAD_UPLANDS.length >= 4, 'cada ilha precisa ter uma elevação ampla que defina sua paisagem');
 assert.deepEqual(new Set(MOUNTAIN_CHAINS.map(chain => chain.category)), new Set(['high', 'intermediate', 'rocky-outcrops']), 'faltam categorias de formações');
 assert.equal(new Set(MOUNTAIN_CHAINS.map(chain => chain.id)).size, MOUNTAIN_CHAINS.length, 'ids das cadeias devem ser únicos');
 
@@ -35,6 +36,12 @@ for (const zone of MOUNTAIN_LOWLANDS) {
   const atCenter = mountainLowlandFactorAt(zone.x, zone.z);
   const outside = mountainLowlandFactorAt(zone.x + zone.radius * 1.2, zone.z);
   assert.ok(atCenter < outside, `${zone.id}: centro protegido não está mais baixo que a borda`);
+}
+
+for (const mass of BROAD_UPLANDS) {
+  assert.ok(mass.rx >= 600 && mass.rz >= 400, `${mass.id}: macroforma estreita demais para ser um morro dominante`);
+  assert.ok(mountainHeightAt(mass.x, mass.z) >= 35, `${mass.id}: núcleo sem elevação útil`);
+  assert.ok(mountainHeightAt(mass.x + mass.rx, mass.z) >= 25, `${mass.id}: encosta não se estende por uma área larga`);
 }
 
 for (const [x, z] of [[2650, 7700], [4300, 9360], [8830, 8460]]) {
@@ -75,9 +82,10 @@ for (let z = 0; z <= 10000; z += 250) {
 const islandMap = readFileSync(new URL('../../prototype/island-map.js', import.meta.url), 'utf8');
 const terrain = readFileSync(new URL('../../prototype/world/terrain.js', import.meta.url), 'utf8');
 assert.match(islandMap, /const gaussian = \(x, z, cx, cz, rx, rz\)/, 'o mapa precisa fornecer a função gaussiana usada por bacias e vales');
+assert.match(islandMap, /const southeastIsland = \[/, 'o blockout precisa ter três silhuetas de ilha');
 assert.match(islandMap, /resolution:\s*640/, 'grade fina precisa continuar amostrando as encostas');
 assert.match(islandMap, /clamp\(1\.2 \+ land \* 16 \+ mountain - basin \+ rolling, 0, 480\)/, 'o limite de elevação precisa preservar os novos picos');
-assert.match(islandMap, /buildMinimapCanvas\(512, terrainHeight/, 'minimapa precisa usar a mesma altura física/renderizada');
+assert.match(islandMap, /buildMinimapCanvas\(512, mapHeightAt/, 'minimapa precisa usar a mesma altura física/renderizada, incluindo as pontes');
 assert.match(terrain, /const LOD_STEPS = \[1, 2, 4\]/, 'o LOD distante não pode reduzir os cumes a uma amostra de 125 m');
 assert.match(terrain, /const LOD_DISTANCES = \[900, 2200\]/, 'o LOD de detalhe deve persistir até a distância de leitura dos cumes');
 assert.match(terrain, /float rockW = clamp\(smoothstep\(\.16, \.31, slope[\s\S]*smoothstep\(190\.0, 285\.0, vTerrainWorld\.y\)/, 'encostas íngremes e cumes altos precisam transicionar para rocha');

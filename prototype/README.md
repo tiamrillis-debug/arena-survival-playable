@@ -1,6 +1,6 @@
-# Arena Survival — protótipo web 1.0
+# Arena Survival — protótipo web
 
-Protótipo independente de FPS em Three.js 0.160. Three.js e `GLTFLoader` são carregados por CDN; o jogo precisa de internet.
+Protótipo independente de FPS em Three.js 0.160. A demonstração mantém o Treinamento e oferece um blockout explorável do Arquipélago de Várzea.
 
 ## Executar
 
@@ -14,7 +14,7 @@ Abra `http://localhost:8000/prototype/`. No celular, use orientação horizontal
 
 ## Modos
 
-A tela inicial tem dois botões. **Treinamento** mantém o estande com divisória e quatro bots passivos. **Mapa** carrega o blockout procedural da Ilha de Várzea, em escala de 10 × 10 km, com grade de 10 × 10 setores, costa, rio, estradas, vegetação, POIs, minimapa e seis soldados hostis na área inicial.
+A tela inicial tem dois botões. **Treinamento** mantém o estande com divisória e quatro bots passivos. **Mapa** carrega o blockout procedural do Arquipélago de Várzea, em escala de 10 × 10 km, com três massas terrestres separadas, duas pontes elevadas caminháveis, grade de 10 × 10 setores, rios, estradas, vegetação, 18 POIs, minimapa e seis soldados hostis na área inicial.
 
 Os soldados do Mapa têm pontos de vida, patrulham perto do ponto inicial, miram no jogador e disparam em intervalos. Os tiros causam dano. Ao serem eliminados, os soldados permanecem no local como cadáveres persistentes. O inventário é saqueado pela ação LUTEAR a até 2 metros; não há drop automático de bot no chão. Os quatro bots do Treinamento permanecem passivos.
 
@@ -27,9 +27,9 @@ A câmera continua em primeira pessoa e o rifle usa o Mosin existente. As mãos 
 
 ## Blockout e dados
 
-O gerador de terreno e POIs está em `island-map.js`. Os JSONs em `data/island_of_varzea/` registram o manifesto, os 12 POIs, setores, estradas, regras de spawn, loot e catálogo de assets.
+O gerador de terreno e POIs está em `island-map.js`; as cadeias de relevo, passes e macroformas amplas estão em `world/mountain-relief.js`. Os JSONs em `data/island_of_varzea/` registram o manifesto, os 18 POIs, 100 setores, 18 conexões de estrada (incluindo as duas pontes), regras de spawn, loot e catálogo de assets.
 
-Os centros dos POIs são aproximados. O traçado do rio, as estradas e o relevo são inferidos, porque a especificação recebida não fornece heightmap nem rede final de vias. As contagens de inimigos por POI e as tabelas de loot são dados de ajuste; a build inicial não distribui inimigos e loot por todos os setores.
+O mapa é um blockout autoral guiado pela leitura geral da referência, não uma cópia de sua silhueta. As áreas cartográficas aproximadas são 61,79 km² para a ilha principal, 5,11 km² para a ilha meridional e 3,16 km² para a ilha sudeste. Duas pontes elevadas cruzam os canais e integram a consulta física/caminhabilidade; os caminhos são propostas ainda não levantadas em campo. Os centros de POI, rios, estradas e relevo não são arte final. As contagens de inimigos por POI e as tabelas de loot são dados de ajuste; a build inicial não distribui inimigos e loot por todos os setores.
 
 O cenário é um blockout procedural. Não há streaming de setores, LOD ou inventário completo. A escala cobre 10 × 10 km, mas os detalhes e a distribuição do mundo ainda não equivalem ao mapa final.
 
@@ -37,9 +37,9 @@ O cenário é um blockout procedural. Não há streaming de setores, LOD ou inve
 
 A malha do relevo é um `PlaneGeometry` de 160 × 160 divisões rotacionado em -90° no eixo X. Depois dessa rotação o eixo local Y aponta para -Z no mundo, por isso a coordenada lógica de um vértice é `z = 5000 + pa.getY(i)`. Até a correção da queda perto da água o código usava `5000 - pa.getY(i)`, o que espelhava o relevo em relação à física: o personagem afundava nas encostas e caminhava sobre o oceano em 10,7% do mapa, sem fundo para pousar.
 
-Agora `createIslandMap` guarda a grade de alturas 161 × 161 usada na própria malha e `terrainHeight(x, z)` interpola essa grade com os mesmos triângulos do `PlaneGeometry`, então o chão visível e o chão físico são o mesmo. Sobre essa base, `index.html` usa `WATER_WALK_LIMIT = -0,35` como limite de água rasa, chama `enforceTerrainContact()` depois de `resolveEmbeddedPlayer()` para recolocar o personagem na superfície e `recoverPlayerFromWater()` para devolver à margem quem estiver submerso por um save antigo.
+Agora `createIslandMap` guarda a grade de alturas 641 × 641 usada na própria malha e `terrainHeight(x, z)` interpola essa grade com os mesmos triângulos do `PlaneGeometry`, então o chão visível e o chão físico são o mesmo. Sobre essa base, a altura física composta também inclui os perfis das pontes; `index.html` usa `WATER_WALK_LIMIT = -0,35` como limite de água rasa, chama `enforceTerrainContact()` depois de `resolveEmbeddedPlayer()` para recolocar o personagem na superfície e `recoverPlayerFromWater()` para devolver à margem quem estiver submerso por um save antigo.
 
-O contorno cartográfico foi reconstruído para seguir a referência do arquipélago: uma ilha principal assimétrica e larga, com baías, penínsulas e recortes costeiros, mais uma ilha sul separada. O minimapa usa a mesma máscara e a mesma grade de alturas do terreno 3D, com água sombreada, praia, hillshade, relevo por faixas de altitude, curvas discretas, lago, rios e rotas de estrada provenientes dos dados do mundo; rotas de POIs antigos que cairiam fora da nova terra são omitidas para não atravessar o oceano.
+O contorno cartográfico usa três massas separadas: uma ilha principal assimétrica, a ilha meridional e a ilha do sudeste. O minimapa usa a mesma máscara e grade de alturas do terreno 3D, com hillshade, faixas de altitude, rios, rotas explicitamente roteadas, as duas pontes e identificadores dos POIs.
 
 A água usa `ShaderMaterial` procedural, sem textura externa. O oceano recebe ondas em duas escalas e brilho amplo; rios recebem ondulação menor, mais rápida e direcional; o lago usa a mesma base com fluxo suave e não direcional. O shader é uma única camada por corpo d’água, com geometria do oceano subdividida em 96 × 96 para deslocamento de vértices, `depthWrite` ativo e material opaco para evitar flickering e problemas de ordenação de transparência. O relógio é atualizado uma vez por frame em `mapState.updateWater(dt)` e os parâmetros foram mantidos leves para mobile.
 

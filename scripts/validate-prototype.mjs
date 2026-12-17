@@ -116,7 +116,7 @@ if (fs.existsSync(viewmodelConfigPath)) {
 for (const file of ['world/terrain.js', 'world/mountain-relief.js', 'world/vegetation.js', 'world/map-chunks.js', 'weapons/viewmodel.js', 'region-terrain.js', 'region-architecture.js', 'physics/obb.js', 'physics/volumes.js', 'physics/structure.js']) {
   try { execFileSync(process.execPath, ['--check', path.join(prototype, file)], {stdio: 'pipe'}); } catch (error) { failures.push(`sintaxe de ${file} inválida: ${error.stderr?.toString().trim() || error.message}`); }
 }
-check(islandMap.includes('buildMinimapCanvas(512, terrainHeight'), 'minimapa não usa a mesma altura de relevo da física');
+check(islandMap.includes('buildMinimapCanvas(512, mapHeightAt'), 'minimapa não usa a mesma altura de relevo da física e das pontes');
 check(islandMap.includes('mountainHeightAt(x, z)') && islandMap.includes('WALKABLE_SLOPE_LIMIT'), 'relevo de montanhas ou limite de inclinação não está integrado');
 check(islandMap.includes('const mainIsland =') && islandMap.includes('const southIsland =') && islandMap.includes('pointInPolygon'), 'silhueta cartográfica do arquipélago não está definida por ilhas reais');
 check(islandMap.includes('roads = []') && islandMap.includes('road.from_poi') && islandMap.includes("rgba(249,244,220"), 'rotas cartográficas dos dados do mundo não são desenhadas no minimapa');

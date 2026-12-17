@@ -59,15 +59,25 @@ export const MOUNTAIN_CHAINS = [
   },
   {
     id: 'colinas-da-ilha-sul', category: 'intermediate', seed: 71, width: 305, baseHeight: 15, roughness: .07,
-    spine: [[3400, 2250], [4400, 2450], [5600, 2550], [6800, 2550], [7700, 2200]],
+    spine: [[3000, 800], [3600, 950], [4600, 1080], [5700, 1050], [6700, 800]],
     peaks: [
-      {x: 3600, z: 2200, height: 66, rx: 235, rz: 225},
-      {x: 4550, z: 2350, height: 84, rx: 255, rz: 240},
-      {x: 5700, z: 2450, height: 80, rx: 255, rz: 240},
-      {x: 6800, z: 2500, height: 76, rx: 245, rz: 235},
-      {x: 7550, z: 2250, height: 62, rx: 225, rz: 220}
+      {x: 3050, z: 820, height: 66, rx: 235, rz: 225},
+      {x: 3650, z: 930, height: 84, rx: 255, rz: 240},
+      {x: 4700, z: 1030, height: 80, rx: 255, rz: 240},
+      {x: 5750, z: 1000, height: 76, rx: 245, rz: 235},
+      {x: 6550, z: 820, height: 62, rx: 225, rz: 220}
     ]
   }
+];
+
+// Elevações de grande escala: formam maciços/planaltos largos que definem a
+// paisagem inteira. As cristas e cimos abaixo acrescentam detalhe sobre essas
+// massas, em vez de serem a única fonte de relevo.
+export const BROAD_UPLANDS = [
+  {id: 'maciço-da-serra-do-vigia', x: 3150, z: 7600, rx: 1900, rz: 1650, height: 112, seed: 13},
+  {id: 'planalto-dos-contrafortes', x: 6500, z: 5050, rx: 2050, rz: 1650, height: 86, seed: 29},
+  {id: 'colinas-da-ilha-meridional', x: 5250, z: 820, rx: 2050, rz: 690, height: 54, seed: 41},
+  {id: 'dorso-da-ilha-do-sudeste', x: 8750, z: 1620, rx: 1250, rz: 850, height: 76, seed: 53}
 ];
 
 // Passes deliberados entre cristas: preservam rotas naturais e recortam vales
@@ -88,7 +98,7 @@ export const MOUNTAIN_LOWLANDS = [
   {id: 'patio-ferroviario', x: 6800, z: 5700, radius: 450, strength: .88},
   {id: 'aeroporto-da-enseada', x: 8300, z: 6500, radius: 680, strength: .98},
   {id: 'estacao-verde', x: 7900, z: 2600, radius: 430, strength: .85},
-  {id: 'reservatorio-limoeiro', x: 6800, z: 1500, radius: 400, strength: .8},
+  {id: 'reservatorio-limoeiro', x: 6000, z: 450, radius: 400, strength: .8},
   {id: 'pedreira-norte', x: 4200, z: 8500, radius: 320, strength: .68}
 ];
 
@@ -133,6 +143,16 @@ export function mountainHeightAt(x, z) {
   if (!Number.isFinite(x) || !Number.isFinite(z) || x < 0 || x > 10000 || z < 0 || z > 10000) return 0;
   const clearing = mountainLowlandFactorAt(x, z);
   let highest = 0;
+  for (const mass of BROAD_UPLANDS) {
+    const nx = (x - mass.x) / mass.rx, nz = (z - mass.z) / mass.rz;
+    const theta = Math.atan2(nz, nx), phase = mass.seed * .31;
+    const warp = 1 + .09 * Math.sin(3 * theta + phase) + .045 * Math.sin(5 * theta - phase * .7);
+    const r2 = (nx * nx + nz * nz) / (warp * warp);
+    const broadBase = Math.exp(-.5 * r2 / 2.6) * .42;
+    const raisedCore = Math.exp(-.5 * r2) * .58;
+    const rolling = 1 + .045 * Math.sin(x * .0028 + z * .0017 + phase) + .025 * Math.cos(z * .0031 - x * .0019);
+    highest = Math.max(highest, mass.height * (broadBase + raisedCore) * rolling);
+  }
   for (const chain of MOUNTAIN_CHAINS) {
     const distance = distanceToPolyline(x, z, chain.spine);
     const phase = chain.seed * .37;

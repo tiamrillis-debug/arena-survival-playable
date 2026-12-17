@@ -12,17 +12,23 @@ const smoothstep = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); retu
 const gaussian = (x, z, cx, cz, rx, rz) => Math.exp(-.5 * (((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2));
 const WALKABLE_SLOPE_LIMIT = Math.PI / 6; // 30°: encostas mais fortes exigem trilha ou rota alternativa.
 
-// Silhueta cartográfica do arquipélago: ilha principal larga e irregular ao norte,
-// com a ilha separada ao sul, seguindo a proporção e a composição da referência.
-const mainIsland = [[430,7600],[760,8500],[1180,9300],[2100,9550],[2850,9400],[3500,9750],[4300,9900],[5200,9750],[6000,9980],[6900,9850],[7600,9500],[8200,9250],[8750,8650],[9300,8200],[9800,7600],[9500,6900],[9750,6150],[9300,5550],[9600,4850],[9300,4150],[9700,3500],[9200,2900],[8500,2650],[7900,2250],[7200,1950],[6500,1770],[5700,1640],[5000,1790],[4400,1650],[3700,1770],[3100,2050],[2500,2350],[1900,2850],[1500,3500],[1180,4200],[1320,4950],[900,5650],[1250,6400],[780,6950]];
-const southIsland = [[3820,1080],[4300,1450],[5000,1570],[5650,1490],[6350,1580],[7050,1470],[7800,1250],[8500,960],[8650,610],[8200,300],[7400,180],[6600,260],[5950,180],[5200,280],[4550,430],[4050,700]];
+// Silhueta cartográfica original do arquipélago: ilha principal, ilha ao sul
+// e uma terceira ilha no sudeste. A referência orienta a leitura geral, não o
+// contorno, a disposição exata ou os nomes de outro jogo.
+const mainIsland = [[430,7600],[760,8500],[1180,9300],[2100,9550],[2850,9400],[3500,9750],[4300,9900],[5200,9750],[6000,9980],[6900,9850],[7600,9500],[8200,9250],[8750,8650],[9300,8200],[9800,7600],[9500,6900],[9750,6150],[9300,5550],[9600,4850],[9300,4150],[9700,3500],[9400,3150],[9000,2850],[8400,2700],[7800,2500],[7350,2250],[7200,1950],[6500,1770],[5700,1640],[5000,1790],[4400,1650],[3700,1770],[3100,2050],[2500,2350],[1900,2850],[1500,3500],[1180,4200],[1320,4950],[900,5650],[1250,6400],[780,6950]];
+const southIsland = [[2820,1080],[3300,1450],[4000,1570],[4650,1490],[5350,1580],[6050,1470],[6800,1250],[7500,960],[7650,610],[7200,300],[6400,180],[5600,260],[4950,180],[4200,280],[3550,430],[3050,700]];
+const southeastIsland = [[7300,1450],[7510,1900],[8010,2290],[8720,2450],[9470,2360],[9900,2020],[10000,1600],[9920,1180],[9680,900],[9320,740],[8900,800],[8500,1030],[8060,1240],[7700,1300]];
+// Duas pontes elevadas conectam as margens sem aterrar as massas insulares.
+export const SOUTHEAST_BRIDGE_PATH = [[9000,2880],[8950,2720],[8880,2550],[8820,2430],[8790,2400]];
+export const SOUTH_BRIDGE_PATH = [[5700,1660],[5600,1635],[5500,1610],[5400,1500]];
 const pointInPolygon = (x, z, polygon) => { let inside = false; for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) { const xi = polygon[i][0], zi = polygon[i][1], xj = polygon[j][0], zj = polygon[j][1], hit = ((zi > z) !== (zj > z)) && x < (xj - xi) * (z - zi) / ((zj - zi) || 1e-9) + xi; if (hit) inside = !inside; } return inside; };
 const distanceToPolygon = (x, z, polygon) => { let best = Infinity; for (let i = 0; i < polygon.length; i++) { const [ax, az] = polygon[i], [bx, bz] = polygon[(i + 1) % polygon.length], vx = bx - ax, vz = bz - az, t = clamp(((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz || 1), 0, 1); best = Math.min(best, Math.hypot(x - (ax + vx * t), z - (az + vz * t))); } return best; };
 function terrainMask(x, z) {
-  const mainInside = pointInPolygon(x, z, mainIsland), southInside = pointInPolygon(x, z, southIsland);
+  const mainInside = pointInPolygon(x, z, mainIsland), southInside = pointInPolygon(x, z, southIsland), southeastInside = pointInPolygon(x, z, southeastIsland);
   const mainSigned = (mainInside ? 1 : -1) * distanceToPolygon(x, z, mainIsland);
   const southSigned = (southInside ? 1 : -1) * distanceToPolygon(x, z, southIsland);
-  let mask = Math.max(mainSigned, southSigned) / 520;
+  const southeastSigned = (southeastInside ? 1 : -1) * distanceToPolygon(x, z, southeastIsland);
+  let mask = Math.max(mainSigned, southSigned, southeastSigned) / 520;
   // Pequenos recortes preservam baías reconhecíveis sem voltar ao contorno oval.
   mask -= .20 * gaussian(x, z, 6500, 6650, 520, 430);
   mask -= .16 * gaussian(x, z, 3000, 4100, 430, 520);
@@ -35,7 +41,7 @@ const valleyDepth = (x, z) =>
   22 * gaussian(x, z, 5850, 5350, 1150, 850) +
   18 * gaussian(x, z, 3900, 6500, 1200, 760);
 
-const riverPath = [[3000, 1700], [3500, 2700], [4050, 3650], [4700, 4550], [5200, 5550], [5900, 6500], [6500, 7600]];
+const riverPath = [[3200, 2150], [3650, 3000], [4200, 3900], [4750, 4800], [5300, 5700], [6000, 6600], [6500, 7600]];
 const riverBasin = (x, z) => riverPath.reduce((sum, [cx, cz]) => sum + 9 * gaussian(x, z, cx, cz, 150, 210), 0);
 
 // Platôs sob as construções da região 1 km: o relevo é nivelado na altura do
@@ -79,7 +85,7 @@ function roadClearance(x, z) {
   return smoothstep(5, 14, d);
 }
 
-const branchRiverPath = [[7250, 2700], [6800, 3550], [6300, 4450], [5900, 5200]];
+const branchRiverPath = [[8200, 2700], [7800, 3350], [7450, 4000], [7000, 4650], [6600, 5200]];
 function distanceToPolyline(x, z, points) {
   let best = Infinity;
   for (let i = 0; i < points.length - 1; i++) {
@@ -139,6 +145,62 @@ function addRibbon(root, points, halfWidth, material, yOffset, heightAt, toWorld
 function addLake(root, x, z, width, depth, y, material, toWorld) {
   const p = toWorld(x, z), lake = new THREE.Mesh(new THREE.PlaneGeometry(width, depth), material);
   lake.rotation.x = -Math.PI / 2; lake.position.set(p.x, y, p.z); lake.renderOrder = 3; root.add(lake); return lake;
+}
+
+function createBridgeProfile(path) {
+  const lengths = path.slice(1).map((point, i) => Math.hypot(point[0] - path[i][0], point[1] - path[i][1]));
+  const totalLength = lengths.reduce((sum, length) => sum + length, 0);
+  const startY = Math.max(2.2, baseHeightAt(...path[0]) + .35), endY = Math.max(2.2, baseHeightAt(...path.at(-1)) + .35);
+  const project = (x, z) => {
+    let best = {distance: Infinity, progress: 0};
+    let travelled = 0;
+    for (let i = 0; i < path.length - 1; i++) {
+      const [ax, az] = path[i], [bx, bz] = path[i + 1], vx = bx - ax, vz = bz - az;
+      const t = clamp(((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz || 1), 0, 1);
+      const distance = Math.hypot(x - ax - vx * t, z - az - vz * t);
+      if (distance < best.distance) best = {distance, progress: (travelled + lengths[i] * t) / totalLength};
+      travelled += lengths[i];
+    }
+    return best;
+  };
+  const heightAt = (x, z) => {
+    const {distance, progress} = project(x, z);
+    if (distance > 10.5) return null;
+    return startY + (endY - startY) * progress + 6.5 * Math.sin(Math.PI * progress);
+  };
+  return {heightAt, contains: (x, z) => heightAt(x, z) !== null};
+}
+
+function addBridge(root, path, profile, roadMaterial, toWorld, label) {
+  const heightAt = (x, z) => profile.heightAt(x, z) ?? baseHeightAt(x, z);
+  const deck = addRibbon(root, path, 8.8, roadMaterial, 0, heightAt, toWorld);
+  deck.name = `ponte elevada — travessia para ${label}`;
+  const railMaterial = new THREE.MeshStandardMaterial({color: 0x646d69, roughness: .82, metalness: .28});
+  const pierMaterial = new THREE.MeshStandardMaterial({color: 0x797f78, roughness: .95});
+  const dense = [];
+  for (let i = 0; i < path.length - 1; i++) {
+    const a = path[i], b = path[i + 1];
+    const steps = Math.max(2, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 24));
+    for (let j = 0; j < steps; j++) { const t = j / steps; dense.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
+  }
+  dense.push(path.at(-1));
+  let travelled = 0;
+  for (let i = 0; i < dense.length - 1; i++) {
+    const [x, z] = dense[i], next = dense[i + 1], dx = next[0] - x, dz = next[1] - z, length = Math.hypot(dx, dz);
+    const midX = (x + next[0]) / 2, midZ = (z + next[1]) / 2, mid = toWorld(midX, midZ), yaw = Math.atan2(dx, -dz);
+    for (const side of [-1, 1]) {
+      const offsetX = -dz / (length || 1) * 9.2 * side, offsetZ = dx / (length || 1) * 9.2 * side;
+      const p = toWorld(midX + offsetX, midZ + offsetZ), rail = new THREE.Mesh(new THREE.BoxGeometry(.18, 1.05, length + .35), railMaterial);
+      rail.position.set(p.x, heightAt(midX, midZ) + .7, p.z); rail.rotation.y = yaw; rail.castShadow = true; rail.receiveShadow = true; rail.name = 'guarda-corpo da ponte'; root.add(rail);
+    }
+    travelled += length;
+    if (travelled > 75 && i < dense.length - 2) {
+      const p = toWorld(midX, midZ), deckY = heightAt(midX, midZ), supportHeight = Math.max(2, deckY + 1.8);
+      const pier = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 2, supportHeight, 8), pierMaterial);
+      pier.position.set(p.x, (deckY - 1.8) / 2, p.z); pier.castShadow = true; pier.receiveShadow = true; pier.name = 'pilar de sustentação da ponte'; root.add(pier); travelled = 0;
+    }
+  }
+  return deck;
 }
 
 // Água procedural leve: duas escalas de ondulação no vértice e brilho animado no
@@ -214,8 +276,8 @@ async function buildMinimapCanvas(size = 512, sampleHeight = heightAt, roads = [
     for (let i = 0; i <= size; i++) heights[j * grid + i] = sampleHeight(i * step, 10000 - j * step);
     if (j % 24 === 0) await yieldFrame();
   }
-  const mainRiver = [[3000, 1700], [3500, 2700], [4050, 3650], [4700, 4550], [5200, 5550], [5900, 6500], [6500, 7600], [6900, 8350]];
-  const branchRiver = [[7250, 2700], [6800, 3550], [6300, 4450], [5900, 5200]];
+  const mainRiver = [[3200, 2150], [3650, 3000], [4200, 3900], [4750, 4800], [5300, 5700], [6000, 6600], [6500, 7600], [6900, 8350]];
+  const branchRiver = [[8200, 2700], [7800, 3350], [7450, 4000], [7000, 4650], [6600, 5200]];
   const segments = [];
   for (const [path, width] of [[mainRiver, 25], [branchRiver, 16]]) for (let s = 0; s < path.length - 1; s++) segments.push([path[s][0], path[s][1], path[s + 1][0], path[s + 1][1], width]);
   const distanceToRiver = (x, z) => {
@@ -265,11 +327,22 @@ async function buildMinimapCanvas(size = 512, sampleHeight = heightAt, roads = [
       // O catálogo ainda contém alguns POIs de um blockout anterior; não deixe
       // uma rota antiga atravessar o oceano depois da nova silhueta cartográfica.
       if (sampleHeight(a.x, a.z) < -.35 || sampleHeight(b.x, b.z) < -.35) continue;
-      const ax = a.x / 10000 * size, ay = (1 - a.z / 10000) * size, bx = b.x / 10000 * size, by = (1 - b.z / 10000) * size;
+      const path = Array.isArray(road.path_m) && road.path_m.length >= 2 ? road.path_m : [[a.x, a.z], [b.x, b.z]];
       const width = Math.max(1.2, Number(road.width_m || (road.class === 'primary' ? 10 : 7)) * size / 10000);
-      ctx.strokeStyle = road.class === 'primary' ? 'rgba(249,244,220,.88)' : 'rgba(230,224,202,.62)'; ctx.lineWidth = width;
-      ctx.beginPath(); ctx.moveTo(ax, ay); const bend = ((Number(road.id?.slice(-3)) || 1) % 5 - 2) * 9;
-      const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1; ctx.quadraticCurveTo((ax + bx) / 2 - dy / len * bend, (ay + by) / 2 + dx / len * bend, bx, by); ctx.stroke();
+      const isBridge = road.kind === 'bridge';
+      ctx.strokeStyle = isBridge ? 'rgba(228,190,119,.98)' : road.class === 'primary' ? 'rgba(249,244,220,.88)' : 'rgba(230,224,202,.72)';
+      ctx.lineWidth = isBridge ? Math.max(width, 3) : width;
+      ctx.setLineDash(isBridge ? [5, 2] : []);
+      ctx.beginPath(); path.forEach(([x, z], i) => { const px = x / 10000 * size, py = (1 - z / 10000) * size; if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    for (const poi of pois) {
+      const x = poi.center.x / 10000 * size, y = (1 - poi.center.z / 10000) * size;
+      ctx.beginPath(); ctx.arc(x, y, Math.max(2, size / 150), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(250,241,211,.98)'; ctx.fill(); ctx.lineWidth = Math.max(1, size / 300); ctx.strokeStyle = 'rgba(37,48,38,.95)'; ctx.stroke();
+      const label = poi.id.replace('POI_', ''); ctx.font = `bold ${Math.max(7, size / 64)}px sans-serif`;
+      ctx.lineWidth = Math.max(2, size / 180); ctx.strokeStyle = 'rgba(25,35,31,.92)'; ctx.fillStyle = '#fff5d7';
+      ctx.strokeText(label, x + 4, y - 4); ctx.fillText(label, x + 4, y - 4);
     }
     ctx.restore();
   }
@@ -302,7 +375,17 @@ export async function createIslandMap(scene, {manifest, sectors, roads = [], poi
   const grid = await createTerrainGrid({size: 10000, resolution: 640, heightAt, surfaceAt, onProgress});
   const terrainMaterial = createTerrainMaterial(new URL('./assets/terrain/', import.meta.url));
   const terrain = createTerrainMesh(root, grid, terrainMaterial);
+  const bridgeProfiles = [
+    {path: SOUTH_BRIDGE_PATH, profile: createBridgeProfile(SOUTH_BRIDGE_PATH), label: 'Ilha Meridional'},
+    {path: SOUTHEAST_BRIDGE_PATH, profile: createBridgeProfile(SOUTHEAST_BRIDGE_PATH), label: 'Ilha do Sudeste'}
+  ];
   const terrainHeight = grid.terrainHeight;
+  const mapHeightAt = (x, z) => {
+    const ground = grid.terrainHeight(x, z);
+    for (const bridge of bridgeProfiles) { const deck = bridge.profile.heightAt(x, z); if (deck !== null) return Math.max(ground, deck); }
+    return ground;
+  };
+  for (const bridge of bridgeProfiles) addBridge(root, bridge.path, bridge.profile, mats.road, toWorld, bridge.label);
 
   // Densidade de vegetação por ponto (coordenadas lógicas), lida da grade já
   // calculada: altura, inclinação e camadas de solo. Valores de 0 a 1.
@@ -327,25 +410,25 @@ export async function createIslandMap(scene, {manifest, sectors, roads = [], poi
     return {tree, scrub, grass, rock, dry: .15 + smoothstep(60, 160, h) * .35};
   };
 
-  const river = [[3000, 1700], [3500, 2700], [4050, 3650], [4700, 4550], [5200, 5550], [5900, 6500], [6500, 7600], [6900, 8350]];
-  addRibbon(root, river, 25, mats.water, .45, terrainHeight, toWorld);
-  addRibbon(root, [[7250, 2700], [6800, 3550], [6300, 4450], [5900, 5200]], 16, mats.water, .38, terrainHeight, toWorld);
-  addLake(root, 6500, 6500, 500, 330, terrainHeight(6500, 6500) + .65, mats.lake, toWorld);
+  const river = [...riverPath, [6900, 8350]];
+  addRibbon(root, river, 25, mats.water, .45, mapHeightAt, toWorld);
+  addRibbon(root, branchRiverPath, 16, mats.water, .38, mapHeightAt, toWorld);
+  addLake(root, 6500, 6500, 500, 330, mapHeightAt(6500, 6500) + .65, mats.lake, toWorld);
 
   // Região 1 km (vila, posto, galpão, checkpoint), desligada desde a troca do relevo.
-  const regionState = createRegionTerrain(root, terrainHeight, toWorld, mats);
-  const architectureState = createRegionArchitecture(root, terrainHeight, toWorld, mats);
+  const regionState = createRegionTerrain(root, mapHeightAt, toWorld, mats);
+  const architectureState = createRegionArchitecture(root, mapHeightAt, toWorld, mats);
 
   scene.add(root);
   const state = {
-    root, terrainHeight, terrainMask, surfaceNormal: terrainNormal, terrainSlope: slopeAt,
-    isWalkable: (x, z) => terrainMask(x + 5000, 5000 - z) >= 0 && slopeAt(x + 5000, 5000 - z) < WALKABLE_SLOPE_LIMIT,
+    root, terrainHeight: mapHeightAt, terrainMask, surfaceNormal: terrainNormal, terrainSlope: slopeAt,
+    isWalkable: (x, z) => bridgeProfiles.some(bridge => bridge.profile.contains(x + 5000, 5000 - z)) || (terrainMask(x + 5000, 5000 - z) >= 0 && slopeAt(x + 5000, 5000 - z) < WALKABLE_SLOPE_LIMIT),
     buildingColliders: [...regionState.colliders, ...architectureState.colliders], poiById: new Map(), sectors, manifest, minimapCanvas: null,
     region: regionState, architecture: architectureState, terrain, densityAt,
     updateView(cameraPosition) { terrain.update(cameraPosition); },
     updateWater(dt, daylight) { if (Number.isFinite(daylight)) waterDaylight.value = daylight; const t = Number(dt) || 0; for (const material of [mats.ocean, mats.water, mats.lake]) material.userData.waterUniforms.uTime.value += t; }
   };
   // A imagem é gerada após a cena abrir para não atrasar a entrada no mapa.
-  setTimeout(async () => { try { state.minimapCanvas = await buildMinimapCanvas(512, terrainHeight, roads, pois); } catch (error) { console.warn('Minimapa indisponível', error); } }, 60);
+  setTimeout(async () => { try { state.minimapCanvas = await buildMinimapCanvas(512, mapHeightAt, roads, pois); } catch (error) { console.warn('Minimapa indisponível', error); } }, 60);
   return state;
 }

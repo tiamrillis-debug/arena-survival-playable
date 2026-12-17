@@ -1,3 +1,20 @@
+## 1.45.0 — 17/12/2026
+
+### Redesign jogável do Arquipélago de Várzea
+
+- A máscara de terreno agora forma três massas terrestres separadas — principal, meridional e sudeste — com áreas cartográficas aproximadas de 61,79 km², 5,11 km² e 3,16 km² dentro do mundo lógico de 10 × 10 km.
+- Quatro macroformas de relevo criam massas largas de morros/planaltos; a cadeia da ilha sul foi reposicionada para dentro da costa e a terceira ilha recebeu um dorso próprio.
+- Duas pontes elevadas têm malha, guarda-corpos e pilares; os perfis entram na consulta de altura e na caminhada, conectando a ilha principal às duas ilhas secundárias sem preencher os canais ao nível do terreno.
+- O conjunto foi ampliado para 18 POIs; coordenadas que estavam na água foram corrigidas, setores recalculados e os 100 setores voltaram a apontar para os POIs corretos.
+- As rotas passaram a usar polilinhas explícitas. As duas pontes são rotas tipadas como travessia; estradas antigas que atravessariam canais foram substituídas por conexões entre cabeceiras.
+- O minimapa acompanha os novos caminhos, desenha as pontes e identifica POIs por número. Rios e afluente foram redirecionados para permanecer sobre a geografia revisada.
+- O nome visual e os documentos da demo passam a usar “Arquipélago de Várzea”.
+- O validator verifica pontos em terra, separação entre ilhas, setores correspondentes, rotas terrestres sem cruzar água, conectividade do grafo e extremos das duas pontes.
+
+#### Limites de verificação
+
+Este é um blockout procedural original, guiado pela leitura geral da referência, não uma cópia nem arte final. A validação automatizada é obrigatória antes da publicação; avaliação 3D interativa depende de navegador com WebGL habilitado. Não testado em Android físico.
+
 ## 1.44.0 — 17/12/2026
 
 ### Velocidade de caminhada e voo

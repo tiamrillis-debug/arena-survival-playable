@@ -30,6 +30,8 @@
     "energy_utility": 3,
     "water_utility_forest": 3,
     "quarry": 3,
-    "communications_highland": 2
+    "communications_highland": 2,
+    "bridgehead": 2,
+    "island_highland": 3
   }
 }

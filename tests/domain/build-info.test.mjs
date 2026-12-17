@@ -41,7 +41,7 @@ try {
     assert.equal(await loadReleaseInfo(), info);
     assert.ok(elements.every(element => element.textContent.includes(`VERSÃO ${expectedVersion} · BUILD #214 · ${sha.slice(0, 7)}`)));
     assert.ok(elements[0].textContent.includes('PUBLICADA 17/12/2026, 02:12 (BRASÍLIA)'));
-    assert.equal(globalThis.document.title, `ARENA SURVIVAL — Ilha de Várzea v${expectedVersion}`);
+    assert.equal(globalThis.document.title, `ARENA SURVIVAL — Arquipélago de Várzea v${expectedVersion}`);
     globalThis.fetch = async () => ({ok: false, status: 404});
     assert.equal(await loadReleaseInfo(), null);
     assert.ok(elements.every(element => element.textContent === 'DESENVOLVIMENTO · SEM PUBLICAÇÃO'));

@@ -94,7 +94,9 @@
       "max_z": 1000
     },
     "streaming_group": "CHUNK_06_00",
-    "poi_ids": [],
+    "poi_ids": [
+      "POI_10"
+    ],
     "status": "terrain_blockout"
   },
   {
@@ -164,9 +166,7 @@
       "max_z": 2000
     },
     "streaming_group": "CHUNK_01_01",
-    "poi_ids": [
-      "POI_01"
-    ],
+    "poi_ids": [],
     "status": "poi_blockout"
   },
   {
@@ -222,7 +222,10 @@
       "max_z": 2000
     },
     "streaming_group": "CHUNK_05_01",
-    "poi_ids": [],
+    "poi_ids": [
+      "POI_13",
+      "POI_14"
+    ],
     "status": "terrain_blockout"
   },
   {
@@ -236,9 +239,7 @@
       "max_z": 2000
     },
     "streaming_group": "CHUNK_06_01",
-    "poi_ids": [
-      "POI_10"
-    ],
+    "poi_ids": [],
     "status": "poi_blockout"
   },
   {
@@ -280,7 +281,9 @@
       "max_z": 2000
     },
     "streaming_group": "CHUNK_09_01",
-    "poi_ids": [],
+    "poi_ids": [
+      "POI_18"
+    ],
     "status": "terrain_blockout"
   },
   {
@@ -408,7 +411,10 @@
       "max_z": 3000
     },
     "streaming_group": "CHUNK_08_02",
-    "poi_ids": [],
+    "poi_ids": [
+      "POI_16",
+      "POI_17"
+    ],
     "status": "terrain_blockout"
   },
   {
@@ -422,7 +428,9 @@
       "max_z": 3000
     },
     "streaming_group": "CHUNK_09_02",
-    "poi_ids": [],
+    "poi_ids": [
+      "POI_15"
+    ],
     "status": "terrain_blockout"
   },
   {
@@ -450,7 +458,9 @@
       "max_z": 4000
     },
     "streaming_group": "CHUNK_01_03",
-    "poi_ids": [],
+    "poi_ids": [
+      "POI_01"
+    ],
     "status": "terrain_blockout"
   },
   {
@@ -1264,7 +1274,9 @@
       "max_z": 9000
     },
     "streaming_group": "CHUNK_08_08",
-    "poi_ids": [],
+    "poi_ids": [
+      "POI_12"
+    ],
     "status": "terrain_blockout"
   },
   {
@@ -1418,9 +1430,7 @@
       "max_z": 10000
     },
     "streaming_group": "CHUNK_09_09",
-    "poi_ids": [
-      "POI_12"
-    ],
+    "poi_ids": [],
     "status": "poi_blockout"
   }
 ]

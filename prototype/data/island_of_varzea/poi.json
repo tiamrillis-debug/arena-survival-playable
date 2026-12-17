@@ -5,14 +5,14 @@
     "center": {
       "x": 1500,
       "y": "TERRAIN_SAMPLE",
-      "z": 1200
+      "z": 3700
     },
     "poi_type": "coastal_marina",
     "danger_level": "medium",
     "status": "blockout_proposal",
     "bounds": "TBD",
     "sector_ids": [
-      "S_01_01"
+      "S_01_03"
     ],
     "loot_tier": "TBD",
     "roads": [],
@@ -192,16 +192,16 @@
     "id": "POI_10",
     "name": "Reservatório Limoeiro",
     "center": {
-      "x": 6800,
+      "x": 6000,
       "y": "TERRAIN_SAMPLE",
-      "z": 1500
+      "z": 450
     },
     "poi_type": "water_utility_forest",
     "danger_level": "medium",
     "status": "blockout_proposal",
     "bounds": "TBD",
     "sector_ids": [
-      "S_06_01"
+      "S_06_00"
     ],
     "loot_tier": "TBD",
     "roads": [],
@@ -234,16 +234,142 @@
     "id": "POI_12",
     "name": "Mirante do Cedro",
     "center": {
-      "x": 9000,
+      "x": 8500,
       "y": "TERRAIN_SAMPLE",
-      "z": 9000
+      "z": 8700
     },
     "poi_type": "communications_highland",
     "danger_level": "medium",
     "status": "blockout_proposal",
     "bounds": "TBD",
     "sector_ids": [
-      "S_09_09"
+      "S_08_08"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_13",
+    "name": "Cabeceira da Ponte Sul",
+    "center": {
+      "x": 5700,
+      "y": "TERRAIN_SAMPLE",
+      "z": 1660
+    },
+    "poi_type": "bridgehead",
+    "danger_level": "medium",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_05_01"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_14",
+    "name": "Doca das Garças",
+    "center": {
+      "x": 5400,
+      "y": "TERRAIN_SAMPLE",
+      "z": 1500
+    },
+    "poi_type": "coastal_marina",
+    "danger_level": "medium",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_05_01"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_15",
+    "name": "Cabeceira da Ponte Leste",
+    "center": {
+      "x": 9000,
+      "y": "TERRAIN_SAMPLE",
+      "z": 2880
+    },
+    "poi_type": "bridgehead",
+    "danger_level": "high",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_09_02"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_16",
+    "name": "Cabeceira da Ponte Leste",
+    "center": {
+      "x": 8790,
+      "y": "TERRAIN_SAMPLE",
+      "z": 2400
+    },
+    "poi_type": "bridgehead",
+    "danger_level": "high",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_08_02"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_17",
+    "name": "Morro do Arco",
+    "center": {
+      "x": 8800,
+      "y": "TERRAIN_SAMPLE",
+      "z": 2080
+    },
+    "poi_type": "island_highland",
+    "danger_level": "medium",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_08_02"
+    ],
+    "loot_tier": "TBD",
+    "roads": [],
+    "landmarks": [],
+    "building_instances": [],
+    "spawn_rules": "TBD"
+  },
+  {
+    "id": "POI_18",
+    "name": "Baía do Sudeste",
+    "center": {
+      "x": 9600,
+      "y": "TERRAIN_SAMPLE",
+      "z": 1450
+    },
+    "poi_type": "coastal_village",
+    "danger_level": "medium",
+    "status": "blockout_proposal",
+    "bounds": "TBD",
+    "sector_ids": [
+      "S_09_01"
     ],
     "loot_tier": "TBD",
     "roads": [],
