@@ -135,12 +135,62 @@ class SpecularGlossinessPlugin {
 
 
 // ---------------------------------------------------------------------------
-// Luneta 3D (modelo e retículo próprios). O corpo da luneta fica na arma; a
-// lente da ocular mostra o mundo de novo, renderizado por uma câmera estreita
-// (o aumento), com o retículo desenhado na própria lente. Olho desalinhado
-// (entrando na mira, balanço, recuo) escurece a borda: sombra da ocular.
-// Medidas em metros, eixo da luneta em z, ocular em z = 0, objetiva para -z.
-const SCOPE_DEFAULTS = {length: .3, tube: .0135, ocular: .0235, objective: .0265, lens: .0185, ringHeight: .03, eyeRelief: .085};
+// Miras (óticas) 3D, com modelos e retículos próprios.
+// - Lunetas (aumento > 1): corpo 3D na arma; a lente da ocular mostra o mundo
+//   de novo, renderizado por uma câmera estreita (o aumento), com o retículo
+//   desenhado na própria lente. Olho desalinhado escurece a borda (sombra da ocular).
+// - Miras reflexas 1× (holográfica e red dot): vidro quase transparente com o
+//   retículo aceso; o mundo em volta não muda.
+// Medidas em metros; eixo em z; ponto de origem no eixo, na ponta de trás (lado do olho).
+const SCOPE_DEFAULTS = {length: .3, tube: .0135, ocular: .0235, objective: .0265, lens: .0185, ringHeight: .03, eyeRelief: .085, reticle: 'duplex'};
+// Retículos (número usado no shader).
+export const RETICLES = {duplex: 0, german1: 1, mildot: 2, chevron: 3, crossdot: 4, dot: 5, holo: 6};
+
+const RETICLE_GLSL = `
+float rLine(float d, float w) { float a = fwidth(d) * 1.2; return 1. - smoothstep(w - a, w + a, abs(d)); }
+float rBox(vec2 p, vec2 lo, vec2 hi) { vec2 a = fwidth(p) * 1.2; vec2 s = smoothstep(lo - a, lo + a, p) * (1. - smoothstep(hi - a, hi + a, p)); return s.x * s.y; }
+float rDisc(vec2 p, float r) { float d = length(p); float a = fwidth(d) * 1.2; return 1. - smoothstep(r - a, r + a, d); }
+// x = tinta preta, y = luz vermelha (retículo iluminado).
+vec2 reticle(vec2 p, float t) {
+  float ink = 0., glow = 0.;
+  if (t < .5) { // duplex: cruz fina e três barras grossas, com marcas de queda
+    ink = max(ink, rLine(p.x, .0045) * step(abs(p.y), .93));
+    ink = max(ink, rLine(p.y, .0045) * step(abs(p.x), .93));
+    ink = max(ink, rBox(p, vec2(-1., -.022), vec2(-.42, .022)));
+    ink = max(ink, rBox(p, vec2(.42, -.022), vec2(1., .022)));
+    ink = max(ink, rBox(p, vec2(-.03, -1.), vec2(.03, -.42)));
+    for (int i = 1; i <= 3; i++) { float y = -.09 * float(i); ink = max(ink, rBox(p, vec2(-.035 + .01 * float(i), y - .004), vec2(.035 - .01 * float(i), y + .004))); }
+  } else if (t < 1.5) { // tipo alemão nº 1: barras dos lados e poste de baixo que afina até a ponta no centro
+    ink = max(ink, rBox(p, vec2(-1., -.014), vec2(-.075, .014)));
+    ink = max(ink, rBox(p, vec2(.075, -.014), vec2(1., .014)));
+    float w = mix(.0025, .014, clamp(-p.y / .16, 0., 1.));
+    ink = max(ink, rLine(p.x, w) * step(p.y, 0.) * step(-1., p.y));
+  } else if (t < 2.5) { // mil-dot: cruz fina com pontos e barras grossas na borda
+    ink = max(ink, rLine(p.x, .003) * step(abs(p.y), .62));
+    ink = max(ink, rLine(p.y, .003) * step(abs(p.x), .62));
+    for (int i = -5; i <= 5; i++) { if (i == 0) continue; float k = .11 * float(i); ink = max(ink, rDisc(p - vec2(k, 0.), .011)); ink = max(ink, rDisc(p - vec2(0., k), .011)); }
+    ink = max(ink, rBox(p, vec2(-1., -.018), vec2(-.62, .018)) + rBox(p, vec2(.62, -.018), vec2(1., .018)) + rBox(p, vec2(-.022, -1.), vec2(.022, -.62)) + rBox(p, vec2(-.022, .62), vec2(.022, 1.)));
+  } else if (t < 3.5) { // divisa (chevron) acesa, com marcas de queda e barras na borda
+    float d = abs(abs(p.x) + p.y) * .7071;
+    glow = max(glow, rLine(d, .006) * step(-.075, p.y) * step(p.y, .002));
+    for (int i = 1; i <= 3; i++) { float y = -.09 - .1 * float(i); float hw = .07 - .015 * float(i); ink = max(ink, rBox(p, vec2(-hw, y - .004), vec2(hw, y + .004))); }
+    ink = max(ink, rLine(p.x, .003) * step(p.y, -.12) * step(-.5, p.y));
+    ink = max(ink, rBox(p, vec2(-1., -.012), vec2(-.55, .012)) + rBox(p, vec2(.55, -.012), vec2(1., .012)));
+  } else if (t < 4.5) { // cruz fina com ponto aceso no centro e marcas de queda
+    ink = max(ink, rLine(p.x, .0035) * step(abs(p.y), .93) * step(.035, abs(p.y)));
+    ink = max(ink, rLine(p.y, .0035) * step(abs(p.x), .93) * step(.035, abs(p.x)));
+    ink = max(ink, rBox(p, vec2(-1., -.02), vec2(-.5, .02)) + rBox(p, vec2(.5, -.02), vec2(1., .02)) + rBox(p, vec2(-.025, -1.), vec2(.025, -.5)));
+    for (int i = 1; i <= 4; i++) { float y = -.08 * float(i); ink = max(ink, rBox(p, vec2(-.03, y - .003), vec2(.03, y + .003))); }
+    glow = max(glow, rDisc(p, .016));
+  } else if (t < 5.5) { // ponto vermelho
+    glow = max(glow, rDisc(p, .045));
+  } else { // holográfica: anel com ponto no centro e marcas no anel
+    glow = max(glow, rLine(length(p) - .5, .018));
+    glow = max(glow, rDisc(p, .04));
+    glow = max(glow, rBox(p, vec2(-.014, -.62), vec2(.014, -.44)) + rBox(p, vec2(-.014, .44), vec2(.014, .62)) + rBox(p, vec2(-.62, -.014), vec2(-.44, .014)) + rBox(p, vec2(.44, -.014), vec2(.62, .014)));
+  }
+  return vec2(clamp(ink, 0., 1.), clamp(glow, 0., 1.));
+}`;
 
 function lathe(points, segments = 40) {
   // points: [raio, distância à frente da ocular]
@@ -149,34 +199,29 @@ function lathe(points, segments = 40) {
   return g;
 }
 
-function scopeLensMaterial(rt) {
-  const uniforms = {uOffset: {value: new THREE.Vector2()}, uActive: {value: 0}, uDay: {value: 1}};
+function scopeLensMaterial(rt, reticleId) {
+  const uniforms = {uOffset: {value: new THREE.Vector2()}, uActive: {value: 0}, uDay: {value: 1}, uReticle: {value: RETICLES[reticleId] ?? 0}};
   const m = new THREE.MeshBasicMaterial({map: rt.texture, color: 0xffffff});
   m.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
     shader.fragmentShader = shader.fragmentShader
-      .replace('void main() {', `uniform vec2 uOffset; uniform float uActive; uniform float uDay;
-float scopeLine(float d, float w) { float a = fwidth(d) * 1.2; return 1. - smoothstep(w - a, w + a, abs(d)); }
-float scopeBox(vec2 p, vec2 lo, vec2 hi) { vec2 a = fwidth(p) * 1.2; vec2 s = smoothstep(lo - a, lo + a, p) * (1. - smoothstep(hi - a, hi + a, p)); return s.x * s.y; }
+      .replace('void main() {', `uniform vec2 uOffset; uniform float uActive; uniform float uDay; uniform float uReticle;
+${RETICLE_GLSL}
 void main() {`)
       .replace('#include <map_fragment>', `#include <map_fragment>
 {
   vec2 p = vMapUv * 2. - 1.;
   float r = length(p);
-  // Retículo próprio: cruz fina, três barras grossas (esquerda, direita, baixo) e marcas de queda.
-  float ink = 0.;
-  ink = max(ink, scopeLine(p.x, .0045) * step(p.y, .93) * step(-.93, p.y));
-  ink = max(ink, scopeLine(p.y, .0045) * step(abs(p.x), .93));
-  ink = max(ink, scopeBox(p, vec2(-1., -.022), vec2(-.42, .022)));
-  ink = max(ink, scopeBox(p, vec2(.42, -.022), vec2(1., .022)));
-  ink = max(ink, scopeBox(p, vec2(-.03, -1.), vec2(.03, -.42)));
-  for (int i = 1; i <= 3; i++) { float y = -.09 * float(i); ink = max(ink, scopeBox(p, vec2(-.035 + .01 * float(i), y - .004), vec2(.035 - .01 * float(i), y + .004))); }
+  vec2 ret = reticle(p, uReticle);
   vec3 world = diffuseColor.rgb;
   // Vidro: leve tom frio e queda de luz para a borda.
   world *= vec3(.94, .98, 1.) * (1. - .35 * smoothstep(.55, 1., r));
-  // Ponto central iluminado fraco (ajuda à noite).
-  float dotC = 1. - smoothstep(.006, .014, r);
-  vec3 col = mix(world, vec3(.015), ink * .95) + vec3(.9, .08, .05) * dotC * (1. - uDay) * .6;
+  // Retículo iluminado: mais forte à noite, discreto de dia.
+  vec3 lit = vec3(1., .07, .04) * mix(1.6, .55, uDay);
+  vec3 col = mix(world, vec3(.015), ret.x * .95);
+  col = mix(col, lit, ret.y * .9);
+  // Ponto central fraco à noite nos retículos pretos.
+  if (uReticle < 2.5) col += vec3(.9, .08, .05) * (1. - smoothstep(.006, .014, r)) * (1. - uDay) * .6;
   // Sombra da ocular: o círculo claro acompanha o olho.
   float eye = length(p + uOffset * .9);
   col *= 1. - smoothstep(.78, 1.02, eye);
@@ -189,42 +234,109 @@ void main() {`)
   return m;
 }
 
-function buildScope(cfg, rt) {
-  const o = {...SCOPE_DEFAULTS, ...(typeof cfg.scopeModel === 'object' ? cfg.scopeModel : {})};
-  const L = o.length, T = o.tube;
+// Vidro da mira reflexa: transparente, com o retículo aceso (aspect = largura/altura da janela).
+function reflexGlassMaterial(reticleId, aspect = 1) {
+  return new THREE.ShaderMaterial({
+    uniforms: {uReticle: {value: RETICLES[reticleId] ?? 5}, uAspect: {value: aspect}},
+    vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `uniform float uReticle; uniform float uAspect; varying vec2 vUv;
+${RETICLE_GLSL}
+void main() {
+  vec2 p = (vUv * 2. - 1.) * vec2(uAspect, 1.);
+  vec2 ret = reticle(p, uReticle);
+  vec3 tint = vec3(.35, .55, .6);
+  float a = .1 + .9 * ret.y;
+  gl_FragColor = vec4(mix(tint, vec3(1., .1, .06) * 2.2, ret.y), a);
+}`,
+    transparent: true, depthWrite: false, side: THREE.DoubleSide});
+}
+
+function opticMaterials() {
+  return {
+    metal: new THREE.MeshStandardMaterial({color: 0x181a1b, metalness: .55, roughness: .42, side: THREE.DoubleSide}),
+    rubber: new THREE.MeshStandardMaterial({color: 0x0c0d0d, metalness: 0, roughness: .85, side: THREE.DoubleSide}),
+    edge: new THREE.MeshStandardMaterial({color: 0x2a2c2c, metalness: .7, roughness: .3}),
+    glass: new THREE.MeshStandardMaterial({color: 0x0a1418, metalness: .9, roughness: .08})};
+}
+const finish = group => group.traverse(m => { if (m.isMesh) { m.frustumCulled = false; m.castShadow = m.receiveShadow = false; } });
+
+// Luneta (aumento). spec: medidas de SCOPE_DEFAULTS + body (false = só a lente, para lunetas que já vêm no modelo) + prism (corpo de prisma).
+export function buildScope(spec, rt) {
+  const o = {...SCOPE_DEFAULTS, ...(spec || {})};
+  const L = o.length, T = o.tube, M = opticMaterials();
   const group = new THREE.Group(); group.name = 'luneta';
-  const metal = new THREE.MeshStandardMaterial({color: 0x181a1b, metalness: .55, roughness: .42, side: THREE.DoubleSide});
-  const rubber = new THREE.MeshStandardMaterial({color: 0x0c0d0d, metalness: 0, roughness: .85, side: THREE.DoubleSide});
-  const edge = new THREE.MeshStandardMaterial({color: 0x2a2c2c, metalness: .7, roughness: .3});
-  // Corpo: ocular, tubo e objetiva num torno só (perfil de fora e a volta para dentro nas pontas).
-  const body = new THREE.Mesh(lathe([
-    [o.lens + .001, .004], [o.ocular - .002, 0], [o.ocular, .004], [o.ocular, .03], [o.ocular - .002, .034], [o.ocular - .002, .05],
-    [T + .002, .08], [T, .09], [T, L - .085], [T + .001, L - .075], [o.objective, L - .03], [o.objective, L - .004], [o.objective - .003, L], [o.objective - .006, L - .003]]), metal);
-  group.add(body);
-  // Anel de borracha da ocular (o que o olho vê em volta da lente).
-  const eyeCup = new THREE.Mesh(lathe([[o.lens + .0005, .0045], [o.ocular + .0012, -.003], [o.ocular + .0016, .002], [o.ocular + .0008, .03]]), rubber);
-  group.add(eyeCup);
-  // Torres de elevação (em cima) e de deriva (à direita).
-  const mid = -(L * .47);
-  const saddle = new THREE.Mesh(new THREE.CylinderGeometry(T + .004, T + .004, .05, 28), metal); saddle.rotation.x = Math.PI / 2; saddle.position.z = mid; group.add(saddle);
-  const turret = new THREE.CylinderGeometry(.0105, .0105, .02, 24);
-  const up = new THREE.Mesh(turret, edge); up.position.set(0, T + .012, mid); group.add(up);
-  const side = new THREE.Mesh(turret, edge); side.rotation.z = Math.PI / 2; side.position.set(T + .012, 0, mid); group.add(side);
-  const capTop = new THREE.Mesh(new THREE.CylinderGeometry(.0112, .0112, .004, 24), metal); capTop.position.set(0, T + .023, mid); group.add(capTop);
-  // Anéis e base de montagem até a arma.
-  for (const z of [-.075, -(L - .1)]) {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(T + .0015, .0035, 8, 28), metal); ring.position.z = z; group.add(ring);
-    const base = new THREE.Mesh(new THREE.BoxGeometry(.018, o.ringHeight, .016), metal); base.position.set(0, -T - o.ringHeight / 2 + .004, z); group.add(base);
+  if (o.body !== false) {
+    // Corpo: ocular, tubo e objetiva num torno só (perfil de fora e a volta para dentro nas pontas).
+    const bell = Math.min(.05, L * .2);
+    group.add(new THREE.Mesh(lathe([
+      [o.lens + .001, .004], [o.ocular - .002, 0], [o.ocular, .004], [o.ocular, bell * .6], [o.ocular - .002, bell * .7], [o.ocular - .002, bell],
+      [T + .002, bell + .03], [T, bell + .04], [T, L - .085], [T + .001, L - .075], [o.objective, L - .03], [o.objective, L - .004], [o.objective - .003, L], [o.objective - .006, L - .003]]), M.metal));
+    // Anel de borracha da ocular (o que o olho vê em volta da lente).
+    group.add(new THREE.Mesh(lathe([[o.lens + .0005, .0045], [o.ocular + .0012, -.003], [o.ocular + .0016, .002], [o.ocular + .0008, Math.min(.03, bell * .6)]]), M.rubber));
+    const mid = -(L * .47);
+    if (o.prism) {
+      // Corpo de prisma (mira compacta): caixa em volta do tubo, com trilho em cima.
+      const box = new THREE.Mesh(new THREE.BoxGeometry(T * 2.6, T * 2.8, L * .55), M.metal); box.position.set(0, -T * .25, mid); group.add(box);
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(T * 1.3, .005, L * .45), M.edge); rail.position.set(0, T * 1.2, mid); group.add(rail);
+    } else {
+      // Torres de elevação (em cima) e de deriva (à direita).
+      const saddle = new THREE.Mesh(new THREE.CylinderGeometry(T + .004, T + .004, Math.min(.05, L * .3), 28), M.metal); saddle.rotation.x = Math.PI / 2; saddle.position.z = mid; group.add(saddle);
+      const tr = o.turret ?? .0105, turret = new THREE.CylinderGeometry(tr, tr, .02, 24);
+      const up = new THREE.Mesh(turret, M.edge); up.position.set(0, T + .012, mid); group.add(up);
+      const side = new THREE.Mesh(turret, M.edge); side.rotation.z = Math.PI / 2; side.position.set(T + .012, 0, mid); group.add(side);
+      const capTop = new THREE.Mesh(new THREE.CylinderGeometry(tr + .0007, tr + .0007, .004, 24), M.metal); capTop.position.set(0, T + .023, mid); group.add(capTop);
+    }
+    // Anéis e base de montagem até a arma.
+    for (const z of L > .16 ? [-Math.min(.075, L * .3), -(L - .1)] : [-L * .5]) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(T + .0015, .0035, 8, 28), M.metal); ring.position.z = z; group.add(ring);
+      const base = new THREE.Mesh(new THREE.BoxGeometry(.018, o.ringHeight, .016), M.metal); base.position.set(0, -T - o.ringHeight / 2 + .004, z); group.add(base);
+    }
+    // Lente da objetiva (frente): vidro escuro com reflexo.
+    const front = new THREE.Mesh(new THREE.CircleGeometry(o.objective - .004, 32), M.glass);
+    front.rotation.y = Math.PI; front.position.z = -(L - .006); group.add(front);
+  } else {
+    // Só a lente, na ponta da luneta do próprio modelo, com um lábio fino em volta.
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(o.lens + .0008, .0014, 8, 40), M.rubber); lip.position.z = .0012; group.add(lip);
   }
-  // Lente da objetiva (frente): vidro escuro com reflexo.
-  const front = new THREE.Mesh(new THREE.CircleGeometry(o.objective - .004, 32), new THREE.MeshStandardMaterial({color: 0x0a1418, metalness: .9, roughness: .08}));
-  front.rotation.y = Math.PI; front.position.z = -(L - .006); group.add(front);
-  // Lente da ocular: o mundo aumentado.
-  const lensMat = scopeLensMaterial(rt);
-  // Um pouco maior que a abertura: a borda fica escondida atrás do lábio da ocular (sem fresta).
-  const lens = new THREE.Mesh(new THREE.CircleGeometry(o.lens + .0025, 48), lensMat); lens.position.z = -.0045; lens.renderOrder = 1; group.add(lens);
-  group.traverse(m => { if (m.isMesh) { m.frustumCulled = false; m.castShadow = m.receiveShadow = false; } });
-  return {group, lens, uniforms: lensMat.userData.scopeUniforms, options: o};
+  // Lente da ocular: o mundo aumentado. Um pouco maior que a abertura: a borda fica escondida atrás do lábio (sem fresta).
+  const lensMat = scopeLensMaterial(rt, o.reticle);
+  const lens = new THREE.Mesh(new THREE.CircleGeometry(o.lens + (o.body === false ? .0008 : .0025), 48), lensMat);
+  lens.position.z = o.body === false ? .0006 : -.0045; lens.renderOrder = 1; group.add(lens);
+  finish(group);
+  return {group, lens, uniforms: lensMat.userData.scopeUniforms, options: o, axisHeight: T + o.ringHeight - .006, length: L};
+}
+
+// Mira reflexa 1×. kind 'holo': caixa com janela retangular; 'reddot': tubo curto.
+export function buildReflex(spec) {
+  const M = opticMaterials(), group = new THREE.Group(); group.name = 'mira reflexa';
+  let glass, axisHeight, length;
+  if (spec.kind === 'holo') {
+    // Holográfica: base comprida, bloco de trás (bateria e botões), janela com capô.
+    const W = .036, H = .026, L = .09; axisHeight = .024; length = L;
+    const base = new THREE.Mesh(new THREE.BoxGeometry(W, .007, L), M.metal); base.position.set(0, -axisHeight + .0035, -L / 2); group.add(base);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(W * .8, .005, .03), M.metal); back.position.set(0, -axisHeight + .0095, -.016);
+    const battery = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, W, 20), M.edge); battery.rotation.z = Math.PI / 2; battery.position.set(0, -axisHeight + .004, -.075); group.add(battery); group.add(back);
+    for (const x of [-1, 1]) { const post = new THREE.Mesh(new THREE.BoxGeometry(.004, H + .006, .05), M.metal); post.position.set(x * (W / 2 - .002), -axisHeight + .007 + (H + .006) / 2, -.06); group.add(post); }
+    const hood = new THREE.Mesh(new THREE.BoxGeometry(W, .004, .05), M.metal); hood.position.set(0, -axisHeight + .007 + H + .006, -.06); group.add(hood);
+    const knob = new THREE.Mesh(new THREE.BoxGeometry(.006, .006, .012), M.edge); knob.position.set(W / 2 + .002, -axisHeight + .009, -.02); group.add(knob);
+    glass = new THREE.Mesh(new THREE.PlaneGeometry(W - .008, H), reflexGlassMaterial(spec.reticle || 'holo', (W - .008) / H));
+    glass.position.set(0, -axisHeight + .007 + H / 2 + .003, -.07);
+  } else {
+    // Red dot de tubo: corpo curto com tampa da bateria ao lado e base.
+    const R = .017, L = .06; axisHeight = .032; length = L;
+    group.add(new THREE.Mesh(lathe([[R - .003, 0], [R, .002], [R, L - .002], [R - .003, L]]), M.metal));
+    const base = new THREE.Mesh(new THREE.BoxGeometry(.022, axisHeight - R + .004, .04), M.metal); base.position.set(0, -R - (axisHeight - R) / 2 + .002, -L / 2); group.add(base);
+    const bat = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, .012, 20), M.edge); bat.rotation.z = Math.PI / 2; bat.position.set(R + .005, 0, -L / 2); group.add(bat);
+    const adj = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .008, 20), M.edge); adj.position.set(0, R + .004, -L / 2); group.add(adj);
+    const front = new THREE.Mesh(new THREE.CircleGeometry(R - .003, 32), new THREE.MeshStandardMaterial({color: 0x3a5d68, metalness: .9, roughness: .05, transparent: true, opacity: .35, depthWrite: false}));
+    front.rotation.y = Math.PI; front.position.z = -L + .001; front.renderOrder = 3; group.add(front);
+    glass = new THREE.Mesh(new THREE.CircleGeometry(R - .003, 32), reflexGlassMaterial(spec.reticle || 'dot', 1));
+    glass.position.z = -.004;
+  }
+  glass.renderOrder = 4; group.add(glass);
+  finish(group);
+  // Ponto de mira: o centro do vidro (o retículo fica "no infinito").
+  return {group, glass, axisHeight, length, sightZ: glass.position.z, sightY: glass.position.y, eyeRelief: Number(spec.eyeRelief) || .15};
 }
 
 export async function createArsenal({config, loader, baseUrl, resolveModel}) {
@@ -312,35 +424,80 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
       if (Number.isFinite(slices[1])) front = new THREE.Vector3(0, slices[1] - (cfg.frontNotch ?? .001), cfg.front - grip.z);
     }
     if (Array.isArray(cfg.frontPoint)) front = toHand(cfg.frontPoint);
-    const scopeZoom = Number(cfg.scope) || 0;
-    let scope = null;
-    if (scopeZoom > 1 && !cfg.native && cfg.scopeModel !== false) {
-      // Luneta própria sobre a arma: ocular perto do punho, eixo acima do topo da caixa da culatra.
-      scope = buildScope(cfg, scopeTarget);
-      const m = cfg.scopeMount || {}, L = scope.options.length;
-      const ocularZ = Number.isFinite(m.z) ? m.z : grip.z - .02;
-      let axisY = m.y;
-      if (!Number.isFinite(axisY)) {
-        const zs = []; for (let z = ocularZ - .04; z >= ocularZ - L + .03; z -= .015) zs.push(z - grip.z);
-        const tops = sightSlices(object, zs, .02).filter(Number.isFinite);
-        axisY = (tops.length ? Math.max(...tops) + grip.y : 0) + scope.options.tube + scope.options.ringHeight - .006;
-      }
-      scope.group.position.set(0, axisY, ocularZ);
-      object.add(scope.group);
-      sight = new THREE.Vector3(0, axisY, ocularZ).sub(grip);
-      front = null;
-    }
-    const aimPitch = front ? Math.atan((front.y - sight.y) / (front.z - sight.z)) : 0;
     const muzzle = cfg.muzzle ? (cfg.native ? v3(cfg.muzzle) : toHand(cfg.muzzle)) : new THREE.Vector3(0, sight.y - (cfg.boreDrop ?? .07), box.min.z - .01);
     let magazine = null;
     if (cfg.magazine) object.traverse(o => { if (!magazine && o.name === cfg.magazine) magazine = o; });
-    const entry = {id, scope, cfg, object, sight, muzzle, magazine, magazineHome: magazine?.position.clone(), scopeZoom,
+    const entry = {id, cfg, object, grip, iron: {sight, front}, muzzle, magazine, magazineHome: magazine?.position.clone(),
       hip: v3(cfg.hip || defaults.hip, [.11, -.15, -.3]),
-      aimPitch, aim: new THREE.Vector3(0, 0, -(scope ? Number(cfg.scopeEyeRelief ?? scope.options.eyeRelief) : Number(cfg.eyeRelief ?? defaults.eyeRelief ?? .24))).sub(sight.clone().applyAxisAngle(new THREE.Vector3(1, 0, 0), aimPitch)),
       left: cfg.leftHand ? toHand(cfg.leftHand).sub(v3(config.leftRef, [0, 0, -.29])).add(v3(cfg.left)) : v3(cfg.left), leftRot: v3(cfg.leftRot), right: v3(cfg.right), rightRot: v3(cfg.rightRot),
       hideLeft: !!cfg.hideLeft};
+    mountOptic(entry, opticChoice[id] || null);
     built[id] = entry;
     return entry;
+  }
+
+  // ----- Miras acopláveis -----
+  // config.optics: catálogo de miras. Arma com `scope` (luneta do próprio modelo) não troca de mira;
+  // `rail: false` não aceita mira; `rail: "pistol"` só aceita miras 1×; `rail: {y, z}` fixa onde a mira assenta (quadro F).
+  const opticChoice = {};
+  function acceptsOptic(cfg, opticId) {
+    const spec = config.optics?.[opticId];
+    if (!spec || Number(cfg.scope) > 1 || cfg.rail === false) return false;
+    return cfg.rail === 'pistol' ? (Number(spec.zoom) || 1) <= 1 : true;
+  }
+  function opticSpecFor(cfg, opticId) {
+    if (Number(cfg.scope) > 1 && !cfg.native) return {zoom: Number(cfg.scope), model: {...(cfg.scopeModel || {}), reticle: cfg.reticle || cfg.scopeModel?.reticle}, mount: cfg.scopeMount || {}};
+    if (!opticId || !acceptsOptic(cfg, opticId)) return null;
+    const spec = config.optics[opticId];
+    return {...spec, id: opticId, model: {...(spec.model || {}), reticle: spec.reticle}, mount: {}};
+  }
+  function mountOptic(entry, opticId) {
+    if (entry.optic?.group) entry.optic.group.removeFromParent();
+    const {cfg, object, grip} = entry;
+    const spec = opticSpecFor(cfg, opticId);
+    let sight = entry.iron.sight.clone(), front = entry.iron.front?.clone() || null, optic = null;
+    let eye = Number(cfg.eyeRelief ?? defaults.eyeRelief ?? .24);
+    if (spec) {
+      const zoom = Number(spec.zoom) || 1;
+      optic = zoom > 1 ? buildScope(spec.model, scopeTarget) : buildReflex(spec);
+      Object.assign(optic, {zoom, id: spec.id || 'fixa', reflex: zoom <= 1});
+      const m = spec.mount, rail = cfg.rail && typeof cfg.rail === 'object' ? cfg.rail : {};
+      const rearZ = Number.isFinite(m.z) ? m.z : Number.isFinite(rail.z) ? rail.z : grip.z - (optic.reflex ? .07 : .02);
+      let axisY = m.y;
+      if (!Number.isFinite(axisY)) {
+        // Assenta no ponto mais alto da arma embaixo da mira.
+        let top = Number.isFinite(rail.y) ? rail.y : null;
+        if (top === null) {
+          // Inclui um trecho atrás da mira: alça de mira de ferro alta (ex.: alça de transporte) fica abaixo da visada.
+          const zs = []; for (let z = rearZ + (optic.reflex ? .06 : .02); z >= rearZ - optic.length; z -= .012) zs.push(z - grip.z);
+          const tops = sightSlices(object, zs, .02).filter(Number.isFinite);
+          top = tops.length ? Math.max(...tops) + grip.y : 0;
+        }
+        axisY = top + optic.axisHeight;
+      }
+      const axisX = Number.isFinite(m.x) ? m.x : 0;
+      optic.group.position.set(axisX, axisY, rearZ);
+      object.add(optic.group);
+      sight = new THREE.Vector3(axisX, axisY + (optic.sightY || 0), rearZ + (optic.sightZ || 0)).sub(grip);
+      front = null;
+      eye = optic.reflex ? optic.eyeRelief : Number(cfg.scopeEyeRelief ?? optic.options.eyeRelief);
+    }
+    const aimPitch = front ? Math.atan((front.y - sight.y) / (front.z - sight.z)) : 0;
+    Object.assign(entry, {optic, sight, aimPitch, scope: optic && !optic.reflex ? optic : null, scopeZoom: optic && !optic.reflex ? optic.zoom : 0,
+      aim: new THREE.Vector3(0, 0, -eye).sub(sight.clone().applyAxisAngle(new THREE.Vector3(1, 0, 0), aimPitch))});
+  }
+  // Põe (ou tira, com null) a mira de uma arma. Vale também para a arma na mão.
+  function setOptic(weaponId, opticId) {
+    const cfg = settingsFor(weaponId);
+    if (opticId && !acceptsOptic(cfg, opticId)) return false;
+    opticChoice[weaponId] = opticId || null;
+    if (built[weaponId]) mountOptic(built[weaponId], opticChoice[weaponId]);
+    return true;
+  }
+  // Miras que a arma aceita: [{id, label, zoom}]. Lista vazia = arma sem trilho ou com luneta fixa.
+  function opticsFor(weaponId) {
+    const cfg = settingsFor(weaponId);
+    return Object.entries(config.optics || {}).filter(([id]) => acceptsOptic(cfg, id)).map(([id, o]) => ({id, label: o.label || id, zoom: Number(o.zoom) || 1}));
   }
 
   const tmpQ = new THREE.Quaternion(), tmpE = new THREE.Euler();
@@ -468,6 +625,6 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
   }
   function resize() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 
-  return {scopeCamera, scopeTarget, scene, camera, root, rig, mixer, setWeapon, build, trigger, update, syncLighting, resize, settingsFor, renderScope,
-    get current() { return current; }, get scopeZoom() { return current?.scopeZoom || 0; }, get hasScope() { return !!current?.scope; }, get scopeActive() { return !!current?.scope && scopeBlend > .55; }, get ready() { return !!current; }};
+  return {scopeCamera, scopeTarget, scene, camera, root, rig, mixer, setWeapon, build, trigger, update, syncLighting, resize, settingsFor, renderScope, setOptic, opticsFor, opticOf: id => opticChoice[id] || null, hasFixedScope: id => Number(settingsFor(id).scope) > 1,
+    get current() { return current; }, get scopeZoom() { return current?.scopeZoom || 0; }, get hasScope() { return !!current?.scope; }, get hasReflex() { return !!current?.optic?.reflex; }, get scopeActive() { return !!current?.scope && scopeBlend > .55; }, get ready() { return !!current; }};
 }

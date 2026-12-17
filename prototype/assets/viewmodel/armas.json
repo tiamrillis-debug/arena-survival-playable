@@ -50,7 +50,18 @@
     0,
     -0.09,
     0.5
-   ]
+   ],
+   "scopeMount": {
+    "x": 0.005,
+    "y": -0.0245,
+    "z": 0.906
+   },
+   "scopeModel": {
+    "body": false,
+    "lens": 0.0125,
+    "eyeRelief": 0.05
+   },
+   "reticle": "german1"
   },
   "pistol": {
    "modelId": "pistol_43_tactical__fps_animations",
@@ -85,7 +96,8 @@
     -0.13,
     -0.36
    ],
-   "eyeRelief": 0.36
+   "eyeRelief": 0.36,
+   "rail": "pistol"
   },
   "romero": {
    "modelId": "romero_shotgun",
@@ -199,7 +211,8 @@
     "objective": 0.034,
     "lens": 0.02,
     "ringHeight": 0.02
-   }
+   },
+   "reticle": "mildot"
   },
   "beretta92": {
    "modelId": "beretta_92_fs",
@@ -226,7 +239,8 @@
     -0.13,
     -0.36
    ],
-   "eyeRelief": 0.36
+   "eyeRelief": 0.36,
+   "rail": "pistol"
   },
   "beretta_pmx": {
    "modelId": "beretta_pmx_pmxs_comune",
@@ -278,7 +292,8 @@
     -0.13,
     -0.36
    ],
-   "eyeRelief": 0.36
+   "eyeRelief": 0.36,
+   "rail": "pistol"
   },
   "spas12": {
    "modelId": "half-life_2_rtx_shotgun_spas-12",
@@ -473,7 +488,8 @@
     0,
     -0.14,
     0.5
-   ]
+   ],
+   "reticle": "chevron"
   },
   "service_pistol": {
    "modelId": "service_pistol_4k",
@@ -509,7 +525,8 @@
     -0.13,
     -0.36
    ],
-   "eyeRelief": 0.36
+   "eyeRelief": 0.36,
+   "rail": "pistol"
   },
   "bolt_action": {
    "modelId": "bolt_action_rifle_7_62_4k",
@@ -548,5 +565,94 @@
   0,
   0.04,
   -0.29
- ]
+ ],
+ "optics": {
+  "holo": {
+   "label": "HOLOGRÁFICA 1×",
+   "zoom": 1,
+   "kind": "holo",
+   "reticle": "holo",
+   "eyeRelief": 0.17
+  },
+  "reddot": {
+   "label": "RED DOT 1×",
+   "zoom": 1,
+   "kind": "reddot",
+   "reticle": "dot",
+   "eyeRelief": 0.15
+  },
+  "x2": {
+   "label": "MIRA 2×",
+   "zoom": 2,
+   "reticle": "chevron",
+   "model": {
+    "length": 0.11,
+    "tube": 0.016,
+    "ocular": 0.02,
+    "objective": 0.02,
+    "lens": 0.016,
+    "ringHeight": 0.014,
+    "eyeRelief": 0.07,
+    "prism": true
+   }
+  },
+  "x3": {
+   "label": "MIRA 3×",
+   "zoom": 3,
+   "reticle": "chevron",
+   "model": {
+    "length": 0.15,
+    "tube": 0.017,
+    "ocular": 0.021,
+    "objective": 0.022,
+    "lens": 0.017,
+    "ringHeight": 0.012,
+    "eyeRelief": 0.07,
+    "prism": true
+   }
+  },
+  "x4": {
+   "label": "LUNETA 4×",
+   "zoom": 4,
+   "reticle": "crossdot",
+   "model": {
+    "length": 0.24,
+    "tube": 0.0135,
+    "ocular": 0.022,
+    "objective": 0.024,
+    "lens": 0.0175,
+    "ringHeight": 0.026,
+    "eyeRelief": 0.08
+   }
+  },
+  "x6": {
+   "label": "LUNETA 6×",
+   "zoom": 6,
+   "reticle": "mildot",
+   "model": {
+    "length": 0.3,
+    "tube": 0.015,
+    "ocular": 0.0235,
+    "objective": 0.027,
+    "lens": 0.0185,
+    "ringHeight": 0.03,
+    "eyeRelief": 0.085
+   }
+  },
+  "x8": {
+   "label": "LUNETA 8×",
+   "zoom": 8,
+   "reticle": "mildot",
+   "model": {
+    "length": 0.34,
+    "tube": 0.015,
+    "ocular": 0.025,
+    "objective": 0.031,
+    "lens": 0.019,
+    "ringHeight": 0.034,
+    "eyeRelief": 0.09,
+    "turret": 0.012
+   }
+  }
+ }
 }
