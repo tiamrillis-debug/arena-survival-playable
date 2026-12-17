@@ -211,11 +211,13 @@ if (fs.existsSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..
       if (d.open) { d.open = false; c.active = true; d.group.rotation.y = 0; }
     }
     let roadDown = 0; A.mapState.root.traverse(o => { if (o.isMesh && /^ROAD/.test(o.name)) { const n = o.geometry.attributes.normal; for (let i = 0; i < n.count; i++) if (n.getY(i) < .5) roadDown++; } });
-    return {doors: doors.length, tested: sample.length, entered, blockedClosed, roadDown};
+    let glass = 0, opaqueGlass = 0; A.mapState.root.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material)) if (/vidro|glass/i.test(m?.name || '')) { glass++; if (!m.transparent || m.opacity > .5 || m.side !== 2) opaqueGlass++; } });
+    return {doors: doors.length, tested: sample.length, entered, blockedClosed, roadDown, glass, opaqueGlass};
   });
   check(doorRun.doors > 20, `portas nas casas do mapa real (${doorRun.doors})`);
   check(doorRun.blockedClosed === doorRun.tested, `porta fechada bloqueia (${doorRun.blockedClosed}/${doorRun.tested})`);
   check(doorRun.entered === doorRun.tested, `porta aberta deixa entrar na casa (${doorRun.entered}/${doorRun.tested})`);
+  check(doorRun.glass > 0 && doorRun.opaqueGlass === 0, `vidro das janelas transparente dos dois lados (${doorRun.glass - doorRun.opaqueGlass}/${doorRun.glass})`);
   check(doorRun.roadDown === 0, `asfalto com a face para cima (${doorRun.roadDown} normais erradas)`);
   check(m.grass > 100, `grama de perto em volta do jogador (${m.grass} tufos)`);
   check(m.grassOnBlocked === 0, `nenhum tufo em rua, casa ou água (${m.grassOnBlocked})`);

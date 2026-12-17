@@ -92,6 +92,19 @@ function fixRoadMesh(mesh) {
   normal.needsUpdate = true; geometry.userData.roadFixed = true;
 }
 
+const GLASS_MATERIAL = /vidro|glass|janela_vidro/i;
+function makeGlass(material) {
+  if (material.userData.glass) return;
+  material.userData.glass = true;
+  material.transparent = true;
+  material.opacity = .18;
+  material.depthWrite = false;
+  material.side = THREE.DoubleSide;
+  material.color?.setRGB(.55, .66, .68);
+  material.roughness = .05; material.metalness = 0;
+  material.needsUpdate = true;
+}
+
 export async function loadMapManifest(url) {
   const response = await fetch(url, {cache: 'no-cache'});
   if (!response.ok) return null;
@@ -314,6 +327,13 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
         // Longe (LOD1) nada projeta sombra: a sombra do sol só cobre os arredores do jogador.
         o.castShadow = lod === 0 && !GROUND_NAME.test(name) && !WATER_NAME.test(name);
         if (GROUND_NAME.test(name)) for (const m of Array.isArray(o.material) ? o.material : [o.material]) addGroundDetail(m, baseUrl);
+        // Vidro das janelas: o material do Blender vem opaco (quase preto). Aqui vira
+        // vidro transparente dos dois lados, sem sombra, para ver através da janela.
+        const glassMaterials = (Array.isArray(o.material) ? o.material : [o.material]).filter(m => GLASS_MATERIAL.test(m?.name || ''));
+        if (glassMaterials.length) {
+          for (const m of glassMaterials) makeGlass(m);
+          if (glassMaterials.length === (Array.isArray(o.material) ? o.material.length : 1)) { o.castShadow = false; o.renderOrder = 2; }
+        }
         if (ROAD_NAME.test(name)) {
           fixRoadMesh(o);
           for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (/asfalto|asphalt/i.test(m?.name || '')) addGroundDetail(m, baseUrl, {file: 'asphalt_albedo.jpg', scale: 2.2, strength: .7, wear: .5, key: 'asphalt'});

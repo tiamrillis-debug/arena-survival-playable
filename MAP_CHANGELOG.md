@@ -1,3 +1,11 @@
+## 1.49.0 — 17/12/2026
+
+### Vila Esperança: janelas transparentes
+
+- O vidro das janelas vinha do Blender opaco, quase preto. Agora é transparente dos dois lados: quem está dentro da casa vê a rua, e quem está fora vê o interior.
+- O vidro não projeta sombra, então a luz do sol entra pela janela.
+- Novo teste: todo vidro do mapa carregado é transparente e visível dos dois lados.
+
 ## 1.48.0 — 17/12/2026
 
 ### Vila Esperança: asfalto e portas
