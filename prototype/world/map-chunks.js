@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {detectDoors, buildDoors} from './map-doors.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
@@ -22,19 +23,28 @@ const MAX_PARALLEL_LOADS = 2;
 // Detalhe de perto no chão: a textura do bloco tem ~0,5 m por pixel, então de
 // perto ela é modulada por uma textura de grama repetida a cada 3 m, que some
 // com a distância. Uma textura e um programa de shader para todos os blocos.
-let groundDetailTexture = null;
-function addGroundDetail(material, baseUrl) {
+const detailTextures = new Map();
+function detailTexture(file, baseUrl) {
+  if (!detailTextures.has(file)) {
+    const texture = new THREE.TextureLoader().load(new URL('../terrain/' + file, baseUrl).href);
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 4;
+    detailTextures.set(file, texture);
+  }
+  return detailTextures.get(file);
+}
+
+// Detalhe de perto em coordenadas do mundo, multiplicado sobre a textura do bloco:
+// a textura do Blender cobre muitos metros por pixel e fica borrada de perto.
+// file: textura de detalhe; scale: metros por repetição; strength: força do detalhe.
+function addGroundDetail(material, baseUrl, {file = 'grass_albedo.jpg', scale = 3, strength = .55, wear = 0, key = 'ground'} = {}) {
   if (!material || material.userData.groundDetail) return;
   material.userData.groundDetail = true;
-  if (!groundDetailTexture) {
-    groundDetailTexture = new THREE.TextureLoader().load(new URL('../terrain/grass_albedo.jpg', baseUrl).href);
-    groundDetailTexture.wrapS = groundDetailTexture.wrapT = THREE.RepeatWrapping;
-    groundDetailTexture.colorSpace = THREE.SRGBColorSpace;
-    groundDetailTexture.anisotropy = 4;
-  }
-  material.customProgramCacheKey = () => 'arena-ground-detail';
+  const texture = detailTexture(file, baseUrl);
+  material.customProgramCacheKey = () => 'arena-detail-' + key;
   material.onBeforeCompile = shader => {
-    shader.uniforms.tGroundDetail = {value: groundDetailTexture};
+    shader.uniforms.tGroundDetail = {value: texture};
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec2 vGroundWorld;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvGroundWorld = (modelMatrix * vec4(transformed, 1.0)).xz;');
@@ -42,14 +52,44 @@ function addGroundDetail(material, baseUrl) {
       .replace('#include <common>', '#include <common>\nuniform sampler2D tGroundDetail;\nvarying vec2 vGroundWorld;')
       .replace('#include <map_fragment>', `#include <map_fragment>
         {
-          vec2 duv = vGroundWorld / 3.0;
+          vec2 duv = vGroundWorld / ${scale.toFixed(2)};
           vec3 detail = texture2D(tGroundDetail, duv).rgb;
           vec3 detailMean = textureLod(tGroundDetail, duv, 12.0).rgb + 1e-3;
+          // Variação larga (manchas de desgaste), para a repetição não aparecer.
+          float wear = texture2D(tGroundDetail, vGroundWorld / ${(scale * 9.7).toFixed(2)}).g / detailMean.g;
           float near = 1.0 - smoothstep(35.0, 120.0, length(vViewPosition));
-          diffuseColor.rgb *= mix(vec3(1.0), clamp(detail / detailMean, 0.45, 1.7), .55 * near);
+          diffuseColor.rgb *= mix(vec3(1.0), clamp(detail / detailMean, 0.45, 1.7), ${strength.toFixed(2)} * near);
+          diffuseColor.rgb *= mix(1.0, clamp(wear, .8, 1.25), ${wear.toFixed(2)});
         }`);
   };
   material.needsUpdate = true;
+}
+
+// Asfalto: algumas ruas saíram do Blender com as faces viradas para baixo
+// (normais e ordem dos vértices invertidas). Vista de cima, a face de cima era
+// descartada e só a lateral aparecia, como uma linha preta na borda. Aqui a malha
+// é desvirada e todas as normais apontam para cima, para a lateral da pista
+// receber a mesma luz do asfalto.
+function fixRoadMesh(mesh) {
+  const geometry = mesh.geometry, normal = geometry?.attributes.normal;
+  if (!normal || geometry.userData.roadFixed) return;
+  let down = 0, up = 0;
+  for (let i = 0; i < normal.count; i++) { const y = normal.getY(i); if (y < -.5) down++; else if (y > .5) up++; }
+  if (down > up) {
+    if (geometry.index) {
+      const index = geometry.index.array;
+      for (let i = 0; i < index.length; i += 3) { const t = index[i + 1]; index[i + 1] = index[i + 2]; index[i + 2] = t; }
+      geometry.index.needsUpdate = true;
+    } else {
+      for (const attribute of Object.values(geometry.attributes)) {
+        const n = attribute.itemSize, a = attribute.array, tmp = new a.constructor(n);
+        for (let i = 0; i < attribute.count; i += 3) { tmp.set(a.subarray((i + 1) * n, (i + 2) * n)); a.copyWithin((i + 1) * n, (i + 2) * n, (i + 3) * n); a.set(tmp, (i + 2) * n); }
+        attribute.needsUpdate = true;
+      }
+    }
+  }
+  for (let i = 0; i < normal.count; i++) normal.setXYZ(i, 0, 1, 0);
+  normal.needsUpdate = true; geometry.userData.roadFixed = true;
 }
 
 export async function loadMapManifest(url) {
@@ -215,19 +255,21 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
       }
     }
     for (let i = 0; i < data.length; i++) if (data[i] === -Infinity) data[i] = fallbackHeight;
-    // Pisos e paredes no nível do chão: sem grama dentro das casas.
+    // Pisos e paredes no nível do chão: sem grama dentro das casas nem encostada na
+    // parede (o tufo tem ~0,6 m de raio e atravessaria a parede para dentro).
     for (const col of colliders) {
       const ground = data[Math.max(0, Math.min(d - 1, Math.round((col.z - minZ) / HEIGHT_CELL))) * w + Math.max(0, Math.min(w - 1, Math.round((col.x - minX) / HEIGHT_CELL)))];
       if (col.y > ground + 1.2) continue;
-      const reach = Math.hypot(col.w, col.d) / 2 + .5, cos = col.cos ?? 1, sin = col.sin ?? 0;
+      const reach = Math.hypot(col.w, col.d) / 2 + .9, cos = col.cos ?? 1, sin = col.sin ?? 0;
       const gx0 = Math.max(0, Math.floor((col.x - reach - minX) / HEIGHT_CELL)), gx1 = Math.min(w - 1, Math.ceil((col.x + reach - minX) / HEIGHT_CELL));
       const gz0 = Math.max(0, Math.floor((col.z - reach - minZ) / HEIGHT_CELL)), gz1 = Math.min(d - 1, Math.ceil((col.z + reach - minZ) / HEIGHT_CELL));
       for (let gz = gz0; gz <= gz1; gz++) for (let gx = gx0; gx <= gx1; gx++) {
         const dx = minX + gx * HEIGHT_CELL - col.x, dz = minZ + gz * HEIGHT_CELL - col.z;
-        if (Math.abs(dx * cos - dz * sin) <= col.w / 2 + .35 && Math.abs(dx * sin + dz * cos) <= col.d / 2 + .35) mask[gz * w + gx] |= MASK_STRUCTURE;
+        if (Math.abs(dx * cos - dz * sin) <= col.w / 2 + .75 && Math.abs(dx * sin + dz * cos) <= col.d / 2 + .75) mask[gz * w + gx] |= MASK_STRUCTURE;
       }
     }
-    return {heights: {w, d, data}, water: water ? {w, d, data: water} : null, colliders, loot, mask, color: groundColor(groundObjects, groundUv, w * d)};
+    const doors = detectDoors(colliders);
+    return {heights: {w, d, data}, water: water ? {w, d, data: water} : null, colliders, loot, mask, doors, color: groundColor(groundObjects, groundUv, w * d)};
   }
 
   // Cor do chão em cada célula (lida da textura do próprio bloco): define onde
@@ -260,8 +302,9 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
       if (lod === 0 && !chunk.heights) {
         const extracted = extractChunkData(chunk, gltf.scene);
         chunk.heights = extracted.heights; chunk.water = extracted.water; chunk.loot = extracted.loot; chunk.mask = extracted.mask; chunk.groundColor = extracted.color;
+        chunk.doorSpecs = extracted.doors;
         setColliders(chunk, extracted.colliders);
-      } else if (lod !== 0 && chunk.heights) { chunk.heights = null; chunk.water = null; chunk.mask = null; chunk.groundColor = null; chunk.loot = []; setColliders(chunk, []); }
+      } else if (lod !== 0 && chunk.heights) { chunk.heights = null; chunk.water = null; chunk.mask = null; chunk.groundColor = null; chunk.loot = []; chunk.doorSpecs = null; setColliders(chunk, []); }
       if (chunk.state !== 'loading') { disposeObject(gltf.scene); chunk.state = chunk.group ? 'ready' : 'idle'; return; }
       gltf.scene.traverse(o => {
         if (!o.isMesh) return;
@@ -271,9 +314,14 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
         // Longe (LOD1) nada projeta sombra: a sombra do sol só cobre os arredores do jogador.
         o.castShadow = lod === 0 && !GROUND_NAME.test(name) && !WATER_NAME.test(name);
         if (GROUND_NAME.test(name)) for (const m of Array.isArray(o.material) ? o.material : [o.material]) addGroundDetail(m, baseUrl);
+        if (ROAD_NAME.test(name)) {
+          fixRoadMesh(o);
+          for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (/asfalto|asphalt/i.test(m?.name || '')) addGroundDetail(m, baseUrl, {file: 'asphalt_albedo.jpg', scale: 2.2, strength: .7, wear: .5, key: 'asphalt'});
+        }
       });
       if (chunk.group) { root.remove(chunk.group); disposeObject(chunk.group); }
       chunk.group = gltf.scene; chunk.group.name = `bloco ${chunk.id} LOD${lod}`; root.add(chunk.group);
+      setDoors(chunk, lod === 0 && chunk.doorSpecs ? buildDoors(chunk.doorSpecs, chunk.group, chunk.id, new URL('../terrain/door_wood.jpg', baseUrl).href) : null);
       chunk.lod = lod; chunk.state = 'ready';
       applyEnvironmentIntensity(chunk.group);
     } catch (error) {
@@ -282,12 +330,23 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
     } finally { loading--; }
   }
 
+  // Portas do bloco: entram na lista de portas do mapa (tecla E / botão PORTA) e
+  // a colisão de cada uma entra nas colisões enquanto o bloco está completo.
+  const doors = [];
+  function setDoors(chunk, built) {
+    for (let i = doors.length - 1; i >= 0; i--) if (doors[i].collider.chunkId === chunk.id) doors.splice(i, 1);
+    for (let i = buildingColliders.length - 1; i >= 0; i--) if (buildingColliders[i].chunkId === chunk.id && buildingColliders[i].door) buildingColliders.splice(i, 1);
+    if (!built) return;
+    doors.push(...built.doors); buildingColliders.push(...built.colliders);
+  }
+
   function setColliders(chunk, colliders) {
     for (let i = buildingColliders.length - 1; i >= 0; i--) if (buildingColliders[i].chunkId === chunk.id) buildingColliders.splice(i, 1);
     chunk.colliders = colliders; buildingColliders.push(...colliders);
   }
 
   function unloadChunk(chunk) {
+    setDoors(chunk, null); chunk.doorSpecs = null;
     if (chunk.group) { root.remove(chunk.group); disposeObject(chunk.group); }
     chunk.group = null; chunk.lod = -1; chunk.state = 'idle';
     chunk.heights = null; chunk.water = null; chunk.mask = null; chunk.groundColor = null; chunk.loot = []; setColliders(chunk, []);
@@ -346,7 +405,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
     get lootPoints() { return chunks.flatMap(c => c.loot || []); }, pois: manifest.pois || [], minimapCanvas, spawn, preload, chunks, isBlenderMap: true,
     terrainMask: () => 1, terrainSlope: () => 0, surfaceNormal: () => new THREE.Vector3(0, 1, 0),
     isWalkable: () => true, poiById: new Map(), sectors: manifest.sectors || null, manifest,
-    region: {colliders: [], updateAmbientVisibility() {}}, architecture: {colliders: [], doors: []},
+    region: {colliders: [], updateAmbientVisibility() {}}, architecture: {colliders: [], doors},
     updateWater() {}, updateView,
     setEnvironmentIntensity(value) { envIntensity = value; for (const c of chunks) if (c.group) applyEnvironmentIntensity(c.group); }
   };
@@ -356,6 +415,7 @@ function disposeObject(object) {
   object.traverse(o => {
     if (o.geometry) o.geometry.dispose();
     (Array.isArray(o.material) ? o.material : o.material ? [o.material] : []).forEach(m => {
+      if (m.userData?.shared) return;
       for (const value of Object.values(m)) if (value && value.isTexture) value.dispose();
       m.dispose();
     });
