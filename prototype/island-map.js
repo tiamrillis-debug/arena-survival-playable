@@ -9,6 +9,7 @@ import {createRegionArchitecture} from './region-architecture.js';
 const world = (x, z) => new THREE.Vector3(x - 5000, 0, 5000 - z);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const smoothstep = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const gaussian = (x, z, cx, cz, rx, rz) => Math.exp(-.5 * (((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2));
 const WALKABLE_SLOPE_LIMIT = Math.PI / 6; // 30°: encostas mais fortes exigem trilha ou rota alternativa.
 
 // Silhueta cartográfica do arquipélago: ilha principal larga e irregular ao norte,
@@ -60,7 +61,7 @@ function baseHeightAt(x, z) {
   const mountain = mountainHeightAt(x, z) * smoothstep(.08, .62, mask);
   const basin = valleyDepth(x, z) + riverBasin(x, z);
   const rolling = (6 * Math.sin(x * .00125 + z * .0006) + 4 * Math.sin(z * .0017 - x * .0008)) * land;
-  return clamp(1.2 + land * 16 + mountain - basin + rolling, 0, 360);
+  return clamp(1.2 + land * 16 + mountain - basin + rolling, 0, 480);
 }
 
 // Vias da região 1 km (mesmo traçado de region-terrain.js): sem árvores em cima.
@@ -227,7 +228,7 @@ async function buildMinimapCanvas(size = 512, sampleHeight = heightAt, roads = [
     }
     return best;
   };
-  const palette = (h) => h < 4 ? [188, 164, 116] : h < 18 ? [115, 137, 82] : h < 55 ? [73, 111, 68] : h < 105 ? [54, 91, 59] : h < 170 ? [82, 91, 70] : h < 235 ? [119, 116, 101] : [164, 158, 143];
+  const palette = (h) => h < 4 ? [188, 164, 116] : h < 18 ? [115, 137, 82] : h < 55 ? [73, 111, 68] : h < 110 ? [54, 91, 59] : h < 190 ? [66, 88, 66] : h < 285 ? [103, 110, 96] : h < 380 ? [140, 137, 125] : [177, 173, 162];
   const light = { x: -.52, y: .76, z: -.38 }, lightLength = Math.hypot(light.x, light.y, light.z);
   const noise = (x, z) => Math.sin(x * .013 + z * .007) * .55 + Math.sin(x * .031 - z * .019) * .3 + Math.sin(x * .071 + z * .043) * .15;
   for (let j = 0; j < size; j++) {
