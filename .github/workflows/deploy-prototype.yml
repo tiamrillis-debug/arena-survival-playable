@@ -52,10 +52,15 @@ jobs:
           ARENA_BUILD_NUMBER: ${{ github.run_number }}
           ARENA_COMMIT_SHA: ${{ github.sha }}
         run: node scripts/generate-build-info.mjs ./prototype/build-info.json
+      - name: Lighten heavy models for Pages
+        # O repositório guarda os originais 4K; o site publicado leva texturas de 1K (site < 1 GB).
+        run: |
+          rm -rf ./_site && cp -r ./prototype ./_site
+          node scripts/pages-light-models.mjs ./_site
       - name: Upload prototype
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./prototype
+          path: ./_site
       - name: Wait for Pages artifact indexing
         env:
           GH_TOKEN: ${{ github.token }}
