@@ -1,3 +1,12 @@
+## 1.44.0 — 17/12/2026
+
+### Velocidade de caminhada e voo
+
+- A velocidade base de caminhada passou de `3.3` para `30`, igualando a velocidade de voo horizontal anterior.
+- A velocidade horizontal de voo passou de `30` para `150`, cinco vezes a velocidade anterior.
+- A velocidade vertical de voo passou de `24` para `120`, também cinco vezes a anterior.
+- O modo Construção deixou de usar um valor separado de `10` e passou a respeitar a mesma velocidade base do personagem.
+
 ## 1.43.0 — 17/12/2026
 
 ### Mira ADS no botão direito
