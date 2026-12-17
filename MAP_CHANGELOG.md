@@ -1,3 +1,11 @@
+## 1.41.0 — 17/12/2026
+
+### Correção de visibilidade ao sacar armas pelos slots
+
+- Corrigido o estado visual da arma em primeira pessoa ao clicar nos slots rápidos ou nos slots do inventário.
+- `refreshCarriedWeaponVisual()` agora sincroniza a raiz do grupo da arma com o modo atual: a arma reaparece em Treinamento/Mapa e continua guardada durante a Construção ou a colocação de peças.
+- A causa era a visibilidade do grupo raiz permanecer falsa após o fluxo de Construção, enquanto o clique atualizava apenas os filhos (`proceduralGun`, `rifleModel` e mãos); por isso a arma podia estar corretamente equipada, mas invisível no render.
+
 ## 1.40.0 — 17/12/2026
 
 ### Carregamento progressivo antes do Mapa
