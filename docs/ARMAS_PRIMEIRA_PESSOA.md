@@ -29,8 +29,10 @@ centro em x = 0, o topo em y = 0 e a ponta do cano em z = 0 (z cresce para a cor
 | `rear`, `front` | z da alça e da massa. A altura vem da própria malha, e a mira gira a arma o pouco que falta para a reta alça–massa ficar no centro da tela. |
 | `sight` | Ponto de mira explícito (luneta ou red dot). |
 | `scope` | Aumento da luneta (ex.: 4). A arma ganha uma luneta 3D própria (ver abaixo). |
-| `scopeMount` | `{y, z}` do eixo e da ocular da luneta, no quadro F. Sem isto: ocular 2 cm à frente do punho e eixo logo acima da culatra. |
-| `scopeModel` | Medidas da luneta (`length`, `tube`, `ocular`, `objective`, `lens`, `ringHeight`, `eyeRelief`), ou `false` para não pôr luneta. |
+| `scopeMount` | `{x, y, z}` do eixo e da ocular da luneta, no quadro F. Sem isto: ocular 2 cm à frente do punho e eixo logo acima da culatra. |
+| `reticle` | Retículo da luneta fixa: `duplex`, `german1`, `mildot`, `chevron`, `crossdot`. |
+| `rail` | Miras acopláveis: `false` (não aceita), `"pistol"` (só 1×) ou `{y, z}` (onde a mira assenta). Sem isto: aceita todas, assentada no topo da arma. |
+| `scopeModel` | Medidas da luneta (`length`, `tube`, `ocular`, `objective`, `lens`, `ringHeight`, `eyeRelief`). `body: false` = só a lente, na ponta da luneta que já vem no modelo (Mosin). |
 | `hip`, `eyeRelief` | Posição na cintura e distância do olho até a alça na mira. |
 
 Para conferir uma arma, use a página de inspeção descrita no PR (vistas de cima, de lado e
@@ -50,3 +52,21 @@ arma e o braço continuam visíveis em volta, e só a lente mostra o mundo aumen
 - Olho fora do eixo (entrando na mira, balanço, recuo) escurece a borda: sombra da ocular.
 - O mundo em volta aproxima pouco (FOV 54°); a roda do mouse não muda o FOV com luneta.
 - AWM e ferrolho têm `scopeMount`/`scopeModel` para a luneta própria cobrir a do modelo.
+
+## Miras acopláveis
+
+Catálogo em `optics` no `armas.json` (modelos e retículos próprios, feitos no código):
+
+| id | mira | retículo |
+|---|---|---|
+| `holo` | Holográfica 1× (caixa com janela) | anel com ponto |
+| `reddot` | Red dot 1× (tubo curto) | ponto |
+| `x2` | Mira 2× (prisma compacto) | divisa acesa |
+| `x3` | Mira 3× (prisma) | divisa acesa |
+| `x4` | Luneta 4× | cruz com ponto aceso |
+| `x6` | Luneta 6× | mil-dot |
+| `x8` | Luneta 8× | mil-dot |
+
+No jogo: abra o arsenal (tecla I) e escolha em "MIRA DA ARMA NA MÃO". A escolha fica guardada
+por arma no navegador (`arena.miras`). Armas com luneta fixa (Mosin, AWM, SVD, ferrolho) não trocam.
+Miras 1× não aproximam; o retículo fica no vidro. Miras 2× a 8× usam o sistema da luneta 3D.
