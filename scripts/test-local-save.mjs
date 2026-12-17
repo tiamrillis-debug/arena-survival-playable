@@ -84,6 +84,45 @@ const duplicateState = duplicateSlots.get();
 assert.deepEqual(duplicateState.player.inventory.weaponSlots, {primary1: 'mosin', primary2: null, sidearm: 'pistol'}, 'slots duplicados não foram resolvidos');
 assert.ok(duplicateState.player.inventory.weapons.includes('mosin'), 'arma atribuída ao slot não foi preservada na lista');
 
+// Troca de arma e recarga parcial devem preservar munição independente por arma.
+const weaponState = createLocalSave(storage);
+weaponState.replace({
+  version: 1,
+  player: {inventory: {
+    equippedWeapon: 'mosin',
+    weapons: ['mosin', 'romero', 'pistol'],
+    weaponSlots: {primary1: 'mosin', primary2: 'romero', sidearm: 'pistol'},
+    weaponAmmo: {
+      mosin: {magazine: 2, reserve: 20},
+      romero: {magazine: 1, reserve: 4},
+      pistol: {magazine: 8, reserve: 50}
+    },
+    ammoReserve: 20,
+    items: []
+  }}
+});
+weaponState.update(state => {
+  state.player.inventory.weaponAmmo.mosin.magazine = 5;
+  state.player.inventory.weaponAmmo.mosin.reserve = 17;
+  state.player.inventory.equippedWeapon = 'pistol';
+});
+weaponState.update(state => {
+  state.player.inventory.weaponAmmo.pistol.magazine = 6;
+  state.player.inventory.weaponAmmo.pistol.reserve = 52;
+});
+const weaponReloaded = createLocalSave(storage).load();
+assert.deepEqual(weaponReloaded.player.inventory.weaponAmmo.mosin, {magazine: 5, reserve: 17}, 'recarga/troca perdeu munição do Mosin');
+assert.deepEqual(weaponReloaded.player.inventory.weaponAmmo.pistol, {magazine: 6, reserve: 52}, 'recarga/troca perdeu munição da pistola');
+assert.equal(weaponReloaded.player.inventory.ammoReserve, 52, 'reflexo legado não acompanhou a arma equipada');
+
+// Em conflito, o bloco canônico weaponAmmo vence o campo legado.
+weaponState.update(state => {
+  state.player.inventory.ammoReserve = 99;
+  state.player.inventory.weaponAmmo.pistol.reserve = 7;
+});
+assert.equal(weaponState.get().player.inventory.weaponAmmo.pistol.reserve, 7, 'conflito não priorizou weaponAmmo');
+assert.equal(weaponState.get().player.inventory.ammoReserve, 7, 'reflexo legado divergiu após conflito');
+
 // Autosave/flush e storage indisponível.
 const scheduled = createLocalSave(storage);
 scheduled.load();
