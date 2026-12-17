@@ -6,7 +6,7 @@ import {validateStructure, connectStructureGraph} from '../prototype/physics/str
 import {stepDoorRotation} from '../prototype/physics/door-motion.js';
 import {classifyHitZone, calculateHitDamage} from '../prototype/physics/ballistics.js';
 import {isWithinViewCone, updateTargetMemory, perceptionProfile, updateReactionState} from '../prototype/physics/perception.js';
-import {updateStuckState, botSeparationVector} from '../prototype/physics/navigation.js';
+import {updateStuckState, botSeparationVector, findGridPath} from '../prototype/physics/navigation.js';
 import {slopeMovementProfile, slopeRadiansFromHeight} from '../prototype/physics/movement.js';
 
 assert.equal(normalizeObbRotation(0), 0, 'rotação 0 deveria ser válida');
@@ -57,6 +57,12 @@ const separation=botSeparationVector({x:0,z:0},[{x:1,z:0,alive:true}],1.5);
 assert.ok(separation.x<0&&Math.abs(separation.z)<1e-12,'bot não se afasta do vizinho próximo');
 assert.deepEqual(botSeparationVector({x:0,z:0},[{x:2,z:0,alive:true}],1.5),{x:0,z:0},'vizinho distante alterou a direção');
 assert.deepEqual(botSeparationVector({x:0,z:0},[{x:.5,z:0,alive:false}],1.5),{x:0,z:0},'bot morto influenciou a separação');
+const openPath=findGridPath({x:.5,z:.5},{x:5.5,z:.5},{cellSize:1,marginCells:3,isBlocked:()=>false});
+assert.ok(openPath.length>0,'busca em grade não encontrou rota livre');
+const aroundWall=findGridPath({x:.5,z:.5},{x:5.5,z:.5},{cellSize:1,marginCells:3,isBlocked:(x,z)=>x>=2&&x<=4&&z<3.5});
+assert.ok(aroundWall.length>0&&aroundWall.some(point=>point.z>=3.5),'rota não contornou a parede pelo espaço livre');
+assert.deepEqual(findGridPath({x:.5,z:.5},{x:5.5,z:.5},{cellSize:1,marginCells:3,isBlocked:(x)=>x>=1.5&&x<=4.5}),[],'grade bloqueada deveria reportar ausência de rota');
+assert.deepEqual(findGridPath({x:0,z:0},{x:NaN,z:1}),[],'coordenada inválida gerou rota');
 assert.deepEqual(slopeMovementProfile(0),{speedMultiplier:1,canSprint:true},'terreno plano alterou o movimento');
 assert.ok(slopeMovementProfile(Math.PI/6).speedMultiplier<1,'declive não reduziu velocidade');
 assert.equal(slopeMovementProfile(.8).canSprint,false,'corrida permaneceu liberada em declive excessivo');

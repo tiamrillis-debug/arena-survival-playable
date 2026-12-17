@@ -71,7 +71,7 @@ O alcance dos bots varia de 45% a 100% do alcance-base e o campo de visão de 80
 
 ## Fase 6.2 — replanejamento local
 
-Bots que acumulam 1,5 s sem avançar pelo menos 0,22 m escolhem um destino novo em torno da posição atual; vizinhos vivos a menos de 1,3 m contribuem com uma direção de separação suave. As duas são heurísticas locais testadas; não substituem navmesh/A*, colisão rígida entre bots, planejamento ao redor de portas/escadas nem navegação completa em água.
+Bots que acumulam 1,5 s sem avançar pelo menos 0,22 m escolhem um destino novo em torno da posição atual; vizinhos vivos a menos de 1,3 m contribuem com uma direção de separação suave. A grade local (células de 2,5 m, busca limitada) cria waypoints para contornar bloqueios nos destinos e na última posição vista. O replanejamento por falta de progresso permanece local; ainda não há navmesh global, recálculo por alteração estrutural, colisão rígida entre bots ou navegação completa em escadas/água.
 
 
 ## Fase 7.2 — inclinação do terreno
