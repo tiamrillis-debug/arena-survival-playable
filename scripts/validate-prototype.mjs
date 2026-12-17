@@ -82,6 +82,7 @@ check(html.includes('WEAPON_SLOT_ORDER') && html.includes('weaponSlotAccepts') &
 check(html.includes('data-weapon-drag') && html.includes('data-weapon-slot') && html.includes("dataTransfer?.setData('text/plain'"), 'inventário de armas não possui arrastar e soltar');
 check(fs.readFileSync(savePath, 'utf8').includes('weaponSlots') && fs.readFileSync(savePath, 'utf8').includes('weaponAmmo'), 'save não possui slots e munição por arma');
 check(html.includes('function botCanSeePlayer') && html.includes('damagePlayer(8)') && html.includes('b.fireTimer=2.5'), 'bots não possuem combate limitado por visão e cadência');
+check(html.includes('isWithinViewCone({x:b.root.position.x,z:b.root.position.z},{x:player.x,z:player.z},b.root.rotation.y,110)') && fs.existsSync(path.join(prototype, 'physics/perception.js')), 'bots não respeitam o campo de visão angular');
 check(html.includes('for(let attempt=0;attempt<8;attempt++)') && html.includes('if(!blocked(tx,tz))'), 'destinos aleatórios dos bots não são validados contra colisores');
 check(html.includes('if(health<=0){recordDeath();started=false;cancelReload();'), 'morte não cancela uma recarga pendente');
 check(html.includes("renderer.domElement.addEventListener('pointercancel'"), 'gesto touch da câmera não trata pointercancel');
@@ -103,7 +104,7 @@ if (fs.existsSync(viewmodelConfigPath)) {
     check(typeof vm.hands === 'string' && fs.existsSync(path.join(prototype, 'assets/viewmodel', vm.hands)), `viewmodel.json aponta para um arquivo que não existe (${vm.hands})`);
   } catch (error) { failures.push(`viewmodel.json inválido: ${error.message}`); }
 }
-for (const file of ['world/terrain.js', 'world/vegetation.js', 'world/map-chunks.js', 'weapons/viewmodel.js', 'region-terrain.js', 'region-architecture.js', 'physics/obb.js', 'physics/volumes.js', 'physics/structure.js', 'physics/door-motion.js', 'physics/ballistics.js']) {
+for (const file of ['world/terrain.js', 'world/vegetation.js', 'world/map-chunks.js', 'weapons/viewmodel.js', 'region-terrain.js', 'region-architecture.js', 'physics/obb.js', 'physics/volumes.js', 'physics/structure.js', 'physics/door-motion.js', 'physics/ballistics.js', 'physics/perception.js']) {
   try { execFileSync(process.execPath, ['--check', path.join(prototype, file)], {stdio: 'pipe'}); } catch (error) { failures.push(`sintaxe de ${file} inválida: ${error.stderr?.toString().trim() || error.message}`); }
 }
 check(islandMap.includes('buildMinimapCanvas(512, terrainHeight'), 'minimapa não usa a mesma altura de relevo da física');

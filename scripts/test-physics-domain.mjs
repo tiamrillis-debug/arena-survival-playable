@@ -5,6 +5,7 @@ import {PHYSICS_VOLUMES, getPhysicsVolume} from '../prototype/physics/volumes.js
 import {validateStructure, connectStructureGraph} from '../prototype/physics/structure.js';
 import {stepDoorRotation} from '../prototype/physics/door-motion.js';
 import {classifyHitZone, calculateHitDamage} from '../prototype/physics/ballistics.js';
+import {isWithinViewCone} from '../prototype/physics/perception.js';
 
 assert.equal(normalizeObbRotation(0), 0, 'rotação 0 deveria ser válida');
 assert.equal(normalizeObbRotation(Math.PI / 2), Math.PI / 2, 'rotação 90 deveria ser válida');
@@ -20,6 +21,11 @@ assert.equal(calculateHitDamage(100, 0, 'head', {start: 10, end: 100, minMultipl
 assert.equal(calculateHitDamage(100, 100, 'torso', {start: 10, end: 100, minMultiplier: .5}), 50, 'dano mínimo por distância incorreto');
 assert.ok(Math.abs(calculateHitDamage(100, 55, 'torso', {start: 10, end: 100, minMultiplier: .5}) - 75) < 1e-12, 'queda de dano não é linear');
 assert.equal(calculateHitDamage(0, 20), 0, 'dano base inválido não foi neutralizado');
+assert.equal(isWithinViewCone({x: 0, z: 0}, {x: 0, z: 10}, 0), true, 'alvo à frente ficou fora do campo de visão');
+assert.equal(isWithinViewCone({x: 0, z: 0}, {x: 10, z: 0}, 0), false, 'alvo lateral fora do cone foi detectado');
+assert.equal(isWithinViewCone({x: 0, z: 0}, {x: 0, z: -10}, 0), false, 'alvo atrás foi detectado');
+assert.equal(isWithinViewCone({x: 0, z: 0}, {x: 10, z: 0}, Math.PI / 2), true, 'rotação do bot não orientou o cone');
+assert.equal(isWithinViewCone({x: 2, z: 2}, {x: 2, z: 2}, 0), false, 'posição coincidente gerou direção inválida');
 const wall0 = createObb({x: 0, z: 0, width: 4, depth: .24, rotation: 0});
 const wall90 = createObb({x: 0, z: 0, width: 4, depth: .24, rotation: Math.PI / 2});
 const far = createObb({x: 5, z: 5, width: 1, depth: 1, rotation: 0});
