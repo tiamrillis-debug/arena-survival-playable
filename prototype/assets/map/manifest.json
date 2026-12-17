@@ -1,0 +1,1731 @@
+{
+ "versao": 1,
+ "titulo": "VILA ESPERANÇA",
+ "nome": "Vila Esperança",
+ "name": "regiao1_vila_esperanca",
+ "chunkSize": 250.0,
+ "bounds": [
+  -1000.0,
+  -1000.0,
+  1000.0,
+  1000.0
+ ],
+ "spawn": {
+  "x": -60,
+  "z": 42,
+  "yaw": -1.5708
+ },
+ "streaming": {
+  "load": 180,
+  "lod1": 540,
+  "unload": 680
+ },
+ "fogDensity": 0.0042,
+ "minimap": "minimap.jpg",
+ "regiao": "regiao1_vila_esperanca",
+ "unidade": "metro",
+ "tamanhoPedaco": 250.0,
+ "pedacos": "8x8",
+ "limites": {
+  "min": [
+   -1000.0,
+   -1000.0
+  ],
+  "max": [
+   1000.0,
+   1000.0
+  ]
+ },
+ "eixos": "glTF Y para cima; +X = leste; -Z = norte (Blender +Y). Origem = centro da regiao = origem do mundo do jogo.",
+ "indicePedaco": "cx = floor(x / 250), cz = floor(z / 250); pedaco cobre x em [cx*250, cx*250+250] e z em [cz*250, cz*250+250]",
+ "nivelAgua": {
+  "rio": 4.0,
+  "lagoa": 3.6
+ },
+ "convencoes": {
+  "GROUND_": "malha do chao (usar para colisao/altura do terreno)",
+  "ROAD_": "faixa de asfalto alguns cm acima do chao (so visual)",
+  "WATER_": "superficie da agua (sem colisao; jogador afunda/nada)",
+  "BRIDGE_": "ponte (visual); colisao nas caixas COL_*_ponte*",
+  "BLD_": "construcoes; interiores acessiveis pelas portas",
+  "COL_": "caixas de colisao (cubo unitario com escala/rotacao em Y); esconder no jogo",
+  "INST_": "grupos de objetos repetidos com EXT_mesh_gpu_instancing (arvores, arbustos, cercas, postes, pedras)",
+  "LOOT_": "pontos de loot (node vazio); extras: loot_tier = comum/incomum/raro, loot_local = tipo de construcao"
+ },
+ "pois": [
+  {
+   "nome": "Vila Esperança",
+   "tipo": "vila",
+   "x": 130,
+   "z": 20
+  },
+  {
+   "nome": "Igreja e praça",
+   "tipo": "igreja",
+   "x": 130,
+   "z": 0
+  },
+  {
+   "nome": "Mercado",
+   "tipo": "mercado",
+   "x": 60,
+   "z": 110
+  },
+  {
+   "nome": "Escola",
+   "tipo": "escola",
+   "x": 250,
+   "z": -70
+  },
+  {
+   "nome": "Posto de combustível",
+   "tipo": "posto",
+   "x": 560,
+   "z": -30
+  },
+  {
+   "nome": "Posto policial da ponte",
+   "tipo": "policia",
+   "x": -110,
+   "z": 85
+  },
+  {
+   "nome": "Fazenda Boa Vista",
+   "tipo": "fazenda",
+   "x": -560,
+   "z": -560
+  },
+  {
+   "nome": "Silo e celeiro",
+   "tipo": "celeiro",
+   "x": -620,
+   "z": -610
+  },
+  {
+   "nome": "Morro da Antena",
+   "tipo": "antena",
+   "x": 660,
+   "z": -700
+  },
+  {
+   "nome": "Lagoa",
+   "tipo": "lagoa",
+   "x": -470,
+   "z": 640
+  },
+  {
+   "nome": "Serraria abandonada",
+   "tipo": "serraria",
+   "x": -780,
+   "z": 300
+  },
+  {
+   "nome": "Caixa d'água",
+   "tipo": "caixa",
+   "x": 300,
+   "z": 180
+  }
+ ],
+ "chunks": [
+  {
+   "id": "-4_-4",
+   "cx": -4,
+   "cz": -4,
+   "file": "chunks/-4_-4.glb",
+   "lod1": "chunks/-4_-4_lod1.glb",
+   "min": [
+    -1000.0,
+    -1000.0
+   ],
+   "max": [
+    -750.0,
+    -750.0
+   ],
+   "alturaMin": 9.24,
+   "alturaMax": 20.71,
+   "bytes": 331500,
+   "bytesLod1": 48844,
+   "tris": 8972,
+   "trisLod1": 512,
+   "construcoes": 0,
+   "arvores": 0,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-3_-4",
+   "cx": -3,
+   "cz": -4,
+   "file": "chunks/-3_-4.glb",
+   "lod1": "chunks/-3_-4_lod1.glb",
+   "min": [
+    -750.0,
+    -1000.0
+   ],
+   "max": [
+    -500.0,
+    -750.0
+   ],
+   "alturaMin": 9.53,
+   "alturaMax": 18.46,
+   "bytes": 360192,
+   "bytesLod1": 164420,
+   "tris": 9480,
+   "trisLod1": 980,
+   "construcoes": 0,
+   "arvores": 2,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-2_-4",
+   "cx": -2,
+   "cz": -4,
+   "file": "chunks/-2_-4.glb",
+   "lod1": "chunks/-2_-4_lod1.glb",
+   "min": [
+    -500.0,
+    -1000.0
+   ],
+   "max": [
+    -250.0,
+    -750.0
+   ],
+   "alturaMin": 12.32,
+   "alturaMax": 17.7,
+   "bytes": 440352,
+   "bytesLod1": 242560,
+   "tris": 26924,
+   "trisLod1": 6986,
+   "construcoes": 0,
+   "arvores": 78,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-1_-4",
+   "cx": -1,
+   "cz": -4,
+   "file": "chunks/-1_-4.glb",
+   "lod1": "chunks/-1_-4_lod1.glb",
+   "min": [
+    -250.0,
+    -1000.0
+   ],
+   "max": [
+    0.0,
+    -750.0
+   ],
+   "alturaMin": 10.5,
+   "alturaMax": 17.34,
+   "bytes": 444060,
+   "bytesLod1": 243636,
+   "tris": 46330,
+   "trisLod1": 13286,
+   "construcoes": 0,
+   "arvores": 168,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "0_-4",
+   "cx": 0,
+   "cz": -4,
+   "file": "chunks/0_-4.glb",
+   "lod1": "chunks/0_-4_lod1.glb",
+   "min": [
+    0.0,
+    -1000.0
+   ],
+   "max": [
+    250.0,
+    -750.0
+   ],
+   "alturaMin": 7.06,
+   "alturaMax": 15.85,
+   "bytes": 443704,
+   "bytesLod1": 243564,
+   "tris": 45652,
+   "trisLod1": 13154,
+   "construcoes": 0,
+   "arvores": 166,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "1_-4",
+   "cx": 1,
+   "cz": -4,
+   "file": "chunks/1_-4.glb",
+   "lod1": "chunks/1_-4_lod1.glb",
+   "min": [
+    250.0,
+    -1000.0
+   ],
+   "max": [
+    500.0,
+    -750.0
+   ],
+   "alturaMin": 5.99,
+   "alturaMax": 56.54,
+   "bytes": 479068,
+   "bytesLod1": 244444,
+   "tris": 65352,
+   "trisLod1": 19622,
+   "construcoes": 0,
+   "arvores": 253,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "2_-4",
+   "cx": 2,
+   "cz": -4,
+   "file": "chunks/2_-4.glb",
+   "lod1": "chunks/2_-4_lod1.glb",
+   "min": [
+    500.0,
+    -1000.0
+   ],
+   "max": [
+    750.0,
+    -750.0
+   ],
+   "alturaMin": 12.53,
+   "alturaMax": 102.19,
+   "bytes": 429980,
+   "bytesLod1": 200764,
+   "tris": 11758,
+   "trisLod1": 1658,
+   "construcoes": 0,
+   "arvores": 5,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "3_-4",
+   "cx": 3,
+   "cz": -4,
+   "file": "chunks/3_-4.glb",
+   "lod1": "chunks/3_-4_lod1.glb",
+   "min": [
+    750.0,
+    -1000.0
+   ],
+   "max": [
+    1000.0,
+    -750.0
+   ],
+   "alturaMin": 9.89,
+   "alturaMax": 87.76,
+   "bytes": 391188,
+   "bytesLod1": 162892,
+   "tris": 9998,
+   "trisLod1": 902,
+   "construcoes": 0,
+   "arvores": 3,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-4_-3",
+   "cx": -4,
+   "cz": -3,
+   "file": "chunks/-4_-3.glb",
+   "lod1": "chunks/-4_-3_lod1.glb",
+   "min": [
+    -1000.0,
+    -750.0
+   ],
+   "max": [
+    -750.0,
+    -500.0
+   ],
+   "alturaMin": 1.6,
+   "alturaMax": 14.0,
+   "bytes": 390944,
+   "bytesLod1": 193948,
+   "tris": 10156,
+   "trisLod1": 1522,
+   "construcoes": 0,
+   "arvores": 4,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-3_-3",
+   "cx": -3,
+   "cz": -3,
+   "file": "chunks/-3_-3.glb",
+   "lod1": "chunks/-3_-3_lod1.glb",
+   "min": [
+    -750.0,
+    -750.0
+   ],
+   "max": [
+    -500.0,
+    -500.0
+   ],
+   "alturaMin": 1.6,
+   "alturaMax": 16.46,
+   "bytes": 772012,
+   "bytesLod1": 534768,
+   "tris": 14588,
+   "trisLod1": 5328,
+   "construcoes": 6,
+   "arvores": 3,
+   "colisoes": 143,
+   "loot": 2
+  },
+  {
+   "id": "-2_-3",
+   "cx": -2,
+   "cz": -3,
+   "file": "chunks/-2_-3.glb",
+   "lod1": "chunks/-2_-3_lod1.glb",
+   "min": [
+    -500.0,
+    -750.0
+   ],
+   "max": [
+    -250.0,
+    -500.0
+   ],
+   "alturaMin": 8.65,
+   "alturaMax": 14.79,
+   "bytes": 480760,
+   "bytesLod1": 242992,
+   "tris": 39238,
+   "trisLod1": 10586,
+   "construcoes": 0,
+   "arvores": 128,
+   "colisoes": 25,
+   "loot": 0
+  },
+  {
+   "id": "-1_-3",
+   "cx": -1,
+   "cz": -3,
+   "file": "chunks/-1_-3.glb",
+   "lod1": "chunks/-1_-3_lod1.glb",
+   "min": [
+    -250.0,
+    -750.0
+   ],
+   "max": [
+    0.0,
+    -500.0
+   ],
+   "alturaMin": 3.01,
+   "alturaMax": 13.02,
+   "bytes": 474324,
+   "bytesLod1": 246156,
+   "tris": 98838,
+   "trisLod1": 30236,
+   "construcoes": 0,
+   "arvores": 394,
+   "colisoes": 7,
+   "loot": 0
+  },
+  {
+   "id": "0_-3",
+   "cx": 0,
+   "cz": -3,
+   "file": "chunks/0_-3.glb",
+   "lod1": "chunks/0_-3_lod1.glb",
+   "min": [
+    0.0,
+    -750.0
+   ],
+   "max": [
+    250.0,
+    -500.0
+   ],
+   "alturaMin": 2.23,
+   "alturaMax": 13.79,
+   "bytes": 442316,
+   "bytesLod1": 242984,
+   "tris": 36144,
+   "trisLod1": 10130,
+   "construcoes": 0,
+   "arvores": 123,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "1_-3",
+   "cx": 1,
+   "cz": -3,
+   "file": "chunks/1_-3.glb",
+   "lod1": "chunks/1_-3_lod1.glb",
+   "min": [
+    250.0,
+    -750.0
+   ],
+   "max": [
+    500.0,
+    -500.0
+   ],
+   "alturaMin": 7.79,
+   "alturaMax": 57.25,
+   "bytes": 477372,
+   "bytesLod1": 243740,
+   "tris": 51596,
+   "trisLod1": 14780,
+   "construcoes": 0,
+   "arvores": 189,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "2_-3",
+   "cx": 2,
+   "cz": -3,
+   "file": "chunks/2_-3.glb",
+   "lod1": "chunks/2_-3_lod1.glb",
+   "min": [
+    500.0,
+    -750.0
+   ],
+   "max": [
+    750.0,
+    -500.0
+   ],
+   "alturaMin": 32.41,
+   "alturaMax": 107.17,
+   "bytes": 597960,
+   "bytesLod1": 367760,
+   "tris": 13754,
+   "trisLod1": 3362,
+   "construcoes": 2,
+   "arvores": 4,
+   "colisoes": 27,
+   "loot": 1
+  },
+  {
+   "id": "3_-3",
+   "cx": 3,
+   "cz": -3,
+   "file": "chunks/3_-3.glb",
+   "lod1": "chunks/3_-3_lod1.glb",
+   "min": [
+    750.0,
+    -750.0
+   ],
+   "max": [
+    1000.0,
+    -500.0
+   ],
+   "alturaMin": 14.67,
+   "alturaMax": 91.68,
+   "bytes": 456960,
+   "bytesLod1": 227676,
+   "tris": 12948,
+   "trisLod1": 2048,
+   "construcoes": 0,
+   "arvores": 16,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-4_-2",
+   "cx": -4,
+   "cz": -2,
+   "file": "chunks/-4_-2.glb",
+   "lod1": "chunks/-4_-2_lod1.glb",
+   "min": [
+    -1000.0,
+    -500.0
+   ],
+   "max": [
+    -750.0,
+    -250.0
+   ],
+   "alturaMin": 4.81,
+   "alturaMax": 13.6,
+   "bytes": 473084,
+   "bytesLod1": 242336,
+   "tris": 27030,
+   "trisLod1": 6506,
+   "construcoes": 0,
+   "arvores": 75,
+   "colisoes": 24,
+   "loot": 0
+  },
+  {
+   "id": "-3_-2",
+   "cx": -3,
+   "cz": -2,
+   "file": "chunks/-3_-2.glb",
+   "lod1": "chunks/-3_-2_lod1.glb",
+   "min": [
+    -750.0,
+    -500.0
+   ],
+   "max": [
+    -500.0,
+    -250.0
+   ],
+   "alturaMin": 1.6,
+   "alturaMax": 12.09,
+   "bytes": 580660,
+   "bytesLod1": 338104,
+   "tris": 17156,
+   "trisLod1": 3722,
+   "construcoes": 0,
+   "arvores": 24,
+   "colisoes": 35,
+   "loot": 0
+  },
+  {
+   "id": "-2_-2",
+   "cx": -2,
+   "cz": -2,
+   "file": "chunks/-2_-2.glb",
+   "lod1": "chunks/-2_-2_lod1.glb",
+   "min": [
+    -500.0,
+    -500.0
+   ],
+   "max": [
+    -250.0,
+    -250.0
+   ],
+   "alturaMin": 1.6,
+   "alturaMax": 11.99,
+   "bytes": 489924,
+   "bytesLod1": 253556,
+   "tris": 18088,
+   "trisLod1": 3064,
+   "construcoes": 0,
+   "arvores": 25,
+   "colisoes": 42,
+   "loot": 0
+  },
+  {
+   "id": "-1_-2",
+   "cx": -1,
+   "cz": -2,
+   "file": "chunks/-1_-2.glb",
+   "lod1": "chunks/-1_-2_lod1.glb",
+   "min": [
+    -250.0,
+    -500.0
+   ],
+   "max": [
+    0.0,
+    -250.0
+   ],
+   "alturaMin": 2.2,
+   "alturaMax": 11.66,
+   "bytes": 477504,
+   "bytesLod1": 242276,
+   "tris": 26956,
+   "trisLod1": 6008,
+   "construcoes": 0,
+   "arvores": 68,
+   "colisoes": 37,
+   "loot": 0
+  },
+  {
+   "id": "0_-2",
+   "cx": 0,
+   "cz": -2,
+   "file": "chunks/0_-2.glb",
+   "lod1": "chunks/0_-2_lod1.glb",
+   "min": [
+    0.0,
+    -500.0
+   ],
+   "max": [
+    250.0,
+    -250.0
+   ],
+   "alturaMin": 1.99,
+   "alturaMax": 13.32,
+   "bytes": 396156,
+   "bytesLod1": 200772,
+   "tris": 10000,
+   "trisLod1": 1580,
+   "construcoes": 0,
+   "arvores": 5,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "1_-2",
+   "cx": 1,
+   "cz": -2,
+   "file": "chunks/1_-2.glb",
+   "lod1": "chunks/1_-2_lod1.glb",
+   "min": [
+    250.0,
+    -500.0
+   ],
+   "max": [
+    500.0,
+    -250.0
+   ],
+   "alturaMin": 7.79,
+   "alturaMax": 32.41,
+   "bytes": 331520,
+   "bytesLod1": 48848,
+   "tris": 8772,
+   "trisLod1": 512,
+   "construcoes": 0,
+   "arvores": 0,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "2_-2",
+   "cx": 2,
+   "cz": -2,
+   "file": "chunks/2_-2.glb",
+   "lod1": "chunks/2_-2_lod1.glb",
+   "min": [
+    500.0,
+    -500.0
+   ],
+   "max": [
+    750.0,
+    -250.0
+   ],
+   "alturaMin": 11.8,
+   "alturaMax": 46.72,
+   "bytes": 471384,
+   "bytesLod1": 241228,
+   "tris": 17232,
+   "trisLod1": 3410,
+   "construcoes": 0,
+   "arvores": 35,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "3_-2",
+   "cx": 3,
+   "cz": -2,
+   "file": "chunks/3_-2.glb",
+   "lod1": "chunks/3_-2_lod1.glb",
+   "min": [
+    750.0,
+    -500.0
+   ],
+   "max": [
+    1000.0,
+    -250.0
+   ],
+   "alturaMin": 13.38,
+   "alturaMax": 42.47,
+   "bytes": 480924,
+   "bytesLod1": 244824,
+   "tris": 75008,
+   "trisLod1": 22442,
+   "construcoes": 0,
+   "arvores": 292,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-4_-1",
+   "cx": -4,
+   "cz": -1,
+   "file": "chunks/-4_-1.glb",
+   "lod1": "chunks/-4_-1_lod1.glb",
+   "min": [
+    -1000.0,
+    -250.0
+   ],
+   "max": [
+    -750.0,
+    0.0
+   ],
+   "alturaMin": 3.74,
+   "alturaMax": 17.24,
+   "bytes": 477848,
+   "bytesLod1": 246236,
+   "tris": 101124,
+   "trisLod1": 30968,
+   "construcoes": 0,
+   "arvores": 396,
+   "colisoes": 13,
+   "loot": 0
+  },
+  {
+   "id": "-3_-1",
+   "cx": -3,
+   "cz": -1,
+   "file": "chunks/-3_-1.glb",
+   "lod1": "chunks/-3_-1_lod1.glb",
+   "min": [
+    -750.0,
+    -250.0
+   ],
+   "max": [
+    -500.0,
+    0.0
+   ],
+   "alturaMin": 5.7,
+   "alturaMax": 12.12,
+   "bytes": 474900,
+   "bytesLod1": 245244,
+   "tris": 79324,
+   "trisLod1": 23978,
+   "construcoes": 0,
+   "arvores": 308,
+   "colisoes": 14,
+   "loot": 0
+  },
+  {
+   "id": "-2_-1",
+   "cx": -2,
+   "cz": -1,
+   "file": "chunks/-2_-1.glb",
+   "lod1": "chunks/-2_-1_lod1.glb",
+   "min": [
+    -500.0,
+    -250.0
+   ],
+   "max": [
+    -250.0,
+    0.0
+   ],
+   "alturaMin": 1.6,
+   "alturaMax": 12.8,
+   "bytes": 528216,
+   "bytesLod1": 324604,
+   "tris": 10928,
+   "trisLod1": 2472,
+   "construcoes": 1,
+   "arvores": 6,
+   "colisoes": 24,
+   "loot": 1
+  },
+  {
+   "id": "-1_-1",
+   "cx": -1,
+   "cz": -1,
+   "file": "chunks/-1_-1.glb",
+   "lod1": "chunks/-1_-1_lod1.glb",
+   "min": [
+    -250.0,
+    -250.0
+   ],
+   "max": [
+    0.0,
+    0.0
+   ],
+   "alturaMin": 1.6,
+   "alturaMax": 10.5,
+   "bytes": 549852,
+   "bytesLod1": 249452,
+   "tris": 11388,
+   "trisLod1": 3008,
+   "construcoes": 3,
+   "arvores": 0,
+   "colisoes": 72,
+   "loot": 2
+  },
+  {
+   "id": "0_-1",
+   "cx": 0,
+   "cz": -1,
+   "file": "chunks/0_-1.glb",
+   "lod1": "chunks/0_-1_lod1.glb",
+   "min": [
+    0.0,
+    -250.0
+   ],
+   "max": [
+    250.0,
+    0.0
+   ],
+   "alturaMin": 6.08,
+   "alturaMax": 9.92,
+   "bytes": 1384120,
+   "bytesLod1": 829128,
+   "tris": 45976,
+   "trisLod1": 38156,
+   "construcoes": 39,
+   "arvores": 0,
+   "colisoes": 1218,
+   "loot": 34
+  },
+  {
+   "id": "1_-1",
+   "cx": 1,
+   "cz": -1,
+   "file": "chunks/1_-1.glb",
+   "lod1": "chunks/1_-1_lod1.glb",
+   "min": [
+    250.0,
+    -250.0
+   ],
+   "max": [
+    500.0,
+    0.0
+   ],
+   "alturaMin": 8.23,
+   "alturaMax": 17.41,
+   "bytes": 926948,
+   "bytesLod1": 657504,
+   "tris": 20574,
+   "trisLod1": 9274,
+   "construcoes": 9,
+   "arvores": 2,
+   "colisoes": 286,
+   "loot": 12
+  },
+  {
+   "id": "2_-1",
+   "cx": 2,
+   "cz": -1,
+   "file": "chunks/2_-1.glb",
+   "lod1": "chunks/2_-1_lod1.glb",
+   "min": [
+    500.0,
+    -250.0
+   ],
+   "max": [
+    750.0,
+    0.0
+   ],
+   "alturaMin": 12.37,
+   "alturaMax": 22.94,
+   "bytes": 514564,
+   "bytesLod1": 294808,
+   "tris": 15266,
+   "trisLod1": 2954,
+   "construcoes": 1,
+   "arvores": 7,
+   "colisoes": 60,
+   "loot": 2
+  },
+  {
+   "id": "3_-1",
+   "cx": 3,
+   "cz": -1,
+   "file": "chunks/3_-1.glb",
+   "lod1": "chunks/3_-1_lod1.glb",
+   "min": [
+    750.0,
+    -250.0
+   ],
+   "max": [
+    1000.0,
+    0.0
+   ],
+   "alturaMin": 14.93,
+   "alturaMax": 22.78,
+   "bytes": 702160,
+   "bytesLod1": 472844,
+   "tris": 40240,
+   "trisLod1": 12196,
+   "construcoes": 2,
+   "arvores": 110,
+   "colisoes": 91,
+   "loot": 1
+  },
+  {
+   "id": "-4_0",
+   "cx": -4,
+   "cz": 0,
+   "file": "chunks/-4_0.glb",
+   "lod1": "chunks/-4_0_lod1.glb",
+   "min": [
+    -1000.0,
+    0.0
+   ],
+   "max": [
+    -750.0,
+    250.0
+   ],
+   "alturaMin": 3.74,
+   "alturaMax": 14.2,
+   "bytes": 649944,
+   "bytesLod1": 422296,
+   "tris": 72332,
+   "trisLod1": 22116,
+   "construcoes": 1,
+   "arvores": 255,
+   "colisoes": 67,
+   "loot": 1
+  },
+  {
+   "id": "-3_0",
+   "cx": -3,
+   "cz": 0,
+   "file": "chunks/-3_0.glb",
+   "lod1": "chunks/-3_0_lod1.glb",
+   "min": [
+    -750.0,
+    0.0
+   ],
+   "max": [
+    -500.0,
+    250.0
+   ],
+   "alturaMin": 5.55,
+   "alturaMax": 12.31,
+   "bytes": 631248,
+   "bytesLod1": 409752,
+   "tris": 41970,
+   "trisLod1": 12192,
+   "construcoes": 1,
+   "arvores": 126,
+   "colisoes": 55,
+   "loot": 1
+  },
+  {
+   "id": "-2_0",
+   "cx": -2,
+   "cz": 0,
+   "file": "chunks/-2_0.glb",
+   "lod1": "chunks/-2_0_lod1.glb",
+   "min": [
+    -500.0,
+    0.0
+   ],
+   "max": [
+    -250.0,
+    250.0
+   ],
+   "alturaMin": 5.84,
+   "alturaMax": 12.39,
+   "bytes": 445392,
+   "bytesLod1": 221864,
+   "tris": 14042,
+   "trisLod1": 2522,
+   "construcoes": 0,
+   "arvores": 4,
+   "colisoes": 31,
+   "loot": 0
+  },
+  {
+   "id": "-1_0",
+   "cx": -1,
+   "cz": 0,
+   "file": "chunks/-1_0.glb",
+   "lod1": "chunks/-1_0_lod1.glb",
+   "min": [
+    -250.0,
+    0.0
+   ],
+   "max": [
+    0.0,
+    250.0
+   ],
+   "alturaMin": 1.6,
+   "alturaMax": 11.52,
+   "bytes": 992892,
+   "bytesLod1": 712352,
+   "tris": 22318,
+   "trisLod1": 11282,
+   "construcoes": 8,
+   "arvores": 5,
+   "colisoes": 307,
+   "loot": 10
+  },
+  {
+   "id": "0_0",
+   "cx": 0,
+   "cz": 0,
+   "file": "chunks/0_0.glb",
+   "lod1": "chunks/0_0_lod1.glb",
+   "min": [
+    0.0,
+    0.0
+   ],
+   "max": [
+    250.0,
+    250.0
+   ],
+   "alturaMin": 7.78,
+   "alturaMax": 9.0,
+   "bytes": 1368228,
+   "bytesLod1": 794744,
+   "tris": 51280,
+   "trisLod1": 40400,
+   "construcoes": 43,
+   "arvores": 0,
+   "colisoes": 1266,
+   "loot": 46
+  },
+  {
+   "id": "1_0",
+   "cx": 1,
+   "cz": 0,
+   "file": "chunks/1_0.glb",
+   "lod1": "chunks/1_0_lod1.glb",
+   "min": [
+    250.0,
+    0.0
+   ],
+   "max": [
+    500.0,
+    250.0
+   ],
+   "alturaMin": 8.23,
+   "alturaMax": 16.48,
+   "bytes": 962388,
+   "bytesLod1": 715984,
+   "tris": 16716,
+   "trisLod1": 8556,
+   "construcoes": 7,
+   "arvores": 3,
+   "colisoes": 230,
+   "loot": 5
+  },
+  {
+   "id": "2_0",
+   "cx": 2,
+   "cz": 0,
+   "file": "chunks/2_0.glb",
+   "lod1": "chunks/2_0_lod1.glb",
+   "min": [
+    500.0,
+    0.0
+   ],
+   "max": [
+    750.0,
+    250.0
+   ],
+   "alturaMin": 12.4,
+   "alturaMax": 22.94,
+   "bytes": 444828,
+   "bytesLod1": 243920,
+   "tris": 55612,
+   "trisLod1": 16316,
+   "construcoes": 0,
+   "arvores": 212,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "3_0",
+   "cx": 3,
+   "cz": 0,
+   "file": "chunks/3_0.glb",
+   "lod1": "chunks/3_0_lod1.glb",
+   "min": [
+    750.0,
+    0.0
+   ],
+   "max": [
+    1000.0,
+    250.0
+   ],
+   "alturaMin": 15.51,
+   "alturaMax": 22.78,
+   "bytes": 454624,
+   "bytesLod1": 246444,
+   "tris": 102662,
+   "trisLod1": 31754,
+   "construcoes": 0,
+   "arvores": 419,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-4_1",
+   "cx": -4,
+   "cz": 1,
+   "file": "chunks/-4_1.glb",
+   "lod1": "chunks/-4_1_lod1.glb",
+   "min": [
+    -1000.0,
+    250.0
+   ],
+   "max": [
+    -750.0,
+    500.0
+   ],
+   "alturaMin": 9.09,
+   "alturaMax": 19.7,
+   "bytes": 598524,
+   "bytesLod1": 387612,
+   "tris": 11676,
+   "trisLod1": 3088,
+   "construcoes": 3,
+   "arvores": 6,
+   "colisoes": 62,
+   "loot": 1
+  },
+  {
+   "id": "-3_1",
+   "cx": -3,
+   "cz": 1,
+   "file": "chunks/-3_1.glb",
+   "lod1": "chunks/-3_1_lod1.glb",
+   "min": [
+    -750.0,
+    250.0
+   ],
+   "max": [
+    -500.0,
+    500.0
+   ],
+   "alturaMin": 7.05,
+   "alturaMax": 13.29,
+   "bytes": 372676,
+   "bytesLod1": 176584,
+   "tris": 9768,
+   "trisLod1": 1154,
+   "construcoes": 0,
+   "arvores": 4,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-2_1",
+   "cx": -2,
+   "cz": 1,
+   "file": "chunks/-2_1.glb",
+   "lod1": "chunks/-2_1_lod1.glb",
+   "min": [
+    -500.0,
+    250.0
+   ],
+   "max": [
+    -250.0,
+    500.0
+   ],
+   "alturaMin": 4.39,
+   "alturaMax": 11.98,
+   "bytes": 533796,
+   "bytesLod1": 330940,
+   "tris": 11150,
+   "trisLod1": 2286,
+   "construcoes": 1,
+   "arvores": 8,
+   "colisoes": 24,
+   "loot": 1
+  },
+  {
+   "id": "-1_1",
+   "cx": -1,
+   "cz": 1,
+   "file": "chunks/-1_1.glb",
+   "lod1": "chunks/-1_1_lod1.glb",
+   "min": [
+    -250.0,
+    250.0
+   ],
+   "max": [
+    0.0,
+    500.0
+   ],
+   "alturaMin": 1.6,
+   "alturaMax": 11.41,
+   "bytes": 386568,
+   "bytesLod1": 188680,
+   "tris": 9900,
+   "trisLod1": 1540,
+   "construcoes": 0,
+   "arvores": 3,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "0_1",
+   "cx": 0,
+   "cz": 1,
+   "file": "chunks/0_1.glb",
+   "lod1": "chunks/0_1_lod1.glb",
+   "min": [
+    0.0,
+    250.0
+   ],
+   "max": [
+    250.0,
+    500.0
+   ],
+   "alturaMin": 6.67,
+   "alturaMax": 11.29,
+   "bytes": 345724,
+   "bytesLod1": 150672,
+   "tris": 9048,
+   "trisLod1": 728,
+   "construcoes": 0,
+   "arvores": 1,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "1_1",
+   "cx": 1,
+   "cz": 1,
+   "file": "chunks/1_1.glb",
+   "lod1": "chunks/1_1_lod1.glb",
+   "min": [
+    250.0,
+    250.0
+   ],
+   "max": [
+    500.0,
+    500.0
+   ],
+   "alturaMin": 8.0,
+   "alturaMax": 13.55,
+   "bytes": 358000,
+   "bytesLod1": 161752,
+   "tris": 9758,
+   "trisLod1": 938,
+   "construcoes": 0,
+   "arvores": 2,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "2_1",
+   "cx": 2,
+   "cz": 1,
+   "file": "chunks/2_1.glb",
+   "lod1": "chunks/2_1_lod1.glb",
+   "min": [
+    500.0,
+    250.0
+   ],
+   "max": [
+    750.0,
+    500.0
+   ],
+   "alturaMin": 10.7,
+   "alturaMax": 18.2,
+   "bytes": 446420,
+   "bytesLod1": 244228,
+   "tris": 59440,
+   "trisLod1": 17564,
+   "construcoes": 0,
+   "arvores": 229,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "3_1",
+   "cx": 3,
+   "cz": 1,
+   "file": "chunks/3_1.glb",
+   "lod1": "chunks/3_1_lod1.glb",
+   "min": [
+    750.0,
+    250.0
+   ],
+   "max": [
+    1000.0,
+    500.0
+   ],
+   "alturaMin": 11.39,
+   "alturaMax": 20.42,
+   "bytes": 453924,
+   "bytesLod1": 246176,
+   "tris": 98254,
+   "trisLod1": 30266,
+   "construcoes": 0,
+   "arvores": 398,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-4_2",
+   "cx": -4,
+   "cz": 2,
+   "file": "chunks/-4_2.glb",
+   "lod1": "chunks/-4_2_lod1.glb",
+   "min": [
+    -1000.0,
+    500.0
+   ],
+   "max": [
+    -750.0,
+    750.0
+   ],
+   "alturaMin": 7.75,
+   "alturaMax": 36.53,
+   "bytes": 378340,
+   "bytesLod1": 149656,
+   "tris": 10444,
+   "trisLod1": 764,
+   "construcoes": 0,
+   "arvores": 1,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-3_2",
+   "cx": -3,
+   "cz": 2,
+   "file": "chunks/-3_2.glb",
+   "lod1": "chunks/-3_2_lod1.glb",
+   "min": [
+    -750.0,
+    500.0
+   ],
+   "max": [
+    -500.0,
+    750.0
+   ],
+   "alturaMin": -1.0,
+   "alturaMax": 33.58,
+   "bytes": 389888,
+   "bytesLod1": 158008,
+   "tris": 9064,
+   "trisLod1": 744,
+   "construcoes": 0,
+   "arvores": 1,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-2_2",
+   "cx": -2,
+   "cz": 2,
+   "file": "chunks/-2_2.glb",
+   "lod1": "chunks/-2_2_lod1.glb",
+   "min": [
+    -500.0,
+    500.0
+   ],
+   "max": [
+    -250.0,
+    750.0
+   ],
+   "alturaMin": -1.0,
+   "alturaMax": 12.07,
+   "bytes": 454996,
+   "bytesLod1": 253332,
+   "tris": 22704,
+   "trisLod1": 5692,
+   "construcoes": 0,
+   "arvores": 65,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-1_2",
+   "cx": -1,
+   "cz": 2,
+   "file": "chunks/-1_2.glb",
+   "lod1": "chunks/-1_2_lod1.glb",
+   "min": [
+    -250.0,
+    500.0
+   ],
+   "max": [
+    0.0,
+    750.0
+   ],
+   "alturaMin": 1.6,
+   "alturaMax": 11.45,
+   "bytes": 460636,
+   "bytesLod1": 255768,
+   "tris": 73090,
+   "trisLod1": 22072,
+   "construcoes": 0,
+   "arvores": 280,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "0_2",
+   "cx": 0,
+   "cz": 2,
+   "file": "chunks/0_2.glb",
+   "lod1": "chunks/0_2_lod1.glb",
+   "min": [
+    0.0,
+    500.0
+   ],
+   "max": [
+    250.0,
+    750.0
+   ],
+   "alturaMin": 1.6,
+   "alturaMax": 10.98,
+   "bytes": 455892,
+   "bytesLod1": 257812,
+   "tris": 22112,
+   "trisLod1": 5832,
+   "construcoes": 0,
+   "arvores": 61,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "1_2",
+   "cx": 1,
+   "cz": 2,
+   "file": "chunks/1_2.glb",
+   "lod1": "chunks/1_2_lod1.glb",
+   "min": [
+    250.0,
+    500.0
+   ],
+   "max": [
+    500.0,
+    750.0
+   ],
+   "alturaMin": 1.6,
+   "alturaMax": 12.39,
+   "bytes": 407828,
+   "bytesLod1": 211232,
+   "tris": 10456,
+   "trisLod1": 1824,
+   "construcoes": 0,
+   "arvores": 6,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "2_2",
+   "cx": 2,
+   "cz": 2,
+   "file": "chunks/2_2.glb",
+   "lod1": "chunks/2_2_lod1.glb",
+   "min": [
+    500.0,
+    500.0
+   ],
+   "max": [
+    750.0,
+    750.0
+   ],
+   "alturaMin": 1.95,
+   "alturaMax": 18.29,
+   "bytes": 385740,
+   "bytesLod1": 189732,
+   "tris": 9812,
+   "trisLod1": 1292,
+   "construcoes": 0,
+   "arvores": 4,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "3_2",
+   "cx": 3,
+   "cz": 2,
+   "file": "chunks/3_2.glb",
+   "lod1": "chunks/3_2_lod1.glb",
+   "min": [
+    750.0,
+    500.0
+   ],
+   "max": [
+    1000.0,
+    750.0
+   ],
+   "alturaMin": 10.65,
+   "alturaMax": 19.19,
+   "bytes": 440016,
+   "bytesLod1": 241816,
+   "tris": 19360,
+   "trisLod1": 4442,
+   "construcoes": 0,
+   "arvores": 46,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-4_3",
+   "cx": -4,
+   "cz": 3,
+   "file": "chunks/-4_3.glb",
+   "lod1": "chunks/-4_3_lod1.glb",
+   "min": [
+    -1000.0,
+    750.0
+   ],
+   "max": [
+    -750.0,
+    1000.0
+   ],
+   "alturaMin": 19.55,
+   "alturaMax": 50.87,
+   "bytes": 402256,
+   "bytesLod1": 173848,
+   "tris": 10470,
+   "trisLod1": 1190,
+   "construcoes": 0,
+   "arvores": 3,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-3_3",
+   "cx": -3,
+   "cz": 3,
+   "file": "chunks/-3_3.glb",
+   "lod1": "chunks/-3_3_lod1.glb",
+   "min": [
+    -750.0,
+    750.0
+   ],
+   "max": [
+    -500.0,
+    1000.0
+   ],
+   "alturaMin": 7.69,
+   "alturaMax": 30.45,
+   "bytes": 376516,
+   "bytesLod1": 148172,
+   "tris": 10100,
+   "trisLod1": 686,
+   "construcoes": 0,
+   "arvores": 2,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-2_3",
+   "cx": -2,
+   "cz": 3,
+   "file": "chunks/-2_3.glb",
+   "lod1": "chunks/-2_3_lod1.glb",
+   "min": [
+    -500.0,
+    750.0
+   ],
+   "max": [
+    -250.0,
+    1000.0
+   ],
+   "alturaMin": 6.82,
+   "alturaMax": 15.98,
+   "bytes": 445116,
+   "bytesLod1": 243756,
+   "tris": 48282,
+   "trisLod1": 14144,
+   "construcoes": 0,
+   "arvores": 177,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "-1_3",
+   "cx": -1,
+   "cz": 3,
+   "file": "chunks/-1_3.glb",
+   "lod1": "chunks/-1_3_lod1.glb",
+   "min": [
+    -250.0,
+    750.0
+   ],
+   "max": [
+    0.0,
+    1000.0
+   ],
+   "alturaMin": 5.1,
+   "alturaMax": 11.65,
+   "bytes": 451288,
+   "bytesLod1": 245652,
+   "tris": 90112,
+   "trisLod1": 27752,
+   "construcoes": 0,
+   "arvores": 360,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "0_3",
+   "cx": 0,
+   "cz": 3,
+   "file": "chunks/0_3.glb",
+   "lod1": "chunks/0_3_lod1.glb",
+   "min": [
+    0.0,
+    750.0
+   ],
+   "max": [
+    250.0,
+    1000.0
+   ],
+   "alturaMin": 4.77,
+   "alturaMax": 12.06,
+   "bytes": 441916,
+   "bytesLod1": 242704,
+   "tris": 30014,
+   "trisLod1": 7682,
+   "construcoes": 0,
+   "arvores": 94,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "1_3",
+   "cx": 1,
+   "cz": 3,
+   "file": "chunks/1_3.glb",
+   "lod1": "chunks/1_3_lod1.glb",
+   "min": [
+    250.0,
+    750.0
+   ],
+   "max": [
+    500.0,
+    1000.0
+   ],
+   "alturaMin": 1.6,
+   "alturaMax": 13.66,
+   "bytes": 405924,
+   "bytesLod1": 209420,
+   "tris": 10410,
+   "trisLod1": 1542,
+   "construcoes": 0,
+   "arvores": 7,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "2_3",
+   "cx": 2,
+   "cz": 3,
+   "file": "chunks/2_3.glb",
+   "lod1": "chunks/2_3_lod1.glb",
+   "min": [
+    500.0,
+    750.0
+   ],
+   "max": [
+    750.0,
+    1000.0
+   ],
+   "alturaMin": 1.6,
+   "alturaMax": 20.83,
+   "bytes": 372328,
+   "bytesLod1": 175748,
+   "tris": 9618,
+   "trisLod1": 1178,
+   "construcoes": 0,
+   "arvores": 2,
+   "colisoes": 0,
+   "loot": 0
+  },
+  {
+   "id": "3_3",
+   "cx": 3,
+   "cz": 3,
+   "file": "chunks/3_3.glb",
+   "lod1": "chunks/3_3_lod1.glb",
+   "min": [
+    750.0,
+    750.0
+   ],
+   "max": [
+    1000.0,
+    1000.0
+   ],
+   "alturaMin": 1.6,
+   "alturaMax": 15.72,
+   "bytes": 427368,
+   "bytesLod1": 229932,
+   "tris": 10846,
+   "trisLod1": 2192,
+   "construcoes": 0,
+   "arvores": 7,
+   "colisoes": 0,
+   "loot": 0
+  }
+ ]
+}

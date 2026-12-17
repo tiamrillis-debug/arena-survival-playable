@@ -1,9 +1,9 @@
 # Mapa do Blender → jogo (blocos .glb)
 
-O jogo procura `prototype/assets/map/manifest.json` ao abrir o modo mapa.
-Se o arquivo existir, o mapa do Blender substitui o mapa procedural. Se não
-existir, o jogo usa o mapa procedural de sempre. Para forçar o procedural mesmo
-com o manifesto presente, abra o jogo com `?mapa=procedural`.
+O mapa do Blender abre pelo botão **VILA ESPERANÇA** do menu inicial, ou pelo
+endereço com `?mapa=blender`. Nesse caso o jogo lê
+`prototype/assets/map/manifest.json` e o botão MAPA passa a abrir esse mapa.
+Sem o parâmetro, o botão MAPA abre o Arquipélago de Várzea, que é procedural.
 
 Código: `prototype/world/map-chunks.js`. Teste: `scripts/test-blender-assets.mjs`.
 
@@ -33,7 +33,11 @@ Código: `prototype/world/map-chunks.js`. Teste: `scripts/test-blender-assets.mj
 | Prefixo do nome | Para que serve |
 |---|---|
 | `GROUND_` (ou `TERRAIN_`, `TERRENO_`, `CHAO_`) | Malha do chão. O jogo tira dela a altura do terreno, numa grade de 1 m. Tudo o que pisa (chão, estrada, calçada) deve estar numa malha com esse prefixo. |
-| `COL_` (ou `COLISAO_`) | Caixa de colisão. Vira uma caixa alinhada aos eixos e não é desenhada. Use cubos simples, sem rotação, cobrindo paredes e objetos sólidos. |
+| `COL_` (ou `COLISAO_`) | Caixa de colisão, que não é desenhada. É um cubo unitário com escala e com rotação **só em Y**: o jogo respeita a rotação, então paredes inclinadas e portas funcionam. O jogador pode subir em caixas baixas, como pisos e degraus. |
+| `WATER_` (ou `AGUA_`) | Superfície da água. Não tem colisão. O jogador atravessa água de até 1,1 m de profundidade; mais fundo, bloqueia, porque ainda não há natação. |
+| `LOOT_` | Nó vazio que marca um ponto de loot. Extras: `loot_tier` (`comum`, `incomum` ou `raro`) e `loot_local`. Fica em `mapState.lootPoints`. |
+| `INST_` | Objetos repetidos com `EXT_mesh_gpu_instancing`: árvores, arbustos, cercas, postes e pedras. Só projetam sombra quando o bloco está completo, perto do jogador. |
+| `ROAD_`, `BRIDGE_`, `BLD_` | Só visuais. A colisão vem das caixas `COL_`. |
 | qualquer outro | Só visual. Projeta sombra, a não ser que tenha a propriedade `arena_cast_shadow = false`. |
 
 As propriedades personalizadas do Blender viram `extras` no glTF. O jogo também
@@ -53,6 +57,9 @@ aceita estas propriedades no lugar dos prefixos de nome:
   máximo 1024 px por textura de bloco.
 - Compressão: deixe **desligada** por enquanto. O jogo lê meshopt, mas não
   lê Draco.
+- Texturas em WebP (`EXT_texture_webp`) e `KHR_texture_transform` funcionam.
+- O chão recebe um detalhe de grama de perto, aplicado pelo jogo. A textura
+  própria do bloco pode ter cerca de 0,5 m por pixel.
 
 ## manifest.json
 
@@ -71,16 +78,26 @@ aceita estas propriedades no lugar dos prefixos de nome:
 }
 ```
 
-- `bounds` é `[xMin, zMin, xMax, zMax]` em coordenadas do jogo, em metros. Se
-  faltar, o jogo usa `x`/`z` do bloco vezes `chunkSize`.
+- `bounds` do bloco é `[xMin, zMin, xMax, zMax]` em coordenadas do jogo, em
+  metros. Também valem `min: [x, z]` e `max: [x, z]`. Se faltar, o jogo usa
+  `x`/`z` (ou `cx`/`cz`) do bloco vezes `chunkSize`.
+- `bounds` no topo do manifesto (ou `limites.min`/`limites.max`) são os
+  limites do mapa. O jogador não passa deles, e o minimapa cobre exatamente
+  essa área.
+- O jogo também aceita os campos em português do exportador: `tamanhoPedaco`,
+  `limites` e `regiao`. `titulo` é o nome que aparece no HUD, e `pois` é uma
+  lista com `nome`, `x` e `z`.
+- `fogDensity`: neblina do mapa. A Região 1 usa 0,0042, que dá visibilidade
+  de 400 a 500 m.
 - `spawn`: onde o jogador nasce. `yaw` está em radianos, e 0 olha para o norte.
 - `streaming`, em metros a partir do jogador:
   - Até `load`, o bloco aparece completo e com colisão.
   - Até `lod1`, aparece a versão leve.
   - Além de `unload`, o bloco é descartado.
   - No máximo 2 blocos carregam ao mesmo tempo.
-- `minimap`: imagem quadrada vista de cima, com o norte para cima, cobrindo o
-  mapa inteiro. É opcional.
+- `minimap`: imagem quadrada vista de cima, com o norte para cima, cobrindo os
+  limites do mapa. É opcional. Gere ou atualize com
+  `node scripts/render-map-minimap.mjs http://localhost:8765/index.html`.
 - Fora de qualquer bloco carregado, a altura do chão é `defaultHeight`.
 
 A altura e as colisões vêm sempre da versão completa do bloco. Por isso, o
