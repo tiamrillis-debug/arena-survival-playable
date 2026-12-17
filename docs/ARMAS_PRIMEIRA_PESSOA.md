@@ -1,0 +1,35 @@
+# Armas em primeira pessoa (mãos humanas em todas as armas)
+
+Código: `prototype/weapons/fp-arsenal.js`. Ajustes: `prototype/assets/viewmodel/armas.json`.
+
+- Os braços são os do Blender (`maos_fp.glb`, com esqueleto, poses `Grip_R` e `Grip_L`).
+  Eles seguram **todas** as armas do inventário. As mãos simples (cápsulas) só voltam
+  com `?viewmodel=simples` ou se o arsenal não carregar.
+- Mãos e arma são desenhadas numa cena própria por cima do mundo (FOV 58°): a arma não
+  entra nas paredes.
+- Cada arma é levada ao "quadro da carabina": metros, +Y para cima, cano para −Z e origem
+  no topo do punho, onde a mão direita fecha. A mão direita fica parada; a esquerda vai
+  até o guarda-mão de cada arma.
+- A carabina feita no Blender (`carabina_fp.glb`) já vem nesse quadro (`"native": true`).
+
+## Campos de cada arma (`weapons.<id>`)
+
+Os números de posição estão no **quadro F**: a arma já girada e no tamanho real, com o
+centro em x = 0, o topo em y = 0 e a ponta do cano em z = 0 (z cresce para a coronha).
+
+| Campo | Uso |
+|---|---|
+| `modelId` / `file` | Modelo da biblioteca (`assets/models/catalog.json`) ou arquivo próprio. |
+| `rotation` | Graus (x, y, z) para o cano apontar para −Z. |
+| `length` | Comprimento real da arma, em metros. |
+| `hideIndex`, `hide`, `keep` | Malhas a esconder (braços e peças soltas que vieram no modelo). |
+| `dropBones` | Ossos cujos triângulos saem (ex.: carregador reserva preso a um osso). |
+| `grip` | Topo do punho (onde a mão direita fecha). |
+| `leftHand` | Centro do guarda-mão (onde a mão esquerda segura). |
+| `rear`, `front` | z da alça e da massa. A altura vem da própria malha, e a mira gira a arma o pouco que falta para a reta alça–massa ficar no centro da tela. |
+| `sight` | Ponto de mira explícito (luneta ou red dot). |
+| `scope` | Aumento da luneta (ex.: 4). Na mira, aparece a luneta em tela cheia e o FOV aproxima. |
+| `hip`, `eyeRelief` | Posição na cintura e distância do olho até a alça na mira. |
+
+Para conferir uma arma, use a página de inspeção descrita no PR (vistas de cima, de lado e
+a mira) ou entre no estande de treino e troque de arma pela tecla I.
