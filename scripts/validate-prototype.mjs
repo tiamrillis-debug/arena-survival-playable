@@ -67,7 +67,7 @@ check(html.includes('g.rotate(Math.atan2(dirY,dirX))') && html.includes('createR
 check(html.includes("if((gameMode!=='map'&&gameMode!=='build')||!canvas)return") && html.includes("if(gameMode==='map'||gameMode==='build'){minimapClock-=dt"), 'minimapa não atualiza nos modos mapa e construção');
 check(html.includes('joystickSprint') && html.includes('moveY<-.72') && html.includes('sprint=keys.ShiftLeft||keys.ShiftRight||runTouch||joystickSprint'), 'corrida automática do joystick não está implementada');
 check(html.includes("Math.hypot(player.x-corpse.root.position.x,player.z-corpse.root.position.z)>2"), 'transferência de cadáver não revalida proximidade');
-check(html.includes("if(loot.kind==='ammo')reserve=Math.min(weaponProfile.maxReserve,reserve+loot.amount);else transferLootItem") && !html.includes('transferLootItem(loot.label,loot.amount);reserve='), 'loot ambiental de munição pode duplicar inventário e reserva');
+check(html.includes('function addAmmoToWeapon(weaponId,amount)') && html.includes("p.weaponId||'mosin'") && html.includes("loot.ammoWeapon||'mosin'") && html.includes('weaponAmmo?.mosin?.reserve') && !html.includes("if(loot.kind==='ammo')reserve=Math.min(weaponProfile.maxReserve,reserve+loot.amount)"), 'loot de munição não usa a arma/calibre canônico');
 check(html.includes('id="doorTouch"') && html.includes("$('doorTouch').addEventListener('pointerdown'"), 'portas não possuem ação touch dedicada');
 check(html.includes('saveState=localSave.load();syncWeaponAmmoFromSave();updateWeaponHud()'), 'importação de save não sincroniza a reserva do HUD');
 check(html.includes('function exportSave()') && html.includes('JSON.stringify(localSave.get(),null,2)'), 'exportação do save não serializa o estado normalizado');

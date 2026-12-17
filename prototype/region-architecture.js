@@ -114,7 +114,7 @@ function addAmbientLootMarker(root, lootSpawns, position, groundY, label) {
   const crate = new THREE.Mesh(new THREE.BoxGeometry(.62, .38, .48), new THREE.MeshStandardMaterial({color: 0x9a713e, roughness: .9})); crate.position.y = .2; crate.castShadow = true; group.add(crate);
   const stripe = new THREE.Mesh(new THREE.BoxGeometry(.66, .045, .5), new THREE.MeshStandardMaterial({color: 0xd5b46d, roughness: .76})); stripe.position.y = .42; group.add(stripe);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(.48, .035, 6, 18), new THREE.MeshBasicMaterial({color: 0xd5ad59, transparent: true, opacity: .72})); ring.rotation.x = Math.PI / 2; ring.position.y = .04; group.add(ring);
-  root.add(group); lootSpawns.push({group, position: group.position, label, kind: 'ammo', amount: 6, collected: false});
+  root.add(group); lootSpawns.push({group, position: group.position, label, kind: 'ammo', ammoWeapon: 'mosin', amount: 6, collected: false});
 }
 
 function addHouse(root, colliders, doors, lights, lootSpawns, x, z, w, d, rotation, terrainHeight, toWorld, m, label) {
