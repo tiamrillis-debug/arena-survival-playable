@@ -17,3 +17,18 @@ export function isWithinViewCone(observer, target, yaw, fieldOfViewDegrees = 110
   const directionDot = (dx * forwardX + dz * forwardZ) / distance;
   return directionDot >= Math.cos(fov * Math.PI / 360);
 }
+
+export function updateTargetMemory(previous, target, visible, deltaSeconds, durationSeconds = 3) {
+  const duration = Number(durationSeconds);
+  if (visible) {
+    const x = Number(target?.x);
+    const z = Number(target?.z);
+    if (![x, z, duration].every(Number.isFinite) || duration <= 0) return null;
+    return {x, z, remaining: duration};
+  }
+  if (!previous || ![previous.x, previous.z, previous.remaining].every(Number.isFinite)) return null;
+  const dt = Number(deltaSeconds);
+  const elapsed = Number.isFinite(dt) && dt > 0 ? dt : 0;
+  const remaining = Math.max(0, previous.remaining - elapsed);
+  return remaining > 0 ? {x: previous.x, z: previous.z, remaining} : null;
+}
