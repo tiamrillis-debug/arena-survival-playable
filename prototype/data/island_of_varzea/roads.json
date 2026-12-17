@@ -7,92 +7,475 @@
       "id": "ROAD_P_001",
       "class": "primary",
       "width_m": 10,
+      "kind": "land",
       "from_poi": "POI_03",
-      "to_poi": "POI_05"
+      "to_poi": "POI_05",
+      "path_m": [
+        [
+          2300,
+          4200
+        ],
+        [
+          3300,
+          4550
+        ],
+        [
+          4000,
+          5100
+        ],
+        [
+          4700,
+          5600
+        ]
+      ]
     },
     {
       "id": "ROAD_P_002",
       "class": "primary",
       "width_m": 10,
+      "kind": "land",
       "from_poi": "POI_05",
-      "to_poi": "POI_06"
+      "to_poi": "POI_06",
+      "path_m": [
+        [
+          4700,
+          5600
+        ],
+        [
+          5000,
+          5000
+        ],
+        [
+          5100,
+          4450
+        ],
+        [
+          5100,
+          3900
+        ]
+      ]
     },
     {
       "id": "ROAD_P_003",
       "class": "primary",
       "width_m": 10,
+      "kind": "land",
       "from_poi": "POI_06",
-      "to_poi": "POI_07"
+      "to_poi": "POI_07",
+      "path_m": [
+        [
+          5100,
+          3900
+        ],
+        [
+          5800,
+          4250
+        ],
+        [
+          6350,
+          4900
+        ],
+        [
+          6800,
+          5700
+        ]
+      ]
     },
     {
       "id": "ROAD_P_004",
       "class": "primary",
       "width_m": 10,
+      "kind": "land",
       "from_poi": "POI_07",
-      "to_poi": "POI_08"
+      "to_poi": "POI_08",
+      "path_m": [
+        [
+          6800,
+          5700
+        ],
+        [
+          7350,
+          5900
+        ],
+        [
+          7850,
+          6200
+        ],
+        [
+          8300,
+          6500
+        ]
+      ]
     },
     {
       "id": "ROAD_S_001",
       "class": "secondary",
       "width_m": 7,
+      "kind": "land",
       "from_poi": "POI_01",
-      "to_poi": "POI_03"
+      "to_poi": "POI_03",
+      "path_m": [
+        [
+          1500,
+          3700
+        ],
+        [
+          1850,
+          3900
+        ],
+        [
+          2300,
+          4200
+        ]
+      ]
     },
     {
       "id": "ROAD_S_002",
       "class": "secondary",
       "width_m": 7,
+      "kind": "land",
       "from_poi": "POI_03",
-      "to_poi": "POI_04"
+      "to_poi": "POI_04",
+      "path_m": [
+        [
+          2300,
+          4200
+        ],
+        [
+          1850,
+          5350
+        ],
+        [
+          2150,
+          6500
+        ],
+        [
+          2600,
+          7600
+        ]
+      ]
     },
     {
       "id": "ROAD_S_003",
       "class": "secondary",
       "width_m": 7,
+      "kind": "land",
       "from_poi": "POI_04",
-      "to_poi": "POI_02"
+      "to_poi": "POI_02",
+      "path_m": [
+        [
+          2600,
+          7600
+        ],
+        [
+          2150,
+          7950
+        ],
+        [
+          1750,
+          8250
+        ],
+        [
+          1700,
+          8500
+        ]
+      ]
     },
     {
       "id": "ROAD_S_004",
       "class": "secondary",
       "width_m": 7,
+      "kind": "land",
       "from_poi": "POI_04",
-      "to_poi": "POI_11"
+      "to_poi": "POI_11",
+      "path_m": [
+        [
+          2600,
+          7600
+        ],
+        [
+          3200,
+          8050
+        ],
+        [
+          3700,
+          8350
+        ],
+        [
+          4200,
+          8500
+        ]
+      ]
     },
     {
       "id": "ROAD_S_005",
       "class": "secondary",
       "width_m": 7,
+      "kind": "land",
       "from_poi": "POI_05",
-      "to_poi": "POI_11"
+      "to_poi": "POI_11",
+      "path_m": [
+        [
+          4700,
+          5600
+        ],
+        [
+          4400,
+          6500
+        ],
+        [
+          4100,
+          7500
+        ],
+        [
+          4200,
+          8500
+        ]
+      ]
     },
     {
       "id": "ROAD_S_006",
       "class": "secondary",
       "width_m": 7,
+      "kind": "land",
       "from_poi": "POI_07",
-      "to_poi": "POI_09"
+      "to_poi": "POI_09",
+      "path_m": [
+        [
+          6800,
+          5700
+        ],
+        [
+          7350,
+          4700
+        ],
+        [
+          7700,
+          3650
+        ],
+        [
+          7900,
+          2600
+        ]
+      ]
     },
     {
-      "id": "ROAD_S_007",
+      "id": "ROAD_S_010",
       "class": "secondary",
       "width_m": 7,
+      "kind": "land",
       "from_poi": "POI_09",
-      "to_poi": "POI_10"
+      "to_poi": "POI_15",
+      "path_m": [
+        [
+          7900,
+          2600
+        ],
+        [
+          8300,
+          2690
+        ],
+        [
+          8650,
+          2810
+        ],
+        [
+          9000,
+          2880
+        ]
+      ]
+    },
+    {
+      "id": "ROAD_B_001",
+      "class": "secondary",
+      "width_m": 12,
+      "kind": "bridge",
+      "from_poi": "POI_15",
+      "to_poi": "POI_16",
+      "path_m": [
+        [
+          9000,
+          2880
+        ],
+        [
+          8950,
+          2720
+        ],
+        [
+          8880,
+          2550
+        ],
+        [
+          8820,
+          2430
+        ],
+        [
+          8790,
+          2400
+        ]
+      ],
+      "bridge_id": "SOUTHEAST_BRIDGE"
+    },
+    {
+      "id": "ROAD_S_011",
+      "class": "secondary",
+      "width_m": 7,
+      "kind": "land",
+      "from_poi": "POI_16",
+      "to_poi": "POI_18",
+      "path_m": [
+        [
+          8790,
+          2400
+        ],
+        [
+          8800,
+          2080
+        ],
+        [
+          9160,
+          1870
+        ],
+        [
+          9440,
+          1640
+        ],
+        [
+          9600,
+          1450
+        ]
+      ]
     },
     {
       "id": "ROAD_S_008",
       "class": "secondary",
       "width_m": 7,
+      "kind": "land",
       "from_poi": "POI_08",
-      "to_poi": "POI_12"
+      "to_poi": "POI_12",
+      "path_m": [
+        [
+          8300,
+          6500
+        ],
+        [
+          8600,
+          7300
+        ],
+        [
+          8700,
+          8100
+        ],
+        [
+          8500,
+          8700
+        ]
+      ]
     },
     {
-      "id": "ROAD_S_009",
+      "id": "ROAD_S_012",
       "class": "secondary",
       "width_m": 7,
-      "from_poi": "POI_05",
-      "to_poi": "POI_07"
+      "kind": "land",
+      "from_poi": "POI_01",
+      "to_poi": "POI_13",
+      "path_m": [
+        [
+          1500,
+          3700
+        ],
+        [
+          2500,
+          3150
+        ],
+        [
+          3600,
+          2550
+        ],
+        [
+          4700,
+          2050
+        ],
+        [
+          5700,
+          1660
+        ]
+      ]
+    },
+    {
+      "id": "ROAD_B_002",
+      "class": "secondary",
+      "width_m": 12,
+      "kind": "bridge",
+      "from_poi": "POI_13",
+      "to_poi": "POI_14",
+      "path_m": [
+        [
+          5700,
+          1660
+        ],
+        [
+          5600,
+          1635
+        ],
+        [
+          5500,
+          1610
+        ],
+        [
+          5400,
+          1500
+        ]
+      ],
+      "bridge_id": "SOUTH_BRIDGE"
+    },
+    {
+      "id": "ROAD_S_013",
+      "class": "secondary",
+      "width_m": 7,
+      "kind": "land",
+      "from_poi": "POI_14",
+      "to_poi": "POI_10",
+      "path_m": [
+        [
+          5400,
+          1500
+        ],
+        [
+          5600,
+          1200
+        ],
+        [
+          5800,
+          800
+        ],
+        [
+          6000,
+          450
+        ]
+      ]
+    },
+    {
+      "id": "ROAD_S_014",
+      "class": "secondary",
+      "width_m": 7,
+      "kind": "land",
+      "from_poi": "POI_16",
+      "to_poi": "POI_17",
+      "path_m": [
+        [
+          8790,
+          2400
+        ],
+        [
+          8800,
+          2250
+        ],
+        [
+          8800,
+          2080
+        ]
+      ]
     }
   ]
 }

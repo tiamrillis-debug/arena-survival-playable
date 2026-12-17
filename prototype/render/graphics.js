@@ -366,10 +366,27 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
     sun.target.updateMatrixWorld();
   }
 
+  let pipelineWarningShown = false;
   function render() {
     renderer.info.reset();
-    update();
-    if (composer) composer.render(); else { renderer.render(scene, camera); renderOverlay(); }
+    try {
+      update();
+      if (composer) composer.render(); else { renderer.render(scene, camera); renderOverlay(); }
+    } catch (error) {
+      // Um erro em céu/IBL/pós-processamento não pode deixar o jogo inteiro
+      // com um canvas preto. Desliga o pipeline opcional e renderiza a cena
+      // principal diretamente; o jogo continua jogável em qualidade reduzida.
+      if (!pipelineWarningShown) {
+        pipelineWarningShown = true;
+        console.error('[graphics] fallback para renderização direta', error);
+      }
+      disposeComposer();
+      renderer.setRenderTarget(null);
+      renderer.autoClear = true;
+      renderer.clear();
+      renderer.render(scene, camera);
+      renderOverlay();
+    }
   }
 
   // overlay: {scene, camera, visible?, beforeRender?()} ou null.

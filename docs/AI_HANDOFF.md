@@ -1,6 +1,12 @@
 # ARENA SURVIVAL — contexto para continuidade
 
-## Estado atual
+## Estado atual — 17/12/2026
+
+O repositório público está na **build 1.45.0**, commit `6f0dd84`, com o redesign do Arquipélago de Várzea. O GitHub Actions [50002797008](https://github.com/tiamrillis-debug/arena-survival-playable/actions/runs/50002797008) concluiu com sucesso, e a URL pública respondeu HTTP 200 com `build-info.json` confirmando a versão e o commit. O smoke test remoto também confirmou HTTP 200 nos módulos principais e nos JSONs de 18 POIs e 18 rotas.
+
+`npm test`, `node --check` nos módulos/scripts alterados e `git diff --check` passaram antes da publicação. O validador geográfico reportou 100 setores, três massas terrestres (aprox. 61,79 km², 5,11 km² e 3,16 km²), 18 POIs, 18 rotas conectadas e duas pontes. A cena 3D não foi confirmada visualmente: o browser local permaneceu na preparação do mapa; não declarar que o carregamento completo ou o gameplay foram validados. O mapa continua um blockout, não a versão final do jogo; não foi testado em Android físico.
+
+## Histórico — estado em 13/12/2026, superado
 
 Em 13/12/2026, o repositório público contém a **build 0.6** de um protótipo web Three.js. A demonstração está publicada em https://tiamrillis-debug.github.io/arena-survival-playable/; o repositório principal `arena-survival` permanece privado e é a fonte do projeto. Este protótipo não é Unreal Engine, APK Android ou a implementação final do jogo.
 

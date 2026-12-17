@@ -1,6 +1,6 @@
 # Arena Survival — demonstração jogável
 
-Protótipo independente de navegador em Three.js. A build 1.1 mantém o estande de treinamento e acrescenta um blockout jogável da Ilha de Várzea.
+Protótipo independente de navegador em Three.js. A build mantém o estande de treinamento e inclui um blockout jogável do Arquipélago de Várzea.
 
 ## Acessar a build
 
@@ -12,7 +12,7 @@ A tela inicial oferece **Treinamento** e **Mapa**. O código principal está em 
 
 **Treinamento:** preserva a câmera em primeira pessoa, o galpão com divisória, os quatro bots passivos, a arma e os controles já existentes. Os bots caminham, agacham e pulam, mas não atiram no jogador.
 
-**Mapa:** abre uma representação procedural de 10 × 10 km, grade de 10 × 10 setores, costa, rio, relevo, estradas e 12 POIs. Seis soldados hostis começam perto do ponto de entrada. Eles atiram e causam dano. Ao serem eliminados, deixam o Mosin e munição no chão, que podem ser recolhidos ao se aproximar.
+**Mapa:** abre uma representação procedural de 10 × 10 km com três ilhas separadas, duas pontes elevadas caminháveis, grade de 10 × 10 setores, rios, relevo, rotas e 18 POIs. Seis soldados hostis começam perto do ponto de entrada e podem causar dano. Os cadáveres permanecem no local para saque pela ação LUTEAR; não há drop automático de bot.
 
 ## Controles
 
@@ -29,7 +29,7 @@ O teste usou viewport de 640 × 360 e renderização por software. A responsivid
 
 ## Limites do blockout
 
-A Ilha de Várzea está em fase de blockout, não é o mapa final. Os centros dos POIs são aproximados; o relevo, o rio e as conexões de estrada são inferências de protótipo. A distribuição de inimigos ainda se limita aos seis soldados do encontro inicial. Não há streaming de setores, LOD, inventário completo ou spawn de inimigos e loot em todos os POIs.
+O Arquipélago de Várzea está em fase de blockout, não é o mapa final. Os centros dos POIs, relevo, rios, estradas e pontes são propostas procedurais; apenas seis soldados aparecem no encontro inicial, e inimigos/loot não são distribuídos por todos os POIs. Não há streaming de setores nem distribuição global de spawns.
 
 O jogo é uma página web, não um APK nem um projeto Unreal. Three.js 0.160 e os módulos usados ficam em `prototype/vendor/three/` (licença MIT), sem depender de CDN. Os modelos e suas licenças estão descritos em [`prototype/assets/ATTRIBUTION.md`](prototype/assets/ATTRIBUTION.md).
 
@@ -41,3 +41,7 @@ O Mapa recebeu grama procedural, margens de rio e estradas texturizadas, vegeta�
 ### Passe visual 1.32 — luz, céu e pós-processamento
 
 Céu físico, iluminação ambiente, neblina com perspectiva aérea, sombra que acompanha o jogador e pós-processamento, com presets Baixo, Médio e Alto (botão GRÁFICOS no menu ou tecla G). O código está em [`prototype/render/graphics.js`](prototype/render/graphics.js). Comparação: [`docs/img/etapa1_antes_depois.jpg`](docs/img/etapa1_antes_depois.jpg).
+
+## Regra de importação de modelos 3D
+
+**REGRA OBRIGATÓRIA: Todo modelo 3D importado de fontes externas, incluindo Google Drive, deve receber o identificador `_JOGO` antes da extensão na cópia incorporada ao projeto. Antes de importar, verificar se o modelo já existe. Nunca duplicar o identificador ou importar novamente um modelo já integrado. Depois de testar a integração, marcar o original do Drive adicionando ` OK` ao nome. Consulte `docs/SISTEMA_MODELOS_3D.md`.**

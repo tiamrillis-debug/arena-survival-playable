@@ -9,10 +9,10 @@ import * as THREE from 'three';
 
 const CHUNK_CELLS = 64;
 // Distância (m) do centro do bloco até a câmera para cada nível de detalhe.
-const LOD_DISTANCES = [700, 1500, 3200];
-const LOD_STEPS = [1, 2, 4, 8];
+const LOD_DISTANCES = [900, 2200];
+const LOD_STEPS = [1, 2, 4];
 
-export function createTerrainGrid({size = 10000, resolution = 640, heightAt, surfaceAt}) {
+export async function createTerrainGrid({size = 10000, resolution = 640, heightAt, surfaceAt, onProgress = () => {}}) {
   const verts = resolution + 1, step = size / resolution;
   const heights = new Float32Array(verts * verts);
   const surfaces = new Uint8Array(verts * verts * 3);
@@ -24,6 +24,10 @@ export function createTerrainGrid({size = 10000, resolution = 640, heightAt, sur
       heights[k] = heightAt(x, z);
       const s = surfaceAt(x, z, heights[k]);
       surfaces[k * 3] = s[0] * 255; surfaces[k * 3 + 1] = s[1] * 255; surfaces[k * 3 + 2] = s[2] * 255;
+    }
+    if (gz % 8 === 0 || gz === verts - 1) {
+      onProgress(gz / (verts - 1));
+      await new Promise(resolve => requestAnimationFrame(resolve));
     }
   }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -94,7 +98,7 @@ export function createTerrainMesh(root, grid, material) {
     mesh.receiveShadow = true; mesh.name = `terreno ${cx},${cz}`;
     group.add(mesh);
     const center = new THREE.Vector3(-half + (cx + .5) * CHUNK_CELLS * step, 0, -half + (cz + .5) * CHUNK_CELLS * step);
-    chunks.push({cx, cz, mesh, lod, center, geometries: [null, null, null, geometry]});
+    chunks.push({cx, cz, mesh, lod, center, geometries: [null, null, geometry]});
   }
 
   // Escolhe o LOD de cada bloco pela distância horizontal até a câmera.
@@ -164,7 +168,7 @@ vec3 rockZ = texture2D(tRock, vTerrainWorld.xy / 11.0).rgb;
 vec3 tw = pow(abs(up), vec3(4.0)); tw /= (tw.x + tw.y + tw.z);
 vec3 rock = rockX * tw.x + rockTop * tw.y + rockZ * tw.z;
 float slope = 1.0 - clamp(up.y, 0.0, 1.0);
-float rockW = clamp(smoothstep(.22, .36, slope + (macro.r - .5) * .1) + smoothstep(175.0, 240.0, vTerrainWorld.y) * .7, 0.0, 1.0);
+float rockW = clamp(smoothstep(.16, .31, slope + (macro.r - .5) * .12) + smoothstep(190.0, 285.0, vTerrainWorld.y) * .65, 0.0, 1.0);
 float dirtW = clamp(max(vSurface.g, smoothstep(.66, .8, macroB.g) * .6) + smoothstep(.14, .22, slope) * .5, 0.0, 1.0);
 float sandW = clamp(vSurface.r, 0.0, 1.0);
 vec3 terrainCol = mix(grass, dirt, dirtW);

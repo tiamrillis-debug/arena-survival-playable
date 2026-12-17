@@ -1,0 +1,99 @@
+name: Converter um modelo Blender individual
+
+on:
+  workflow_dispatch:
+    inputs:
+      drive_file_id:
+        description: 'ID do arquivo ZIP no Google Drive'
+        required: true
+        type: string
+      drive_file_name:
+        description: 'Nome original do ZIP'
+        required: true
+        type: string
+      blender_version:
+        description: 'Versão do Blender'
+        required: false
+        default: '4.3'
+        type: string
+      publish_to_repo:
+        description: 'Publicar o GLB no repositório se tiver menos de 99 MB'
+        required: false
+        default: true
+        type: boolean
+      source_url:
+        description: 'URL alternativa do ZIP para processamento'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  convert-single:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
+      DRIVE_FILE_NAME: ${{ inputs.drive_file_name }}
+      SOURCE_URL: ${{ inputs.source_url }}
+      ARENA_OPTIMIZE_TEXTURES: '1'
+      ARENA_MAX_TEXTURE_SIZE: '1024'
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar Blender x86_64
+        uses: bradyajohnston/setup-blender@v5
+        with:
+          version: ${{ inputs.blender_version }}
+
+      - name: Verificar Blender
+        run: blender --version
+
+      - name: Instalar gdown
+        run: python3 -m pip install --quiet gdown
+
+      - name: Baixar somente o ZIP selecionado
+        run: |
+          mkdir -p drive-input
+          if [ -n "$SOURCE_URL" ]; then
+            curl -L --fail --retry 3 "$SOURCE_URL" -o "drive-input/${DRIVE_FILE_NAME}"
+          else
+            gdown "https://drive.google.com/uc?id=${DRIVE_FILE_ID}" \
+              --output "drive-input/${DRIVE_FILE_NAME}"
+          fi
+          unzip -t "drive-input/${DRIVE_FILE_NAME}"
+
+      - name: Converter o BLEND selecionado para GLB
+        run: |
+          python3 scripts/public_drive_blend_pipeline.py \
+            --input-dir drive-input \
+            --blender-script scripts/blender_export_glb.py \
+            --output-dir converted-models
+
+      - name: Validar o GLB
+        run: |
+          test -n "$(find converted-models -type f -name '*.glb' -print -quit)"
+          find converted-models -type f -printf '%f %s bytes\n'
+
+      - name: Empacotar resultado individual
+        uses: actions/upload-artifact@v4
+        with:
+          name: modelo-individual-${{ inputs.drive_file_name }}-${{ github.run_number }}
+          path: converted-models/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publicar GLB individual no repositório
+        if: ${{ inputs.publish_to_repo == true }}
+        run: |
+          find converted-models -type f -name '*.glb' -size +99M -print -exec rm -f {} \;
+          mkdir -p prototype/assets/models/importados-drive
+          cp -n converted-models/*.glb prototype/assets/models/importados-drive/ 2>/dev/null || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add prototype/assets/models/importados-drive
+          git diff --cached --quiet || git commit -m "feat: importar modelo individual convertido"
+          git push

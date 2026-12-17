@@ -1,0 +1,98 @@
+name: Converter modelos Blender do Google Drive
+
+on:
+  workflow_dispatch:
+    inputs:
+      drive_folder_id:
+        description: 'ID da pasta do Drive MODELOS 3D'
+        required: false
+        type: string
+      blender_version:
+        description: 'Versão do Blender'
+        required: false
+        default: '4.3'
+        type: string
+      publish_to_repo:
+        description: 'Publicar GLBs pequenos no repositório'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      DRIVE_FOLDER_ID: ${{ inputs.drive_folder_id }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar Blender x86_64
+        uses: bradyajohnston/setup-blender@v5
+        with:
+          version: ${{ inputs.blender_version }}
+
+      - name: Verificar Blender
+        run: blender --version
+
+      - name: Instalar dependências do Drive
+        if: ${{ inputs.drive_folder_id != '' }}
+        run: python3 -m pip install --quiet google-api-python-client google-auth google-auth-httplib2 google-auth-oauthlib gdown
+
+      - name: Baixar pasta pública do Drive
+        if: ${{ inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON == '' }}
+        run: |
+          gdown --folder "https://drive.google.com/drive/folders/${DRIVE_FOLDER_ID}" --output drive-input || echo 'Alguns arquivos públicos não puderam ser baixados; continuando com os arquivos obtidos.'
+
+      - name: Baixar ZIPs privados do Drive
+        if: ${{ inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON != '' }}
+        run: |
+          python3 scripts/drive_blend_pipeline.py \
+            --folder-id "$DRIVE_FOLDER_ID" \
+            --service-account-json "$GOOGLE_SERVICE_ACCOUNT_JSON" \
+            --blender-script scripts/blender_export_glb.py \
+            --output-dir converted-models
+
+      - name: Converter BLEND público para GLB
+        if: ${{ inputs.drive_folder_id != '' && env.GOOGLE_SERVICE_ACCOUNT_JSON == '' }}
+        run: |
+          python3 scripts/public_drive_blend_pipeline.py \
+            --input-dir drive-input \
+            --blender-script scripts/blender_export_glb.py \
+            --output-dir converted-models
+
+      - name: Validar arquivos GLB
+        if: ${{ inputs.drive_folder_id != '' }}
+        run: |
+          test -n "$(find converted-models -type f -name '*.glb' -print -quit)"
+          find converted-models -type f -name '*.glb' -printf '%p %s bytes\n' | sort
+
+      - name: Empacotar resultados para download
+        if: ${{ inputs.drive_folder_id != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: modelos-glb-convertidos-${{ github.run_number }}
+          path: converted-models/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publicar somente arquivos pequenos no repositório
+        if: ${{ inputs.publish_to_repo == true && inputs.drive_folder_id != '' }}
+        run: |
+          find converted-models -type f -name '*.glb' -size +99M -print -exec rm -f {} \;
+          mkdir -p prototype/assets/models/importados-drive
+          cp -n converted-models/*.glb prototype/assets/models/importados-drive/ 2>/dev/null || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add prototype/assets/models/importados-drive
+          git diff --cached --quiet || git commit -m 'chore: importar modelos GLB convertidos do Drive'
+          git push
+
+      - name: Informar que o teste foi somente de instalação
+        if: ${{ inputs.drive_folder_id == '' }}
+        run: echo 'Blender instalado e validado. Para converter os modelos, informe drive_folder_id.'

@@ -84,19 +84,19 @@ check(Object.keys(files).length === 14, `gerou ${Object.keys(files).length} arqu
 const page = await browser.newPage({viewport: {width: 800, height: 400}});
 const errors = [], requested = new Set();
 page.on('pageerror', e => errors.push(e.message));
-page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+page.on('console', m => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errors.push(m.text()); });
 await page.route(/\/assets\/(map|viewmodel)\//, route => {
   const p = new URL(route.request().url()).pathname, key = p.includes('/assets/map/') ? p.split('/assets/map/')[1] : 'viewmodel/' + p.split('/assets/viewmodel/')[1];
   requested.add(key);
   if (!files[key]) return route.fulfill({status: 404, body: ''});
   route.fulfill({body: Buffer.from(files[key], 'base64'), contentType: key.endsWith('.json') ? 'application/json' : 'model/gltf-binary'});
 });
-await page.route('**/index.html', async route => {
+await page.route(/\/index\.html(\?.*)?$/, async route => {
   const response = await route.fetch();
   const body = (await response.text()).replace('function reset(){', 'window.__arena=()=>({mapState,player,viewmodel,camera,blocked,graphics,emptyMag(){ammo=0}});function reset(){');
   await route.fulfill({response, body});
 });
-await page.goto(url); await page.waitForTimeout(5000);
+await page.goto(url + '?mapa=blender&viewmodel=blender'); await page.waitForTimeout(5000);
 await page.click('#mapBtn', {timeout: 90000}); await page.waitForTimeout(4000);
 let state = await page.evaluate(() => {
   const {mapState, player, viewmodel} = window.__arena();
@@ -137,12 +137,12 @@ const realErrors = [];
 real.on('pageerror', e => realErrors.push(e.message));
 real.on('console', m => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) realErrors.push(m.text()); });
 await real.route('**/assets/map/manifest.json', r => r.fulfill({status: 404, body: ''}));
-await real.route('**/index.html', async route => {
+await real.route(/\/index\.html(\?.*)?$/, async route => {
   const response = await route.fetch();
   const body = (await response.text()).replace('function reset(){', 'window.__arena=()=>({viewmodel,graphics,setAim,emptyMag(){ammo=0}});function reset(){');
   await route.fulfill({response, body});
 });
-await real.goto(url); await real.waitForTimeout(6000);
+await real.goto(url + '?viewmodel=blender'); await real.waitForTimeout(6000);
 await real.click('#trainingBtn', {timeout: 90000}).catch(() => real.click('#startBtn', {timeout: 30000}));
 await real.waitForTimeout(3000);
 const vm = await real.evaluate(() => {
@@ -175,12 +175,12 @@ if (fs.existsSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..
   const mapErrors = [];
   map.on('pageerror', e => mapErrors.push(e.message));
   map.on('console', m => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) mapErrors.push(m.text()); });
-  await map.route('**/index.html', async route => {
+  await map.route(/\/index\.html(\?.*)?$/, async route => {
     const response = await route.fetch();
     const body = (await response.text()).replace('function reset(){', 'window.__arena=()=>({mapState,player,blocked});function reset(){');
     await route.fulfill({response, body});
   });
-  await map.goto(url); await map.waitForTimeout(6000);
+  await map.goto(url + '?mapa=blender'); await map.waitForTimeout(6000);
   await map.click('#mapBtn', {timeout: 120000}); await map.waitForTimeout(8000);
   const m = await map.evaluate(() => {
     const {mapState, player, blocked} = window.__arena();

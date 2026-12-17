@@ -1,8 +1,8 @@
-## 1.35.0 — 17/12/2026
+## 1.46.0 — 17/12/2026
 
 ### Região 1: Vila Esperança, o primeiro mapa feito no Blender
 
-- O modo Mapa abre na **Vila Esperança**, uma área de 2 × 2 km com:
+- Novo botão **VILA ESPERANÇA** no menu inicial (ou `?mapa=blender` no endereço). Ele abre a Vila Esperança, uma área de 2 × 2 km com:
   - a vila (igreja, mercado, escola e casas com interior);
   - um posto de combustível e um posto policial na ponte;
   - uma fazenda com silo, uma serraria, o morro da antena, uma lagoa, um rio e florestas.
@@ -19,8 +19,122 @@
 - O chão ganha um detalhe de grama de perto.
 - Minimapa gerado a partir do próprio mapa, com os nomes dos lugares (`scripts/render-map-minimap.mjs`).
 - Os 120 pontos de loot do Blender ficam disponíveis no código (`mapState.lootPoints`), mas ainda não geram itens.
-- O mapa procedural antigo continua acessível com `?mapa=procedural`.
+- O botão MAPA continua abrindo o Arquipélago de Várzea.
 - Não testado em Android físico.
+## 1.45.0 — 17/12/2026
+
+### Redesign jogável do Arquipélago de Várzea
+
+- A máscara de terreno agora forma três massas terrestres separadas — principal, meridional e sudeste — com áreas cartográficas aproximadas de 61,79 km², 5,11 km² e 3,16 km² dentro do mundo lógico de 10 × 10 km.
+- Quatro macroformas de relevo criam massas largas de morros/planaltos; a cadeia da ilha sul foi reposicionada para dentro da costa e a terceira ilha recebeu um dorso próprio.
+- Duas pontes elevadas têm malha, guarda-corpos e pilares; os perfis entram na consulta de altura e na caminhada, conectando a ilha principal às duas ilhas secundárias sem preencher os canais ao nível do terreno.
+- O conjunto foi ampliado para 18 POIs; coordenadas que estavam na água foram corrigidas, setores recalculados e os 100 setores voltaram a apontar para os POIs corretos.
+- As rotas passaram a usar polilinhas explícitas. As duas pontes são rotas tipadas como travessia; estradas antigas que atravessariam canais foram substituídas por conexões entre cabeceiras.
+- O minimapa acompanha os novos caminhos, desenha as pontes e identifica POIs por número. Rios e afluente foram redirecionados para permanecer sobre a geografia revisada.
+- O nome visual e os documentos da demo passam a usar “Arquipélago de Várzea”.
+- O validator verifica pontos em terra, separação entre ilhas, setores correspondentes, rotas terrestres sem cruzar água, conectividade do grafo e extremos das duas pontes.
+
+#### Limites de verificação
+
+Este é um blockout procedural original, guiado pela leitura geral da referência, não uma cópia nem arte final. A validação automatizada é obrigatória antes da publicação; avaliação 3D interativa depende de navegador com WebGL habilitado. Não testado em Android físico.
+
+## 1.44.0 — 17/12/2026
+
+### Velocidade de caminhada e voo
+
+- A velocidade base de caminhada passou de `3.3` para `30`, igualando a velocidade de voo horizontal anterior.
+- A velocidade horizontal de voo passou de `30` para `150`, cinco vezes a velocidade anterior.
+- A velocidade vertical de voo passou de `24` para `120`, também cinco vezes a anterior.
+- O modo Construção deixou de usar um valor separado de `10` e passou a respeitar a mesma velocidade base do personagem.
+
+## 1.43.0 — 17/12/2026
+
+### Mira ADS no botão direito
+
+- Corrigido o botão direito do mouse para abrir a mira ADS enquanto uma arma estiver na mão.
+- Ao soltar o botão direito, a mira retorna ao modo normal.
+- O menu de contexto do navegador é bloqueado durante a partida para não interromper o controle.
+- A causa era a ausência de qualquer listener para `button === 2`; a função `setAim()` existia, mas só era acionada pelo teclado, pelo botão visual e pelo touch.
+
+## 1.42.0 — 17/12/2026
+
+### Correção do saque de arma no modo Construção
+
+- Corrigido o caso mostrado no print em que o slot MOSIN ficava ativo no modo Construção, mas a arma permanecia invisível.
+- A raiz da arma agora fica visível sempre que existe uma arma efetivamente sacada (`weaponCarryState === 'held'`), inclusive no modo Construção.
+- A arma continua oculta quando está guardada ou enquanto uma peça de construção está sendo posicionada.
+
+## 1.41.0 — 17/12/2026
+
+### Correção de visibilidade ao sacar armas pelos slots
+
+- Corrigido o estado visual da arma em primeira pessoa ao clicar nos slots rápidos ou nos slots do inventário.
+- `refreshCarriedWeaponVisual()` agora sincroniza a raiz do grupo da arma com o modo atual: a arma reaparece em Treinamento/Mapa e continua guardada durante a Construção ou a colocação de peças.
+- A causa era a visibilidade do grupo raiz permanecer falsa após o fluxo de Construção, enquanto o clique atualizava apenas os filhos (`proceduralGun`, `rifleModel` e mãos); por isso a arma podia estar corretamente equipada, mas invisível no render.
+
+## 1.40.0 — 17/12/2026
+
+### Carregamento progressivo antes do Mapa
+
+- A entrada em MAPA/CONSTRUÇÃO agora mostra uma tela de carregamento antes da preparação do mundo, com porcentagem baseada nas linhas de terreno e nas células de vegetação processadas.
+- A geração da grade de terreno e a enumeração das árvores foram divididas em lotes que cedem frames ao navegador, evitando que o overlay fique invisível enquanto o thread principal está ocupado.
+- O jogo só libera os controles depois que terreno, vegetação e assets de vegetação terminaram; falhas removem a cena temporária e permitem tentar novamente.
+- A validação em Android físico e o E2E interativo do clique em MAPA ainda estão pendentes.
+
+## 1.39.0 — 16/12/2026
+
+### Fase 2.3 — resolução de penetração em OBB
+
+- Criada `resolveCircleObb`, que calcula a menor saída de uma cápsula circular penetrando em um OBB, inclusive com rotação de 90 graus e quando o centro está dentro da parede.
+- O movimento do jogador agora aplica até quatro passagens de depenetração para resolver colisores empilhados e casos extremos após carga de save ou deslocamento grande.
+- A resolução usa a mesma geometria rotacionada do bloqueio horizontal, evitando o desencaixe axis-aligned que deixava o jogador preso ou apoiado dentro da parede.
+- Adicionados testes para penetração interna e OBB rotacionado.
+
+## 1.38.0 — 16/12/2026
+
+### Fase 3.4 — escadas físicas e suporte entre níveis
+
+- Escadas agora usam seis colisores OBB, um por degrau, com altura progressiva e orientação compatível com a rotação da peça.
+- O collider de cada degrau é caminhável e bloqueia atravessamento lateral conforme a geometria do degrau.
+- A validação estrutural passou a exigir que uma escada tenha dois pisos conectados em níveis diferentes, cobrindo origem e destino.
+- A inferência determinística de conexões seleciona os pisos inferior e superior mais próximos dentro do limite estrutural.
+- Foram adicionados testes para rejeitar escada sem destino, aceitar escada entre níveis e inferir as duas conexões.
+
+## 1.37.0 — 16/12/2026
+
+### Fase 2/3 — movimento subdividido, parkour e grafo de construção
+
+- O deslocamento horizontal do jogador agora é subdividido em passos curtos e cada subpasso consulta a cápsula contra os colisores OBB, evitando atravessar paredes em corrida ou baixa taxa de quadros.
+- O espaço do parkour passou a usar os colisores rotacionados e o destino só é aceito depois da verificação de todos os pontos do arco, incluindo o volume do jogador.
+- O grafo estrutural agora infere conexões espaciais determinísticas para mapas antigos e presets, valida conexões ao importar e aplica a mesma validação ao colocar estruturas.
+- O preset de casa 8×8 é conectado antes da validação, rejeitando a estrutura se houver peça sem suporte.
+- O carregamento de construções antigas preserva as peças e completa conexões possíveis antes de emitir diagnóstico para estruturas ainda incompletas.
+
+Ainda permanecem para a conclusão integral das Fases 2/3: resolução geométrica de penetração em casos extremos, validação física detalhada de escadas por degrau, continuidade mínima de paredes e testes visuais/touch em dispositivo real.
+
+## 1.36.0 — 16/12/2026
+
+### Fase 2 — domínio físico comum e suporte estrutural inicial
+
+- Criado o domínio puro de OBB com rotações válidas em quartos de volta, teste de sobreposição, interseção cápsula/OBB e sweep subdividido contra tunneling.
+- Criado o catálogo compartilhado de volumes para fundação, paredes, aberturas, portas, janelas, escadas, tetos, player, bots e veículos, com dimensões, collider, suporte, caminhada, cobertura e material.
+- Criada a validação pura da cadeia estrutural para detectar conexões ausentes, paredes órfãs, portas/janelas sem parede compatível, tetos sem suporte e escadas sem piso.
+- O modo Construção passou a usar o OBB comum para espaço ocupado e os metadados do catálogo nos colisores renderizados.
+- O movimento do jogador passou a consultar a interseção cápsula/OBB, mantendo o comportamento de colisão alinhado às peças rotacionadas.
+- Adicionado `scripts/test-physics-domain.mjs` aos gates de validação dos dois repositórios.
+
+Esta unidade não declara concluídas ainda as fases de tunneling em runtime, parkour completo, integridade de estruturas importadas, escadas físicas por degrau ou preset de casa; elas continuam como próximas tarefas da Fase 2/3.
+
+## 1.35.0 — 16/12/2026
+
+### Fase 1 — save determinístico de munição e gate de recuperação
+
+- `weaponAmmo` passou a ser a fonte canônica por arma; `ammoReserve` permanece somente como reflexo de compatibilidade da arma equipada.
+- Atualizações legadas que alteram apenas `ammoReserve` são migradas para `weaponAmmo` sem criar duas reservas independentes; em conflito explícito, o bloco canônico vence.
+- Saves antigos sem `weaponAmmo` migram a reserva única para a arma equipada, preservando slots válidos.
+- Limites de carregador e reservas negativas/acima da capacidade são normalizados.
+- O teste local agora cobre save novo, migração legada, três slots, recarga parcial, conflito de fontes, backup, backup corrompido, fallback, autosave/flush e storage indisponível.
+- Validadores de protótipo, editor, mundo e escopo passaram nos repositórios principal e jogável.
 
 ## 1.34.0 — 15/12/2026
 

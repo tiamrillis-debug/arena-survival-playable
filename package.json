@@ -1,0 +1,11 @@
+{
+  "name": "arena-survival-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/validate-all.mjs",
+    "test:static": "node scripts/validate-prototype.mjs && node scripts/validate-build-editor.mjs && node scripts/validate-world-data.mjs && node scripts/validate-repository-scope.mjs",
+    "test:domain": "node tests/domain/physics-domain.test.mjs",
+    "test:save": "node scripts/test-local-save.mjs"
+  }
+}

@@ -1,0 +1,2238 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-16T22:57:00Z",
+ "models": [
+  {
+   "id": "akm_aluminium_double_mag",
+   "displayName": "AKM CARREGADOR ALUMÍNIO DUPLO",
+   "category": "armas",
+   "file": "akm_aluminium_double_mag_JOGO.glb",
+   "thumb": "thumbs/akm_aluminium_double_mag_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.25,
+   "size": [
+    0.0595,
+    0.2164,
+    0.1725
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 16805,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "19o4TviSAjTsGbDbnDkPRZL-hzzTB6MGV",
+    "originalName": "akm_aluminium_double_mag.glb",
+    "nameNoDrive": "akm_aluminium_double_mag OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "akm_reload_animation",
+   "displayName": "AKM COM ANIMAÇÃO DE RECARGA",
+   "category": "armas",
+   "file": "akm_reload_animation_JOGO.glb",
+   "thumb": "thumbs/akm_reload_animation_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.9,
+   "size": [
+    110295.1835,
+    128347.7176,
+    107210.1833
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 7e-06,
+   "triangles": 20532,
+   "materials": 3,
+   "textures": 2,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "12sPTfgt8nxiL-9ED4F_c_tcYnNaCoMP3",
+    "originalName": "akm_reload_animation.glb",
+    "nameNoDrive": "akm_reload_animation OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "animated_shotgun",
+   "displayName": "ESPINGUDA ANIMADA",
+   "category": "armas",
+   "file": "animated_shotgun_JOGO.glb",
+   "thumb": "thumbs/animated_shotgun_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.0,
+   "size": [
+    405.6295,
+    3304.3634,
+    4225.216
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.000237,
+   "triangles": 28530,
+   "materials": 6,
+   "textures": 4,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1oXhSlNNPaw9Q9TFhA1KNi1mq8PItV0mZ",
+    "originalName": "animated_shotgun.glb",
+    "nameNoDrive": "animated_shotgun OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "awm_rifle",
+   "displayName": "FUZIL AWM",
+   "category": "armas",
+   "file": "awm_rifle_JOGO.glb",
+   "thumb": "thumbs/awm_rifle_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.3,
+   "size": [
+    102.5106,
+    118.6809,
+    468.8338
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.002773,
+   "triangles": 77973,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "104cq3G4m0t8dlw0dEJaSnm4b6CJ4hWRW",
+    "originalName": "awm_rifle.glb",
+    "nameNoDrive": "awm_rifle OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "beretta_92_fs",
+   "displayName": "PISTOLA BERETTA 92 FS",
+   "category": "armas",
+   "file": "beretta_92_fs_JOGO.glb",
+   "thumb": "thumbs/beretta_92_fs_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.22,
+   "size": [
+    0.2158,
+    0.1372,
+    0.0382
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 7205,
+   "materials": 2,
+   "textures": 2,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1Hv0NxEdtkwXtJ2Bx_hqskAXL7sO22TGg",
+    "originalName": "beretta_92_fs.glb",
+    "nameNoDrive": "beretta_92_fs OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "beretta_pmx_pmxs_comune",
+   "displayName": "PISTOLA BERETTA PMX COMUM",
+   "category": "armas",
+   "file": "beretta_pmx_pmxs_comune_JOGO.glb",
+   "thumb": "thumbs/beretta_pmx_pmxs_comune_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.6,
+   "size": [
+    7.486,
+    23.8495,
+    64.2083
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.009345,
+   "triangles": 56382,
+   "materials": 2,
+   "textures": 2,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1B99FH03sAgDaQbzZV-U8awPuLcyCXsyU",
+    "originalName": "beretta_pmx_pmxs_comune.glb",
+    "nameNoDrive": "beretta_pmx_pmxs_comune OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "chainsaw",
+   "displayName": "MOTOSSERRA",
+   "category": "equipamentos",
+   "file": "chainsaw_JOGO.glb",
+   "thumb": "thumbs/chainsaw_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.9,
+   "size": [
+    4.4982,
+    4.3055,
+    12.3419
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.072922,
+   "triangles": 274402,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1nb80v1hVq_iw5cbOK3bbHSK1Bx41SlPi",
+    "originalName": "chainsaw.glb",
+    "nameNoDrive": "chainsaw OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "first-person_arm__hand_-_fingerless_gloves",
+   "displayName": "BRAÇOS E MÃOS (LUVA SEM DEDOS)",
+   "category": "personagens",
+   "file": "first-person_arm__hand_-_fingerless_gloves_JOGO.glb",
+   "thumb": "thumbs/first-person_arm__hand_-_fingerless_gloves_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": false,
+   "targetMeters": 0.9,
+   "size": [
+    0.3149,
+    0.9995,
+    0.9584
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 16432,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1bj97KdoiNZFeaEQXCHyLoXb4y6iV5ftC",
+    "originalName": "first-person_arm__hand_-_fingerless_gloves.glb",
+    "nameNoDrive": "first-person_arm__hand_-_fingerless_gloves OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "g17_gen_5_handgun__olight_-_nsw_police_force",
+   "displayName": "PISTOLA G17 GEN 5 TÁTICA",
+   "category": "armas",
+   "file": "g17_gen_5_handgun__olight_-_nsw_police_force_JOGO.glb",
+   "thumb": "thumbs/g17_gen_5_handgun__olight_-_nsw_police_force_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.35,
+   "size": [
+    0.3117,
+    1.2325,
+    3.5154
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.099561,
+   "triangles": 73200,
+   "materials": 5,
+   "textures": 4,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1ybSTyJRVRhO75N-XAk-uo1gSzGIkf7SE",
+    "originalName": "g17_gen_5_handgun__olight_-_nsw_police_force.glb",
+    "nameNoDrive": "g17_gen_5_handgun__olight_-_nsw_police_force OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "half-life_2_rtx_shotgun_spas-12",
+   "displayName": "ESPINGUDA SPAS-12",
+   "category": "armas",
+   "file": "half-life_2_rtx_shotgun_spas-12_JOGO.glb",
+   "thumb": "thumbs/half-life_2_rtx_shotgun_spas-12_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.0,
+   "size": [
+    3.3687,
+    9.3784,
+    38.749
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.025807,
+   "triangles": 41939,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1Izw3P-JJNz2I5TUCHoRmsecXSB4Xoot0",
+    "originalName": "half-life_2_rtx_shotgun_spas-12.glb",
+    "nameNoDrive": "half-life_2_rtx_shotgun_spas-12 OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "hecu_marines_alternate",
+   "displayName": "FUSILEIRO HECU",
+   "category": "personagens",
+   "file": "hecu_marines_alternate_JOGO.glb",
+   "thumb": "thumbs/hecu_marines_alternate_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.85,
+   "size": [
+    52.8744,
+    73.2148,
+    22.4602
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.025268,
+   "triangles": 14904,
+   "materials": 9,
+   "textures": 8,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1_y9AWML4PFP7Fo7KZ38Ze7-LbcsEJWXz",
+    "originalName": "hecu_marines_alternate.glb",
+    "nameNoDrive": "hecu_marines_alternate OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "land_rover_defender_milicija",
+   "displayName": "VEÍCULO LAND ROVER DEFENDER MILÍCIA",
+   "category": "veiculos",
+   "file": "land_rover_defender_milicija_JOGO.glb",
+   "thumb": "thumbs/land_rover_defender_milicija_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 4.5,
+   "size": [
+    2.1249,
+    2.3782,
+    4.8024
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 6030,
+   "materials": 4,
+   "textures": 4,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1NFtPcYIJz1V4ZJys-w_twCTrsZEseifl",
+    "originalName": "land_rover_defender_milicija.glb",
+    "nameNoDrive": "land_rover_defender_milicija OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "lmg",
+   "displayName": "METRALHADORA LEVE",
+   "category": "armas",
+   "file": "lmg_JOGO.glb",
+   "thumb": "thumbs/lmg_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.1,
+   "size": [
+    0.1303,
+    0.2338,
+    1.0149
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 26848,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1DkVjW5hlQZgH7DU6jZfs2956Cod7qRT8",
+    "originalName": "lmg.glb",
+    "nameNoDrive": "lmg OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "low-poly_hk_g3",
+   "displayName": "FUZIL HK G3",
+   "category": "armas",
+   "file": "low-poly_hk_g3_JOGO.glb",
+   "thumb": "thumbs/low-poly_hk_g3_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.0,
+   "size": [
+    10.2749,
+    2.2496,
+    0.7803
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.097324,
+   "triangles": 18810,
+   "materials": 6,
+   "textures": 0,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1XWl1Yl2D_RJU1KYvCvuoaroKZYLaLwbp",
+    "originalName": "low-poly_hk_g3.glb",
+    "nameNoDrive": "low-poly_hk_g3 OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "low-poly_q_honey_badger",
+   "displayName": "FUZIL Q HONEY BADGER",
+   "category": "armas",
+   "file": "low-poly_q_honey_badger_JOGO.glb",
+   "thumb": "thumbs/low-poly_q_honey_badger_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.8,
+   "size": [
+    8.0618,
+    2.6399,
+    0.5539
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.099234,
+   "triangles": 22324,
+   "materials": 7,
+   "textures": 0,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1VWBN0RF_qZHZkwT_XwI-6Fy-yLEkzF8N",
+    "originalName": "low-poly_q_honey_badger.glb",
+    "nameNoDrive": "low-poly_q_honey_badger OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "low-poly_rpk-16",
+   "displayName": "METRALHADORA RPK-16",
+   "category": "armas",
+   "file": "low-poly_rpk-16_JOGO.glb",
+   "thumb": "thumbs/low-poly_rpk-16_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.0,
+   "size": [
+    10.1491,
+    2.7029,
+    1.7914
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.098531,
+   "triangles": 21044,
+   "materials": 5,
+   "textures": 0,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1W0-4wWK79KSVushHsOb0rvoC6PX51Tah",
+    "originalName": "low-poly_rpk-16.glb",
+    "nameNoDrive": "low-poly_rpk-16 OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "m4_-_fps_weapon_animations_pack_v.1",
+   "displayName": "PACOTE M4 COM ANIMAÇÕES",
+   "category": "armas",
+   "file": "m4_-_fps_weapon_animations_pack_v.1_JOGO.glb",
+   "thumb": "thumbs/m4_-_fps_weapon_animations_pack_v.1_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.5,
+   "size": [
+    0.4091,
+    0.8178,
+    0.9785
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 14814,
+   "materials": 4,
+   "textures": 0,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1lFjU8MX45a0DWzbX7Af0Serp1RupwAU3",
+    "originalName": "m4_-_fps_weapon_animations_pack_v.1.glb",
+    "nameNoDrive": "m4_-_fps_weapon_animations_pack_v.1 OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "military_tactical_gloves_-_multicam_hard_knuckle",
+   "displayName": "LUVAS TÁTICAS MULTICAM",
+   "category": "equipamentos",
+   "file": "military_tactical_gloves_-_multicam_hard_knuckle_JOGO.glb",
+   "thumb": "thumbs/military_tactical_gloves_-_multicam_hard_knuckle_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.35,
+   "size": [
+    1.153,
+    1.0,
+    0.4464
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.303557,
+   "triangles": 59114,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1qhSRwAa5JALTX6D9vxxTpOcGsjVQgqFl",
+    "originalName": "military_tactical_gloves_-_multicam_hard_knuckle.glb",
+    "nameNoDrive": "military_tactical_gloves_-_multicam_hard_knuckle OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "modern_tactical_vest__plate_carrier",
+   "displayName": "COLETE BALÍSTICO MODERNO",
+   "category": "equipamentos",
+   "file": "modern_tactical_vest__plate_carrier_JOGO.glb",
+   "thumb": "thumbs/modern_tactical_vest__plate_carrier_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.7,
+   "size": [
+    0.8296,
+    1.0,
+    0.9172
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 29415,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1q5VEPEuHP1dnACmagbTGBxnOwq5EYy2g",
+    "originalName": "modern_tactical_vest__plate_carrier.glb",
+    "nameNoDrive": "modern_tactical_vest__plate_carrier OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "pack_de_armas",
+   "displayName": "PACOTE DE ARMAS",
+   "category": "armas",
+   "file": "pack_de_armas_JOGO.glb",
+   "thumb": "thumbs/pack_de_armas_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 2.0,
+   "size": [
+    3.1712,
+    1.7155,
+    0.4351
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 9754,
+   "materials": 8,
+   "textures": 2,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1AQ1b48_uMlvx1BArxJHbDFMQg7AaNmPQ",
+    "originalName": "pack_de_armas.glb",
+    "nameNoDrive": "pack_de_armas OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "pistol_43_tactical__fps_animations",
+   "displayName": "PISTOLA 43 TÁTICA COM ANIMAÇÕES",
+   "category": "armas",
+   "file": "pistol_43_tactical__fps_animations_JOGO.glb",
+   "thumb": "thumbs/pistol_43_tactical__fps_animations_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.35,
+   "size": [
+    2.4334,
+    3.5201,
+    18.0474
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.019393,
+   "triangles": 9299,
+   "materials": 3,
+   "textures": 3,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1lA1elMbhYa0YWJcu7__o23oKKQZD2i8e",
+    "originalName": "pistol_43_tactical__fps_animations.glb",
+    "nameNoDrive": "pistol_43_tactical__fps_animations OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "romero_shotgun",
+   "displayName": "ESPINGUDA ROMERO",
+   "category": "armas",
+   "file": "romero_shotgun_JOGO.glb",
+   "thumb": "thumbs/romero_shotgun_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.9,
+   "size": [
+    0.6118,
+    0.2647,
+    0.8683
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 14141,
+   "materials": 9,
+   "textures": 6,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1aAt3TtXjNAjafda-B5EKaWFh4E7iF3jB",
+    "originalName": "romero_shotgun.glb",
+    "nameNoDrive": "romero_shotgun OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "svd_63_-_dragunov",
+   "displayName": "FUZIL SVD DRAGUNOV",
+   "category": "armas",
+   "file": "svd_63_-_dragunov_JOGO.glb",
+   "thumb": "thumbs/svd_63_-_dragunov_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.2,
+   "size": [
+    1.7018,
+    0.3529,
+    1.7018
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 81128,
+   "materials": 4,
+   "textures": 3,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1Q1t-XGRtxFA9vPtDNHiqWNBR_FJOSFEB",
+    "originalName": "svd_63_-_dragunov.glb",
+    "nameNoDrive": "svd_63_-_dragunov OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "tactical_combat_gloves_3d_model",
+   "displayName": "LUVAS DE COMBATE TÁTICAS",
+   "category": "equipamentos",
+   "file": "tactical_combat_gloves_3d_model_JOGO.glb",
+   "thumb": "thumbs/tactical_combat_gloves_3d_model_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.35,
+   "size": [
+    0.5181,
+    0.9995,
+    1.4031
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.24944,
+   "triangles": 20544,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "18qSKjz5K_P78TFeaav3iiJ6ZHkA1FaAf",
+    "originalName": "tactical_combat_gloves_3d_model.glb",
+    "nameNoDrive": "tactical_combat_gloves_3d_model OK.glb",
+    "importedAt": "2026-12-16T16:50:00Z"
+   }
+  },
+  {
+   "id": "mosin_rifle",
+   "displayName": "MOSIN RIFLE (MODELO EXISTENTE)",
+   "category": "armas",
+   "file": "mosin_rifle.glb",
+   "thumb": "thumbs/mosin_rifle.jpg",
+   "kind": "builtin",
+   "isNew": false,
+   "solid": false,
+   "targetMeters": 1.2,
+   "source": {
+    "type": "existing-project",
+    "originalPath": "prototype/assets/mosin_rifle.glb"
+   }
+  },
+  {
+   "id": "soldado",
+   "displayName": "SOLDADO (MODELO EXISTENTE)",
+   "category": "personagens",
+   "file": "soldado.glb",
+   "thumb": "thumbs/soldado.jpg",
+   "kind": "builtin",
+   "isNew": false,
+   "solid": false,
+   "targetMeters": 1.8,
+   "source": {
+    "type": "existing-project",
+    "originalPath": "prototype/assets/soldado.glb"
+   }
+  },
+  {
+   "id": "carabina_com_maos_fp",
+   "displayName": "CARABINA COM MÃOS FPS (MODELO EXISTENTE)",
+   "category": "armas",
+   "file": "carabina_com_maos_fp.glb",
+   "thumb": "thumbs/carabina_com_maos_fp.jpg",
+   "kind": "builtin",
+   "isNew": false,
+   "solid": false,
+   "targetMeters": 1.0,
+   "source": {
+    "type": "existing-project",
+    "originalPath": "prototype/assets/viewmodel/carabina_com_maos_fp.glb"
+   }
+  },
+  {
+   "id": "carabina_fp",
+   "displayName": "CARABINA FPS (MODELO EXISTENTE)",
+   "category": "armas",
+   "file": "carabina_fp.glb",
+   "thumb": "thumbs/carabina_fp.jpg",
+   "kind": "builtin",
+   "isNew": false,
+   "solid": false,
+   "targetMeters": 1.0,
+   "source": {
+    "type": "existing-project",
+    "originalPath": "prototype/assets/viewmodel/carabina_fp.glb"
+   }
+  },
+  {
+   "id": "barrel_01_4k",
+   "displayName": "BARREL 01 4K",
+   "category": "caixas",
+   "file": "importados-drive/Barrel_01_4k_JOGO.glb",
+   "thumb": "thumbs/Barrel_01_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.88,
+   "size": [
+    0.563035,
+    0.88,
+    0.563035
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 2682,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "Barrel_01_4k.blend.zip",
+    "nameNoDrive": "Barrel_01_4k OK.blend.zip",
+    "importedAt": "2026-12-16T18:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "barrel_02_4k",
+   "displayName": "BARREL 02 4K",
+   "category": "caixas",
+   "file": "importados-drive/Barrel_02_4k_JOGO.glb",
+   "thumb": "thumbs/Barrel_02_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.88,
+   "size": [
+    0.488176,
+    0.88,
+    0.484616
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 2688,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "Barrel_02_4k.blend.zip",
+    "nameNoDrive": "Barrel_02_4k OK.blend.zip",
+    "importedAt": "2026-12-16T18:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "drill_01_4k",
+   "displayName": "DRILL 01 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/Drill_01_4k_JOGO.glb",
+   "thumb": "thumbs/Drill_01_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.1851,
+   "size": [
+    0.18288,
+    0.185062,
+    0.052415
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 2926,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "Drill_01_4k.blend.zip",
+    "nameNoDrive": "Drill_01_4k OK.blend.zip",
+    "importedAt": "2026-12-16T18:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "fern_02_4k",
+   "displayName": "FERN 02 4K",
+   "category": "vegetacao",
+   "file": "importados-drive/fern_02_4k_JOGO.glb",
+   "thumb": "thumbs/fern_02_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.9725,
+   "size": [
+    1.97253,
+    0.427695,
+    1.724028
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 6232,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "fern_02_4k.blend.zip",
+    "nameNoDrive": "fern_02_4k OK.blend.zip",
+    "importedAt": "2026-12-16T18:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "handsaw_wood_4k",
+   "displayName": "HANDSAW WOOD 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/handsaw_wood_4k_JOGO.glb",
+   "thumb": "thumbs/handsaw_wood_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.633,
+   "size": [
+    0.040834,
+    0.16652,
+    0.632979
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 2548,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "handsaw_wood_4k.blend.zip",
+    "nameNoDrive": "handsaw_wood_4k OK.blend.zip",
+    "importedAt": "2026-12-16T18:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "hatchet_4k",
+   "displayName": "HATCHET 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/hatchet_4k_JOGO.glb",
+   "thumb": "thumbs/hatchet_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.2887,
+   "size": [
+    0.026022,
+    0.288729,
+    0.10427
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 5250,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "hatchet_4k.blend.zip",
+    "nameNoDrive": "hatchet_4k OK.blend.zip",
+    "importedAt": "2026-12-16T18:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "lubricant_spray_4k",
+   "displayName": "LUBRICANT SPRAY 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/lubricant_spray_4k_JOGO.glb",
+   "thumb": "thumbs/lubricant_spray_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.1649,
+   "size": [
+    0.066986,
+    0.164881,
+    0.064591
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 5476,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "lubricant_spray_4k.blend.zip",
+    "nameNoDrive": "lubricant_spray_4k OK.blend.zip",
+    "importedAt": "2026-12-16T18:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "metal_detector_4k",
+   "displayName": "METAL DETECTOR 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/metal_detector_4k_JOGO.glb",
+   "thumb": "thumbs/metal_detector_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.1899,
+   "size": [
+    0.289133,
+    1.121921,
+    1.189869
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 15518,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "metal_detector_4k.blend.zip",
+    "nameNoDrive": "metal_detector_4k OK.blend.zip",
+    "importedAt": "2026-12-16T18:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "metal_tool_chest_4k",
+   "displayName": "METAL TOOL CHEST 4K",
+   "category": "caixas",
+   "file": "importados-drive/metal_tool_chest_4k_JOGO.glb",
+   "thumb": "thumbs/metal_tool_chest_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.1741,
+   "size": [
+    1.174053,
+    0.652645,
+    0.407153
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 14576,
+   "materials": 2,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "metal_tool_chest_4k.blend.zip",
+    "nameNoDrive": "metal_tool_chest_4k OK.blend.zip",
+    "importedAt": "2026-12-16T18:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "moss_01_4k",
+   "displayName": "MOSS 01 4K",
+   "category": "vegetacao",
+   "file": "importados-drive/moss_01_4k_JOGO.glb",
+   "thumb": "thumbs/moss_01_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.839,
+   "size": [
+    0.838952,
+    0.29895,
+    0.300287
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 246170,
+   "materials": 2,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "moss_01_4k.blend.zip",
+    "nameNoDrive": "moss_01_4k OK.blend.zip",
+    "importedAt": "2026-12-16T18:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "picke_dirty_01_4k",
+   "displayName": "PICKE DIRTY 01 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/picke_dirty_01_4k_JOGO.glb",
+   "thumb": "thumbs/picke_dirty_01_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.1156,
+   "size": [
+    0.549792,
+    1.115601,
+    0.069111
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 6196,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "picke_dirty_01_4k.blend.zip",
+    "nameNoDrive": "picke_dirty_01_4k OK.blend.zip",
+    "importedAt": "2026-12-16T18:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "rusted_spade_01_4k",
+   "displayName": "RUSTED SPADE 01 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/rusted_spade_01_4k_JOGO.glb",
+   "thumb": "thumbs/rusted_spade_01_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.1009,
+   "size": [
+    0.168115,
+    1.100905,
+    0.045564
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 11436,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "rusted_spade_01_4k.blend.zip",
+    "nameNoDrive": "rusted_spade_01_4k OK.blend.zip",
+    "importedAt": "2026-12-16T18:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "sledgehammer_01_4k",
+   "displayName": "SLEDGEHAMMER 01 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/sledgehammer_01_4k_JOGO.glb",
+   "thumb": "thumbs/sledgehammer_01_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.0056,
+   "size": [
+    0.208487,
+    1.005621,
+    0.090477
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 2596,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "sledgehammer_01_4k.blend.zip",
+    "nameNoDrive": "sledgehammer_01_4k OK.blend.zip",
+    "importedAt": "2026-12-16T18:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "spray_paint_bottles_4k",
+   "displayName": "SPRAY PAINT BOTTLES 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/spray_paint_bottles_4k_JOGO.glb",
+   "thumb": "thumbs/spray_paint_bottles_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.2286,
+   "size": [
+    0.158166,
+    0.22864,
+    0.065644
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 5040,
+   "materials": 2,
+   "textures": 2,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "spray_paint_bottles_4k.blend.zip",
+    "nameNoDrive": "spray_paint_bottles_4k OK.blend.zip",
+    "importedAt": "2026-12-16T18:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "wooden_axe_02_4k",
+   "displayName": "WOODEN AXE 02 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/wooden_axe_02_4k_JOGO.glb",
+   "thumb": "thumbs/wooden_axe_02_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.7042,
+   "size": [
+    0.050904,
+    0.704205,
+    0.225737
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 2218,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "wooden_axe_02_4k.blend.zip",
+    "nameNoDrive": "wooden_axe_02_4k OK.blend.zip",
+    "importedAt": "2026-12-16T18:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "bolt_cutters_01_4k",
+   "displayName": "BOLT CUTTERS 01 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/bolt_cutters_01_4k_JOGO.glb",
+   "thumb": "thumbs/bolt_cutters_01_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.3704,
+   "size": [
+    1.370394,
+    0.802581,
+    0.170251
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 6719,
+   "materials": 2,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "bolt_cutters_01_4k.blend.zip",
+    "nameNoDrive": "bolt_cutters_01_4k OK.blend.zip",
+    "importedAt": "2026-12-16T19:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "security_camera_02_4k",
+   "displayName": "SECURITY CAMERA 02 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/security_camera_02_4k_JOGO.glb",
+   "thumb": "thumbs/security_camera_02_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.3938,
+   "size": [
+    0.140666,
+    0.208589,
+    0.393785
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 12477,
+   "materials": 2,
+   "textures": 2,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "security_camera_02_4k.blend.zip",
+    "nameNoDrive": "security_camera_02_4k OK.blend.zip",
+    "importedAt": "2026-12-16T19:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "wine_barrel_01_4k",
+   "displayName": "WINE BARREL 01 4K",
+   "category": "caixas",
+   "file": "importados-drive/wine_barrel_01_4k_JOGO.glb",
+   "thumb": "thumbs/wine_barrel_01_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.8713,
+   "size": [
+    0.741902,
+    0.871263,
+    0.756036
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 10820,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "wine_barrel_01_4k.blend.zip",
+    "nameNoDrive": "wine_barrel_01_4k OK.blend.zip",
+    "importedAt": "2026-12-16T19:00:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "ammo_box_4k",
+   "displayName": "CAIXA DE MUNIÇÃO",
+   "category": "caixas",
+   "file": "importados-drive/ammo_box_4k_JOGO.glb",
+   "thumb": "thumbs/ammo_box_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.2579,
+   "size": [
+    0.086563,
+    0.177477,
+    0.257878
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 4382,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "ammo_box_4k.blend.zip",
+    "nameNoDrive": "ammo_box_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:35:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "cannon_01_4k",
+   "displayName": "CANHÃO 01 4K",
+   "category": "armas",
+   "file": "importados-drive/cannon_01_4k_JOGO.glb",
+   "thumb": "thumbs/cannon_01_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 2.299405849227664,
+   "size": [
+    1.23332679271698,
+    0.7758856153690065,
+    2.299405849227664
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "cannon_01_4k.blend.zip",
+    "nameNoDrive": "cannon_01_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "industrial_caged_sconce_4k",
+   "displayName": "LUMINÁRIA INDUSTRIAL 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/industrial_caged_sconce_4k_JOGO.glb",
+   "thumb": "thumbs/industrial_caged_sconce_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.2101812213659286,
+   "size": [
+    1.2101812213659286,
+    0.9128422513604164,
+    0.3894345611333847
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "industrial_caged_sconce_4k.blend.zip",
+    "nameNoDrive": "industrial_caged_sconce_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "metal_jerrycan_4k",
+   "displayName": "GALÃO METÁLICO 4K",
+   "category": "caixas",
+   "file": "importados-drive/metal_jerrycan_4k_JOGO.glb",
+   "thumb": "thumbs/metal_jerrycan_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.4551599698197606,
+   "size": [
+    0.35032986104488373,
+    0.4551599698197606,
+    0.17174389213323593
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "metal_jerrycan_4k.blend.zip",
+    "nameNoDrive": "metal_jerrycan_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "red_brick_floor_4k",
+   "displayName": "PISO DE TIJOLO VERMELHO 4K",
+   "category": "caixas",
+   "file": "importados-drive/red_brick_floor_4k_JOGO.glb",
+   "thumb": "thumbs/red_brick_floor_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.9200003147125244,
+   "size": [
+    1.9200003147125244,
+    1.9193693399429321,
+    1.9200003147125244
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "red_brick_floor_4k.blend.zip",
+    "nameNoDrive": "red_brick_floor_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "rusted_hacksaw_4k",
+   "displayName": "SERRA ENFERRUJADA 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/rusted_hacksaw_4k_JOGO.glb",
+   "thumb": "thumbs/rusted_hacksaw_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.4963712692260742,
+   "size": [
+    0.4963712692260742,
+    0.10938195511698723,
+    0.03282591328024864
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "rusted_hacksaw_4k.blend.zip",
+    "nameNoDrive": "rusted_hacksaw_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "seadogs_compass_4k",
+   "displayName": "BÚSSOLA SEADOGS 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/seadogs_compass_4k_JOGO.glb",
+   "thumb": "thumbs/seadogs_compass_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.15005109340171346,
+   "size": [
+    0.08129258453845978,
+    0.08721981697835145,
+    0.15005109340171346
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "seadogs_compass_4k.blend.zip",
+    "nameNoDrive": "seadogs_compass_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "service_pistol_4k",
+   "displayName": "PISTOLA DE SERVIÇO 4K",
+   "category": "armas",
+   "file": "importados-drive/service_pistol_4k_JOGO.glb",
+   "thumb": "thumbs/service_pistol_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.3016076199710369,
+   "size": [
+    0.3016076199710369,
+    0.28066838532686234,
+    0.03182433918118477
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "service_pistol_4k.blend.zip",
+    "nameNoDrive": "service_pistol_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "stick_grenade_4k",
+   "displayName": "GRANADA DE HASTE 4K",
+   "category": "armas",
+   "file": "importados-drive/stick_grenade_4k_JOGO.glb",
+   "thumb": "thumbs/stick_grenade_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.38066092133522034,
+   "size": [
+    0.08135628327727318,
+    0.38066092133522034,
+    0.08135703578591347
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "stick_grenade_4k.blend.zip",
+    "nameNoDrive": "stick_grenade_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "vintage_binocular_4k",
+   "displayName": "BINÓCULO VINTAGE 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/vintage_binocular_4k_JOGO.glb",
+   "thumb": "thumbs/vintage_binocular_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.19923493452370167,
+   "size": [
+    0.19399694353342056,
+    0.06844266317784786,
+    0.19923493452370167
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "vintage_binocular_4k.blend.zip",
+    "nameNoDrive": "vintage_binocular_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "vintage_lighter_4k",
+   "displayName": "ISQUEIRO VINTAGE 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/vintage_lighter_4k_JOGO.glb",
+   "thumb": "thumbs/vintage_lighter_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.08188180910293935,
+   "size": [
+    0.08188180910293935,
+    0.06606439689789528,
+    0.014000005554407835
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 0,
+   "materials": 2,
+   "textures": 2,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "originalName": "vintage_lighter_4k.blend.zip",
+    "nameNoDrive": "vintage_lighter_4k.blend OK.zip",
+    "importedAt": "2026-12-16T19:57:00Z",
+    "conversionStatus": "converted-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "bolt_action_rifle_7_62_4k",
+   "displayName": "FUZIL BOLT ACTION 7.62",
+   "category": "armas",
+   "file": "importados-drive/bolt_action_rifle_7_62_4k_JOGO.glb",
+   "thumb": "thumbs/bolt_action_rifle_7_62_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.2309749200940132,
+   "size": [
+    1.2309749200940132,
+    0.20451293035231483,
+    0.06658693123608828
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 19985,
+   "materials": 3,
+   "textures": 3,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1i1BttUutAaUytXd1X_gtK27kLMU2sSXd",
+    "originalName": "bolt_action_rifle_7_62_4k.blend.zip",
+    "nameNoDrive": "bolt_action_rifle_7_62_4k.blend OK.zip",
+    "importedAt": "2026-12-16T20:23:00Z",
+    "conversionStatus": "converted-optimized-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "tool_cart_4k",
+   "displayName": "CARRINHO DE FERRAMENTAS 4K",
+   "category": "equipamentos",
+   "file": "importados-drive/tool_cart_4k_JOGO.glb",
+   "thumb": "thumbs/tool_cart_4k_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 1.2734254002571106,
+   "size": [
+    1.2734254002571106,
+    0.964644730091095,
+    0.7536306381225586
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 29394,
+   "materials": 1,
+   "textures": 1,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1Z-tt6JYrRouiRawQbW8Z7A7Vod-kJpro",
+    "originalName": "tool_cart_4k.blend.zip",
+    "nameNoDrive": "tool_cart_4k.blend OK.zip",
+    "importedAt": "2026-12-16T20:28:00Z",
+    "conversionStatus": "converted-optimized-and-published",
+    "duplicateSource": false
+   }
+  },
+  {
+   "id": "tree_small_02_A",
+   "displayName": "ÁRVORE PEQUENA 02 — PARTE A",
+   "category": "vegetacao",
+   "file": "importados-drive/tree_small_02_A_JOGO.glb",
+   "thumb": "thumbs/tree_small_02_A_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 3.6887,
+   "size": [
+    1.6958,
+    3.6887,
+    2.3164
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 28293,
+   "materials": 1,
+   "textures": 3,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1CcQHUHbwURLN0fOjA2Hxk9_WDFsfn02x",
+    "originalName": "tree_small_02_1k.blend.zip",
+    "nameNoDrive": "tree_small_02_1k.blend OK.zip",
+    "importedAt": "2026-12-16T22:28:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "A"
+   }
+  },
+  {
+   "id": "tree_small_02_B",
+   "displayName": "ÁRVORE PEQUENA 02 — PARTE B",
+   "category": "vegetacao",
+   "file": "importados-drive/tree_small_02_B_JOGO.glb",
+   "thumb": "thumbs/tree_small_02_B_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.1546,
+   "size": [
+    0.2742,
+    0.1546,
+    0.3944
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 1320,
+   "materials": 1,
+   "textures": 3,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1CcQHUHbwURLN0fOjA2Hxk9_WDFsfn02x",
+    "originalName": "tree_small_02_1k.blend.zip",
+    "nameNoDrive": "tree_small_02_1k.blend OK.zip",
+    "importedAt": "2026-12-16T22:28:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "B"
+   }
+  },
+  {
+   "id": "tree_small_02_C",
+   "displayName": "ÁRVORE PEQUENA 02 — PARTE C",
+   "category": "vegetacao",
+   "file": "importados-drive/tree_small_02_C_JOGO.glb",
+   "thumb": "thumbs/tree_small_02_C_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 4.5761,
+   "size": [
+    2.9257,
+    4.5761,
+    4.3011
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 895142,
+   "materials": 3,
+   "textures": 9,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1CcQHUHbwURLN0fOjA2Hxk9_WDFsfn02x",
+    "originalName": "tree_small_02_1k.blend.zip",
+    "nameNoDrive": "tree_small_02_1k.blend OK.zip",
+    "importedAt": "2026-12-16T22:28:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "C"
+   }
+  },
+  {
+   "id": "fir_tree_01_A",
+   "displayName": "ABETO 01 — PARTE A",
+   "category": "vegetacao",
+   "file": "importados-drive/fir_tree_01_A_JOGO.glb",
+   "thumb": "thumbs/fir_tree_01_A_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 20.4091,
+   "size": [
+    6.4764,
+    20.4091,
+    6.3708
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 375472,
+   "materials": 7,
+   "textures": 18,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1fK18E95oIpCWidi5CId2bNz7sP_vJcP7",
+    "originalName": "fir_tree_01_1k.blend.zip",
+    "nameNoDrive": "fir_tree_01_1k.blend OK.zip",
+    "importedAt": "2026-12-16T22:48:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "A"
+   }
+  },
+  {
+   "id": "fir_tree_01_B",
+   "displayName": "ABETO 01 — PARTE B",
+   "category": "vegetacao",
+   "file": "importados-drive/fir_tree_01_B_JOGO.glb",
+   "thumb": "thumbs/fir_tree_01_B_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 14.7821,
+   "size": [
+    6.2421,
+    14.7821,
+    6.0492
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 249811,
+   "materials": 5,
+   "textures": 15,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1fK18E95oIpCWidi5CId2bNz7sP_vJcP7",
+    "originalName": "fir_tree_01_1k.blend.zip",
+    "nameNoDrive": "fir_tree_01_1k.blend OK.zip",
+    "importedAt": "2026-12-16T22:48:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "B"
+   }
+  },
+  {
+   "id": "fir_tree_01_C",
+   "displayName": "ABETO 01 — PARTE C",
+   "category": "vegetacao",
+   "file": "importados-drive/fir_tree_01_C_JOGO.glb",
+   "thumb": "thumbs/fir_tree_01_C_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.4597,
+   "size": [
+    1.6271,
+    0.4597,
+    2.0266
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 610,
+   "materials": 1,
+   "textures": 3,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1fK18E95oIpCWidi5CId2bNz7sP_vJcP7",
+    "originalName": "fir_tree_01_1k.blend.zip",
+    "nameNoDrive": "fir_tree_01_1k.blend OK.zip",
+    "importedAt": "2026-12-16T22:48:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "C"
+   }
+  },
+  {
+   "id": "pine_tree_01_A",
+   "displayName": "PINHEIRO 01 — PARTE A",
+   "category": "vegetacao",
+   "file": "importados-drive/pine_tree_01_A_JOGO.glb",
+   "thumb": "thumbs/pine_tree_01_A_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 20.538,
+   "size": [
+    7.6465,
+    20.538,
+    8.5651
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 1074021,
+   "materials": 6,
+   "textures": 18,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1XDWgd2urXga-q46SB_k9WxSpP_iBl4AR",
+    "originalName": "pine_tree_01_1k.blend.zip",
+    "nameNoDrive": "pine_tree_01_1k.blend OK.zip",
+    "importedAt": "2026-12-16T22:57:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "A"
+   }
+  },
+  {
+   "id": "pine_tree_01_B",
+   "displayName": "PINHEIRO 01 — PARTE B",
+   "category": "vegetacao",
+   "file": "importados-drive/pine_tree_01_B_JOGO.glb",
+   "thumb": "thumbs/pine_tree_01_B_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 17.5654,
+   "size": [
+    7.6218,
+    17.5654,
+    7.8881
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 563900,
+   "materials": 4,
+   "textures": 12,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1XDWgd2urXga-q46SB_k9WxSpP_iBl4AR",
+    "originalName": "pine_tree_01_1k.blend.zip",
+    "nameNoDrive": "pine_tree_01_1k.blend OK.zip",
+    "importedAt": "2026-12-16T22:57:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "B"
+   }
+  },
+  {
+   "id": "pine_tree_01_C",
+   "displayName": "PINHEIRO 01 — PARTE C",
+   "category": "vegetacao",
+   "file": "importados-drive/pine_tree_01_C_JOGO.glb",
+   "thumb": "thumbs/pine_tree_01_C_JOGO.jpg",
+   "kind": "imported",
+   "isNew": true,
+   "solid": true,
+   "targetMeters": 0.2917,
+   "size": [
+    0.4611,
+    0.2917,
+    0.7359
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0,
+   "triangles": 583,
+   "materials": 1,
+   "textures": 3,
+   "source": {
+    "type": "google-drive",
+    "folder": "MODELOS 3D",
+    "driveId": "1XDWgd2urXga-q46SB_k9WxSpP_iBl4AR",
+    "originalName": "pine_tree_01_1k.blend.zip",
+    "nameNoDrive": "pine_tree_01_1k.blend OK.zip",
+    "importedAt": "2026-12-16T22:57:00Z",
+    "conversionStatus": "split-converted-optimized-and-published",
+    "duplicateSource": false,
+    "part": "C"
+   }
+  }
+ ]
+}

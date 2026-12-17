@@ -133,7 +133,7 @@ function grassCardGeometry() {
   return geo;
 }
 
-export function createVegetation({renderer, mapState, densityAt, quality = () => 'medium', seed = 7319}) {
+export async function createVegetation({renderer, mapState, densityAt, quality = () => 'medium', seed = 7319, onProgress = () => {}}) {
   const root = new THREE.Group(); root.name = 'vegetação';
   mapState.root.add(root);
   const terrainHeight = mapState.terrainHeight;
@@ -145,7 +145,9 @@ export function createVegetation({renderer, mapState, densityAt, quality = () =>
   // ---- Lista de árvores ----------------------------------------------------
   const trees = [];   // {x, z (mundo), y, scale, rot, variant}
   const hash = new Map();
-  for (let cz = 0; cz < 10000 / TREE_CELL; cz++) for (let cx = 0; cx < 10000 / TREE_CELL; cx++) {
+  const treeCells = Math.ceil(10000 / TREE_CELL);
+  for (let cz = 0; cz < treeCells; cz++) {
+    for (let cx = 0; cx < treeCells; cx++) {
     const r = hash2(cx, cz, seed);
     if (r > .6) continue; // corta cedo a maioria das células
     const x = (cx + hash2(cx, cz, seed + 1)) * TREE_CELL, z = (cz + hash2(cx, cz, seed + 2)) * TREE_CELL;
@@ -156,7 +158,12 @@ export function createVegetation({renderer, mapState, densityAt, quality = () =>
     trees.push(tree);
     const key = Math.floor(wx / HASH_CELL) + ',' + Math.floor(wz / HASH_CELL);
     if (!hash.has(key)) hash.set(key, []);
-    hash.get(key).push(tree);
+      hash.get(key).push(tree);
+    }
+    if (cz % 10 === 0 || cz === treeCells - 1) {
+      onProgress((cz + 1) / treeCells);
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
   }
   root.userData.treeCount = trees.length;
 

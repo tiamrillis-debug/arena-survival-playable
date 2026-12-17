@@ -1,6 +1,7 @@
 {
  "versao": 1,
  "titulo": "VILA ESPERANÇA",
+ "nome": "Vila Esperança",
  "name": "regiao1_vila_esperanca",
  "chunkSize": 250.0,
  "bounds": [

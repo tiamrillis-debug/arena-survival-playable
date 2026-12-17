@@ -9,9 +9,20 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const prototype = path.join(root, 'prototype');
 const htmlPath = path.join(prototype, 'index.html');
 const savePath = path.join(prototype, 'local-save.js');
+const releaseInfoPath = path.join(prototype, 'release-info.js');
 const html = fs.readFileSync(htmlPath, 'utf8');
 const failures = [];
 const check = (condition, message) => { if (!condition) failures.push(message); };
+const mountainReliefPath = path.join(prototype, 'world/mountain-relief.js');
+check(fs.existsSync(mountainReliefPath), 'dados determinísticos de montanhas ausentes');
+check(fs.existsSync(releaseInfoPath), 'módulo de versão/publicação ausente');
+check(html.includes('id="releaseInfo"') && html.includes('data-release-info') && html.includes("import {loadReleaseInfo} from './release-info.js'") && html.includes('void loadReleaseInfo();'), 'identificação de versão/publicação não está conectada à tela');
+if (fs.existsSync(releaseInfoPath)) {
+  const releaseSource = fs.readFileSync(releaseInfoPath, 'utf8');
+  check(releaseSource.includes('DESENVOLVIMENTO · SEM PUBLICAÇÃO') && releaseSource.includes('America/Sao_Paulo'), 'fallback local ou fuso horário de Brasília ausente');
+  try { execFileSync(process.execPath, ['--check', releaseInfoPath], {stdio: 'pipe'}); }
+  catch (error) { failures.push(`sintaxe de release-info.js inválida: ${error.stderr?.toString().trim() || error.message}`); }
+}
 
 const modules = [...html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)];
 check(modules.length > 0, 'index.html precisa conter um módulo JavaScript embutido');
@@ -67,12 +78,21 @@ check(html.includes('g.rotate(Math.atan2(dirY,dirX))') && html.includes('createR
 check(html.includes("if((gameMode!=='map'&&gameMode!=='build')||!canvas)return") && html.includes("if(gameMode==='map'||gameMode==='build'){minimapClock-=dt"), 'minimapa não atualiza nos modos mapa e construção');
 check(html.includes('joystickSprint') && html.includes('moveY<-.72') && html.includes('sprint=keys.ShiftLeft||keys.ShiftRight||runTouch||joystickSprint'), 'corrida automática do joystick não está implementada');
 check(html.includes("Math.hypot(player.x-corpse.root.position.x,player.z-corpse.root.position.z)>2"), 'transferência de cadáver não revalida proximidade');
-check(html.includes("if(loot.kind==='ammo')reserve=Math.min(weaponProfile.maxReserve,reserve+loot.amount);else transferLootItem") && !html.includes('transferLootItem(loot.label,loot.amount);reserve='), 'loot ambiental de munição pode duplicar inventário e reserva');
+check(html.includes('function addAmmoToWeapon(weaponId,amount)') && html.includes("p.weaponId||'mosin'") && html.includes("loot.ammoWeapon||'mosin'") && html.includes('weaponAmmo?.mosin?.reserve') && !html.includes("if(loot.kind==='ammo')reserve=Math.min(weaponProfile.maxReserve,reserve+loot.amount)"), 'loot de munição não usa a arma/calibre canônico');
 check(html.includes('id="doorTouch"') && html.includes("$('doorTouch').addEventListener('pointerdown'"), 'portas não possuem ação touch dedicada');
-check(html.includes("saveState=localSave.load();reserve=saveState.player.inventory.ammoReserve"), 'importação de save não sincroniza a reserva do HUD');
-check(html.includes("const weaponProfile={id:'mosin'") && html.includes('weaponProfile.fireInterval') && html.includes('weaponProfile.damage'), 'parâmetros da arma não estão centralizados');
-check(html.includes('function botCanSeePlayer') && html.includes('damagePlayer(8)') && html.includes('b.fireTimer=2.5'), 'bots não possuem combate limitado por visão e cadência');
-check(html.includes('for(let attempt=0;attempt<8;attempt++)') && html.includes('if(!blocked(tx,tz))'), 'destinos aleatórios dos bots não são validados contra colisores');
+check(html.includes('saveState=localSave.load();syncWeaponAmmoFromSave();updateWeaponHud()'), 'importação de save não sincroniza a reserva do HUD');
+check(html.includes('function exportSave()') && html.includes('JSON.stringify(localSave.get(),null,2)'), 'exportação do save não serializa o estado normalizado');
+check(html.includes('function importSave(file)') && html.includes('localSave.replace(JSON.parse(reader.result))') && html.includes("say('SAVE IMPORTADO')"), 'importação do save não usa a transação de normalização');
+check(html.includes('edit.open=!edit.open') && html.includes('nearest.collider.active=!edit.open') && html.includes('mesh.userData.buildDoor'), 'porta construída não sincroniza estado, collider e folha visual');
+check(html.includes("edit.pieceId==='doorWall'||edit.pieceId==='windowWall'") && html.includes("edit.pieceId==='window'") && html.includes('const opening=') && html.includes("else if(edit.pieceId==='window')addBuildCollider") && html.includes('coverValue:Number(volume?.coverValue||0)'), 'aberturas de porta/janela não têm geometria, colisão e cobertura dedicadas');
+check(html.includes('const WEAPON_CATALOG=') && html.includes("mosin:{id:'mosin'") && html.includes('weaponProfile.fireInterval') && html.includes('weaponProfile.damage'), 'parâmetros da arma não estão centralizados');
+check(html.includes("pistol:{id:'pistol'") && html.includes("romero:{id:'romero'") && html.includes('weaponProfile.recoilCamera'), 'perfis individuais de armas ausentes');
+check(html.includes('WEAPON_SLOT_ORDER') && html.includes('weaponSlotAccepts') && html.includes('drawWeaponSlot') && html.includes('stowWeapon'), 'slots e estados de transporte das armas ausentes');
+check(html.includes('data-weapon-drag') && html.includes('data-weapon-slot') && html.includes("dataTransfer?.setData('text/plain'"), 'inventário de armas não possui arrastar e soltar');
+check(fs.readFileSync(savePath, 'utf8').includes('weaponSlots') && fs.readFileSync(savePath, 'utf8').includes('weaponAmmo'), 'save não possui slots e munição por arma');
+check(html.includes("if(mode==='map')syncWeaponAmmoFromSave();else{ammo=weaponProfile.capacity;reserve=20;}"), 'início do modo mapa sobrescreve a munição persistida da arma equipada');
+check(html.includes('function botCanSeePlayer') && html.includes('BOT_VISION_COS') && html.includes('damagePlayer(8)') && html.includes('b.fireTimer=2.5'), 'bots não possuem combate limitado por cone de visão, obstáculos e cadência');
+check(html.includes('for(let attempt=0;attempt<8;attempt++)') && html.includes('if(!blocked(tx,tz))' ) && html.includes('b.stuckClock>1.2') && html.includes('chooseBotTarget(b,dToPlayer<70'), 'navegação dos bots não valida destinos ou não recupera bloqueio persistente');
 check(html.includes('if(health<=0){recordDeath();started=false;cancelReload();'), 'morte não cancela uma recarga pendente');
 check(html.includes("renderer.domElement.addEventListener('pointercancel'"), 'gesto touch da câmera não trata pointercancel');
 
@@ -93,10 +113,11 @@ if (fs.existsSync(viewmodelConfigPath)) {
     check(typeof vm.hands === 'string' && fs.existsSync(path.join(prototype, 'assets/viewmodel', vm.hands)), `viewmodel.json aponta para um arquivo que não existe (${vm.hands})`);
   } catch (error) { failures.push(`viewmodel.json inválido: ${error.message}`); }
 }
-for (const file of ['world/terrain.js', 'world/vegetation.js', 'world/map-chunks.js', 'weapons/viewmodel.js', 'region-terrain.js', 'region-architecture.js']) {
+for (const file of ['world/terrain.js', 'world/mountain-relief.js', 'world/vegetation.js', 'world/map-chunks.js', 'weapons/viewmodel.js', 'region-terrain.js', 'region-architecture.js', 'physics/obb.js', 'physics/volumes.js', 'physics/structure.js']) {
   try { execFileSync(process.execPath, ['--check', path.join(prototype, file)], {stdio: 'pipe'}); } catch (error) { failures.push(`sintaxe de ${file} inválida: ${error.stderr?.toString().trim() || error.message}`); }
 }
-check(islandMap.includes('buildMinimapCanvas(512, terrainHeight'), 'minimapa não usa a mesma altura de relevo da física');
+check(islandMap.includes('buildMinimapCanvas(512, mapHeightAt'), 'minimapa não usa a mesma altura de relevo da física e das pontes');
+check(islandMap.includes('mountainHeightAt(x, z)') && islandMap.includes('WALKABLE_SLOPE_LIMIT'), 'relevo de montanhas ou limite de inclinação não está integrado');
 check(islandMap.includes('const mainIsland =') && islandMap.includes('const southIsland =') && islandMap.includes('pointInPolygon'), 'silhueta cartográfica do arquipélago não está definida por ilhas reais');
 check(islandMap.includes('roads = []') && islandMap.includes('road.from_poi') && islandMap.includes("rgba(249,244,220"), 'rotas cartográficas dos dados do mundo não são desenhadas no minimapa');
 check(islandMap.includes('function makeWaterMaterial') && islandMap.includes('ShaderMaterial'), 'água não usa material procedural em shader');
