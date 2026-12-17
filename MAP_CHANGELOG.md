@@ -1,3 +1,15 @@
+## 1.37.0 — 16/12/2026
+
+### Fase 2/3 — movimento subdividido, parkour e grafo de construção
+
+- O deslocamento horizontal do jogador agora é subdividido em passos curtos e cada subpasso consulta a cápsula contra os colisores OBB, evitando atravessar paredes em corrida ou baixa taxa de quadros.
+- O espaço do parkour passou a usar os colisores rotacionados e o destino só é aceito depois da verificação de todos os pontos do arco, incluindo o volume do jogador.
+- O grafo estrutural agora infere conexões espaciais determinísticas para mapas antigos e presets, valida conexões ao importar e aplica a mesma validação ao colocar estruturas.
+- O preset de casa 8×8 é conectado antes da validação, rejeitando a estrutura se houver peça sem suporte.
+- O carregamento de construções antigas preserva as peças e completa conexões possíveis antes de emitir diagnóstico para estruturas ainda incompletas.
+
+Ainda permanecem para a conclusão integral das Fases 2/3: resolução geométrica de penetração em casos extremos, validação física detalhada de escadas por degrau, continuidade mínima de paredes e testes visuais/touch em dispositivo real.
+
 ## 1.36.0 — 16/12/2026
 
 ### Fase 2 — domínio físico comum e suporte estrutural inicial

@@ -22,3 +22,23 @@ export function validateStructure(edits = []) {
   }
   return {valid: errors.length === 0, errors};
 }
+
+
+function distance(a, b) { return Math.hypot(Number(a.x || 0) - Number(b.x || 0), Number(a.z || 0) - Number(b.z || 0)); }
+function levelNear(a, b) { return Math.abs(Number(a.level || 0) - Number(b.level || 0)) <= 1; }
+
+export function connectStructureGraph(edits = []) {
+  const list = Array.isArray(edits) ? edits.map(edit => ({...edit, connections: Array.isArray(edit.connections) ? [...new Set(edit.connections.map(String))] : []})) : [];
+  const addNearest = (edit, predicate, maxDistance = 5) => {
+    const target = list.filter(candidate => candidate.id !== edit.id && predicate(candidate) && levelNear(edit, candidate)).sort((a, b) => distance(edit, a) - distance(edit, b))[0];
+    if (target && distance(edit, target) <= maxDistance) edit.connections = [...new Set([...edit.connections, target.id])];
+  };
+  for (const edit of list) {
+    if (WALL.has(edit.pieceId)) addNearest(edit, target => FLOOR.has(target.pieceId), 5);
+    else if (edit.pieceId === 'door') addNearest(edit, target => target.pieceId === 'doorWall', 2.5);
+    else if (edit.pieceId === 'window') addNearest(edit, target => target.pieceId === 'windowWall', 2.5);
+    else if (['roof', 'roofSloped'].includes(edit.pieceId)) addNearest(edit, target => WALL.has(target.pieceId), 5);
+    else if (edit.pieceId === 'stairs') addNearest(edit, target => FLOOR.has(target.pieceId), 5);
+  }
+  return list;
+}

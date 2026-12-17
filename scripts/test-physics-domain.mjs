@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {createObb, obbOverlap, circleIntersectsObb, normalizeObbRotation, sweepPath} from '../prototype/physics/obb.js';
 import {PHYSICS_VOLUMES, getPhysicsVolume} from '../prototype/physics/volumes.js';
-import {validateStructure} from '../prototype/physics/structure.js';
+import {validateStructure, connectStructureGraph} from '../prototype/physics/structure.js';
 
 assert.equal(normalizeObbRotation(0), 0, 'rotação 0 deveria ser válida');
 assert.equal(normalizeObbRotation(Math.PI / 2), Math.PI / 2, 'rotação 90 deveria ser válida');
@@ -36,4 +36,6 @@ assert.equal(validateStructure([foundation, wall, doorWall, door, roof]).valid, 
 assert.equal(validateStructure([{id: 'orphan', pieceId: 'wall', connections: []}]).valid, false, 'parede órfã foi aceita');
 assert.ok(validateStructure([{id: 'orphan-door', pieceId: 'door', connections: []}]).errors.some(error => error.code === 'door-without-door-wall'), 'porta sem parede não foi diagnosticada');
 assert.ok(validateStructure([{id: 'orphan-roof', pieceId: 'roof', connections: []}]).errors.some(error => error.code === 'roof-without-wall'), 'teto sem suporte não foi diagnosticado');
+const inferred = connectStructureGraph([{id: 'floor-1', pieceId: 'floor', x: 0, z: 0, level: 0}, {id: 'wall-1', pieceId: 'wall', x: 0, z: 2, level: 0}, {id: 'roof-1', pieceId: 'roof', x: 0, z: 2, level: 1}]);
+assert.equal(validateStructure(inferred).valid, true, 'conexões espaciais não foram inferidas para o preset');
 console.log('test-physics-domain: PASS');
