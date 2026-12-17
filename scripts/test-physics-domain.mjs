@@ -4,6 +4,7 @@ import {createObb, obbOverlap, circleIntersectsObb, resolveCircleObb, normalizeO
 import {PHYSICS_VOLUMES, getPhysicsVolume} from '../prototype/physics/volumes.js';
 import {validateStructure, connectStructureGraph} from '../prototype/physics/structure.js';
 import {stepDoorRotation} from '../prototype/physics/door-motion.js';
+import {classifyHitZone, calculateHitDamage} from '../prototype/physics/ballistics.js';
 
 assert.equal(normalizeObbRotation(0), 0, 'rotação 0 deveria ser válida');
 assert.equal(normalizeObbRotation(Math.PI / 2), Math.PI / 2, 'rotação 90 deveria ser válida');
@@ -12,6 +13,13 @@ assert.ok(Math.abs(stepDoorRotation(0, 1.2, .1) - .32) < 1e-12, 'porta não resp
 assert.equal(stepDoorRotation(1, 1.1, .25), 1.1, 'animação da porta ultrapassou o alvo');
 assert.equal(stepDoorRotation(0, 1, -.1), 0, 'delta-time inválido moveu a porta');
 assert.equal(stepDoorRotation(.4, NaN, .1), .4, 'alvo inválido corrompeu a rotação');
+assert.equal(classifyHitZone(1.6), 'head', 'impacto alto não foi classificado como cabeça');
+assert.equal(classifyHitZone(1.1), 'torso', 'impacto médio não foi classificado como torso');
+assert.equal(classifyHitZone(.4), 'limb', 'impacto baixo não foi classificado como membro');
+assert.equal(calculateHitDamage(100, 0, 'head', {start: 10, end: 100, minMultiplier: .5}), 200, 'multiplicador de cabeça incorreto');
+assert.equal(calculateHitDamage(100, 100, 'torso', {start: 10, end: 100, minMultiplier: .5}), 50, 'dano mínimo por distância incorreto');
+assert.ok(Math.abs(calculateHitDamage(100, 55, 'torso', {start: 10, end: 100, minMultiplier: .5}) - 75) < 1e-12, 'queda de dano não é linear');
+assert.equal(calculateHitDamage(0, 20), 0, 'dano base inválido não foi neutralizado');
 const wall0 = createObb({x: 0, z: 0, width: 4, depth: .24, rotation: 0});
 const wall90 = createObb({x: 0, z: 0, width: 4, depth: .24, rotation: Math.PI / 2});
 const far = createObb({x: 5, z: 5, width: 1, depth: 1, rotation: 0});
