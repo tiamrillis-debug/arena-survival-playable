@@ -29,7 +29,7 @@ const SUN_MAX_ELEVATION = 62;
 // A luz e o céu são refeitos quando o sol anda mais que isto (graus).
 const SKY_REFRESH_DEGREES = 2.5;
 const SKY_GAIN = .52;
-const NIGHT_FOG_COLOR = 0x121a26;
+const NIGHT_FOG_COLOR = 0x080b12;
 // Cor provisória até a amostragem do horizonte do céu, feita no primeiro uso do mapa.
 const MAP_FOG_COLOR = 0xb3c3c6;
 const MAP_FOG_DENSITY = .00045;
@@ -59,7 +59,7 @@ const GRADES = {
   training: {contrast: 1.08, saturation: .96, lift: [.012, .012, .02], gain: [1.02, 1, .97], vignette: .32},
   map: {contrast: 1.07, saturation: .94, lift: [.008, .01, .018], gain: [1.03, 1.01, .97], vignette: .22},
   // Noite: menos saturação, sombras azuladas e vinheta mais forte.
-  night: {contrast: 1.04, saturation: .62, lift: [.006, .014, .03], gain: [.9, .98, 1.12], vignette: .34}
+  night: {contrast: 1.06, saturation: .55, lift: [.002, .005, .012], gain: [.86, .94, 1.1], vignette: .4}
 };
 const blendGrade = (a, b, t) => ({
   contrast: a.contrast + (b.contrast - a.contrast) * t, saturation: a.saturation + (b.saturation - a.saturation) * t,
@@ -143,12 +143,12 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
     if (mapEnv) { mapEnv.dispose(); mapEnv = null; }
     const envScene = new THREE.Scene(), envSky = new Sky();
     envSky.scale.setScalar(100);
-    addSkyGain(envSky.material, SKY_GAIN);
+    addSkyGain(envSky.material, skyUniforms.skyGain.value);
     for (const key of ['turbidity', 'rayleigh', 'mieCoefficient', 'mieDirectionalG']) envSky.material.uniforms[key].value = skyUniforms[key].value;
     envSky.material.uniforms.sunPosition.value.copy(sunDirection);
     envScene.add(envSky);
     // Chão neutro para que a metade inferior do ambiente não reflita céu.
-    const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 24), new THREE.MeshBasicMaterial({color: 0x46503a}));
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 24), new THREE.MeshBasicMaterial({color: new THREE.Color(0x46503a).multiplyScalar(Math.max(.06, skyUniforms.skyGain.value / SKY_GAIN))}));
     ground.rotation.x = -Math.PI / 2; ground.position.y = -2; envScene.add(ground);
     mapEnv = pmrem.fromScene(envScene, .02, .1, 200).texture;
     envSky.geometry.dispose(); envSky.material.dispose(); ground.geometry.dispose(); ground.material.dispose();
@@ -259,7 +259,7 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
   // Luz do mapa para a hora atual. A luz direta muda a cada quadro (barato);
   // céu do ambiente (IBL) e cor da neblina só quando o sol anda o bastante.
   const moonDirection = new THREE.Vector3(), daySun = new THREE.Color(0xffeed6), lowSun = new THREE.Color(0xff9a52), moonColor = new THREE.Color(0x8aa4d6);
-  const dayHemiSky = new THREE.Color(0xc4d6e4), dayHemiGround = new THREE.Color(0x4d4a39), nightHemiSky = new THREE.Color(0x2a3a5a), nightHemiGround = new THREE.Color(0x101410);
+  const dayHemiSky = new THREE.Color(0xc4d6e4), dayHemiGround = new THREE.Color(0x4d4a39), nightHemiSky = new THREE.Color(0x1c2840), nightHemiGround = new THREE.Color(0x07090a);
   const fogTarget = new THREE.Color(), nightFog = new THREE.Color(NIGHT_FOG_COLOR);
   let nightFactor = 0, mapFogDensity = MAP_FOG_DENSITY;
   // Mapas menores (o do Blender) usam neblina mais densa para esconder a borda e poupar o celular.
@@ -276,10 +276,13 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
     const useSun = elevation > -3;
     lightDirection.copy(useSun ? sunDirection : moonDirection);
     if (useSun) { sun.color.copy(daySun).lerp(lowSun, golden * .85); sun.intensity = 2.8 * THREE.MathUtils.smoothstep(elevation, -3, 8); }
-    else { sun.color.copy(moonColor); sun.intensity = .22 * THREE.MathUtils.smoothstep(-elevation, 3, 12); }
+    else { sun.color.copy(moonColor); sun.intensity = .18 * THREE.MathUtils.smoothstep(-elevation, 3, 12); }
     hemi.color.copy(nightHemiSky).lerp(dayHemiSky, day); hemi.groundColor.copy(nightHemiGround).lerp(dayHemiGround, day);
-    hemi.intensity = .2 + .58 * day;
-    renderer.toneMappingExposure = 1 + .45 * nightFactor;
+    // Noite escura de verdade: só a lua fraca e o céu quase sem luz; a lanterna passa a fazer diferença.
+    hemi.intensity = .12 + .66 * day;
+    renderer.toneMappingExposure = 1 + .05 * nightFactor;
+    // O céu físico ainda brilha avermelhado com o sol abaixo do horizonte; à noite ele quase apaga.
+    skyUniforms.skyGain.value = SKY_GAIN * (1 - .6 * THREE.MathUtils.smoothstep(nightFactor, .15, .95));
     stars.visible = nightFactor > .05; stars.material.opacity = nightFactor * .9;
     if (force || lastSkyHour === null || Math.abs(sunAngleDelta(hour, lastSkyHour)) > SKY_REFRESH_DEGREES) {
       lastSkyHour = hour;

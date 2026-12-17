@@ -1,3 +1,10 @@
+## 1.50.0 — 17/12/2026
+
+### Noite mais escura e lanterna sem laser
+
+- A noite ficou bem mais escura. A luz do céu caiu de 0,20 para 0,12 e o luar de 0,22 para 0,18. A exposição da câmera não sobe mais à noite (subia 45%). O brilho avermelhado do céu depois do pôr do sol apaga quase todo, e a neblina noturna ficou mais escura. Nas capturas de teste, uma cena das 23h ficou com cerca de 30% do brilho anterior. Ainda dá para ver as silhuetas das casas e dos postes, mas para enxergar detalhes é preciso usar a lanterna.
+- A lanterna (F ou botão) não acende mais o laser vermelho; agora é só luz.
+
 ## 1.49.0 — 17/12/2026
 
 ### Vila Esperança: janelas transparentes
