@@ -4902,6 +4902,196 @@
    "giro": 6.67,
    "cor": "ocre",
    "zona": "vila_vila_casarao"
+  },
+  {
+   "id": "P3_308",
+   "modelo": "R08",
+   "x": -628.95,
+   "y": 8.42,
+   "z": 467.16,
+   "giro": -175.71,
+   "cor": "verde",
+   "zona": "vila_p3_lagoa"
+  },
+  {
+   "id": "P3_309",
+   "modelo": "R15",
+   "x": -538.94,
+   "y": 9.8,
+   "z": 486.67,
+   "giro": 39.81,
+   "cor": "azul",
+   "zona": "vila_p3_lagoa"
+  },
+  {
+   "id": "P3_310",
+   "modelo": "R03",
+   "x": -485.99,
+   "y": 10.59,
+   "z": 429.48,
+   "giro": 45.0,
+   "cor": "amarelo",
+   "zona": "vila_p3_lagoa"
+  },
+  {
+   "id": "P3_311",
+   "modelo": "R15",
+   "x": -574.0,
+   "y": 9.54,
+   "z": 476.75,
+   "giro": 155.77,
+   "cor": "amarelo",
+   "zona": "vila_p3_lagoa"
+  },
+  {
+   "id": "P3_312",
+   "modelo": "R01",
+   "x": -513.78,
+   "y": 10.07,
+   "z": 461.37,
+   "giro": 53.84,
+   "cor": "amarelo",
+   "zona": "vila_p3_lagoa"
+  },
+  {
+   "id": "P3_313",
+   "modelo": "R03",
+   "x": -601.05,
+   "y": 9.13,
+   "z": 438.04,
+   "giro": 4.29,
+   "cor": "amarelo",
+   "zona": "vila_p3_lagoa"
+  },
+  {
+   "id": "P3_314",
+   "modelo": "R03",
+   "x": -835.19,
+   "y": 10.45,
+   "z": 278.61,
+   "giro": -165.43,
+   "cor": "ocre",
+   "zona": "vila_p3_serraria"
+  },
+  {
+   "id": "P3_315",
+   "modelo": "R15",
+   "x": -776.87,
+   "y": 9.39,
+   "z": 197.68,
+   "giro": 59.35,
+   "cor": "creme",
+   "zona": "vila_p3_serraria"
+  },
+  {
+   "id": "P3_316",
+   "modelo": "R03",
+   "x": -763.64,
+   "y": 9.74,
+   "z": 238.44,
+   "giro": -135.0,
+   "cor": "branco",
+   "zona": "vila_p3_serraria"
+  },
+  {
+   "id": "P3_317",
+   "modelo": "R15",
+   "x": -741.19,
+   "y": 8.61,
+   "z": 196.23,
+   "giro": -147.26,
+   "cor": "verde",
+   "zona": "vila_p3_serraria"
+  },
+  {
+   "id": "P3_318",
+   "modelo": "R03",
+   "x": -862.91,
+   "y": 10.75,
+   "z": 283.94,
+   "giro": -172.03,
+   "cor": "azul",
+   "zona": "vila_p3_serraria"
+  },
+  {
+   "id": "P3_319",
+   "modelo": "R15",
+   "x": -701.33,
+   "y": 9.22,
+   "z": 173.17,
+   "giro": -134.34,
+   "cor": "creme",
+   "zona": "vila_p3_serraria"
+  },
+  {
+   "id": "P3_320",
+   "modelo": "R08",
+   "x": -785.59,
+   "y": 10.5,
+   "z": 258.91,
+   "giro": -135.0,
+   "cor": "azul",
+   "zona": "vila_p3_serraria"
+  },
+  {
+   "id": "P3_321",
+   "modelo": "R01",
+   "x": -891.36,
+   "y": 10.62,
+   "z": 261.07,
+   "giro": 7.97,
+   "cor": "verde",
+   "zona": "vila_p3_serraria"
+  },
+  {
+   "id": "P3_322",
+   "modelo": "R12",
+   "x": -698.72,
+   "y": 9.32,
+   "z": 137.15,
+   "giro": 33.15,
+   "cor": "verde",
+   "zona": "vila_p3_serraria"
+  },
+  {
+   "id": "P3_323",
+   "modelo": "R10",
+   "x": 474.72,
+   "y": 11.63,
+   "z": -294.19,
+   "giro": -90.0,
+   "cor": "rosa",
+   "zona": "vila_p3_leste"
+  },
+  {
+   "id": "P3_324",
+   "modelo": "R03",
+   "x": 388.92,
+   "y": 11.25,
+   "z": -359.7,
+   "giro": 90.0,
+   "cor": "rosa",
+   "zona": "vila_p3_leste"
+  },
+  {
+   "id": "P3_325",
+   "modelo": "R11",
+   "x": 452.6,
+   "y": 12.04,
+   "z": -337.67,
+   "giro": 0.0,
+   "cor": "branco",
+   "zona": "vila_p3_leste"
+  },
+  {
+   "id": "P3_326",
+   "modelo": "R08",
+   "x": 397.02,
+   "y": 12.73,
+   "z": -306.79,
+   "giro": 90.0,
+   "cor": "creme",
+   "zona": "vila_p3_leste"
   }
  ]
 }
