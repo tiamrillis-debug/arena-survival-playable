@@ -118,6 +118,8 @@ function addAmbientLootMarker(root, lootSpawns, position, groundY, label) {
 }
 
 function addHouse(root, colliders, doors, lights, lootSpawns, x, z, w, d, rotation, terrainHeight, toWorld, m, label) {
+  // Casas residenciais maiores para permitir circulação confortável no interior.
+  w *= 1.5; d *= 1.5;
   const p = toWorld(x, z), y = terrainHeight(x, z), g = new THREE.Group(); g.name = `R01 ${label}`; g.position.set(p.x, y, p.z); g.rotation.y = rotation;
   shellWalls(g, w, 3.2, d, label.includes('azul') ? m.blue : m.plaster, [{center: 0, width: 1.3}]);
   const foundation = new THREE.Mesh(new THREE.BoxGeometry(w + 1.1, .28, d + 1.1), m.concrete); foundation.position.y = .14; foundation.receiveShadow = true; g.add(foundation);
