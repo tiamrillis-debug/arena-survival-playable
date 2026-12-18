@@ -35,7 +35,8 @@ export function createConstrucoes(catalog, baseUrl) {
   const byChunk = new Map();
   (catalog.substituicoes || []).forEach((sub, index) => {
     const m = /^BLD_(-?\d+_-?\d+)_/.exec(sub.alvo || '');
-    if (!m || !catalog.modelos?.[sub.modelo]) return;
+    // ocultar: só esconde a construção antiga (o lugar ficou para rua, calçada ou lote novo).
+    if (!m || (!sub.ocultar && !catalog.modelos?.[sub.modelo])) return;
     const entry = {...sub, chunkId: m[1], index};
     if (!byChunk.has(entry.chunkId)) byChunk.set(entry.chunkId, []);
     byChunk.get(entry.chunkId).push(entry);
@@ -186,13 +187,14 @@ export function createConstrucoes(catalog, baseUrl) {
     const subs = forChunk(chunk.id);
     if (!subs.length) return;
     for (const sub of subs) {
-      const template = resolved.get(sub.modelo);
+      const template = sub.ocultar ? null : resolved.get(sub.modelo);
       const p = placement(scene, sub);
-      if (!p || !template) continue;
+      if (!p || (!template && !sub.ocultar)) continue;
       if (p.box) {
         for (let i = colliders.length - 1; i >= 0; i--) if (insideOld(p, colliders[i].x, colliders[i].z)) colliders.splice(i, 1);
         for (let i = loot.length - 1; i >= 0; i--) if (insideOld(p, loot[i].x, loot[i].z)) loot.splice(i, 1);
       }
+      if (!template) continue;
       const tag = (sub.adicao ? 'a' : 's') + sub.index;
       const cos = Math.cos(p.yaw), sin = Math.sin(p.yaw);
       template.colliders.forEach((c, i) => {
@@ -238,9 +240,10 @@ export function createConstrucoes(catalog, baseUrl) {
   // Esconde as casas antigas e coloca os modelos novos no grupo visual do bloco.
   function applyToChunkVisual(chunk, scene, lod) {
     for (const sub of forChunk(chunk.id)) {
-      const template = resolved.get(sub.modelo);
       const p = placement(scene, sub);
       if (!p) continue;
+      if (sub.ocultar) { if (p.node) p.node.visible = false; continue; }
+      const template = resolved.get(sub.modelo);
       if (!template) { if (lod !== 0) loadTemplate(sub.modelo); continue; }
       if (p.node) p.node.visible = false;
       const obj = instance(template, lod, tintFor(sub));
@@ -254,7 +257,7 @@ export function createConstrucoes(catalog, baseUrl) {
   return {
     catalog, material, loadTemplate,
     // Carrega os modelos que o bloco usa (antes de extrair as colisões).
-    async ready(chunkId) { await Promise.all(forChunk(chunkId).map(s => loadTemplate(s.modelo).catch(() => null))); },
+    async ready(chunkId) { await Promise.all(forChunk(chunkId).filter(s => !s.ocultar).map(s => loadTemplate(s.modelo).catch(() => null))); },
     hasChunk: id => forChunk(id).length > 0,
     applyToChunkData, applyToChunkVisual
   };

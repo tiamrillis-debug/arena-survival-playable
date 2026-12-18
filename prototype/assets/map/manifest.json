@@ -62,20 +62,20 @@
   {
    "nome": "Igreja e praça",
    "tipo": "igreja",
-   "x": 130,
-   "z": 0
+   "x": 187,
+   "z": -21
   },
   {
-   "nome": "Mercado",
+   "nome": "Supermercado",
    "tipo": "mercado",
-   "x": 60,
-   "z": 110
+   "x": 88,
+   "z": 54
   },
   {
    "nome": "Escola",
    "tipo": "escola",
-   "x": 250,
-   "z": -70
+   "x": 18,
+   "z": 179
   },
   {
    "nome": "Posto de combustível",
@@ -84,10 +84,10 @@
    "z": -30
   },
   {
-   "nome": "Posto policial da ponte",
+   "nome": "Delegacia",
    "tipo": "policia",
-   "x": -110,
-   "z": 85
+   "x": 82,
+   "z": 3
   },
   {
    "nome": "Fazenda Boa Vista",
@@ -120,10 +120,34 @@
    "z": 300
   },
   {
-   "nome": "Caixa d'água",
-   "tipo": "caixa",
-   "x": 300,
-   "z": 180
+   "nome": "Prefeitura",
+   "tipo": "prefeitura",
+   "x": 179,
+   "z": 41
+  },
+  {
+   "nome": "Hospital",
+   "tipo": "hospital",
+   "x": 128,
+   "z": -300
+  },
+  {
+   "nome": "Bombeiros",
+   "tipo": "bombeiros",
+   "x": 249,
+   "z": 26
+  },
+  {
+   "nome": "Estação de trem",
+   "tipo": "estacao",
+   "x": 672,
+   "z": 50
+  },
+  {
+   "nome": "Fábrica",
+   "tipo": "fabrica",
+   "x": 850,
+   "z": 75
   }
  ],
  "chunks": [

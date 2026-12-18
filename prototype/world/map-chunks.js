@@ -15,6 +15,8 @@ const COLLIDER_NAME = /^(col|colisao|colisão)[_\-. ]/i;
 const WATER_NAME = /^(water|agua|água)[_\-. ]/i;
 const LOOT_NAME = /^loot[_\-. ]/i;
 const ROAD_NAME = /^(road|bridge|estrada|ponte)[_\-. ]/i;
+// Calçadas e pisos da praça (urbanismo P2): o jogador anda em cima (entram na altura) e não nasce grama.
+const SIDEWALK_NAME = /^calcada[_\-. ]/i;
 // Máscara por célula de 1 m: onde não nasce grama.
 const MASK_ROAD = 1, MASK_STRUCTURE = 2;
 const HEIGHT_CELL = 1;            // m: resolução da grade de altura extraída do chão
@@ -117,7 +119,7 @@ export async function loadMapManifest(url) {
   return manifest;
 }
 
-export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoes = null} = {}) {
+export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoes = null, vias = null} = {}) {
   const root = new THREE.Group(); root.name = `mapa Blender — ${manifest.name || 'sem nome'}`;
   scene.add(root);
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
@@ -219,6 +221,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
       const isWater = WATER_NAME.test(name);
       if (isWater) { object.castShadow = false; if (!water) water = new Float32Array(w * d).fill(-Infinity); rasterize(object, water); return; }
       if (ROAD_NAME.test(name)) { rasterize(object, null, null, MASK_ROAD); return; }
+      if (SIDEWALK_NAME.test(name) && /_top/i.test(name)) { rasterize(object, data); rasterize(object, null, null, MASK_STRUCTURE); return; }
       if (!(GROUND_NAME.test(name) || extras.arena_ground)) return;
       if (!groundUv && object.geometry.attributes.uv) groundUv = new Float32Array(w * d * 2).fill(-1);
       groundObjects.push(object);
@@ -313,6 +316,8 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
     try {
       const gltf = await loader.loadAsync(new URL(fileFor(chunk, lod), baseUrl).href);
       if (construcoes?.hasChunk(chunk.id)) await construcoes.ready(chunk.id);
+      // Urbanismo: ruas, calçadas e muros novos entram na cena; ruas antigas saem.
+      if (vias?.hasChunk(chunk.id)) await vias.apply(chunk, gltf.scene, lod);
       // A grade de altura e as colisões vêm sempre do LOD0 (o detalhado); o LOD1 é só visual.
       // Só o LOD0 tem chão detalhado, colisões e loot; longe, o bloco é só visual.
       if (lod === 0 && !chunk.heights) {
@@ -339,7 +344,10 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
         }
         if (ROAD_NAME.test(name)) {
           fixRoadMesh(o);
-          for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (/asfalto|asphalt/i.test(m?.name || '')) addGroundDetail(m, baseUrl, {file: 'asphalt_albedo.jpg', scale: 2.2, strength: .7, wear: .5, key: 'asphalt'});
+          for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+            if (/asfalto|asphalt/i.test(m?.name || '')) addGroundDetail(m, baseUrl, {file: 'asphalt_albedo.jpg', scale: 2.2, strength: .7, wear: .5, key: 'asphalt'});
+            else if (/^M_terra$/i.test(m?.name || '')) addGroundDetail(m, baseUrl, {file: 'dirt_albedo.jpg', scale: 3, strength: .8, wear: .4, key: 'dirt'});
+          }
         }
       });
       construcoes?.applyToChunkVisual(chunk, gltf.scene, lod);
@@ -364,9 +372,43 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
     doors.push(...built.doors); buildingColliders.push(...built.colliders);
   }
 
+  // Colisões ativas: com a vila cheia há ~25 mil caixas nos blocos carregados, e o
+  // jogo percorre a lista inteira a cada consulta (andar, subir, encostar a arma).
+  // buildingColliders guarda só as caixas dos quadrados de 32 m em volta do jogador
+  // (até ~96 m); as do resto do bloco ficam em chunk.colliders, num índice por quadrado.
+  // Entradas que não são do mapa (peças de construção, portas) ficam sempre.
+  const COLLIDER_CELL = 32, COLLIDER_NEAR = 2;
+  let activeCell = null, activeX = 0, activeZ = 0, stamp = 0;
+  function indexColliders(chunk) {
+    const cells = new Map();
+    for (const c of chunk.colliders) {
+      const r = Math.hypot(Number(c.w) || 0, Number(c.d) || 0) / 2;
+      for (let cx = Math.floor((c.x - r) / COLLIDER_CELL); cx <= Math.floor((c.x + r) / COLLIDER_CELL); cx++)
+        for (let cz = Math.floor((c.z - r) / COLLIDER_CELL); cz <= Math.floor((c.z + r) / COLLIDER_CELL); cz++) {
+          const key = cx + ',' + cz; if (!cells.has(key)) cells.set(key, []); cells.get(key).push(c);
+        }
+    }
+    chunk.colliderCells = cells;
+  }
+  function refreshActiveColliders(x, z, force = false) {
+    const cx = Math.floor(x / COLLIDER_CELL), cz = Math.floor(z / COLLIDER_CELL), key = cx + ',' + cz;
+    activeX = x; activeZ = z;
+    if (!force && key === activeCell) return;
+    activeCell = key; stamp++;
+    const keep = buildingColliders.filter(c => !c.mapChunk || c.door);
+    buildingColliders.length = 0;
+    for (const c of keep) buildingColliders.push(c);
+    for (const chunk of chunks) {
+      if (!chunk.colliderCells) continue;
+      const [minX, minZ, maxX, maxZ] = chunk.bounds, reach = (COLLIDER_NEAR + 1) * COLLIDER_CELL + 80;
+      if (x < minX - reach || x > maxX + reach || z < minZ - reach || z > maxZ + reach) continue;
+      for (let i = cx - COLLIDER_NEAR; i <= cx + COLLIDER_NEAR; i++) for (let k = cz - COLLIDER_NEAR; k <= cz + COLLIDER_NEAR; k++)
+        for (const c of chunk.colliderCells.get(i + ',' + k) || []) if (c.__stamp !== stamp) { c.__stamp = stamp; buildingColliders.push(c); }
+    }
+  }
   function setColliders(chunk, colliders) {
-    for (let i = buildingColliders.length - 1; i >= 0; i--) if (buildingColliders[i].chunkId === chunk.id) buildingColliders.splice(i, 1);
-    chunk.colliders = colliders; buildingColliders.push(...colliders);
+    chunk.colliders = colliders; indexColliders(chunk);
+    refreshActiveColliders(activeX, activeZ, true);
   }
 
   function unloadChunk(chunk) {
@@ -388,6 +430,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
 
   // Chamado a cada quadro com a posição da câmera (mundo do jogo).
   function updateView(position) {
+    refreshActiveColliders(position.x, position.z);
     const wanted = [];
     for (const chunk of chunks) {
       const dist = distanceTo(chunk, position.x, position.z);
@@ -404,6 +447,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
 
   // Carrega já os blocos em volta do ponto de entrada, para o jogador não cair.
   async function preload(position) {
+    activeX = position.x; activeZ = position.z;
     const near = chunks.filter(c => distanceTo(c, position.x, position.z) < Math.min(radii.load, chunkSize * 1.5));
     await Promise.all(near.map(c => loadChunk(c, 0)));
   }
@@ -422,7 +466,19 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
 
   const spawn = manifest.spawn ? {x: Number(manifest.spawn.x) || 0, z: Number(manifest.spawn.z) || 0, yaw: Number(manifest.spawn.yaw) || 0} : null;
   return {
-    root, terrainHeight, worldHeight, waterLevel, waterDepth, grassAt, limits, buildingColliders,
+    root, terrainHeight, worldHeight, waterLevel, waterDepth, grassAt, limits,
+    // colliderFocus (o jogo define: () => player): ao ler a lista, ela já vem com as caixas
+    // em volta dessa posição, mesmo logo depois de um teletransporte (renascer, testes).
+    colliderFocus: null,
+    get buildingColliders() {
+      const f = this.colliderFocus?.();
+      if (f && Number.isFinite(f.x) && Number.isFinite(f.z)) refreshActiveColliders(f.x, f.z);
+      return buildingColliders;
+    },
+    set buildingColliders(list) {
+      if (list === buildingColliders) return;
+      const copy = [...list]; buildingColliders.length = 0; for (const c of copy) buildingColliders.push(c);
+    },
     // Área do minimapa em coordenadas lógicas (x + 5000, 5000 - z): a imagem cobre exatamente os limites.
     mapView: {minX: limits[0] + 5000, maxX: limits[2] + 5000, minZ: 5000 - limits[3], maxZ: 5000 - limits[1]},
     fogDensity: Number(manifest.fogDensity) || null,

@@ -77,7 +77,7 @@ def R08(s, v):
     s.wall('y', fx1, y0 + TE, y1 - TE, z0, zb, TE, [janela(-3.3, 1.0)], ext=1, mat_ext=m, shutters=True)
     # térreo: sala com lareira na frente, cozinha e quarto atrás, banheiro
     s.wall('x', 1.0, x0 + TE, 1.5, z0, z1, TI, [porta(-2.0, .9)], interior=True)
-    s.wall('y', -1.0, 1.0, y1 - TE, z0, z1, TI, [porta(3.4, .8)], interior=True)
+    s.wall('y', -1.0, 1.0, y1 - TE, z0, z1, TI, [porta(4.4, .8)], interior=True)      # longe do encontro com a parede x = 3,0
     s.wall('x', 3.0, x0 + TE, -1.0, z0, z1, TI, [porta(-2.3, .7)], interior=True)
     lareira(s, x0 + .55, -1.4, z0, zb + 2.2, 1)
     # escada até o sótão (ao longo de x = 2,45)

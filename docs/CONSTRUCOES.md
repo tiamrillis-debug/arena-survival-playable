@@ -101,3 +101,24 @@ novo no lugar (com colisões em volta dele), escadas dos sobrados que levam ao
 andar de cima, colisões, portas que bloqueiam fechadas e deixam passar abertas,
 loot e prints em `/tmp/construcoes`. Com `SO=I01,I02` na frente do comando, testa só esses
 modelos (lote novo); sem `SO`, o catálogo inteiro.
+Com `PREFIXO=P2_`, cada modelo é testado no lugar posto pela fase de urbanismo (a Vila nova).
+
+## Urbanismo (P1 e P2): a Vila Esperança nova
+
+A Vila foi refeita no mesmo mapa com ruas novas (traçado P1 aprovado): duas avenidas em
+cruz, ruas, becos no centro, calçadas com meio-fio, praça com a igreja matriz e chafariz,
+postes, muros e cercas nos lotes, estradas de terra até a Lagoa, a Serraria, a Base, a
+Fazenda Boa Vista e a Fazenda do Leste, e o distrito ferroviário (estação, fábrica e galpões
+com a ferrovia). As casas e galpões antigos da vila saem (`"ocultar": true` nas
+substituições) e as construções entram em lotes (`adicoes` `P2_*`), com terraplenagem
+onde o terreno é inclinado.
+
+Os scripts e a ordem de execução estão em `scripts/construcoes/urbanismo/LEIAME.md`. No
+jogo, `world/vias.js` lê `assets/map/vias/vias.json` e, em cada bloco: põe as malhas novas
+(`ROAD_VIA_*`, `CALCADA_*`, `MURO_*`, `CERCA_*`, `POSTE_*`, `TRILHO_*` e as colisões `COL_*`),
+tira as ruas antigas, os postes e as árvores que ficaram no caminho, recorta a rodovia sob a
+avenida e aplana o chão sob os prédios. As calçadas entram na altura do chão (o jogador anda
+por cima) e não deixam a grama nascer.
+
+Com a vila cheia, os blocos carregados têm ~25 mil caixas de colisão; `map-chunks.js` deixa em
+`buildingColliders` só as dos quadrados de 32 m em volta do jogador (até ~96 m).

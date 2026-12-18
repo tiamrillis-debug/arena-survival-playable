@@ -497,7 +497,7 @@ import {foundationNeighborCandidates, footprintsOverlap, intersectRayWithHeightf
 import {clone as cloneSkinnedModel} from 'three/addons/utils/SkeletonUtils.js';
 import {createIslandMap} from './island-map.js';
 import {createVegetation} from './world/vegetation.js';
-import {loadMapManifest,createChunkedMap} from './world/map-chunks.js';import {loadConstrucoes} from './world/construcoes.js';
+import {loadMapManifest,createChunkedMap} from './world/map-chunks.js';import {loadConstrucoes} from './world/construcoes.js';import {loadVias} from './world/vias.js';
 import {ballisticsFor,zeroAngle,createShotSystem,createStamina,updateStamina,canSprint,spendStamina,STAMINA,createBreath,updateBreath,swayOffset} from './weapons/ballistics.js';
 import {createNearGrass} from './world/near-grass.js';
 import {loadViewmodelConfig,createViewmodel} from './weapons/viewmodel.js';
@@ -847,7 +847,7 @@ async function loadBlenderMap(){
  try{manifest=await loadMapManifest(new URL('./assets/map/manifest.json',document.baseURI).href)}
  catch(error){console.error('[mapa] manifesto Blender indisponível',error);throw new Error('MAPA BLENDER INDISPONÍVEL')}
  if(!manifest)throw new Error('MAPA BLENDER SEM MANIFESTO');
- const construcoes=await loadConstrucoes(new URL('./assets/construcoes/',document.baseURI)).catch(error=>{console.warn('[construções] indisponíveis',error);return null});mapState=createChunkedMap(scene,manifest,{baseUrl:new URL('./assets/map/',document.baseURI),construcoes});
+ const construcoes=await loadConstrucoes(new URL('./assets/construcoes/',document.baseURI)).catch(error=>{console.warn('[construções] indisponíveis',error);return null});const vias=await loadVias(new URL('./assets/map/vias/',document.baseURI),construcoes).catch(error=>{console.warn('[vias] indisponíveis',error);return null});mapState=createChunkedMap(scene,manifest,{baseUrl:new URL('./assets/map/',document.baseURI),construcoes,vias});mapState.colliderFocus=()=>player;
  mapState.root.visible=false;
  if(mapState.fogDensity)graphics?.setMapFogDensity(mapState.fogDensity);
  // Grama de perto, onde o chão do bloco é campo (world/near-grass.js).
