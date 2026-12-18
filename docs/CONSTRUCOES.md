@@ -22,7 +22,13 @@ jogável o tempo todo.
   de pescador: origem no nível da água, estacas, deque e escada até a margem),
   R14 (casarão de 2 andares com muro, portões, garagem, piscina vazia e
   edícula), C01 (mercearia de bairro com portas de enrolar) e C06 (bar de
-  estrada com cobertura e banheiros externos). `revisao.py` faz renders de revisão.
+  estrada com cobertura e banheiros externos). `modelos_l4.py`: prédios B01
+  (residencial de tijolo, 3 andares), B02 (com sacadas e caixa-d'água, 4), B03
+  (bloco de conjunto em H, 5), B04 (3 lojas e escritórios, 2), B05 (hotel com
+  terraço, 4) e B06 (misto de esquina chanfrada com bar, 3). Todos usam
+  `caixa_escada()`: escada em U (um lance por andar, colunas lado a lado,
+  guarda-corpo nos furos e faixa de passagem de 1,1 m ao lado) e casinha de
+  acesso ao telhado quando o último lance chega na cobertura. `revisao.py` faz renders de revisão.
 - `exportar()` sempre grava o modelo com a origem em (0, 0, 0), mesmo que ele
   tenha sido gerado deslocado para a revisão lado a lado.
 - `prototype/assets/construcoes/catalogo.json`: modelos, cores de pintura e

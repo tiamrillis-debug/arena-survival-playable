@@ -17,5 +17,7 @@ os caminhos se rodar em outro lugar).
    2,4 m abaixo da lâmina 3,6) e o pé da escada do deque em terra firme;
    mercearias, bares de estrada, casarão e casas queimadas. Também conta as
    `adicoes` já feitas como ocupadas e testa água pela caixa de cada triângulo.
+6. `lugares_l4.py` (L4): prédios no centro da Vila (lojas e esquinas perto das
+   ruas, hotel, prédios residenciais) e o bloco de conjunto na periferia.
 
 A saída vai para `catalogo.json` (`substituicoes` e `adicoes`).

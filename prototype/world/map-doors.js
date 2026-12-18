@@ -43,6 +43,8 @@ export function detectDoors(colliders) {
       if (wall) side.push(wall);
     }
     if (side.length !== 2) continue;
+    // Parede inteira embaixo (ex.: peitoril de janela do andar de cima sobre parede cheia): não é porta.
+    if (side.some(w => contains(w, header.x, header.z, -.02))) continue;
     const bottom = Math.min(side[0].y, side[1].y), height = header.y - bottom;
     if (height < 1.8 || height > 3.2) continue;
     // Janela tem peitoril embaixo da verga; porta não.
