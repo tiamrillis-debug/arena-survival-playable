@@ -561,6 +561,82 @@
     60,
     220
    ]
+  },
+  "I01": {
+   "nome": "Escola",
+   "classe": "G",
+   "lods": [
+    "modelos/I01.glb",
+    "modelos/I01_lod1.glb",
+    "modelos/I01_lod2.glb"
+   ],
+   "tris": [
+    17948,
+    10296,
+    954
+   ],
+   "distancias": [
+    0,
+    70,
+    260
+   ]
+  },
+  "I02": {
+   "nome": "Igreja matriz",
+   "classe": "G",
+   "lods": [
+    "modelos/I02.glb",
+    "modelos/I02_lod1.glb",
+    "modelos/I02_lod2.glb"
+   ],
+   "tris": [
+    31120,
+    9356,
+    1910
+   ],
+   "distancias": [
+    0,
+    70,
+    260
+   ]
+  },
+  "I05": {
+   "nome": "Prefeitura",
+   "classe": "G",
+   "lods": [
+    "modelos/I05.glb",
+    "modelos/I05_lod1.glb",
+    "modelos/I05_lod2.glb"
+   ],
+   "tris": [
+    28476,
+    11328,
+    816
+   ],
+   "distancias": [
+    0,
+    70,
+    260
+   ]
+  },
+  "I07": {
+   "nome": "Quartel de bombeiros",
+   "classe": "M",
+   "lods": [
+    "modelos/I07.glb",
+    "modelos/I07_lod1.glb",
+    "modelos/I07_lod2.glb"
+   ],
+   "tris": [
+    12332,
+    4504,
+    898
+   ],
+   "distancias": [
+    0,
+    60,
+    220
+   ]
   }
  },
  "substituicoes": [
@@ -1733,6 +1809,46 @@
    "giro": 85.0,
    "cor": "branco",
    "zona": "delegacia"
+  },
+  {
+   "id": "L6_00",
+   "modelo": "I05",
+   "x": 162.0,
+   "y": 8.18,
+   "z": 52.0,
+   "giro": -175.0,
+   "cor": "creme",
+   "zona": "prefeitura"
+  },
+  {
+   "id": "L6_01",
+   "modelo": "I02",
+   "x": 258.0,
+   "y": 8.38,
+   "z": 190.0,
+   "giro": -175.0,
+   "cor": "branco",
+   "zona": "igreja"
+  },
+  {
+   "id": "L6_02",
+   "modelo": "I01",
+   "x": 68.0,
+   "y": 8.01,
+   "z": -186.0,
+   "giro": -10.0,
+   "cor": "amarelo",
+   "zona": "escola"
+  },
+  {
+   "id": "L6_03",
+   "modelo": "I07",
+   "x": 316.0,
+   "y": 8.18,
+   "z": 20.0,
+   "giro": -175.0,
+   "cor": "rosa",
+   "zona": "bombeiros"
   }
  ]
 }

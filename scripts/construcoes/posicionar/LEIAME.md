@@ -21,5 +21,7 @@ os caminhos se rodar em outro lugar).
    ruas, hotel, prédios residenciais) e o bloco de conjunto na periferia.
 7. `lugares_l5.py` (L5): supermercado, dois postos nas estradas, farmácias,
    oficinas, capelas (Vila e Lagoa) e delegacia.
+8. `lugares_l6.py` (L6): prefeitura no centro da Vila, igreja matriz longe
+   da capela, escola e quartel de bombeiros em ruas principais.
 
 A saída vai para `catalogo.json` (`substituicoes` e `adicoes`).
