@@ -13,5 +13,9 @@ os caminhos se rodar em outro lugar).
 4. `lugares_l2.py` (L2): lugares vazios para `adicoes` (terreno plano, sem
    árvores, colisões, ruas ou água; perto da rua ou virado para o centro da
    fazenda; fileiras de casas de conjunto).
+5. `lugares_l3.py` (L3): palafitas (R13) com a casa sobre a Lagoa (fundo até
+   2,4 m abaixo da lâmina 3,6) e o pé da escada do deque em terra firme;
+   mercearias, bares de estrada, casarão e casas queimadas. Também conta as
+   `adicoes` já feitas como ocupadas e testa água pela caixa de cada triângulo.
 
 A saída vai para `catalogo.json` (`substituicoes` e `adicoes`).
