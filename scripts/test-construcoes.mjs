@@ -36,9 +36,11 @@ const SO = process.env.SO ? process.env.SO.split(',') : null;
 const targets = [], placed = {};
 for (const id of Object.keys(catalog.modelos)) {
   if (SO && !SO.includes(id)) continue;
-  const s = catalog.substituicoes.find(x => x.modelo === id);
+  // PREFIXO=P2_ testa a construção posta por aquela fase (ex.: a Vila nova do urbanismo).
+  const s = process.env.PREFIXO ? null : catalog.substituicoes.find(x => x.modelo === id && !x.ocultar);
   if (s) { targets.push(s); continue; }
-  const i = (catalog.adicoes || []).findIndex(x => x.modelo === id);
+  let i = process.env.PREFIXO ? (catalog.adicoes || []).findIndex(x => x.modelo === id && String(x.id).startsWith(process.env.PREFIXO)) : -1;
+  if (i < 0) i = (catalog.adicoes || []).findIndex(x => x.modelo === id);
   if (i >= 0) { const a = catalog.adicoes[i]; targets.push({...a, alvo: `ADD_${a.id || i}`, chunk: `${Math.floor(a.x / 250)}_${Math.floor(a.z / 250)}`}); }
 }
 for (const sub of targets) {
@@ -222,7 +224,9 @@ for (const [modelo, e] of Object.entries(PREDIOS)) {
 const doorRun = await page.evaluate(() => {
   const A = window.__arena(), P = A.player, doors = A.mapState.architecture.doors.filter(d => /_casa_[sa]\d+_[A-Z]\d\d_/.test(d.id));
   let entered = 0, blockedClosed = 0; const log = [];
-  const sample = doors.slice(0, 12);
+  // Só portas do térreo: a de andar de cima não se alcança do chão de fora.
+  const terreo = doors.filter(d => { const c = d.collider, yaw = c.yaw || 0, k = d.openRotation < 0 ? 1 : -1; const fy = A.playerFeetY(c.x - Math.sin(yaw) * k * .75, c.z - Math.cos(yaw) * k * .75); return Math.abs(c.y - fy) < 1.2; });
+  const sample = terreo.slice(0, 12);
   for (const d of sample) {
     const c = d.collider, yaw = c.yaw || 0, inside = d.openRotation < 0 ? 1 : -1, nx = Math.sin(yaw) * inside, nz = Math.cos(yaw) * inside;
     const start = () => { P.x = c.x - nx * .75; P.z = c.z - nz * .75; P.yaw = Math.atan2(-nx, -nz); const fy = A.playerFeetY(P.x, P.z); P.verticalPosition = c.y > fy && c.y - fy < 1.2 ? c.y : fy; P.isGrounded = true; };
