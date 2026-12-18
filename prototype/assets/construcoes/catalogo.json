@@ -1,0 +1,223 @@
+{
+ "versao": 1,
+ "descricao": "Construções novas feitas no Blender (scripts/construcoes). Substituições trocam casas antigas do mapa da Vila Esperança.",
+ "cores": {
+  "creme": "#efe2c4",
+  "branco": "#f1efe8",
+  "amarelo": "#ecd590",
+  "verde": "#c4d6ae",
+  "azul": "#b4c8da",
+  "rosa": "#e8bfae",
+  "ocre": "#ddb784"
+ },
+ "modelos": {
+  "R01": {
+   "nome": "Casa térrea de alvenaria",
+   "classe": "P",
+   "lods": [
+    "modelos/R01.glb",
+    "modelos/R01_lod1.glb",
+    "modelos/R01_lod2.glb"
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ],
+   "tris": [
+    4296,
+    1968,
+    154
+   ]
+  },
+  "R02": {
+   "nome": "Casa com varanda frontal",
+   "classe": "P",
+   "lods": [
+    "modelos/R02.glb",
+    "modelos/R02_lod1.glb",
+    "modelos/R02_lod2.glb"
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ],
+   "tris": [
+    5032,
+    2220,
+    234
+   ]
+  }
+ },
+ "substituicoes": [
+  {
+   "alvo": "BLD_-1_-1_casa_0_1",
+   "modelo": "R02",
+   "giro": 0,
+   "cor": "creme"
+  },
+  {
+   "alvo": "BLD_-1_0_casa_2_5",
+   "modelo": "R02",
+   "giro": 0,
+   "cor": "branco"
+  },
+  {
+   "alvo": "BLD_-2_-1_casa_3_1",
+   "modelo": "R01",
+   "giro": 90,
+   "cor": "amarelo"
+  },
+  {
+   "alvo": "BLD_-3_-3_casa_5_6",
+   "modelo": "R01",
+   "giro": 90,
+   "cor": "verde"
+  },
+  {
+   "alvo": "BLD_-4_1_casa_3_3",
+   "modelo": "R01",
+   "giro": 90,
+   "cor": "azul"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_0_24",
+   "modelo": "R02",
+   "giro": 0,
+   "cor": "rosa"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_1_7",
+   "modelo": "R02",
+   "giro": 0,
+   "cor": "ocre"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_1_37",
+   "modelo": "R02",
+   "giro": 0,
+   "cor": "creme"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_2_34",
+   "modelo": "R02",
+   "giro": 0,
+   "cor": "branco"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_3_18",
+   "modelo": "R01",
+   "giro": 0,
+   "cor": "amarelo"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_3_21",
+   "modelo": "R01",
+   "giro": 0,
+   "cor": "verde"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_3_35",
+   "modelo": "R01",
+   "giro": 0,
+   "cor": "azul"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_4_26",
+   "modelo": "R01",
+   "giro": 0,
+   "cor": "rosa"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_5_32",
+   "modelo": "R01",
+   "giro": 0,
+   "cor": "ocre"
+  },
+  {
+   "alvo": "BLD_0_0_casa_0_26",
+   "modelo": "R02",
+   "giro": 0,
+   "cor": "creme"
+  },
+  {
+   "alvo": "BLD_0_0_casa_1_21",
+   "modelo": "R02",
+   "giro": 0,
+   "cor": "branco"
+  },
+  {
+   "alvo": "BLD_0_0_casa_2_19",
+   "modelo": "R02",
+   "giro": 0,
+   "cor": "amarelo"
+  },
+  {
+   "alvo": "BLD_0_0_casa_3_4",
+   "modelo": "R01",
+   "giro": 0,
+   "cor": "verde"
+  },
+  {
+   "alvo": "BLD_0_0_casa_3_15",
+   "modelo": "R01",
+   "giro": 90,
+   "cor": "azul"
+  },
+  {
+   "alvo": "BLD_0_0_casa_3_35",
+   "modelo": "R01",
+   "giro": 0,
+   "cor": "rosa"
+  },
+  {
+   "alvo": "BLD_0_0_casa_5_9",
+   "modelo": "R01",
+   "giro": 0,
+   "cor": "ocre"
+  },
+  {
+   "alvo": "BLD_0_0_casa_5_17",
+   "modelo": "R01",
+   "giro": 270,
+   "cor": "creme"
+  },
+  {
+   "alvo": "BLD_0_0_casa_5_39",
+   "modelo": "R01",
+   "giro": 270,
+   "cor": "branco"
+  },
+  {
+   "alvo": "BLD_1_-1_casa_0_4",
+   "modelo": "R02",
+   "giro": 0,
+   "cor": "amarelo"
+  },
+  {
+   "alvo": "BLD_1_-1_casa_3_6",
+   "modelo": "R01",
+   "giro": 90,
+   "cor": "verde"
+  },
+  {
+   "alvo": "BLD_1_0_casa_0_2",
+   "modelo": "R02",
+   "giro": 0,
+   "cor": "azul"
+  },
+  {
+   "alvo": "BLD_1_0_casa_2_3",
+   "modelo": "R02",
+   "giro": 0,
+   "cor": "rosa"
+  },
+  {
+   "alvo": "BLD_3_-1_casa_1_1",
+   "modelo": "R02",
+   "giro": 0,
+   "cor": "ocre"
+  }
+ ]
+}

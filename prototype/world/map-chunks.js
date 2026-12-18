@@ -117,7 +117,7 @@ export async function loadMapManifest(url) {
   return manifest;
 }
 
-export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
+export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoes = null} = {}) {
   const root = new THREE.Group(); root.name = `mapa Blender — ${manifest.name || 'sem nome'}`;
   scene.add(root);
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
@@ -254,6 +254,8 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
         }
       }
     }
+    // Construções novas no lugar das casas antigas (colisões, portas e loot).
+    construcoes?.applyToChunkData(chunk, gltfScene, colliders, loot);
     // Células sem chão (buracos, bordas): copia a vizinha mais próxima já preenchida.
     let filled = 0;
     for (let i = 0; i < data.length; i++) if (data[i] !== -Infinity) filled++;
@@ -310,6 +312,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
     chunk.state = 'loading'; loading++;
     try {
       const gltf = await loader.loadAsync(new URL(fileFor(chunk, lod), baseUrl).href);
+      if (construcoes?.hasChunk(chunk.id)) await construcoes.ready(chunk.id);
       // A grade de altura e as colisões vêm sempre do LOD0 (o detalhado); o LOD1 é só visual.
       // Só o LOD0 tem chão detalhado, colisões e loot; longe, o bloco é só visual.
       if (lod === 0 && !chunk.heights) {
@@ -339,6 +342,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
           for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (/asfalto|asphalt/i.test(m?.name || '')) addGroundDetail(m, baseUrl, {file: 'asphalt_albedo.jpg', scale: 2.2, strength: .7, wear: .5, key: 'asphalt'});
         }
       });
+      construcoes?.applyToChunkVisual(chunk, gltf.scene, lod);
       if (chunk.group) { root.remove(chunk.group); disposeObject(chunk.group); }
       chunk.group = gltf.scene; chunk.group.name = `bloco ${chunk.id} LOD${lod}`; root.add(chunk.group);
       setDoors(chunk, lod === 0 && chunk.doorSpecs ? buildDoors(chunk.doorSpecs, chunk.group, chunk.id, new URL('../terrain/door_wood.jpg', baseUrl).href) : null);
@@ -433,7 +437,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer} = {}) {
 
 function disposeObject(object) {
   object.traverse(o => {
-    if (o.geometry) o.geometry.dispose();
+    if (o.geometry && !o.geometry.userData?.shared) o.geometry.dispose();
     (Array.isArray(o.material) ? o.material : o.material ? [o.material] : []).forEach(m => {
       if (m.userData?.shared) return;
       for (const value of Object.values(m)) if (value && value.isTexture) value.dispose();
