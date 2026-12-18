@@ -549,9 +549,15 @@ def exportar(ident):
     for nome in (ident, ident + '_lod1', ident + '_lod2'):
         col = bpy.data.collections[nome]
         bpy.ops.object.select_all(action='DESELECT')
+        # O modelo pode ter sido gerado deslocado (para a revisão lado a lado):
+        # exporta sempre com a origem da construção em (0, 0, 0).
+        base = next((o for o in col.objects if o.name.startswith('BLD_')), None)
+        desloc = base.location.copy() if base else None
         for o in col.objects:
             o.hide_set(False)
             o.select_set(True)
+            if desloc is not None:
+                o.location -= desloc
         path = os.path.join(OUT, nome + '.glb')
         opts = dict(filepath=path, export_format='GLB', use_selection=True, export_apply=True, export_yup=True,
                     export_image_format='NONE', export_materials='EXPORT', export_extras=True,
@@ -560,5 +566,8 @@ def exportar(ident):
             bpy.ops.export_scene.gltf(**opts, export_vertex_color='ACTIVE')
         except TypeError:
             bpy.ops.export_scene.gltf(**opts, export_colors=True)
+        if desloc is not None:
+            for o in col.objects:
+                o.location += desloc
         arquivos[nome] = os.path.getsize(path)
     return arquivos

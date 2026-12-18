@@ -12,7 +12,12 @@ jogável o tempo todo.
   pisos, móveis, colisões `COL_`, loot `LOOT_`, UV em metros, sujeira em cor de
   vértice, 3 níveis de detalhe e exportação `.glb` sem imagens).
 - `scripts/construcoes/modelos_l0.py`: R01 (casa térrea de alvenaria) e R02
-  (casa com varanda). `revisao.py` faz renders de revisão.
+  (casa com varanda). `modelos_l1.py`: R03 (casa de madeira com alpendre), R04
+  (sobrado geminado), R05 (sobrado com garagem e sacada), R06 (casa de esquina
+  com venda) e R07 (fileira de 4 casas de vila); os sobrados têm escada, laje
+  com vão e guarda-corpo. `revisao.py` faz renders de revisão.
+- `exportar()` sempre grava o modelo com a origem em (0, 0, 0), mesmo que ele
+  tenha sido gerado deslocado para a revisão lado a lado.
 - `prototype/assets/construcoes/catalogo.json`: modelos, cores de pintura e
   `substituicoes` (casa antiga `BLD_<bloco>_<nome>` → modelo, `giro` em graus,
   `cor`).
@@ -37,5 +42,6 @@ A pasta de trabalho (`ARENA_CONSTRUCOES`) tem `texturas/` (2k da Poly Haven) e
 
 `node scripts/test-construcoes.mjs http://localhost:8765/index.html` (com
 `python3 -m http.server 8765` em `prototype/`): casa antiga escondida, modelo
-novo no lugar, colisões, portas que bloqueiam fechadas e deixam passar abertas,
+novo no lugar (com colisões em volta dele), escadas dos sobrados que levam ao
+andar de cima, colisões, portas que bloqueiam fechadas e deixam passar abertas,
 loot e prints em `/tmp/construcoes`.
