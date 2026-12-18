@@ -202,6 +202,84 @@ body.map-mode,body.build-mode{background:#9fb5b1}
   #start #modeChoices button span { font-size: 8px; }
 }
 </style>
+<style id="mobile-hud-cleanup">
+/* HUD touch compacta: áreas fixas e sem sobreposição no celular horizontal. */
+@media (pointer: coarse) and (orientation: landscape) {
+  #releaseInfo { display: none !important; }
+  #hud { padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+
+  /* Informações essenciais no topo, sem competir com o minimapa. */
+  #brand { left: 10px; top: 8px; padding: 8px 11px; font-size: 10px; line-height: 1.1; }
+  #brand small { display: none; }
+  #stats { right: 10px; top: 8px; min-width: 0; padding: 7px 10px; font-size: 8px; line-height: 1.35; }
+  #stats b { font-size: 12px; }
+  #compass { top: 8px; width: 136px; height: 26px; padding: 5px 8px; font-size: 9px; line-height: 15px; }
+  #bodyStatus { left: 10px; top: 54px; min-width: 112px; padding: 5px 7px; gap: 5px; }
+  #bodyStatus svg { width: 16px; height: 28px; }
+  #bodyStatus small { font-size: 6px; }
+  #bodyStatus #healthbar, #staminabar { width: 66px; }
+
+  /* O mapa ocupa uma única caixa própria, abaixo das informações. */
+  #mapHud { right: 10px; top: 54px; bottom: auto; width: 106px; padding: 4px; border-radius: 7px; }
+  #mapHud canvas { width: 96px; height: 96px; border-radius: 4px; }
+
+  /* Área de locomoção à esquerda. */
+  #mobile .stick { left: 14px; bottom: 14px; width: 88px; height: 88px; }
+  #mobile .stick:before { inset: 9px; }
+  #mobile .nub { width: 36px; height: 36px; left: 25px; top: 25px; }
+
+  /* Ações principais em duas colunas estáveis à direita. */
+  #mobile .action { width: 42px; height: 42px; }
+  #mobile .action svg { width: 19px; height: 19px; }
+  #mobile .action small { font-size: 5.5px; letter-spacing: .04em; white-space: nowrap; }
+  #mobile #fire { right: 12px; bottom: 12px; width: 58px; height: 58px; }
+  #mobile #fire svg { width: 24px; height: 24px; }
+  #mobile #aim { right: 78px; bottom: 14px; }
+  #mobile #run { right: 128px; bottom: 14px; }
+  #mobile #jump { right: 178px; bottom: 14px; }
+  #mobile #crouch { right: 78px; bottom: 64px; }
+  #mobile #reload { right: 128px; bottom: 64px; }
+  #mobile #lamp { right: 178px; bottom: 64px; }
+
+  /* Utilitários ficam pequenos numa única linha, acima do joystick. */
+  #mobile #inventoryTouch, #mobile #vehicleTouch, #mobile #doorTouch {
+    right: auto; bottom: 112px; width: 38px; height: 38px; border-radius: 8px;
+  }
+  #mobile #inventoryTouch { left: 14px; }
+  #mobile #vehicleTouch { left: 58px; }
+  #mobile #doorTouch { left: 102px; }
+  #mobile #inventoryTouch small, #mobile #vehicleTouch small, #mobile #doorTouch small { font-size: 5px; }
+
+  /* Só aparece em contextos especiais. */
+  #mobile #flightStopTouch, #mobile #buildDropTouch { display: none !important; }
+  body.build-mode #mobile #buildDropTouch { display: flex !important; right: 12px; bottom: 84px; left: auto; width: 70px; height: 38px; }
+
+  /* Munição legível, mas fora da zona de toque. */
+  #ammo { right: 12px; bottom: 82px; padding: 5px 7px; font-size: 7px; line-height: 1.1; }
+  #ammo strong { font-size: 16px; }
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (max-width: 700px) {
+  #brand { font-size: 8px; padding: 6px 8px; }
+  #stats { font-size: 7px; padding: 5px 7px; }
+  #stats b { font-size: 10px; }
+  #compass { width: 112px; font-size: 8px; }
+  #bodyStatus { top: 45px; transform: scale(.88); transform-origin: top left; }
+  #mapHud { top: 45px; right: 7px; transform: scale(.86); transform-origin: top right; }
+  #mobile .stick { left: 10px; bottom: 10px; transform: scale(.86); transform-origin: bottom left; }
+  #mobile #fire { right: 8px; bottom: 8px; transform: scale(.9); transform-origin: bottom right; }
+  #mobile #aim { right: 72px; bottom: 10px; }
+  #mobile #run { right: 120px; bottom: 10px; }
+  #mobile #jump { right: 168px; bottom: 10px; }
+  #mobile #crouch { right: 72px; bottom: 58px; }
+  #mobile #reload { right: 120px; bottom: 58px; }
+  #mobile #lamp { right: 168px; bottom: 58px; }
+  #mobile #inventoryTouch { left: 10px; bottom: 98px; }
+  #mobile #vehicleTouch { left: 52px; bottom: 98px; }
+  #mobile #doorTouch { left: 94px; bottom: 98px; }
+  #ammo { right: 8px; bottom: 76px; }
+}
+</style>
 </head>
 <body>
 <div id="rotate"><div><span>↻</span>GIRE O CELULAR PARA JOGAR NA HORIZONTAL</div></div>
