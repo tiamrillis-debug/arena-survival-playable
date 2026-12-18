@@ -143,7 +143,8 @@ const ENTRADAS = {R12: {x: -2.4, y0: -8.0, y1: -3.5}, R14: {x: -1.0, y0: -9.0, y
   B05: {x: 1.0, y0: -10.0, y1: -4.5}, C02: {x: -5.5, y0: -11.0, y1: -1.0}, C04: {x: .4, y0: -10.0, y1: -3.0},
   I03: {x: 0.0, y0: -10.0, y1: -6.0}, I04: {x: 0.0, y0: -10.0, y1: -5.5},
   I05: {x: 0.0, y0: -14.5, y1: -6.0}, I01: {x: 0.0, y0: -18.0, y1: 7.6}, I02: {x: 0.0, y0: -31.0, y1: -12.0},
-  M04: {x: -3.5, y0: -9.5, y1: -3.0}, 'M05 comando': {modelo: 'M05', x: 22.0, y0: -40.0, y1: -33.0}};
+  M04: {x: -3.5, y0: -9.5, y1: -3.0}, 'M05 comando': {modelo: 'M05', x: 22.0, y0: -40.0, y1: -33.0},
+  I06: {x: 0.0, y0: -17.0, y1: -8.0}, F07: {x: 0.0, y0: -18.0, y1: -9.0}};
 for (const [modelo, e] of Object.entries(ENTRADAS)) {
   const p = placed[e.modelo || modelo]; if (!p) continue;
   await irAte(p.x, p.z);
@@ -177,7 +178,10 @@ const PREDIOS = {B01: {xa: -6.2, xb: -4.95, ya: -3.5, lances: 3}, B02: {xa: 7.2,
   M01: {xa: -.55, xb: .55, ya: -1.6, lances: 2, L: 2.5, piso: 0, topo: 6.0}, M02: {xa: -.95, xb: .95, ya: -1.75, lances: 3, L: 3.12},
   'M05 comando': {modelo: 'M05', xa: 31.2, xb: 29.95, ya: -34.6, lances: 1, piso: .8},
   'F02 torre': {modelo: 'F02', xa: 9.5, xb: 10.7, ya: -1.6, lances: 6, L: 2.86, piso: .2, topo: 16.3},
-  F06: {xa: -.6, xb: .6, ya: -1.85, lances: 5, L: 3.38, piso: .2, topo: 16.0}};
+  F06: {xa: -.6, xb: .6, ya: -1.85, lances: 5, L: 3.38, piso: .2, topo: 16.0},
+  I06: {xa: -29.2, xb: -27.95, ya: 5.4, lances: 4}, 'F05 escritorio': {modelo: 'F05', xa: -37.2, xb: -35.95, ya: -22.6, lances: 3},
+  'F05 tanques': {modelo: 'F05', xa: 23.3, xb: 24.5, ya: -18.0, lances: 4, L: 2.6, piso: .2, topo: 9.4},
+  F07: {xa: -14.2, xb: -12.95, ya: -12.6, lances: 1, piso: .9}};
 for (const [modelo, e] of Object.entries(PREDIOS)) {
   const p = placed[e.modelo || modelo]; if (!p) continue;
   await irAte(p.x, p.z);
