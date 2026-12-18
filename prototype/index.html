@@ -315,7 +315,7 @@ function buildWorld(){
  const lens=new THREE.Mesh(new THREE.PlaneGeometry(.11,.15),new THREE.MeshBasicMaterial({color:0x30434a,transparent:true,opacity:.48,side:THREE.DoubleSide}));lens.position.set(0,.26,-.21);proceduralGun.add(lens);
  const opticRed=mat(0xc34836,.3,.15);opticRed.emissive.set(0x9f2117);opticRed.emissiveIntensity=1.2;
  part(new THREE.TorusGeometry(.015,.0025,6,24),opticRed,0,.26,-.193);part(new THREE.CircleGeometry(.0045,16),opticRed,0,.26,-.192);
-	 flashlightLight=new THREE.SpotLight(0xd9e6ee,0,90,.34,.55,1.1);flashlightLight.position.set(.18,.02,-.43);flashlightLight.target.position.set(.18,-.06,-8);camera.add(flashlightLight);camera.add(flashlightLight.target);
+	 flashlightLight=new THREE.SpotLight(0xd9e6ee,0,90,.55,.55,1.1);flashlightLight.position.set(.18,.02,-.43);flashlightLight.target.position.set(.18,-.06,-8);camera.add(flashlightLight);camera.add(flashlightLight.target);
 	
 	 for(const x of [-.12,.12]){part(new THREE.BoxGeometry(.035,.025,.32),edge,x,.11,-.38);part(new THREE.BoxGeometry(.025,.025,.08),edge,x,.07,.01)}
 		 const sleeveTexture=makeTexture('#786b59',16),gloveTexture=makeTexture('#3a3b39',9),sleeve=new THREE.MeshStandardMaterial({color:0xa39784,map:sleeveTexture,roughness:.98}),gloveMat=new THREE.MeshStandardMaterial({color:0x444643,map:gloveTexture,roughness:.98}),glovePad=mat(0x555754,.98),cuff=mat(0x4a4c46,.96),stitch=mat(0x9a907b,.96);
