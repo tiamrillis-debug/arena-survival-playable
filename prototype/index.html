@@ -142,6 +142,66 @@ body.map-mode,body.build-mode{background:#9fb5b1}
 }
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+<style id="mobile-start-fit">
+/* Tela inicial mobile: tudo visível no viewport, sem rolagem. */
+@media (pointer: coarse) {
+  #start {
+    overflow: hidden !important;
+    align-items: center !important;
+    justify-items: center !important;
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)) !important;
+  }
+  #start .card {
+    box-sizing: border-box;
+    width: min(900px, calc(100vw - 16px));
+    max-height: calc(100dvh - 16px);
+    overflow: hidden;
+    padding: clamp(12px, 2.2vw, 22px);
+  }
+  #start .eyebrow {
+    margin-bottom: 7px;
+    font-size: clamp(8px, 1.6vw, 10px);
+    letter-spacing: .16em;
+  }
+  #start h1 {
+    margin-bottom: 4px;
+    font-size: clamp(30px, 7vw, 42px);
+  }
+  #start .sub {
+    margin-bottom: 8px;
+    font-size: clamp(11px, 1.8vw, 13px);
+    line-height: 1.28;
+  }
+  #start #modeChoices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 10px 0 0;
+  }
+  #start #modeChoices button {
+    min-height: 58px;
+    padding: 9px 11px;
+    font-size: clamp(11px, 1.8vw, 14px);
+  }
+  #start #modeChoices button span {
+    min-height: 0;
+    margin-top: 3px;
+    font-size: clamp(8px, 1.35vw, 10px);
+    line-height: 1.25;
+  }
+  #start #qualityBtn {
+    margin-top: 8px;
+    padding: 8px 10px;
+    font-size: 9px;
+  }
+  #start .hint { display: none !important; }
+}
+@media (pointer: coarse) and (max-width: 520px) {
+  #start .card { padding: 12px; }
+  #start .sub { font-size: 10px; line-height: 1.22; }
+  #start #modeChoices button { min-height: 52px; padding: 8px 9px; }
+  #start #modeChoices button span { font-size: 8px; }
+}
+</style>
 </head>
 <body>
 <div id="rotate"><div><span>↻</span>GIRE O CELULAR PARA JOGAR NA HORIZONTAL</div></div>
