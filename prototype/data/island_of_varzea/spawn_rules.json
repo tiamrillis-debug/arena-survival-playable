@@ -1,6 +1,7 @@
 {
   "schema_version": "1.0",
   "status": "prototype_tuning_defaults",
+  "map_enemy_total": 60,
   "enemy_profiles": {
     "soldier": {
       "health": 100,

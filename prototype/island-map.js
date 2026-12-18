@@ -47,7 +47,7 @@ const riverBasin = (x, z) => riverPath.reduce((sum, [cx, cz]) => sum + 9 * gauss
 // Platôs sob as construções da região 1 km: o relevo é nivelado na altura do
 // centro de cada uma, com transição suave, para nada flutuar nem afundar.
 const BUILDING_PADS = [
-  [4325, 6125, 13], [4405, 6230, 14], [4265, 6255, 11], [4485, 6205, 12], [4345, 6310, 11],
+  [4325, 6125, 22], [4405, 6230, 24], [4265, 6255, 20], [4485, 6205, 22], [4345, 6310, 20],
   [4420, 5815, 22], [4935, 5780, 30], [5075, 5655, 16], [4570, 5450, 18]
 ].map(([x, z, r]) => ({x, z, r, h: baseHeightAt(x, z)}));
 

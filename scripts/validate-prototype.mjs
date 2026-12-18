@@ -58,6 +58,8 @@ if (fs.existsSync(jsonRoot)) {
 
 check(!html.includes("addDrop(bot,'weapon')") && !html.includes("addDrop(bot,'ammo'"), 'fluxo de morte ainda cria drop automático de bot');
 check(html.includes("if(gameReady&&gameMode==='map')restoreCorpses();"), 'restauração de cadáveres não está conectada ao reset do mapa');
+check(html.includes('mapData?.spawnRules?.map_enemy_total') && html.includes('state.world.defeatedBots=[]') && html.includes('firstId+index'), 'reentrada no Mapa não renova o grupo de bots derrotados');
+check(html.includes('mapState.terrainHeight(mapX,mapZ)>.5') && html.includes('poiList.length'), 'bots do Mapa não são distribuídos por posições terrestres dos POIs');
 check(html.includes('#lootPanel{display:none'), 'painel de loot não inicia oculto');
 check(html.includes("if(itemId==='mosin')corpse.bot.rifle.visible=false"), 'saque do Mosin não atualiza a aparência do cadáver');
 check(html.includes("moveX=moveY=0;lookPointer=null;if(typeof stickId!=='undefined')stickId=null"), 'releaseHeldControls não invalida a captura do joystick');

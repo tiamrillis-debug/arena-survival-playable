@@ -1,3 +1,10 @@
+## 1.51.0 — 18/12/2026
+
+### Bots reaparecem ao reentrar no Mapa
+
+- O grupo hostil do Mapa aumentou de 6 para 60 soldados: seis perto da entrada e 54 distribuídos em grupos pelos 18 POIs, com posições escolhidas em terra.
+- Ao entrar novamente no Mapa, os soldados derrotados voltam. Cadáveres e saque ainda dentro do período de persistência continuam disponíveis. O Treinamento e o modo Construção não mudam.
+
 ## 1.50.0 — 17/12/2026
 
 ### Noite mais escura e lanterna sem laser
