@@ -95,21 +95,53 @@ def R01(s, v):
     # degraus das portas
     s.box((-2.4, y0 - .25, .1), (1.2, .5, .2), 'concreto', col=True, bevel=.01)
     s.box((x1 + .25, .2, .1), (.5, 1.1, .2), 'concreto', col=True, bevel=.01)
-    # móveis
-    movel(s, (3.45, -3.1, FH + .45), (.6, 2.6, .9), 'madeira', top='concreto')         # bancada da cozinha
-    movel(s, (1.6, -4.55, FH + .9), (1.2, .4, 1.8), 'madeira')                         # armário
-    movel(s, (-1.8, -2.4, FH + .38), (1.4, .8, .76), 'madeira')                        # mesa da sala
-    movel(s, (-3.4, -1.6, FH + .4), (.8, 1.9, .8), 'reboco_gasto', col=True)           # sofá
-    cama(s, -2.9, 3.6)
-    movel(s, (-1.1, 4.5, FH + .95), (.9, .55, 1.9), 'madeira')                         # guarda-roupa
-    cama(s, 3.2, 3.5)
-    movel(s, (1.6, 4.55, FH + .4), (.9, .45, .8), 'madeira')                           # cômoda
-    movel(s, (-.15, 4.55, FH + .4), (.5, .4, .8), 'azulejo', col=False)                 # pia do banheiro
-    s.loot_point((3.45, -3.1, FH + .92), 'comum', 'cozinha')
-    s.loot_point((1.6, -4.55, FH + .5), 'comum', 'cozinha')
-    s.loot_point((-1.1, 4.3, FH + .3), 'comum', 'quarto')
-    s.loot_point((-.15, 4.45, FH + .82), 'incomum', 'banheiro')
-    s.loot_point((1.6, 4.4, FH + .82), 'comum', 'quarto')
+    # móveis do kit de mobília (scripts/moveis); cada cômodo sai arrumado ou revirado
+    s.comodo('sala', -3.8, -4.8, .54, -.46)
+    s.comodo('cozinha', .66, -4.8, 3.8, -.46)
+    s.comodo('corredor', -3.8, -.34, 3.8, .74)
+    s.comodo('quarto1', -3.8, .86, -.66, 4.8)
+    s.comodo('banheiro', -.54, .86, .94, 4.8)
+    s.comodo('quarto2', 1.06, .86, 3.8, 4.8)
+    # sala: sofá na parede da esquerda, TV na frente dele, mesa de centro
+    s.mov('S01', -3.36, -3.3, 90, grupo='sala', cor='mostarda', v=0)
+    s.mov('S01', -3.36, -3.3, 90, grupo='sala', cor='verde', v=1)
+    s.mov('S03', .315, -4.2, -90, grupo='sala')
+    s.mov('S04', -2.6, -3.3, 90, grupo='sala', v=0)
+    s.mov('S07', -2.2, -3.3, 90, grupo='sala', v=1)
+    s.mov('S08', -3.55, -4.55, 0, grupo='sala')
+    s.mov('S02', -3.3, -1.0, 0, grupo='sala', cor='vinho', v=1)
+    s.mov('D01', -3.79, -1.2, 90, grupo='sala', v=0)
+    s.mov('D02', -.4, -4.79, 180, grupo='sala', cor='creme')
+    s.mov('D03', -1.6, -2.4, 0, grupo='sala', estado='r')
+    # cozinha: pia, fogão e geladeira na parede da direita, mesa no meio
+    s.mov('K05', 3.52, -3.9, -90, grupo='cozinha')
+    s.mov('K06', 3.63, -3.9, -90, grupo='cozinha')
+    s.mov('K03', 3.5, -1.9, -90, grupo='cozinha')
+    s.mov('K04', 3.47, -1.05, -90, grupo='cozinha')
+    s.mov('K01', 1.7, -2.6, 0, grupo='cozinha')
+    for x, y, g in ((1.4, -3.3, 180), (2.0, -3.3, 180), (1.4, -1.9, 0), (2.0, -1.9, 0)):
+        s.mov('K02', x, y, g, grupo='cozinha')
+    s.mov('D05', 1.9, -2.5, 0, z=FH + .76, grupo='cozinha', v=1)
+    s.mov('D06', 3.5, -.75, 0, grupo='corredor', v=0)
+    # quarto do casal
+    s.mov('Q01', -2.5, 3.76, 0, grupo='quarto1', cor='vinho', v=0)
+    s.mov('Q01', -2.5, 3.76, 0, grupo='quarto1', cor='azul', v=1)
+    s.mov('Q08', -1.5, 4.58, 0, grupo='quarto1')
+    s.mov('Q05', -3.51, 1.55, 90, grupo='quarto1')
+    s.mov('Q07', -.885, 2.0, -90, grupo='quarto1')
+    s.mov('D02', -2.2, 4.79, 0, grupo='quarto1', cor='rosa', v=1)
+    s.mov('D03', -2.4, 2.0, 0, grupo='quarto1', estado='r')
+    # banheiro
+    s.mov('W03', .49, 4.35, 0, grupo='banheiro')
+    s.mov('W01', -.21, 3.3, 90, grupo='banheiro')
+    s.mov('W02', -.31, 2.2, 90, grupo='banheiro')
+    s.mov('W04', -.47, 2.2, 90, grupo='banheiro')
+    # quarto das crianças (duas camas) ou de hóspedes (casal e cômoda)
+    s.mov('Q02', 3.3, 3.76, 0, grupo='quarto2', cor='azul', v=0)
+    s.mov('Q02', 1.6, 3.76, 0, grupo='quarto2', cor='verde', v=0)
+    s.mov('Q01', 2.5, 3.76, 0, grupo='quarto2', cor='mostarda', v=1)
+    s.mov('Q08', 3.52, 4.58, 0, grupo='quarto2', v=1)
+    s.mov('Q05', 3.3, 1.15, 180, grupo='quarto2')
 
 
 # --------------------------------------------------------------------------
@@ -159,24 +191,61 @@ def R02(s, v):
     # degraus
     s.box((-1.0, py0 - .25, .1), (2.2, .5, .2), 'concreto', col=True, bevel=.01)
     s.box((x1 + .25, .1, .1), (.5, 1.1, .2), 'concreto', col=True, bevel=.01)
-    # móveis
-    movel(s, (4.45, -3.2, FH + .45), (.6, 3.0, .9), 'madeira', top='concreto')
-    movel(s, (1.35, -1.3, FH + .9), (.4, 1.2, 1.8), 'madeira')
-    movel(s, (-2.6, -3.0, FH + .38), (1.6, .9, .76), 'madeira')
-    movel(s, (-4.45, -2.0, FH + .4), (.8, 2.0, .8), 'reboco_gasto')
-    movel(s, (-4.55, -4.6, FH + .5), (.45, 1.6, 1.0), 'madeira')                       # estante
-    cama(s, -3.6, 4.4)
-    movel(s, (-2.2, 5.55, FH + .95), (.9, .55, 1.9), 'madeira')
-    cama(s, 3.0, 4.6)
-    cama(s, 1.4, 4.6)
-    movel(s, (4.45, 2.0, FH + .95), (.55, 1.2, 1.9), 'madeira')
-    movel(s, (-.6, 5.55, FH + .4), (.5, .4, .8), 'azulejo', col=False)
-    s.loot_point((4.45, -3.2, FH + .92), 'comum', 'cozinha')
-    s.loot_point((1.35, -1.3, FH + .5), 'comum', 'cozinha')
-    s.loot_point((-4.55, -4.6, FH + 1.02), 'comum', 'sala')
-    s.loot_point((-2.2, 5.3, FH + .3), 'comum', 'quarto')
-    s.loot_point((4.2, 2.0, FH + .3), 'incomum', 'quarto')
-    s.loot_point((-.6, 5.45, FH + .82), 'incomum', 'banheiro')
+    # móveis do kit de mobília (scripts/moveis); cada cômodo sai arrumado ou revirado
+    s.comodo('sala', -4.8, -5.8, .94, -.56)
+    s.comodo('cozinha', 1.06, -5.8, 4.8, -.56)
+    s.comodo('corredor', -4.8, -.44, 4.8, .64)
+    s.comodo('quarto1', -4.8, .76, -1.66, 5.8)
+    s.comodo('banheiro', -1.54, .76, .34, 5.8)
+    s.comodo('quarto2', .46, .76, 4.8, 5.8)
+    s.comodo('varanda', -4.8, -8.4, 4.8, -6.2)
+    # sala de estar e de jantar
+    s.mov('S01', -4.36, -4.4, 90, grupo='sala', cor='verde', v=0)
+    s.mov('S01', -4.36, -4.4, 90, grupo='sala', cor='vinho', v=1)
+    s.mov('S04', -3.4, -4.4, 90, grupo='sala')
+    s.mov('S07', -3.2, -4.4, 90, grupo='sala', cor='azul', v=1)
+    s.mov('S03', .715, -4.9, -90, grupo='sala')
+    s.mov('S06', -4.575, -1.95, 90, grupo='sala', v=0)
+    s.mov('S05', -4.63, -1.95, 90, grupo='sala', v=1)
+    s.mov('S02', -3.6, -1.0, 0, grupo='sala', cor='mostarda')
+    s.mov('S08', -4.5, -5.5, 0, grupo='sala')
+    s.mov('K01', -2.3, -2.8, 0, grupo='sala')
+    for x, y, g in ((-2.6, -3.5, 180), (-2.0, -3.5, 180), (-2.6, -2.1, 0), (-2.0, -2.1, 0)):
+        s.mov('K02', x, y, g, grupo='sala')
+    s.mov('D01', -4.79, -.95, 90, grupo='sala', v=1)
+    s.mov('D02', -3.4, -5.79, 180, grupo='sala', cor='creme')
+    s.mov('D03', -1.6, -4.6, 0, grupo='sala', estado='r')
+    # cozinha
+    s.mov('K05', 4.52, -4.9, -90, grupo='cozinha')
+    s.mov('K06', 4.63, -4.9, -90, grupo='cozinha')
+    s.mov('K03', 4.5, -1.9, -90, grupo='cozinha')
+    s.mov('K04', 4.47, -1.0, -90, grupo='cozinha')
+    s.mov('K01', 2.4, -3.4, 90, grupo='cozinha', v=1)
+    s.mov('K02', 2.4, -2.55, 0, grupo='cozinha', v=1)
+    s.mov('D05', 1.4, -5.5, 0, grupo='cozinha', v=0)
+    # quarto 1
+    s.mov('Q01', -3.25, 4.76, 0, grupo='quarto1', cor='rosa')
+    s.mov('Q08', -2.25, 5.58, 0, grupo='quarto1')
+    s.mov('Q05', -4.51, 1.6, 90, grupo='quarto1')
+    s.mov('Q07', -1.885, 2.2, -90, grupo='quarto1')
+    s.mov('D03', -3.2, 2.6, 0, grupo='quarto1', estado='r')
+    # banheiro
+    s.mov('W03', -.11, 5.35, 0, grupo='banheiro')
+    s.mov('W01', -1.21, 4.0, 90, grupo='banheiro')
+    s.mov('W02', -1.31, 2.6, 90, grupo='banheiro')
+    s.mov('W04', -1.47, 2.6, 90, grupo='banheiro')
+    # quarto 2 (casal)
+    s.mov('Q01', 3.85, 4.76, 0, grupo='quarto2', cor='azul', v=0)
+    s.mov('Q02', 4.3, 4.74, 0, grupo='quarto2', cor='verde', v=1)
+    s.mov('Q02', 3.0, 4.74, 0, grupo='quarto2', cor='vinho', v=1)
+    s.mov('Q08', 2.65, 5.58, 0, grupo='quarto2', v=0)
+    s.mov('Q06', 3.9, 1.05, 180, grupo='quarto2')
+    s.mov('Q07', .685, 3.5, 90, grupo='quarto2')
+    s.mov('D02', 2.6, 5.79, 0, grupo='quarto2', cor='azul_claro')
+    # varanda
+    s.mov('S02', -3.6, -7.3, 0, grupo='varanda', cor='verde')
+    s.mov('S02', -2.6, -7.3, 0, grupo='varanda', cor='mostarda', v=0)
+    s.mov('D06', 4.3, -7.9, 0, grupo='varanda')
 
 
 MODELOS = {'R01': R01, 'R02': R02}

@@ -48,6 +48,8 @@ class Construcao:
         self.interior_faces = set()
         self.cols = []
         self.loot = []
+        self.moveis = []      # móveis do kit de mobília (scripts/moveis): vazios MOV_ no LOD0
+        self.comodos = []     # cômodos (nome, x0, y0, x1, y1) para o teste de passagem
         self.eave = 3.0
         self.floor = .4
         h = int(hashlib.md5(ident.encode()).hexdigest()[:6], 16)
@@ -156,6 +158,18 @@ class Construcao:
             vs2 = [self.bm.verts.new(p) for p in reversed(pts)]
             g = self.bm.faces.new(vs2)
             g.material_index = self.mi(mat)
+
+    def mov(self, ident, x, y, giro=0, z=None, grupo=None, v=None, estado=None, cor=None):
+        """Põe um móvel do kit de mobília (ex.: 'Q01') em (x, y), girado em graus (0 = frente para −Y).
+        grupo: cômodo (arranjo); v: variante do arranjo (None = em todas); estado: 'a' só arrumado,
+        'r' só revirado (None = nos dois; o móvel troca para a versão _r quando ela existe)."""
+        if self.lod == 0:
+            self.moveis.append({'movel': ident, 'p': (x, y, self.floor if z is None else z), 'giro': giro,
+                                'grupo': grupo, 'v': v, 'estado': estado, 'cor': cor})
+
+    def comodo(self, nome, x0, y0, x1, y1):
+        if self.lod == 0:
+            self.comodos.append((nome, x0, y0, x1, y1))
 
     def loot_point(self, p, tier='comum', local='casa'):
         if self.lod == 0:
@@ -528,7 +542,20 @@ def gerar(ident, builder, variante=None, offset=(0, 0, 0)):
                 e['loot_tier'] = tier
                 e['loot_local'] = local
                 col.objects.link(e)
-            stats.update(colisoes=len(s.cols), loot=len(s.loot), materiais=sorted(set(s.mats)))
+            for i, m in enumerate(s.moveis):
+                e = bpy.data.objects.new(f'MOV_{ident}_{i:03d}', None)
+                e.location = (m['p'][0] + offset[0], m['p'][1] + offset[1], m['p'][2] + offset[2])
+                e.rotation_euler = (0, 0, math.radians(m['giro']))
+                e.empty_display_type = 'ARROWS'
+                e.empty_display_size = .3
+                e['movel'] = m['movel']
+                e['giro'] = m['giro']
+                for k in ('grupo', 'v', 'estado', 'cor'):
+                    if m[k] is not None:
+                        e[k] = m[k]
+                col.objects.link(e)
+            stats.update(colisoes=len(s.cols), loot=len(s.loot), materiais=sorted(set(s.mats)),
+                         moveis=len(s.moveis), comodos=list(s.comodos), cols=list(s.cols), lista_moveis=list(s.moveis))
         stats[f'tris_lod{lod}'] = tris
         s.bm.free()
     return stats

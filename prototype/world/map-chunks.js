@@ -286,7 +286,8 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
         if (Math.abs(dx * cos - dz * sin) <= col.w / 2 + .75 && Math.abs(dx * sin + dz * cos) <= col.d / 2 + .75) mask[gz * w + gx] |= MASK_STRUCTURE;
       }
     }
-    const doors = detectDoors(colliders);
+    // Móveis não entram na busca de portas (não são verga, parede nem peitoril).
+    const doors = detectDoors(colliders.filter(c => !c.movel));
     return {heights: {w, d, data}, water: water ? {w, d, data: water} : null, colliders, loot, mask, doors, color: groundColor(groundObjects, groundUv, w * d)};
   }
 
@@ -431,6 +432,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
   // Chamado a cada quadro com a posição da câmera (mundo do jogo).
   function updateView(position) {
     refreshActiveColliders(position.x, position.z);
+    construcoes?.updateMoveis?.(position);
     const wanted = [];
     for (const chunk of chunks) {
       const dist = distanceTo(chunk, position.x, position.z);
