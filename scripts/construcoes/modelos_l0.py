@@ -56,6 +56,16 @@ def cama(s, x, y, rot=False):
     movel(s, (x, y, FH + .22), (w, d, .44), 'madeira', top='reboco_gasto')
 
 
+def mesa4(s, x, y, grupo, mesa='K01', v=None, estado=None, z=None, cad=4, giro=0):
+    """Mesa com cadeiras K02 em volta (mesa ao longo de X; giro 90 a deixa ao longo de Y)."""
+    s.mov(mesa, x, y, giro, z=z, grupo=grupo, v=v, estado=estado)
+    pos = [(-.3, -.7, 180), (.3, -.7, 180), (-.3, .7, 0), (.3, .7, 0)][:cad]
+    for dx, dy, g in pos:
+        if giro in (90, -90):
+            dx, dy, g = -dy, dx, g + 90
+        s.mov('K02', x + dx, y + dy, g, z=z, grupo=grupo, v=v, estado=estado)
+
+
 # --------------------------------------------------------------------------
 # R01 — Casa térrea de alvenaria (8 × 10 m) com quintal murado
 # --------------------------------------------------------------------------

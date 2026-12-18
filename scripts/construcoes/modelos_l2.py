@@ -78,7 +78,7 @@ def R08(s, v):
     # térreo: sala com lareira na frente, cozinha e quarto atrás, banheiro
     s.wall('x', 1.0, x0 + TE, 1.5, z0, z1, TI, [porta(-2.0, .9)], interior=True)
     s.wall('y', -1.0, 1.0, y1 - TE, z0, z1, TI, [porta(4.4, .8)], interior=True)      # longe do encontro com a parede x = 3,0
-    s.wall('x', 3.0, x0 + TE, -1.0, z0, z1, TI, [porta(-2.3, .7)], interior=True)
+    s.wall('x', 3.0, x0 + TE, -1.0, z0, z1, TI, [porta(-2.3, .96)], interior=True)
     lareira(s, x0 + .55, -1.4, z0, zb + 2.2, 1)
     # escada até o sótão (ao longo de x = 2,45)
     topo = escada(s, 2.45, -1.6, z0, f2, mat='madeira')
@@ -98,18 +98,41 @@ def R08(s, v):
     s.barrado = (.9, v.get('barra', 'tijolo'))
     s.box((-1.2, y0 - .3, .1), (1.6, .6, .2), 'concreto', col=True, bevel=.01)
     s.box((1.8, y1 + .3, .1), (1.2, .6, .2), 'concreto', col=True, bevel=.01)
-    # móveis
-    movel(s, (-1.2, -3.4, FH + .38), (1.6, .9, .76), 'madeira')                         # mesa da sala
-    movel(s, (3.45, 3.6, FH + .45), (.6, 2.2, .9), 'madeira', top='concreto')            # bancada
-    cama(s, -2.8, 3.4)
-    movel(s, (-3.55, 1.6, FH + .9), (.5, 1.0, 1.8), 'madeira')
-    movel(s, (-.6, 4.45, FH + .4), (.5, .4, .8), 'azulejo', col=False)
-    movel(s, (-1.2, 2.8, f2 + .22), (2.0, .95, .44), 'madeira', top='reboco_gasto')     # cama do sótão
-    movel(s, (0.0, -3.8, f2 + .5), (1.2, .5, 1.0), 'madeira')                             # baú
-    s.loot_point((3.45, 3.6, FH + .92), 'comum', 'cozinha')
-    s.loot_point((-3.55, 1.6, FH + .5), 'comum', 'quarto')
-    s.loot_point((0.0, -3.8, f2 + 1.02), 'incomum', 'sotao')
-    s.loot_point((-1.2, -3.4, FH + .78), 'comum', 'sala')
+    # móveis (scripts/moveis): sala da lareira, cozinha, banheiro, despensa e quarto no sótão
+    s.comodo('sala', -3.8, -4.8, 3.8, .94)
+    s.comodo('cozinha', -.94, 1.06, 3.8, 4.8)
+    s.comodo('banheiro', -3.8, 1.06, -1.06, 2.94)
+    s.comodo('despensa', -3.8, 3.06, -1.06, 4.8)
+    s.comodo('sotao', -3.34, -4.8, 3.34, 4.8, f2)
+    s.entrada(2.45, 2.7, f2)
+    s.mov('S07', -2.0, -1.4, 90, grupo='sala', cor='vinho')
+    s.mov('S02', -.9, -2.2, -90, grupo='sala', cor='verde')
+    s.mov('S02', -.9, -.6, -90, grupo='sala', cor='mostarda', v=0)
+    s.mov('S04', -1.9, -1.4, 90, grupo='sala', v=1)
+    s.mov('S05', 3.2, -4.63, 180, grupo='sala')
+    mesa4(s, .6, -3.2, 'sala')
+    s.mov('D04', .8, -3.1, 0, z=FH + .76, grupo='sala')
+    s.mov('S08', -3.5, -4.5, 0, grupo='sala', v=0)
+    s.mov('D02', 1.6, -4.79, 180, grupo='sala', cor='creme')
+    s.mov('D03', -2.2, -3.4, 0, grupo='sala', estado='r')
+    s.mov('K05', 3.52, 3.8, -90, grupo='cozinha')
+    s.mov('K06', 3.63, 3.8, -90, grupo='cozinha')
+    s.mov('K03', 3.5, 2.6, -90, grupo='cozinha')
+    s.mov('K04', .55, 4.47, 0, grupo='cozinha')
+    s.mov('K09', .5, 2.6, 0, grupo='cozinha')
+    s.mov('W01', -1.39, 2.4, -90, grupo='banheiro')
+    s.mov('W03', -3.33, 2.49, 0, grupo='banheiro')
+    s.mov('W02', -3.55, 1.5, 90, grupo='banheiro')
+    s.mov('W04', -3.73, 1.5, 90, grupo='banheiro')
+    s.mov('G02', -3.575, 4.0, 90, grupo='despensa')
+    s.mov('A04', -1.9, 4.52, 0, grupo='despensa')
+    s.no_piso(f2)
+    s.mov('Q01', -2.29, 2.8, 90, grupo='sotao', cor='vinho', v=0)
+    s.mov('Q01', -2.29, 2.8, 90, grupo='sotao', cor='verde', v=1)
+    s.mov('Q11', 0.0, -4.5, 180, grupo='sotao')
+    s.mov('Q10', 1.2, -2.6, 0, grupo='sotao', cor='azul', v=1)
+    s.mov('Q07', -2.9, -1.0, 90, grupo='sotao', v=0)
+    s.no_piso(None)
 
 
 # --------------------------------------------------------------------------
@@ -167,13 +190,26 @@ def R09(s, v):
             s.box((xx, yy, 1.6), (.05, .05, 3.2), 'metal', bevel=0, lod_max=1)
     s.box((x1 + 1.0, .2, 3.2), (1.0, 2.6, .05), 'madeira', bevel=0, lod_max=1)
     s.box((-2.6, y0 - .3, .1), (1.4, .6, .2), 'concreto', col=True, bevel=.01)
-    # loot de obra
-    movel(s, (-3.6, -3.0, FH + .45), (1.2, .6, .9), 'madeira')
-    movel(s, (-3.3, 3.6, FH + .3), (1.6, 1.6, .6), 'madeira')
-    movel(s, (2.0, -4.6, f2 + .4), (1.6, .6, .8), 'madeira')
-    s.loot_point((-3.6, -3.0, FH + .92), 'comum', 'ferramentas')
-    s.loot_point((-3.3, 3.6, FH + .62), 'comum', 'ferramentas')
-    s.loot_point((2.0, -4.6, f2 + .82), 'incomum', 'ferramentas')
+    # móveis (scripts/moveis): obra parada com acampamento de sobrevivente
+    s.comodo('frente', -4.3, -5.3, 4.3, .54)
+    s.comodo('fundos', -4.3, .66, 3.34, 5.3)
+    s.comodo('laje', -4.3, -5.3, 3.3, 5.3, f2)
+    s.entrada(2.9, 4.7, f2)
+    s.mov('G05', -3.6, -3.0, 90, grupo='frente')
+    s.mov('G08', 1.5, -3.0, 90, grupo='frente')
+    s.mov('D09', 2.5, -1.2, 0, grupo='frente')
+    s.mov('D07', .4, -5.29, 180, grupo='frente', v=1)
+    s.mov('G03', -3.9, -.6, 90, grupo='frente', v=0)
+    s.mov('D08', -3.0, 3.6, 0, grupo='fundos')
+    s.mov('D04', -2.2, 4.9, 0, grupo='fundos')
+    s.mov('Q10', 1.6, 3.8, 0, grupo='fundos', cor='verde', v=1)
+    s.mov('D09', 1.0, 2.4, 0, grupo='fundos', v=0)
+    s.mov('D03', -1.0, 2.0, 0, grupo='fundos', estado='r')
+    s.no_piso(f2)
+    s.mov('G05', 2.0, -4.6, 0, grupo='laje')
+    s.mov('D09', -2.0, 2.0, 0, grupo='laje')
+    s.mov('G03', -3.6, -4.6, 0, grupo='laje', v=1)
+    s.no_piso(None)
     s.barrado = None
 
 
@@ -263,31 +299,99 @@ def R10(s, v):
         top = rise * (i + 1)
         yy = y0 - vw - (n - i - .5) * .28
         s.box((-3.0, yy, top / 2), (2.6, .28, top), {'*': 'concreto', '+z': 'concreto'}, col=True, bevel=.005)
-    # móveis
-    movel(s, (-6.5, -5.0, zb + .38), (2.4, 1.0, .76), 'madeira')                           # mesa da sala de jantar
-    movel(s, (1.5, -6.5, zb + .4), (1.8, .8, .8), 'madeira')                               # escrivaninha do escritório
-    movel(s, (-.4, -4.0, zb + 1.0), (.45, 2.4, 2.0), 'madeira')                            # estante do escritório
-    movel(s, (6.2, -7.3, zb + .45), (3.0, .6, .9), 'reboco_gasto')                         # sofá
-    movel(s, (7.6, 7.3, zb + .45), (2.4, .6, .9), 'madeira', top='concreto')               # cozinha
-    movel(s, (6.0, 4.0, zb + .38), (1.6, 1.0, .76), 'madeira')
-    movel(s, (-7.0, 7.4, zb + 1.0), (2.0, .45, 2.0), 'madeira')                            # despensa
-    for (x, y, r) in ((-7.4, -4.2, False), (-1.6, -4.2, False), (4.0, -4.2, False), (6.5, 5.5, True)):
-        movel(s, (x, y, f2 + .22), (.95, 2.0, .44) if not r else (2.0, .95, .44), 'madeira', top='reboco_gasto')
-    movel(s, (-6.0, 4.0, f2 + .95), (.55, 1.4, 1.9), 'madeira')
-    movel(s, (1.5, 7.45, f2 + .4), (.5, .4, .8), 'azulejo', col=False)
-    # porão: caixas, prateleiras, barris
-    for (x, y) in ((-7.6, -6.4), (-7.6, -4.6), (7.6, 6.4)):
-        movel(s, (x, y, .1 + .9), (.6, 1.4, 1.8), 'metal')
+    # porão: barris (o loot raro fica no barril do meio)
     for (x, y) in ((2.0, 5.5), (2.9, 5.5), (2.45, 6.3)):
         s.box((x, y, .1 + .45), (.7, .7, .9), 'madeira', col=True, bevel=.06)
-    s.loot_point((1.5, -6.5, zb + .82), 'incomum', 'escritorio')
-    s.loot_point((7.6, 7.3, zb + .92), 'comum', 'cozinha')
-    s.loot_point((-7.0, 7.4, zb + .6), 'comum', 'despensa')
-    s.loot_point((-6.0, 4.0, f2 + .5), 'comum', 'quarto')
-    s.loot_point((4.0, -4.2, f2 + .5), 'comum', 'quarto')
-    s.loot_point((-7.6, -6.4, .1 + 1.82), 'incomum', 'porao')
-    s.loot_point((7.6, 6.4, .1 + 1.0), 'comum', 'porao')
     s.loot_point((2.45, 6.3, .1 + .92), 'raro', 'porao')
+    s.loot_point((1.5, -6.9, zb + .82), 'incomum', 'escritorio')     # escrivaninha (cofre e armário de armas no lote M3/M4)
+    # móveis (scripts/moveis)
+    for nome, a, b, c, d, z in (('porao', -8.8, -7.8, 8.8, 7.8, .1),
+                                ('jantar', -8.8, -7.8, -1.26, -.06, zb), ('escritorio', -1.14, -7.8, 3.34, -.06, zb),
+                                ('estar', 3.46, -7.8, 8.8, -.06, zb), ('despensa', -8.8, .06, -4.66, 7.8, zb),
+                                ('corredor', -4.54, .06, 3.34, 7.8, zb), ('cozinha', 3.46, .06, 8.8, 7.8, zb),
+                                ('quarto1', -8.8, -7.8, -.06, -.66, f2), ('quarto2', .06, -7.8, 8.8, -.66, f2),
+                                ('quarto3', -8.8, 1.26, -3.16, 7.8, f2), ('sala_intima', .06, -.54, 8.8, 2.94, f2),
+                                ('banheiro', .06, 3.06, 8.8, 7.8, f2)):
+        s.comodo(nome, a, b, c, d, z)
+    s.entrada(-2.4, 5.7, f2)
+    s.no_piso(.1)
+    s.mov('G02', -8.575, -6.4, 90, grupo='porao')
+    s.mov('G02', -8.575, -5.3, 90, grupo='porao')
+    s.mov('G02', 8.575, 6.4, -90, grupo='porao')
+    s.mov('G04', -7.5, -7.4, 0, grupo='porao')
+    s.mov('G04', 8.4, 3.0, 0, grupo='porao', v=1)
+    s.mov('G03', 6.5, 7.4, 0, grupo='porao')
+    s.mov('A04', -7.0, 7.5, 0, grupo='porao', v=0)
+    s.mov('G05', 5.0, -6.8, 0, grupo='porao')
+    s.no_piso(None)
+    s.mov('K10', -5.0, -4.0, 0, grupo='jantar')
+    for dx in (-.8, 0, .8):
+        s.mov('K02', -5.0 + dx, -4.72, 180, grupo='jantar')
+        s.mov('K02', -5.0 + dx, -3.28, 0, grupo='jantar')
+    s.mov('K02', -6.45, -4.0, 90, grupo='jantar')
+    s.mov('K02', -3.55, -4.0, -90, grupo='jantar')
+    s.mov('S06', -8.575, -2.3, 90, grupo='jantar')
+    s.mov('D01', -5.0, -.07, 0, grupo='jantar')
+    s.mov('S08', -8.5, -7.5, 0, grupo='jantar', v=0)
+    s.mov('D02', -6.5, -7.79, 180, grupo='jantar', cor='creme')
+    s.mov('D03', -3.0, -6.0, 0, grupo='jantar', estado='r')
+    s.mov('S05', -.97, -4.5, 90, grupo='escritorio')
+    s.mov('S05', -.97, -3.5, 90, grupo='escritorio')
+    s.mov('K01', 1.5, -7.38, 0, grupo='escritorio')
+    s.mov('K02', 1.5, -6.68, 0, grupo='escritorio')
+    s.mov('D05', 1.9, -7.4, 0, z=zb + .76, grupo='escritorio', v=1)
+    s.mov('G03', 2.9, -3.0, -90, grupo='escritorio')
+    s.mov('Q11', 2.6, -.4, 0, grupo='escritorio', v=0)
+    s.mov('S01', 7.3, -7.36, 180, grupo='estar', cor='verde')
+    s.mov('S03', 7.6, -.285, 0, grupo='estar')
+    s.mov('S04', 7.3, -5.6, 0, grupo='estar', v=0)
+    s.mov('S07', 7.0, -4.5, 0, grupo='estar', cor='vinho', v=1)
+    s.mov('S02', 4.0, -6.0, 90, grupo='estar', cor='mostarda')
+    s.mov('S02', 4.0, -2.6, 90, grupo='estar', cor='mostarda', v=0)
+    s.mov('S05', 3.63, -4.3, 90, grupo='estar')
+    s.mov('D02', 4.5, -7.79, 180, grupo='estar', cor='rosa')
+    s.mov('G02', -4.885, 3.0, -90, grupo='despensa')
+    s.mov('G02', -4.885, 4.1, -90, grupo='despensa')
+    s.mov('A04', -8.0, 7.52, 0, grupo='despensa')
+    s.mov('G05', -7.7, 1.0, 0, grupo='despensa')
+    s.mov('G03', -8.3, 5.0, 90, grupo='despensa', v=1)
+    s.mov('K08', 3.13, 7.4, -90, grupo='corredor')
+    s.mov('D06', 2.9, .5, 0, grupo='corredor')
+    s.mov('K07', 5.0, 7.47, 0, grupo='cozinha')
+    s.mov('K05', 8.52, 6.8, -90, grupo='cozinha')
+    s.mov('K06', 8.63, 6.8, -90, grupo='cozinha')
+    s.mov('K04', 8.47, 3.0, -90, grupo='cozinha')
+    mesa4(s, 6.0, 3.8, 'cozinha')
+    s.mov('K08', 3.67, 6.6, 90, grupo='cozinha', v=1)
+    s.mov('D03', 5.0, 2.0, 0, grupo='cozinha', estado='r')
+    s.no_piso(f2)
+    s.mov('Q01', -1.11, -4.2, -90, grupo='quarto1', cor='vinho')
+    s.mov('Q08', -.28, -5.4, -90, grupo='quarto1')
+    s.mov('Q06', -8.51, -2.0, 90, grupo='quarto1')
+    s.mov('Q07', -4.5, -7.575, 180, grupo='quarto1')
+    s.mov('S02', -8.3, -6.8, 90, grupo='quarto1', cor='rosa', v=1)
+    s.mov('D02', -6.5, -7.79, 180, grupo='quarto1', cor='creme')
+    s.mov('Q02', 1.11, -5.6, 90, grupo='quarto2', cor='azul')
+    s.mov('Q02', 1.11, -3.0, 90, grupo='quarto2', cor='verde')
+    s.mov('Q08', .29, -4.3, 90, grupo='quarto2')
+    s.mov('Q05', 8.51, -2.0, -90, grupo='quarto2')
+    s.mov('Q07', 4.0, -7.575, 180, grupo='quarto2', v=0)
+    s.mov('Q03', -7.73, 6.6, 90, grupo='quarto3', cor='mostarda')
+    s.mov('Q02', -4.21, 4.0, -90, grupo='quarto3', cor='vinho', v=0)
+    s.mov('Q05', -5.2, 7.51, 0, grupo='quarto3')
+    s.mov('Q11', -7.6, 4.9, 90, grupo='quarto3', v=1)
+    s.mov('S01', 5.5, 2.5, 0, grupo='sala_intima', cor='azul')
+    s.mov('S03', 6.5, -.315, 180, grupo='sala_intima')
+    s.mov('S05', 8.63, 1.2, -90, grupo='sala_intima')
+    s.mov('D06', .4, -.2, 0, grupo='sala_intima')
+    s.mov('W03', .51, 7.35, 0, grupo='banheiro')
+    s.mov('W01', 1.6, 7.47, 0, grupo='banheiro')
+    s.mov('W02', 2.6, 7.55, 0, grupo='banheiro')
+    s.mov('W04', 2.6, 7.73, 0, grupo='banheiro')
+    s.mov('W06', 8.5, 3.4, -90, grupo='banheiro')
+    s.mov('W05', 8.52, 6.3, -90, grupo='banheiro')
+    s.mov('D03', 5.0, 5.0, 0, grupo='banheiro', estado='r')
+    s.no_piso(None)
 
 
 # --------------------------------------------------------------------------
@@ -317,12 +421,23 @@ def R11(s, v):
     s.box((x0 - .02, -3.2, 1.3), (.08, .4, .55), 'metal', bevel=.01, lod_max=1)
     s.box((-1.5, y0 - .25, .1), (1.1, .5, .2), 'concreto', col=True, bevel=.01)
     s.box((x0 - .25, 1.2, .1), (.5, 1.0, .2), 'concreto', col=True, bevel=.01)
-    movel(s, (-1.6, -2.2, FH + .38), (1.0, .8, .76), 'madeira')
-    movel(s, (2.45, -2.6, FH + .45), (.6, 1.8, .9), 'madeira', top='concreto')
-    cama(s, -1.7, 2.6)
-    movel(s, (2.6, 3.4, FH + .4), (.45, .4, .8), 'azulejo', col=False)
-    s.loot_point((2.45, -2.6, FH + .92), 'comum', 'cozinha')
-    s.loot_point((-1.7, 2.6, FH + .5), 'comum', 'quarto')
+    # móveis (scripts/moveis): o mínimo de uma casa de conjunto
+    s.comodo('sala', -2.8, -3.8, 2.8, .54)
+    s.comodo('quarto', -2.8, .66, .24, 3.8)
+    s.comodo('banheiro', .36, .66, 2.8, 3.8)
+    s.mov('K04', 2.47, -1.5, -90, grupo='sala')
+    s.mov('K03', 2.5, -2.8, -90, grupo='sala')
+    s.mov('K09', .3, -1.4, 0, grupo='sala')
+    s.mov('S01', -2.36, -1.5, 90, grupo='sala', cor='azul', v=0)
+    s.mov('S01', -2.36, -1.5, 90, grupo='sala', cor='vinho', v=1)
+    s.mov('D03', -1.0, -2.8, 0, grupo='sala', estado='r')
+    s.mov('Q01', -1.3, 2.75, 0, grupo='quarto', cor='verde', v=0)
+    s.mov('Q02', -2.3, 2.75, 0, grupo='quarto', cor='azul', v=1)
+    s.mov('Q05', -.05, 2.4, -90, grupo='quarto')
+    s.mov('W01', 2.47, 3.3, -90, grupo='banheiro')
+    s.mov('W03', .81, 3.35, 0, grupo='banheiro')
+    s.mov('W02', 2.55, 2.0, -90, grupo='banheiro')
+    s.mov('W04', 2.73, 2.0, -90, grupo='banheiro')
 
 
 # --------------------------------------------------------------------------
@@ -369,14 +484,18 @@ def R15(s, v):
     # galhada e lenha na varanda
     s.box((-1.6, vy0 + .6, z0 + .35), (1.2, .5, .7), 'madeira', col=True, bevel=.08)
     s.box((0, y0 - .12, z1 - .3), (.6, .1, .35), 'reboco_gasto', bevel=.03, lod_max=0)
-    # móveis
-    beliche(s, -1.7, 1.6)
-    movel(s, (1.6, 2.2, FH + .4), (.8, .7, .8), 'metal')                          # fogão a lenha
-    movel(s, (1.2, -1.2, FH + .38), (1.0, .8, .76), 'madeira')                    # mesa
-    movel(s, (-1.95, -2.4, FH + .9), (.5, .9, 1.8), 'madeira')                    # armário de armas
+    # armário de armas (vira o móvel X03 no lote M4)
+    movel(s, (-1.95, -2.4, FH + .9), (.5, .9, 1.8), 'madeira')
     s.loot_point((-1.95, -2.4, FH + 1.0), 'incomum', 'cacada')
-    s.loot_point((1.2, -1.2, FH + .78), 'comum', 'cacada')
-    s.loot_point((-1.7, 1.6, FH + .45), 'comum', 'quarto')
+    # móveis (scripts/moveis)
+    s.comodo('cabana', -2.3, -2.8, 2.3, 2.8)
+    s.mov('Q03', -1.7, 1.72, 0, grupo='cabana', cor='verde')
+    s.mov('K07', 1.6, 2.47, 0, grupo='cabana')
+    s.mov('K09', 1.2, -1.2, 0, grupo='cabana')
+    s.mov('D04', 1.0, -1.1, 0, z=FH + .76, grupo='cabana')
+    s.mov('G02', 2.075, .5, -90, grupo='cabana')
+    s.mov('Q11', -.4, 2.5, 0, grupo='cabana', v=1)
+    s.mov('A04', -2.025, -.6, 90, grupo='cabana', v=0)
 
 
 MODELOS.update({'R08': R08, 'R09': R09, 'R10': R10, 'R11': R11, 'R15': R15})

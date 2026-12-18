@@ -354,9 +354,262 @@
      ]
     }
    ]
+  },
+  "bau": {
+   "vazio": 0.7,
+   "itens": [
+    {
+     "item": "CASACO",
+     "peso": 3,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "CORDA",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "MARTELO",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "COBERTOR",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "filtro": {
+   "vazio": 0.55,
+   "itens": [
+    {
+     "item": "ÁGUA FILTRADA",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "bancada": {
+   "vazio": 0.68,
+   "itens": [
+    {
+     "item": "FITA ADESIVA",
+     "peso": 3,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "CHAVE DE FENDA",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "MARTELO",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "PREGOS",
+     "peso": 3,
+     "n": [
+      5,
+      15
+     ]
+    },
+    {
+     "item": "ALICATE",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "prateleira": {
+   "vazio": 0.7,
+   "itens": [
+    {
+     "item": "CORDA",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "LATA DE TINTA",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "PREGOS",
+     "peso": 2,
+     "n": [
+      5,
+      10
+     ]
+    },
+    {
+     "item": "LATA DE FEIJÃO",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "LONA",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "caixas": {
+   "vazio": 0.75,
+   "itens": [
+    {
+     "item": "CAMISETA",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "VELA",
+     "peso": 2,
+     "n": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "LIVRO",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "FITA ADESIVA",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "tambor": {
+   "vazio": 0.9,
+   "itens": [
+    {
+     "item": "GASOLINA 1 L",
+     "peso": 1,
+     "n": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  "acampamento": {
+   "vazio": 0.5,
+   "itens": [
+    {
+     "item": "LATA DE SARDINHA",
+     "peso": 3,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "FÓSFOROS",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "ATADURA",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "ÁGUA MINERAL",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
   }
  },
  "moveis": {
+  "A04": {
+   "nome": "Pilha de lenha",
+   "arquivo": "A04.glb",
+   "tris": 532,
+   "materiais": [
+    "madeira"
+   ],
+   "caixa": [
+    -0.75,
+    -0.275,
+    -0.016,
+    0.75,
+    0.275,
+    0.626
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.32,
+     1.5,
+     0.55,
+     0.64
+    ]
+   ]
+  },
   "D01": {
    "nome": "Quadro e relógio",
    "arquivo": "D01.glb",
@@ -415,6 +668,26 @@
    ],
    "colisoes": []
   },
+  "D04": {
+   "nome": "Lampião e velas",
+   "arquivo": "D04.glb",
+   "tris": 216,
+   "materiais": [
+    "ceramica",
+    "metal",
+    "plastico",
+    "vidro"
+   ],
+   "caixa": [
+    -0.07,
+    -0.07,
+    0.0,
+    0.29,
+    0.07,
+    0.35
+   ],
+   "colisoes": []
+  },
   "D05": {
    "nome": "Rádio de pilha",
    "arquivo": "D05.glb",
@@ -462,6 +735,432 @@
     0.883
    ],
    "colisoes": []
+  },
+  "D07": {
+   "nome": "Tábuas na janela",
+   "arquivo": "D07.glb",
+   "tris": 176,
+   "materiais": [
+    "madeira"
+   ],
+   "caixa": [
+    -0.754,
+    -0.043,
+    1.025,
+    0.754,
+    -0.018,
+    2.095
+   ],
+   "colisoes": []
+  },
+  "D08": {
+   "nome": "Acampamento de sobrevivente",
+   "arquivo": "D08.glb",
+   "tris": 276,
+   "materiais": [
+    "inox",
+    "metal",
+    "plastico",
+    "tecido"
+   ],
+   "caixa": [
+    -0.7,
+    -1.0,
+    0.0,
+    0.75,
+    1.0,
+    0.36
+   ],
+   "colisoes": [
+    [
+     -0.3,
+     0,
+     0.1,
+     0.8,
+     2.0,
+     0.2
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0.55,
+     0.1,
+     0.2
+    ],
+    "tabela": "acampamento",
+    "tempo": 2.0
+   }
+  },
+  "D09": {
+   "nome": "Entulho",
+   "arquivo": "D09.glb",
+   "tris": 204,
+   "materiais": [
+    "concreto",
+    "reboco",
+    "tijolo"
+   ],
+   "caixa": [
+    -0.755,
+    -0.633,
+    0.0,
+    0.722,
+    0.573,
+    0.17
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.1,
+     1.2,
+     0.9,
+     0.2
+    ]
+   ]
+  },
+  "D10": {
+   "nome": "Cama queimada",
+   "arquivo": "D10.glb",
+   "tris": 396,
+   "materiais": [
+    "escuro",
+    "madeira",
+    "metal"
+   ],
+   "caixa": [
+    -0.75,
+    -1.033,
+    0.0,
+    0.75,
+    1.043,
+    0.911
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.25,
+     1.5,
+     2.08,
+     0.5
+    ]
+   ]
+  },
+  "D10_a": {
+   "nome": "Guarda-roupa queimado",
+   "arquivo": "D10_a.glb",
+   "tris": 220,
+   "materiais": [
+    "madeira"
+   ],
+   "caixa": [
+    -0.5,
+    -0.94,
+    0.0,
+    0.5,
+    0.29,
+    1.8
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.9,
+     1.0,
+     0.58,
+     1.8
+    ]
+   ]
+  },
+  "D10_s": {
+   "nome": "Sofá queimado",
+   "arquivo": "D10_s.glb",
+   "tris": 424,
+   "materiais": [
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -1.0,
+    -0.43,
+    0.0,
+    1.0,
+    0.44,
+    0.78
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.41,
+     2.0,
+     0.88,
+     0.82
+    ]
+   ]
+  },
+  "G01": {
+   "nome": "Bancada de ferramentas",
+   "arquivo": "G01.glb",
+   "tris": 716,
+   "materiais": [
+    "madeira",
+    "madeira_pintada",
+    "metal",
+    "plastico"
+   ],
+   "caixa": [
+    -0.9,
+    -0.35,
+    0.0,
+    0.9,
+    0.35,
+    1.9
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.45,
+     1.8,
+     0.7,
+     0.9
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.4,
+     0.9
+    ],
+    "tabela": "bancada",
+    "tempo": 2.0
+   }
+  },
+  "G02": {
+   "nome": "Prateleira de aço",
+   "arquivo": "G02.glb",
+   "tris": 584,
+   "materiais": [
+    "metal",
+    "tecido"
+   ],
+   "caixa": [
+    -0.5,
+    -0.225,
+    0.0,
+    0.5,
+    0.225,
+    1.9
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.95,
+     1.0,
+     0.45,
+     1.9
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.275,
+     1.0
+    ],
+    "tabela": "prateleira",
+    "tempo": 2.0
+   }
+  },
+  "G02_r": {
+   "nome": "Prateleira de aço (revirado)",
+   "arquivo": "G02_r.glb",
+   "tris": 536,
+   "materiais": [
+    "metal",
+    "tecido"
+   ],
+   "caixa": [
+    -0.5,
+    -0.915,
+    0.0,
+    0.5,
+    0.225,
+    1.9
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.95,
+     1.0,
+     0.45,
+     1.9
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.275,
+     1.0
+    ],
+    "tabela": "prateleira",
+    "tempo": 2.0
+   }
+  },
+  "G03": {
+   "nome": "Caixas de papelão",
+   "arquivo": "G03.glb",
+   "tris": 336,
+   "materiais": [
+    "tecido"
+   ],
+   "caixa": [
+    -0.5,
+    -0.304,
+    0.0,
+    0.79,
+    0.23,
+    0.98
+   ],
+   "colisoes": [
+    [
+     0.1,
+     0,
+     0.5,
+     1.1,
+     0.5,
+     1.0
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.35,
+     0.6
+    ],
+    "tabela": "caixas",
+    "tempo": 2.0
+   }
+  },
+  "G04": {
+   "nome": "Tambor de 200 litros",
+   "arquivo": "G04.glb",
+   "tris": 328,
+   "materiais": [
+    "esmalte",
+    "metal"
+   ],
+   "caixa": [
+    -0.3,
+    -0.3,
+    0.0,
+    0.3,
+    0.3,
+    0.9
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.45,
+     0.6,
+     0.6,
+     0.9
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.35,
+     0.7
+    ],
+    "tabela": "tambor",
+    "tempo": 1.5
+   }
+  },
+  "G05": {
+   "nome": "Palete com sacos",
+   "arquivo": "G05.glb",
+   "tris": 352,
+   "materiais": [
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -0.6,
+    -0.59,
+    0.0,
+    0.6,
+    0.59,
+    0.535
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.3,
+     1.2,
+     1.0,
+     0.6
+    ]
+   ]
+  },
+  "G06": {
+   "nome": "Pilha de pneus",
+   "arquivo": "G06.glb",
+   "tris": 476,
+   "materiais": [
+    "escuro",
+    "metal"
+   ],
+   "caixa": [
+    -0.32,
+    -0.32,
+    -0.002,
+    0.94,
+    0.32,
+    0.803
+   ],
+   "colisoes": [
+    [
+     0.2,
+     0,
+     0.4,
+     1.1,
+     0.66,
+     0.8
+    ]
+   ]
+  },
+  "G08": {
+   "nome": "Carrinho de mão",
+   "arquivo": "G08.glb",
+   "tris": 220,
+   "materiais": [
+    "escuro",
+    "metal"
+   ],
+   "caixa": [
+    -0.275,
+    -0.8,
+    0.0,
+    0.275,
+    0.8,
+    0.56
+   ],
+   "colisoes": [
+    [
+     0,
+     -0.05,
+     0.35,
+     0.6,
+     1.3,
+     0.7
+    ]
+   ]
   },
   "K01": {
    "nome": "Mesa de jantar",
@@ -714,6 +1413,128 @@
     "tempo": 1.5
    }
   },
+  "K07": {
+   "nome": "Fogão a lenha",
+   "arquivo": "K07.glb",
+   "tris": 480,
+   "materiais": [
+    "concreto",
+    "madeira",
+    "metal",
+    "tijolo"
+   ],
+   "caixa": [
+    -0.67,
+    -0.545,
+    0.0,
+    0.73,
+    0.34,
+    2.6
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.4,
+     1.3,
+     0.66,
+     0.8
+    ]
+   ]
+  },
+  "K08": {
+   "nome": "Filtro de barro",
+   "arquivo": "K08.glb",
+   "tris": 244,
+   "materiais": [
+    "ceramica",
+    "inox",
+    "madeira",
+    "vidro"
+   ],
+   "caixa": [
+    -0.21,
+    -0.2,
+    0.0,
+    0.21,
+    0.19,
+    1.525
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.75,
+     0.42,
+     0.38,
+     1.5
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.25,
+     1.0
+    ],
+    "tabela": "filtro",
+    "tempo": 1.2
+   }
+  },
+  "K09": {
+   "nome": "Mesa de fórmica",
+   "arquivo": "K09.glb",
+   "tris": 680,
+   "materiais": [
+    "inox",
+    "plastico"
+   ],
+   "caixa": [
+    -0.5,
+    -0.675,
+    0.0,
+    0.5,
+    0.675,
+    0.84
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.38,
+     1.0,
+     1.2,
+     0.76
+    ]
+   ]
+  },
+  "K10": {
+   "nome": "Mesa de 8 lugares",
+   "arquivo": "K10.glb",
+   "tris": 356,
+   "materiais": [
+    "ceramica",
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -1.2,
+    -0.5,
+    0.0,
+    1.2,
+    0.5,
+    0.9
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.39,
+     2.4,
+     1.0,
+     0.78
+    ]
+   ]
+  },
   "Q01": {
    "nome": "Cama de casal",
    "arquivo": "Q01.glb",
@@ -769,6 +1590,34 @@
     ]
    ],
    "tinta": "azul"
+  },
+  "Q03": {
+   "nome": "Beliche",
+   "arquivo": "Q03.glb",
+   "tris": 796,
+   "materiais": [
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -0.505,
+    -1.055,
+    0.0,
+    0.505,
+    1.055,
+    1.64
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.82,
+     1.04,
+     2.14,
+     1.64
+    ]
+   ],
+   "tinta": "verde"
   },
   "Q05": {
    "nome": "Guarda-roupa",
@@ -1031,6 +1880,99 @@
     "tempo": 1.2
    }
   },
+  "Q10": {
+   "nome": "Colchão no chão",
+   "arquivo": "Q10.glb",
+   "tris": 140,
+   "materiais": [
+    "inox",
+    "tecido"
+   ],
+   "caixa": [
+    -0.557,
+    -0.993,
+    0.0,
+    0.75,
+    0.993,
+    0.24
+   ],
+   "colisoes": [],
+   "tinta": "vinho"
+  },
+  "Q11": {
+   "nome": "Baú",
+   "arquivo": "Q11.glb",
+   "tris": 220,
+   "materiais": [
+    "madeira",
+    "metal"
+   ],
+   "caixa": [
+    -0.46,
+    -0.27,
+    -0.005,
+    0.46,
+    0.26,
+    0.58
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.3,
+     0.9,
+     0.5,
+     0.6
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.3,
+     0.4
+    ],
+    "tabela": "bau",
+    "tempo": 2.0
+   }
+  },
+  "Q11_r": {
+   "nome": "Baú (revirado)",
+   "arquivo": "Q11_r.glb",
+   "tris": 320,
+   "materiais": [
+    "escuro",
+    "madeira",
+    "metal",
+    "tecido"
+   ],
+   "caixa": [
+    -0.46,
+    -0.93,
+    -0.005,
+    0.46,
+    0.3,
+    0.98
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.3,
+     0.9,
+     0.5,
+     0.6
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.3,
+     0.4
+    ],
+    "tabela": "bau",
+    "tempo": 2.0
+   }
+  },
   "S01": {
    "nome": "Sofá",
    "arquivo": "S01.glb",
@@ -1155,7 +2097,7 @@
   "S05": {
    "nome": "Estante de livros",
    "arquivo": "S05.glb",
-   "tris": 2388,
+   "tris": 916,
    "materiais": [
     "madeira",
     "tecido"
@@ -1261,6 +2203,63 @@
     1.68
    ],
    "colisoes": []
+  },
+  "S09": {
+   "nome": "Lareira",
+   "arquivo": "S09.glb",
+   "tris": 228,
+   "materiais": [
+    "concreto",
+    "escuro",
+    "madeira",
+    "tijolo"
+   ],
+   "caixa": [
+    -0.76,
+    -0.39,
+    0.0,
+    0.76,
+    0.31,
+    2.35
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.47,
+     1.52,
+     0.7,
+     0.94
+    ]
+   ]
+  },
+  "S10": {
+   "nome": "Rede de dormir",
+   "arquivo": "S10.glb",
+   "tris": 552,
+   "materiais": [
+    "metal",
+    "tecido"
+   ],
+   "caixa": [
+    -1.3,
+    -0.382,
+    0.485,
+    1.3,
+    0.382,
+    1.582
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.7,
+     1.7,
+     0.7,
+     0.5
+    ]
+   ],
+   "tinta": "mostarda"
   },
   "W01": {
    "nome": "Vaso sanitário",
@@ -1418,6 +2417,34 @@
      0.62,
      0.56,
      0.86
+    ]
+   ]
+  },
+  "W06": {
+   "nome": "Máquina de lavar",
+   "arquivo": "W06.glb",
+   "tris": 196,
+   "materiais": [
+    "escuro",
+    "esmalte",
+    "plastico"
+   ],
+   "caixa": [
+    -0.3,
+    -0.309,
+    0.0,
+    0.3,
+    0.3,
+    1.025
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.45,
+     0.6,
+     0.6,
+     0.9
     ]
    ]
   }
