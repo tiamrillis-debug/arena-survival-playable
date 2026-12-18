@@ -38,6 +38,9 @@ def forro(s, x0, x1, y0, y1, z):
     s.box(((x0 + x1) / 2, (y0 + y1) / 2, z + .06), (x1 - x0 - .02, y1 - y0 - .02, .12), {'*': 'interno', '-z': 'reboco'}, lod_max=1, bevel=0, interior=True)
 
 
+GUARDA_PASSO = .12   # distância entre as barras do guarda-corpo (torres industriais usam mais)
+
+
 def guarda(s, ax, fixed, a0, a1, z, h=1.0):
     """Guarda-corpo de metal (colisão de 1,35 m para não virar 'verga' de porta)."""
     L = a1 - a0
@@ -46,14 +49,14 @@ def guarda(s, ax, fixed, a0, a1, z, h=1.0):
         s.box((c, fixed, z + h - .03), (L, .05, .05), 'metal', lod_max=1, bevel=0)
         if s.lod == 0:
             s.cols.append(((c, fixed, z + .675), (L, .06, 1.35), None))
-        n = max(2, int(L / .12))
+        n = max(2, int(L / GUARDA_PASSO))
         for k in range(n + 1):
             s.box((a0 + L * k / n, fixed, z + h / 2), (.025, .025, h), 'metal', lod_max=0, bevel=0)
     else:
         s.box((fixed, c, z + h - .03), (.05, L, .05), 'metal', lod_max=1, bevel=0)
         if s.lod == 0:
             s.cols.append(((fixed, c, z + .675), (.06, L, 1.35), None))
-        n = max(2, int(L / .12))
+        n = max(2, int(L / GUARDA_PASSO))
         for k in range(n + 1):
             s.box((fixed, a0 + L * k / n, z + h / 2), (.025, .025, h), 'metal', lod_max=0, bevel=0)
 

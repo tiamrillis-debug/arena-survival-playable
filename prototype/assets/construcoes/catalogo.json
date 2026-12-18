@@ -732,6 +732,101 @@
     90,
     400
    ]
+  },
+  "F01": {
+   "nome": "Celeiro grande",
+   "classe": "G",
+   "lods": [
+    "modelos/F01.glb",
+    "modelos/F01_lod1.glb",
+    "modelos/F01_lod2.glb"
+   ],
+   "tris": [
+    3984,
+    912,
+    210
+   ],
+   "distancias": [
+    0,
+    70,
+    260
+   ]
+  },
+  "F02": {
+   "nome": "Silos de grãos",
+   "classe": "M",
+   "lods": [
+    "modelos/F02.glb",
+    "modelos/F02_lod1.glb",
+    "modelos/F02_lod2.glb"
+   ],
+   "tris": [
+    8476,
+    2724,
+    736
+   ],
+   "distancias": [
+    0,
+    60,
+    220
+   ]
+  },
+  "F03": {
+   "nome": "Galpão metálico",
+   "classe": "M",
+   "lods": [
+    "modelos/F03.glb",
+    "modelos/F03_lod1.glb",
+    "modelos/F03_lod2.glb"
+   ],
+   "tris": [
+    3376,
+    1248,
+    204
+   ],
+   "distancias": [
+    0,
+    60,
+    220
+   ]
+  },
+  "F04": {
+   "nome": "Serraria",
+   "classe": "G",
+   "lods": [
+    "modelos/F04.glb",
+    "modelos/F04_lod1.glb",
+    "modelos/F04_lod2.glb"
+   ],
+   "tris": [
+    2384,
+    1208,
+    412
+   ],
+   "distancias": [
+    0,
+    70,
+    260
+   ]
+  },
+  "F06": {
+   "nome": "Caixa-d'água elevada",
+   "classe": "P",
+   "lods": [
+    "modelos/F06.glb",
+    "modelos/F06_lod1.glb",
+    "modelos/F06_lod2.glb"
+   ],
+   "tris": [
+    7172,
+    1792,
+    436
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ]
   }
  },
  "substituicoes": [
@@ -2104,6 +2199,106 @@
    "giro": -75.0,
    "cor": "branco",
    "zona": "torre_posto"
+  },
+  {
+   "id": "L8_00",
+   "modelo": "F01",
+   "x": -541.0,
+   "y": 10.7,
+   "z": -496.0,
+   "giro": 0.0,
+   "cor": "rosa",
+   "zona": "celeiro"
+  },
+  {
+   "id": "L8_01",
+   "modelo": "F02",
+   "x": -681.0,
+   "y": 10.93,
+   "z": -582.0,
+   "giro": 90.0,
+   "cor": "branco",
+   "zona": "silos"
+  },
+  {
+   "id": "L8_02",
+   "modelo": "F06",
+   "x": -521.0,
+   "y": 10.69,
+   "z": -647.0,
+   "giro": 90.0,
+   "cor": "branco",
+   "zona": "caixa_fazenda"
+  },
+  {
+   "id": "L8_03",
+   "modelo": "F04",
+   "x": -840.0,
+   "y": 9.34,
+   "z": 208.0,
+   "giro": 180.0,
+   "cor": "ocre",
+   "zona": "serraria_f04"
+  },
+  {
+   "id": "L8_04",
+   "modelo": "F03",
+   "x": 229.0,
+   "y": 8.2,
+   "z": -170.0,
+   "giro": -25.0,
+   "cor": "azul",
+   "zona": "galpao"
+  },
+  {
+   "id": "L8_05",
+   "modelo": "F03",
+   "x": -52.0,
+   "y": 7.96,
+   "z": -139.0,
+   "giro": 25.0,
+   "cor": "azul",
+   "zona": "galpao2"
+  },
+  {
+   "id": "L8_06",
+   "modelo": "F01",
+   "x": 398.0,
+   "y": 12.49,
+   "z": -288.0,
+   "giro": 0.0,
+   "cor": "rosa",
+   "zona": "celeiro2"
+  },
+  {
+   "id": "L8_07",
+   "modelo": "F02",
+   "x": 510.0,
+   "y": 15.01,
+   "z": -204.0,
+   "giro": 0.0,
+   "cor": "branco",
+   "zona": "silos2"
+  },
+  {
+   "id": "L8_08",
+   "modelo": "F06",
+   "x": 166.0,
+   "y": 8.18,
+   "z": -76.0,
+   "giro": 90.0,
+   "cor": "branco",
+   "zona": "caixa_vila"
+  },
+  {
+   "id": "L8_09",
+   "modelo": "F06",
+   "x": -499.0,
+   "y": 10.89,
+   "z": 411.0,
+   "giro": -90.0,
+   "cor": "branco",
+   "zona": "caixa_lagoa"
   }
  ]
 }

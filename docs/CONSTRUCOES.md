@@ -48,7 +48,14 @@ jogável o tempo todo.
   heliponto e contêineres; as torres M02 e a guarita M03 entram como construções
   próprias, nas posições de `M05_ANEXOS`). Os prédios da base têm piso a 0,8 m e
   degraus. `lance_ingreme()`/`escada_u_ingreme()` fazem escadas de torre (degrau
-  até 0,3 m). `revisao.py` faz renders de revisão.
+  até 0,3 m). `modelos_l8.py`: F01 (celeiro com portão de correr, jirau de
+  feno e baias), F02 (três silos com torre de escada de metal e passarela no topo
+  a 16 m, esteira e balança), F03 (galpão metálico com portas de enrolar e
+  mezanino com escritório), F04 (serraria aberta com serra de fita, ponte
+  rolante e pátio de toras) e F06 (caixa-d'água elevada com escada até a
+  plataforma de vigia a 16 m). `cilindro()`/`cone()` fazem silos e tanques;
+  `GUARDA_PASSO` (modelos_l1) afasta as barras dos guarda-corpos das torres
+  industriais. `revisao.py` faz renders de revisão.
 - `exportar()` sempre grava o modelo com a origem em (0, 0, 0), mesmo que ele
   tenha sido gerado deslocado para a revisão lado a lado.
 - `prototype/assets/construcoes/catalogo.json`: modelos, cores de pintura e

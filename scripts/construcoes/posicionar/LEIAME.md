@@ -27,5 +27,8 @@ os caminhos se rodar em outro lugar).
    virado para a Vila) com as 4 torres M02 e a guarita M03 nas posições de
    `M05_ANEXOS`; bunkers, torres de madeira espalhadas e posto de controle na
    entrada da Vila. Prédios com porta ficam girados em ângulo reto (`rua='quad'`).
+10. `lugares_l8.py` (L8): celeiro, silos e caixa-d'água na fazenda do
+   sudoeste, serraria junto das cabanas do oeste, galpões nas bordas da Vila e
+   um segundo conjunto de celeiro e silos no leste.
 
 A saída vai para `catalogo.json` (`substituicoes` e `adicoes`).
