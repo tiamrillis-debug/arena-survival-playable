@@ -7,8 +7,11 @@ TE = .20      # parede externa
 TI = .12      # parede interna
 
 
+PORTA_MIN = .96   # o jogador tem raio de 0,42 m: vão menor que ~0,9 m não deixa passar
+
+
 def porta(c, w=.9):
-    return {'c': c, 'w': w, 'sill': 0, 'top': 2.1}
+    return {'c': c, 'w': max(w, PORTA_MIN), 'sill': 0, 'top': 2.1}
 
 
 def janela(c, w=1.2, sill=.95, top=2.15):

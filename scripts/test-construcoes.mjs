@@ -32,11 +32,16 @@ await page.click('#mapBtn', {timeout: 120000}); await page.waitForTimeout(6000);
 
 // Vai até a primeira casa substituída de cada modelo.
 const targets = [], placed = {};
-for (const id of Object.keys(catalog.modelos)) { const s = catalog.substituicoes.find(x => x.modelo === id); if (s) targets.push(s); }
+for (const id of Object.keys(catalog.modelos)) {
+  const s = catalog.substituicoes.find(x => x.modelo === id);
+  if (s) { targets.push(s); continue; }
+  const i = (catalog.adicoes || []).findIndex(x => x.modelo === id);
+  if (i >= 0) { const a = catalog.adicoes[i]; targets.push({...a, alvo: `ADD_${a.id || i}`, chunk: `${Math.floor(a.x / 250)}_${Math.floor(a.z / 250)}`}); }
+}
 for (const sub of targets) {
-  const where = await page.evaluate(async alvo => {
+  const where = await page.evaluate(async ({alvo, chunkHint}) => {
     const A = window.__arena(), M = A.mapState;
-    const chunkId = /^BLD_(-?\d+_-?\d+)_/.exec(alvo)[1], chunk = M.chunks.find(c => c.id === chunkId);
+    const chunkId = chunkHint || /^BLD_(-?\d+_-?\d+)_/.exec(alvo)[1], chunk = M.chunks.find(c => c.id === chunkId);
     const cx = (chunk.bounds[0] + chunk.bounds[2]) / 2, cz = (chunk.bounds[1] + chunk.bounds[3]) / 2;
     A.player.x = cx; A.player.z = cz; A.player.verticalPosition = A.playerFeetY(A.player.x, A.player.z);
     for (let i = 0; i < 80; i++) { await new Promise(r => setTimeout(r, 250)); if (chunk.state === 'ready' && chunk.lod === 0) break; }
@@ -47,14 +52,15 @@ for (const sub of targets) {
     const wp = found.getWorldPosition(new found.position.constructor()), wq = found.getWorldQuaternion(new found.quaternion.constructor());
     const fwd = new found.position.constructor(0, 0, 1).applyQuaternion(wq);
     return {ok: true, x: wp.x, y: wp.y, z: wp.z, yaw: Math.atan2(fwd.x, fwd.z), oldVisible: old?.visible,
-      ownColliders: chunk.colliders.filter(c => /_casa_s\d+_R\d+_/.test(c.name) && Math.hypot(c.x - wp.x, c.z - wp.z) < 14).length,
-      newColliders: chunk.colliders.filter(c => /_casa_s\d+_R\d+_/.test(c.name)).length,
-      doors: M.architecture.doors.filter(d => /_casa_s\d+_R\d+_/.test(d.id)).length, loot: chunk.loot.filter(l => /_s\d+_/.test(l.id)).length};
-  }, sub.alvo);
+      ownColliders: chunk.colliders.filter(c => /_casa_[sa]\d+_R\d+_/.test(c.name) && Math.hypot(c.x - wp.x, c.z - wp.z) < 14).length,
+      newColliders: chunk.colliders.filter(c => /_casa_[sa]\d+_R\d+_/.test(c.name)).length,
+      doors: M.architecture.doors.filter(d => /_casa_[sa]\d+_R\d+_/.test(d.id)).length, loot: chunk.loot.filter(l => /_[sa]\d+_/.test(l.id)).length};
+  }, {alvo: sub.alvo, chunkHint: sub.chunk || null});
   check(where.ok, `${sub.modelo} carregada no lugar de ${sub.alvo}` + (where.ok ? '' : ` (${JSON.stringify(where)})`));
   if (!where.ok) continue;
   placed[sub.modelo] = where;
-  check(where.oldVisible === false, `${sub.modelo}: casa antiga escondida`);
+  if (!sub.chunk) check(where.oldVisible === false, `${sub.modelo}: casa antiga escondida`);
+  else check(Math.abs(where.y - sub.y) < .01, `${sub.modelo}: construção nova em lugar vazio na altura do chão (${where.y.toFixed(2)})`);
   check(where.ownColliders > 20, `${sub.modelo}: colisões em volta do próprio modelo (${where.ownColliders})`);
   check(where.newColliders > 20, `${sub.modelo}: colisões do modelo novo no bloco (${where.newColliders})`);
   check(where.doors >= 3, `${sub.modelo}: portas detectadas nas casas novas do bloco (${where.doors})`);
@@ -76,42 +82,75 @@ for (const sub of targets) {
   await photo(`${sub.modelo}_sala`, 2.5, 0.5, 0, -3, 4);
 }
 
+// Leva o jogador até o ponto e espera o bloco do mapa ficar pronto no LOD0.
+const irAte = (x, z) => page.evaluate(async ({x, z}) => {
+  const A = window.__arena(), M = A.mapState, id = `${Math.floor(x / 250)}_${Math.floor(z / 250)}`, chunk = M.chunks.find(c => c.id === id);
+  A.player.x = x; A.player.z = z;
+  for (let i = 0; i < 160; i++) { await new Promise(r => setTimeout(r, 250)); if (chunk.state === 'ready' && chunk.lod === 0) break; }
+  return chunk.state + chunk.lod;
+}, {x, z});
+
 // Escadas dos sobrados: subir do térreo até o andar de cima (coordenadas locais do Blender: x, y).
-const ESCADAS = {R04: {x: -.65, y0: -4.6, y1: .7}, R05: {x: 4.3, y0: -.2, y1: 5.3}, R06: {x: 4.3, y0: -.6, y1: 4.5}};
+const ESCADAS = {R04: {x: -.65, y0: -4.6, y1: .7}, R05: {x: 4.3, y0: -.2, y1: 5.3}, R06: {x: 4.3, y0: -.6, y1: 4.5},
+  R08: {x: 2.45, y0: -2.1, y1: 2.8, sobe: 2.6}, R09: {x: 3.9, y0: .4, y1: 5.2}, R10: {x: -2.4, y0: .4, y1: 5.9, piso: 2.6}};
 for (const [modelo, e] of Object.entries(ESCADAS)) {
   const p = placed[modelo]; if (!p) continue;
+  await irAte(p.x, p.z);
   const r = await page.evaluate(async ({p, e}) => {
     const A = window.__arena(), P = A.player, c = Math.cos(p.yaw), s = Math.sin(p.yaw);
     const W = (bx, by) => [p.x + bx * c + (-by) * s, p.z - bx * s + (-by) * c];
     const [sx, sz] = W(e.x, e.y0), [ex, ez] = W(e.x, e.y1);
-    P.x = sx; P.z = sz; P.verticalPosition = A.playerFeetY(P.x, P.z); P.isGrounded = true;
-    for (let i = 0; i < 30; i++) { A.maintainPlayerSupport(); await new Promise(r => setTimeout(r, 10)); }
+    P.x = sx; P.z = sz; P.verticalPosition = e.piso ? p.y + e.piso : A.playerFeetY(P.x, P.z); P.isGrounded = true;
+    for (let i = 0; i < 30; i++) A.maintainPlayerSupport();
     const base = P.verticalPosition; let L = Math.hypot(ex - sx, ez - sz); const dx = (ex - sx) / L * .06, dz = (ez - sz) / L * .06;
-    for (let i = 0; i < L / .06 + 20; i++) { A.maintainPlayerSupport(); A.movePlayer(dx, dz); A.maintainPlayerSupport(); if (i % 10 === 0) await new Promise(r => setTimeout(r, 0)); }
+    for (let i = 0; i < L / .06 + 20; i++) { A.maintainPlayerSupport(); A.movePlayer(dx, dz); A.maintainPlayerSupport(); }
     for (let i = 0; i < 20; i++) A.maintainPlayerSupport();
     const avanco = ((P.x - sx) * (ex - sx) + (P.z - sz) * (ez - sz)) / L;
     return {subiu: P.verticalPosition - base, chegou: Math.max(0, L - avanco), base, fim: P.verticalPosition};
   }, {p, e});
-  check(r.subiu > 2.8 && r.chegou < .8, `${modelo}: escada leva ao andar de cima (subiu ${r.subiu.toFixed(2)} m, ficou a ${r.chegou.toFixed(2)} m do topo)`);
+  check(r.subiu > (e.sobe || 2.8) && r.chegou < .8, `${modelo}: escada leva ao andar de cima (subiu ${r.subiu.toFixed(2)} m, ficou a ${r.chegou.toFixed(2)} m do topo)`);
+}
+
+// Porão da sede de fazenda (R10): entra pela porta dos fundos, no nível do chão.
+if (placed.R10) {
+  await irAte(placed.R10.x, placed.R10.z);
+  const r = await page.evaluate(async p => {
+    const A = window.__arena(), P = A.player, c = Math.cos(p.yaw), s = Math.sin(p.yaw);
+    const W = (bx, by) => [p.x + bx * c + (-by) * s, p.z - bx * s + (-by) * c];
+    const [sx, sz] = W(-3.0, 9.6), [ex, ez] = W(-3.0, 4.5);
+    P.x = sx; P.z = sz; P.verticalPosition = A.playerFeetY(P.x, P.z); P.isGrounded = true;
+    for (let i = 0; i < 10; i++) A.maintainPlayerSupport();
+    const [dx0, dz0] = W(-3.0, 8.4);
+    const L = Math.hypot(ex - sx, ez - sz), dx = (ex - sx) / L * .06, dz = (ez - sz) / L * .06;
+    for (let i = 0; i < 12; i++) { A.maintainPlayerSupport(); A.movePlayer(dx, dz); }
+    const door = A.mapState.architecture.doors.filter(d => Math.hypot(d.collider.x - dx0, d.collider.z - dz0) < 1.2)[0];
+    if (door && !door.open) A.toggleNearestDoor();
+    for (let i = 0; i < L / .06 + 5; i++) { A.maintainPlayerSupport(); A.movePlayer(dx, dz); A.maintainPlayerSupport(); }
+    const avanco = ((P.x - sx) * (ex - sx) + (P.z - sz) * (ez - sz)) / L;
+    return {porta: !!door, falta: L - avanco, pe: P.verticalPosition - p.y};
+  }, placed.R10);
+  check(r.porta && r.falta < .8 && r.pe < .6, `R10: porão acessível pela porta dos fundos (porta ${r.porta}, faltou ${r.falta.toFixed(2)} m, pé a ${r.pe.toFixed(2)} m)`);
 }
 
 // Portas das casas novas: fechada bloqueia, aberta deixa entrar.
 const doorRun = await page.evaluate(() => {
-  const A = window.__arena(), P = A.player, doors = A.mapState.architecture.doors.filter(d => /_casa_s\d+_R\d+_/.test(d.id));
+  const A = window.__arena(), P = A.player, doors = A.mapState.architecture.doors.filter(d => /_casa_[sa]\d+_R\d+_/.test(d.id));
   let entered = 0, blockedClosed = 0; const log = [];
   const sample = doors.slice(0, 12);
   for (const d of sample) {
     const c = d.collider, yaw = c.yaw || 0, inside = d.openRotation < 0 ? 1 : -1, nx = Math.sin(yaw) * inside, nz = Math.cos(yaw) * inside;
-    const start = () => { P.x = c.x - nx * 1.1; P.z = c.z - nz * 1.1; P.yaw = Math.atan2(-nx, -nz); P.verticalPosition = A.playerFeetY(P.x, P.z); P.isGrounded = true; };
+    const start = () => { P.x = c.x - nx * .75; P.z = c.z - nz * .75; P.yaw = Math.atan2(-nx, -nz); P.verticalPosition = A.playerFeetY(P.x, P.z); P.isGrounded = true; };
     const walk = () => { for (let i = 0; i < 45; i++) { A.maintainPlayerSupport(); A.movePlayer(nx * .08, nz * .08); A.maintainPlayerSupport(); } return (P.x - c.x) * nx + (P.z - c.z) * nz; };
     if (d.open) { d.open = false; c.active = true; d.group.rotation.y = 0; }
     start(); if (walk() < 0) blockedClosed++;
     start(); A.toggleNearestDoor(); const dist = d.open ? walk() : -99; if (dist > .5) entered++; else log.push(d.id + ' ' + dist.toFixed(2) + ' open=' + d.open + ' w=' + c.w.toFixed(2) + ' yaw=' + yaw.toFixed(2));
     if (d.open) { d.open = false; c.active = true; d.group.rotation.y = 0; }
   }
-  return {tested: sample.length, entered, blockedClosed, log};
+  const estreitas = doors.filter(d => d.collider.w < .9).map(d => d.id + ' ' + d.collider.w.toFixed(2));
+  return {tested: sample.length, entered, blockedClosed, log, estreitas, total: doors.length};
 });
 if (doorRun.log.length) console.log(doorRun.log.join('\n'));
+check(!doorRun.estreitas.length, `nenhuma porta das casas novas mais estreita que 0,9 m (${doorRun.total} portas` + (doorRun.estreitas.length ? ': ' + doorRun.estreitas.slice(0, 5).join(', ') : '') + ')');
 check(doorRun.tested > 0, `portas das casas novas testadas (${doorRun.tested})`);
 check(doorRun.blockedClosed === doorRun.tested, `porta fechada bloqueia (${doorRun.blockedClosed}/${doorRun.tested})`);
 check(doorRun.entered === doorRun.tested, `porta aberta deixa passar (${doorRun.entered}/${doorRun.tested})`);

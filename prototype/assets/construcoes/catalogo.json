@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "descricao": "Construções novas feitas no Blender (scripts/construcoes). Substituições trocam casas antigas do mapa da Vila Esperança.",
+ "descricao": "Construções novas feitas no Blender (scripts/construcoes). 'substituicoes' trocam casas antigas do mapa da Vila Esperança; 'adicoes' põem construções em lugares vazios (x, y, z do mundo e giro em graus).",
  "cores": {
   "creme": "#efe2c4",
   "branco": "#f1efe8",
@@ -142,6 +142,101 @@
     5432,
     2728,
     324
+   ]
+  },
+  "R08": {
+   "nome": "Chalé de telhado alto com sótão",
+   "classe": "P",
+   "lods": [
+    "modelos/R08.glb",
+    "modelos/R08_lod1.glb",
+    "modelos/R08_lod2.glb"
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ],
+   "tris": [
+    3836,
+    1432,
+    230
+   ]
+  },
+  "R09": {
+   "nome": "Casa inacabada",
+   "classe": "P",
+   "lods": [
+    "modelos/R09.glb",
+    "modelos/R09_lod1.glb",
+    "modelos/R09_lod2.glb"
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ],
+   "tris": [
+    1944,
+    792,
+    238
+   ]
+  },
+  "R10": {
+   "nome": "Sede de fazenda com porão",
+   "classe": "G",
+   "lods": [
+    "modelos/R10.glb",
+    "modelos/R10_lod1.glb",
+    "modelos/R10_lod2.glb"
+   ],
+   "distancias": [
+    0,
+    60,
+    220
+   ],
+   "tris": [
+    13988,
+    5512,
+    864
+   ]
+  },
+  "R11": {
+   "nome": "Casa de conjunto habitacional",
+   "classe": "P",
+   "lods": [
+    "modelos/R11.glb",
+    "modelos/R11_lod1.glb",
+    "modelos/R11_lod2.glb"
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ],
+   "tris": [
+    2192,
+    1096,
+    132
+   ]
+  },
+  "R15": {
+   "nome": "Cabana de caça",
+   "classe": "P",
+   "lods": [
+    "modelos/R15.glb",
+    "modelos/R15_lod1.glb",
+    "modelos/R15_lod2.glb"
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ],
+   "tris": [
+    4088,
+    1320,
+    164
    ]
   }
  },
@@ -619,6 +714,372 @@
    "modelo": "R04",
    "giro": 0,
    "cor": "azul"
+  },
+  {
+   "alvo": "BLD_-2_1_casa_1_1",
+   "modelo": "R08",
+   "giro": 90,
+   "cor": "verde"
+  },
+  {
+   "alvo": "BLD_-3_-3_casa_2_1",
+   "modelo": "R11",
+   "giro": 90,
+   "cor": "rosa"
+  },
+  {
+   "alvo": "BLD_-3_0_casa_1_1",
+   "modelo": "R09",
+   "giro": 0,
+   "cor": "creme"
+  },
+  {
+   "alvo": "BLD_-4_0_casa_1_1",
+   "modelo": "R15",
+   "giro": 0,
+   "cor": "amarelo"
+  }
+ ],
+ "adicoes": [
+  {
+   "id": "L2_00",
+   "modelo": "R10",
+   "x": -523.0,
+   "y": 10.7,
+   "z": -619.0,
+   "giro": -60.0,
+   "cor": "amarelo",
+   "zona": "fazenda"
+  },
+  {
+   "id": "L2_01",
+   "modelo": "R11",
+   "x": -659.0,
+   "y": 10.74,
+   "z": -611.0,
+   "giro": 70.0,
+   "cor": "creme",
+   "zona": "fazenda"
+  },
+  {
+   "id": "L2_02",
+   "modelo": "R11",
+   "x": -575.0,
+   "y": 10.7,
+   "z": -512.0,
+   "giro": -170.0,
+   "cor": "rosa",
+   "zona": "fazenda"
+  },
+  {
+   "id": "L2_03",
+   "modelo": "R08",
+   "x": -553.0,
+   "y": 10.7,
+   "z": -574.0,
+   "giro": -110.0,
+   "cor": "verde",
+   "zona": "fazenda"
+  },
+  {
+   "id": "L2_04",
+   "modelo": "R15",
+   "x": -785.0,
+   "y": 11.1,
+   "z": 169.0,
+   "giro": 155.8,
+   "cor": "branco",
+   "zona": "serraria"
+  },
+  {
+   "id": "L2_05",
+   "modelo": "R15",
+   "x": -875.0,
+   "y": 9.62,
+   "z": 199.0,
+   "giro": 11.4,
+   "cor": "ocre",
+   "zona": "serraria"
+  },
+  {
+   "id": "L2_06",
+   "modelo": "R15",
+   "x": -740.0,
+   "y": 10.19,
+   "z": 166.0,
+   "giro": -77.1,
+   "cor": "azul",
+   "zona": "serraria"
+  },
+  {
+   "id": "L2_07",
+   "modelo": "R15",
+   "x": -238.0,
+   "y": 9.41,
+   "z": 572.0,
+   "giro": -174.2,
+   "cor": "amarelo",
+   "zona": "mata_-300_450"
+  },
+  {
+   "id": "L2_08",
+   "modelo": "R15",
+   "x": 425.0,
+   "y": 11.39,
+   "z": 565.0,
+   "giro": 126.6,
+   "cor": "creme",
+   "zona": "mata_420_650"
+  },
+  {
+   "id": "L2_09",
+   "modelo": "R15",
+   "x": -767.0,
+   "y": 8.82,
+   "z": -217.0,
+   "giro": 0.2,
+   "cor": "rosa",
+   "zona": "mata_-850_-150"
+  },
+  {
+   "id": "L2_10",
+   "modelo": "R15",
+   "x": 232.0,
+   "y": 11.35,
+   "z": -604.0,
+   "giro": -49.0,
+   "cor": "verde",
+   "zona": "mata_200_-600"
+  },
+  {
+   "id": "L2_11",
+   "modelo": "R15",
+   "x": 579.0,
+   "y": 11.52,
+   "z": 329.0,
+   "giro": 56.3,
+   "cor": "branco",
+   "zona": "mata_700_300"
+  },
+  {
+   "id": "L2_12",
+   "modelo": "R11",
+   "x": 0.0,
+   "y": 8.18,
+   "z": 184.0,
+   "giro": -175.0,
+   "cor": "ocre",
+   "zona": "vila_conjunto"
+  },
+  {
+   "id": "L2_13",
+   "modelo": "R11",
+   "x": -7.57,
+   "y": 8.17,
+   "z": 184.66,
+   "giro": -175.0,
+   "cor": "azul",
+   "zona": "vila_conjunto"
+  },
+  {
+   "id": "L2_14",
+   "modelo": "R11",
+   "x": -15.14,
+   "y": 8.17,
+   "z": 185.32,
+   "giro": -175.0,
+   "cor": "amarelo",
+   "zona": "vila_conjunto"
+  },
+  {
+   "id": "L2_15",
+   "modelo": "R11",
+   "x": -22.71,
+   "y": 8.16,
+   "z": 185.99,
+   "giro": -175.0,
+   "cor": "creme",
+   "zona": "vila_conjunto"
+  },
+  {
+   "id": "L2_16",
+   "modelo": "R11",
+   "x": -30.28,
+   "y": 8.16,
+   "z": 186.65,
+   "giro": -175.0,
+   "cor": "rosa",
+   "zona": "vila_conjunto"
+  },
+  {
+   "id": "L2_17",
+   "modelo": "R11",
+   "x": 186.0,
+   "y": 8.18,
+   "z": 214.0,
+   "giro": 80.0,
+   "cor": "verde",
+   "zona": "vila_conjunto"
+  },
+  {
+   "id": "L2_18",
+   "modelo": "R11",
+   "x": 187.32,
+   "y": 8.18,
+   "z": 206.52,
+   "giro": 80.0,
+   "cor": "branco",
+   "zona": "vila_conjunto"
+  },
+  {
+   "id": "L2_19",
+   "modelo": "R11",
+   "x": 188.64,
+   "y": 8.18,
+   "z": 199.03,
+   "giro": 80.0,
+   "cor": "ocre",
+   "zona": "vila_conjunto"
+  },
+  {
+   "id": "L2_20",
+   "modelo": "R11",
+   "x": 189.96,
+   "y": 8.18,
+   "z": 191.55,
+   "giro": 80.0,
+   "cor": "azul",
+   "zona": "vila_conjunto"
+  },
+  {
+   "id": "L2_21",
+   "modelo": "R11",
+   "x": 191.28,
+   "y": 8.18,
+   "z": 184.06,
+   "giro": 80.0,
+   "cor": "amarelo",
+   "zona": "vila_conjunto"
+  },
+  {
+   "id": "L2_22",
+   "modelo": "R11",
+   "x": 32.0,
+   "y": 8.18,
+   "z": -126.0,
+   "giro": 5.0,
+   "cor": "creme",
+   "zona": "vila_conjunto"
+  },
+  {
+   "id": "L2_23",
+   "modelo": "R11",
+   "x": 39.57,
+   "y": 8.18,
+   "z": -126.66,
+   "giro": 5.0,
+   "cor": "rosa",
+   "zona": "vila_conjunto"
+  },
+  {
+   "id": "L2_24",
+   "modelo": "R11",
+   "x": 47.14,
+   "y": 8.18,
+   "z": -127.32,
+   "giro": 5.0,
+   "cor": "verde",
+   "zona": "vila_conjunto"
+  },
+  {
+   "id": "L2_25",
+   "modelo": "R08",
+   "x": 277.0,
+   "y": 8.18,
+   "z": 29.0,
+   "giro": -175.0,
+   "cor": "branco",
+   "zona": "vila"
+  },
+  {
+   "id": "L2_26",
+   "modelo": "R08",
+   "x": 28.0,
+   "y": 8.18,
+   "z": 131.0,
+   "giro": 80.0,
+   "cor": "ocre",
+   "zona": "vila"
+  },
+  {
+   "id": "L2_27",
+   "modelo": "R08",
+   "x": 25.0,
+   "y": 8.18,
+   "z": 200.0,
+   "giro": 95.0,
+   "cor": "azul",
+   "zona": "vila"
+  },
+  {
+   "id": "L2_28",
+   "modelo": "R08",
+   "x": 280.0,
+   "y": 8.18,
+   "z": -13.0,
+   "giro": 10.0,
+   "cor": "amarelo",
+   "zona": "vila"
+  },
+  {
+   "id": "L2_29",
+   "modelo": "R09",
+   "x": 316.0,
+   "y": 8.26,
+   "z": 128.0,
+   "giro": 5.0,
+   "cor": "creme",
+   "zona": "vila_obra"
+  },
+  {
+   "id": "L2_30",
+   "modelo": "R09",
+   "x": 37.0,
+   "y": 8.18,
+   "z": -142.0,
+   "giro": 85.0,
+   "cor": "rosa",
+   "zona": "vila_obra"
+  },
+  {
+   "id": "L2_31",
+   "modelo": "R09",
+   "x": 37.0,
+   "y": 8.17,
+   "z": 218.0,
+   "giro": 175.0,
+   "cor": "verde",
+   "zona": "vila_obra"
+  },
+  {
+   "id": "L2_32",
+   "modelo": "R08",
+   "x": 318.0,
+   "y": 8.18,
+   "z": -19.0,
+   "giro": 5.0,
+   "cor": "branco",
+   "zona": "estrada"
+  },
+  {
+   "id": "L2_33",
+   "modelo": "R09",
+   "x": -296.0,
+   "y": 10.7,
+   "z": 108.0,
+   "giro": -170.0,
+   "cor": "ocre",
+   "zona": "estrada2"
   }
  ]
 }

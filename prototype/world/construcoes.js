@@ -40,6 +40,15 @@ export function createConstrucoes(catalog, baseUrl) {
     if (!byChunk.has(entry.chunkId)) byChunk.set(entry.chunkId, []);
     byChunk.get(entry.chunkId).push(entry);
   });
+  // Construções em lugar vazio: posição (x, y, z) no mundo e giro absoluto em graus.
+  const CHUNK = 250;
+  (catalog.adicoes || []).forEach((add, index) => {
+    if (!catalog.modelos?.[add.modelo] || !Number.isFinite(add.x) || !Number.isFinite(add.z)) return;
+    const chunkId = `${Math.floor(add.x / CHUNK)}_${Math.floor(add.z / CHUNK)}`;
+    const entry = {...add, alvo: `ADD_${add.id || index}`, chunkId, index, adicao: true};
+    if (!byChunk.has(chunkId)) byChunk.set(chunkId, []);
+    byChunk.get(chunkId).push(entry);
+  });
 
   function texture(file, srgb) {
     if (!textures.has(file)) {
@@ -138,6 +147,10 @@ export function createConstrucoes(catalog, baseUrl) {
 
   // Posição, giro e caixa (no espaço do nó) da casa antiga dentro da cena do bloco.
   function placement(scene, sub) {
+    if (sub.adicao) {
+      const yaw = THREE.MathUtils.degToRad(Number(sub.giro) || 0);
+      return {node: null, x: sub.x, y: Number(sub.y) || 0, z: sub.z, oldYaw: yaw, yaw, box: null};
+    }
     const node = scene.getObjectByName(sub.alvo);
     if (!node) return null;
     scene.updateMatrixWorld(true);
@@ -176,19 +189,22 @@ export function createConstrucoes(catalog, baseUrl) {
       const template = resolved.get(sub.modelo);
       const p = placement(scene, sub);
       if (!p || !template) continue;
-      for (let i = colliders.length - 1; i >= 0; i--) if (insideOld(p, colliders[i].x, colliders[i].z)) colliders.splice(i, 1);
-      for (let i = loot.length - 1; i >= 0; i--) if (insideOld(p, loot[i].x, loot[i].z)) loot.splice(i, 1);
+      if (p.box) {
+        for (let i = colliders.length - 1; i >= 0; i--) if (insideOld(p, colliders[i].x, colliders[i].z)) colliders.splice(i, 1);
+        for (let i = loot.length - 1; i >= 0; i--) if (insideOld(p, loot[i].x, loot[i].z)) loot.splice(i, 1);
+      }
+      const tag = (sub.adicao ? 'a' : 's') + sub.index;
       const cos = Math.cos(p.yaw), sin = Math.sin(p.yaw);
       template.colliders.forEach((c, i) => {
         const w = toWorld(p, c.x, c.z);
         const col = {x: w.x, z: w.z, w: c.w, d: c.d, y: p.y + c.y, h: c.h, chunkId: chunk.id, mapChunk: true,
-          name: `COL_${chunk.id}_casa_s${sub.index}_${sub.modelo}_${i}`};
+          name: `COL_${chunk.id}_casa_${tag}_${sub.modelo}_${i}`};
         if (Math.abs(sin) > 1e-3) { col.yaw = p.yaw; col.cos = cos; col.sin = sin; }
         colliders.push(col);
       });
       template.loot.forEach((l, i) => {
         const w = toWorld(p, l.x, l.z);
-        loot.push({x: w.x, y: p.y + l.y, z: w.z, tier: l.tier, local: l.local, id: `LOOT_${chunk.id}_s${sub.index}_${i}`, chunkId: chunk.id});
+        loot.push({x: w.x, y: p.y + l.y, z: w.z, tier: l.tier, local: l.local, id: `LOOT_${chunk.id}_${tag}_${i}`, chunkId: chunk.id});
       });
     }
   }
@@ -226,7 +242,7 @@ export function createConstrucoes(catalog, baseUrl) {
       const p = placement(scene, sub);
       if (!p) continue;
       if (!template) { if (lod !== 0) loadTemplate(sub.modelo); continue; }
-      p.node.visible = false;
+      if (p.node) p.node.visible = false;
       const obj = instance(template, lod, tintFor(sub));
       obj.name = `construção ${sub.modelo} (${sub.alvo})`;
       obj.position.set(p.x, p.y, p.z);

@@ -138,7 +138,7 @@ def _unidade_r04(s, sx, mat, z0, z1, f2, z2):
     s.wall('x', fy0, a, b, f2, z2, TE, [janela(X(-4.4), 1.2), janela(X(-1.9), 1.2)], ext=-1, mat_ext=mat, shutters=True, broken=(1,) if sx > 0 else ())
     s.wall('x', fy1, a, b, f2, z2, TE, [janela(X(-4.4), 1.2), janela(X(-2.0), .6, sill=1.5, top=2.1)], ext=1, mat_ext=mat, shutters=True)
     s.wall('y', X(-6 + TE / 2), -5 + TE, 5 - TE, f2, z2, TE, [janela(-2.6, 1.0), janela(3.4, 1.0)], ext=-sx, mat_ext=mat, shutters=True)
-    s.wall('y', X(-1.2), -4.8, 4.8, f2, z2, TI, [porta(.5, .8), porta(1.8, .7), porta(3.7, .8)], interior=True)
+    s.wall('y', X(-1.2), -4.8, 4.8, f2, z2, TI, [porta(.45, .8), porta(1.8, .7), porta(3.7, .8)], interior=True)
     a, b = R(-5.8, -1.26)
     s.wall('x', 1.0, a, b, f2, z2, TI, [], interior=True)
     s.wall('x', 2.6, a, b, f2, z2, TI, [], interior=True)
