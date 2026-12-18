@@ -76,3 +76,14 @@ Miras 1× não aproximam; o retículo fica no vidro. Miras 2× a 8× usam o sist
 - **Braço:** a manga do antebraço é mais grossa e afina no punho (`arm.wrist` 1,2× no punho, `arm.elbow` 1,6× no cotovelo, `arm.fore` comprimento). `arm.giroL` / `arm.giroR` (graus `[x, y, z]`) giram cada braço em volta do ponto onde a mão segura (guarda-mão ou punho), para o antebraço sair na diagonal em vez de reto junto da arma. Cada arma pode trocar em `pegada.giroL` / `pegada.giroR` (as pistolas usam `giroL: [0, 0, 0]`).
 - **Dedos:** `pegada.L` / `pegada.R` = graus a mais em cada junta `[polegar, indicador, médio, anelar, mínimo]` sobre a pose do clipe (negativo abre). Os valores de todas as armas foram medidos com `arsenal.fitGrip()` (fecha cada dedo até encostar na arma); dá para rodar de novo em `prototype/acoes.html` pelo console e ajustar à mão.
 - **Ferrolho da Mosin:** `parts.bolt.knob: "auto"` acha a bolinha da manivela (ponto mais longe do eixo de giro) e a trilha `armR.knob` (0 a 1) nas ações `mosin_ferrolho`, `mosin_abrir` e `mosin_fechar` leva a mão direita até ela; a mão acompanha a peça (gira e corre junto) e fecha em pinça (`pincaR`). `knobHand` corrige a posição da mão na bolinha.
+
+## Empurrar porta com a mão esquerda (18/12/2026)
+
+- Ação `porta_empurrar` em `assets/viewmodel/acoes.json`: a arma desce para a direita, a mão esquerda
+  sai da arma (`armL.r` [0,90,60] + `cam.armL.to`), abre a palma (`maoL.aberta`, dedos em `palmaL`,
+  padrão [-20,-40,-40,-40,-40]) e empurra. Em pistolas `armL.show` mostra o braço esquerdo.
+- No evento `door_push` (0,32 s) a porta começa a girar suave (`updateDoorSwings` em `index.html`:
+  abre em 0,55 s, fecha em 0,6 s). O colisor sai no início da abertura e volta no fim do fechamento.
+- Sem arma na mão, recarregando ou durante outra ação, a porta só gira, sem o braço.
+- Correção: a curvatura dos dedos (`pegada`) agora parte sempre da pose do clipe. Antes ela se somava
+  a cada quadro quando o clipe era parado, e os dedos mudavam com o tempo.

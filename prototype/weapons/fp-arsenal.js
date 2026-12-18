@@ -776,6 +776,7 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     if (pose?.['armR.to'] && entry.handR) rp = tmpV.fromArray(pose['armR.to']).sub(entry.handR).multiplyScalar(pose.weight).toArray();
     // armR.knob (0 a 1): a mão direita pega a bolinha da manivela do ferrolho e acompanha a peça (gira e corre junto).
     const knobW = pose?.['armR.knob'], bolt = entry.parts?.bolt; entry.knobW = knobW || 0;
+    entry.openL = pose?.['maoL.aberta'] || 0;
     if (knobW > 0 && bolt?.knob && entry.handR && entry.pinchR) {
       const target = tmpK.copy(bolt.knob).applyMatrix4(bolt.delta).sub(entry.pinchR).sub(entry.handR).add(bolt.knobHand);
       rp = tmpK2.fromArray(rp || ZERO).lerp(target, Math.min(1, knobW)).toArray();
@@ -884,7 +885,9 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     if (acted || current.posed) { applyPose(current, pose); current.posed = !!acted; }
     // Na manivela do ferrolho a mão direita fecha em pinça (polegar e indicador na bolinha).
     const pegR = current.cfg.pegada?.R || [0, 0, 0, 0, 0], kw = current.knobW || 0, pinch = config.pincaR || [0, 12, 30, 34, 34];
-    applyCurl('R', kw > 0 ? pegR.map((v, i) => v + (pinch[i] - v) * Math.min(1, kw)) : current.cfg.pegada?.R); applyCurl('L', current.cfg.pegada?.L);
+    applyCurl('R', kw > 0 ? pegR.map((v, i) => v + (pinch[i] - v) * Math.min(1, kw)) : current.cfg.pegada?.R, true); { // maoL.aberta (0 a 1): mão esquerda espalmada (empurrar porta).
+      const ow = current.openL || 0, pegL = current.cfg.pegada?.L || [0, 0, 0, 0, 0], flat = config.palmaL || [-20, -40, -40, -40, -40];
+      applyCurl('L', ow > 0 ? pegL.map((v, i) => v + (flat[i] - v) * Math.min(1, ow)) : current.cfg.pegada?.L, true); }
     bendArm('L'); bendArm('R');
   }
   const tmpV = new THREE.Vector3();
