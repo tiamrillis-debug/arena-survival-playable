@@ -48,6 +48,101 @@
     2220,
     234
    ]
+  },
+  "R03": {
+   "nome": "Casa de madeira com alpendre",
+   "classe": "P",
+   "lods": [
+    "modelos/R03.glb",
+    "modelos/R03_lod1.glb",
+    "modelos/R03_lod2.glb"
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ],
+   "tris": [
+    2764,
+    1116,
+    194
+   ]
+  },
+  "R04": {
+   "nome": "Sobrado geminado",
+   "classe": "M",
+   "lods": [
+    "modelos/R04.glb",
+    "modelos/R04_lod1.glb",
+    "modelos/R04_lod2.glb"
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ],
+   "tris": [
+    8836,
+    3700,
+    348
+   ]
+  },
+  "R05": {
+   "nome": "Sobrado com garagem e sacada",
+   "classe": "M",
+   "lods": [
+    "modelos/R05.glb",
+    "modelos/R05_lod1.glb",
+    "modelos/R05_lod2.glb"
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ],
+   "tris": [
+    6540,
+    2716,
+    270
+   ]
+  },
+  "R06": {
+   "nome": "Casa de esquina com venda",
+   "classe": "M",
+   "lods": [
+    "modelos/R06.glb",
+    "modelos/R06_lod1.glb",
+    "modelos/R06_lod2.glb"
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ],
+   "tris": [
+    5348,
+    2256,
+    316
+   ]
+  },
+  "R07": {
+   "nome": "Fileira de 4 casas de vila",
+   "classe": "M",
+   "lods": [
+    "modelos/R07.glb",
+    "modelos/R07_lod1.glb",
+    "modelos/R07_lod2.glb"
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ],
+   "tris": [
+    5432,
+    2728,
+    324
+   ]
   }
  },
  "substituicoes": [
@@ -218,6 +313,312 @@
    "modelo": "R02",
    "giro": 0,
    "cor": "ocre"
+  },
+  {
+   "alvo": "BLD_-1_0_casa_2_2",
+   "modelo": "R07",
+   "giro": 0,
+   "cor": "branco"
+  },
+  {
+   "alvo": "BLD_-1_0_casa_5_3",
+   "modelo": "R07",
+   "giro": 0,
+   "cor": "azul"
+  },
+  {
+   "alvo": "BLD_-1_0_casa_3_7",
+   "modelo": "R07",
+   "giro": 0,
+   "cor": "creme"
+  },
+  {
+   "alvo": "BLD_-1_-1_casa_0_3",
+   "modelo": "R07",
+   "giro": 0,
+   "cor": "verde"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_3_23",
+   "modelo": "R06",
+   "giro": 0,
+   "cor": "ocre"
+  },
+  {
+   "alvo": "BLD_0_0_casa_0_2",
+   "modelo": "R05",
+   "giro": 0,
+   "cor": "amarelo"
+  },
+  {
+   "alvo": "BLD_0_0_casa_2_25",
+   "modelo": "R06",
+   "giro": 0,
+   "cor": "rosa"
+  },
+  {
+   "alvo": "BLD_0_0_casa_5_13",
+   "modelo": "R06",
+   "giro": 0,
+   "cor": "branco"
+  },
+  {
+   "alvo": "BLD_0_0_casa_0_5",
+   "modelo": "R06",
+   "giro": 0,
+   "cor": "azul"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_0_4",
+   "modelo": "R04",
+   "giro": 0,
+   "cor": "creme"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_4_8",
+   "modelo": "R03",
+   "giro": 0,
+   "cor": "verde"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_2_13",
+   "modelo": "R05",
+   "giro": 0,
+   "cor": "ocre"
+  },
+  {
+   "alvo": "BLD_0_0_casa_3_12",
+   "modelo": "R06",
+   "giro": 90,
+   "cor": "amarelo"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_3_2",
+   "modelo": "R04",
+   "giro": 0,
+   "cor": "rosa"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_0_6",
+   "modelo": "R03",
+   "giro": 0,
+   "cor": "branco"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_5_11",
+   "modelo": "R05",
+   "giro": 0,
+   "cor": "azul"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_2_9",
+   "modelo": "R06",
+   "giro": 0,
+   "cor": "creme"
+  },
+  {
+   "alvo": "BLD_0_0_casa_1_30",
+   "modelo": "R04",
+   "giro": 0,
+   "cor": "verde"
+  },
+  {
+   "alvo": "BLD_0_0_casa_0_28",
+   "modelo": "R03",
+   "giro": 0,
+   "cor": "ocre"
+  },
+  {
+   "alvo": "BLD_0_0_casa_3_7",
+   "modelo": "R05",
+   "giro": 0,
+   "cor": "amarelo"
+  },
+  {
+   "alvo": "BLD_0_0_casa_4_6",
+   "modelo": "R04",
+   "giro": 0,
+   "cor": "rosa"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_1_27",
+   "modelo": "R03",
+   "giro": 0,
+   "cor": "branco"
+  },
+  {
+   "alvo": "BLD_0_0_casa_1_33",
+   "modelo": "R05",
+   "giro": 0,
+   "cor": "azul"
+  },
+  {
+   "alvo": "BLD_0_0_casa_5_32",
+   "modelo": "R04",
+   "giro": 0,
+   "cor": "creme"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_1_30",
+   "modelo": "R03",
+   "giro": 0,
+   "cor": "verde"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_3_29",
+   "modelo": "R05",
+   "giro": 0,
+   "cor": "ocre"
+  },
+  {
+   "alvo": "BLD_0_0_casa_3_34",
+   "modelo": "R04",
+   "giro": 0,
+   "cor": "amarelo"
+  },
+  {
+   "alvo": "BLD_0_0_casa_0_37",
+   "modelo": "R03",
+   "giro": 0,
+   "cor": "rosa"
+  },
+  {
+   "alvo": "BLD_0_0_casa_4_8",
+   "modelo": "R05",
+   "giro": 0,
+   "cor": "branco"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_0_36",
+   "modelo": "R04",
+   "giro": 0,
+   "cor": "azul"
+  },
+  {
+   "alvo": "BLD_0_0_casa_5_40",
+   "modelo": "R03",
+   "giro": 0,
+   "cor": "creme"
+  },
+  {
+   "alvo": "BLD_0_0_casa_5_24",
+   "modelo": "R05",
+   "giro": 0,
+   "cor": "verde"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_4_16",
+   "modelo": "R04",
+   "giro": 0,
+   "cor": "ocre"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_3_19",
+   "modelo": "R03",
+   "giro": 0,
+   "cor": "amarelo"
+  },
+  {
+   "alvo": "BLD_0_0_casa_3_23",
+   "modelo": "R05",
+   "giro": 0,
+   "cor": "rosa"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_3_14",
+   "modelo": "R04",
+   "giro": 0,
+   "cor": "branco"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_5_22",
+   "modelo": "R03",
+   "giro": 0,
+   "cor": "azul"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_3_20",
+   "modelo": "R05",
+   "giro": 0,
+   "cor": "creme"
+  },
+  {
+   "alvo": "BLD_0_0_casa_5_42",
+   "modelo": "R04",
+   "giro": 0,
+   "cor": "verde"
+  },
+  {
+   "alvo": "BLD_0_0_casa_2_41",
+   "modelo": "R03",
+   "giro": 0,
+   "cor": "ocre"
+  },
+  {
+   "alvo": "BLD_0_0_casa_5_10",
+   "modelo": "R05",
+   "giro": 0,
+   "cor": "amarelo"
+  },
+  {
+   "alvo": "BLD_0_-1_casa_0_39",
+   "modelo": "R04",
+   "giro": 0,
+   "cor": "rosa"
+  },
+  {
+   "alvo": "BLD_1_0_casa_1_4",
+   "modelo": "R03",
+   "giro": 0,
+   "cor": "branco"
+  },
+  {
+   "alvo": "BLD_1_-1_casa_2_2",
+   "modelo": "R05",
+   "giro": 0,
+   "cor": "azul"
+  },
+  {
+   "alvo": "BLD_1_-1_casa_5_5",
+   "modelo": "R04",
+   "giro": 0,
+   "cor": "creme"
+  },
+  {
+   "alvo": "BLD_1_0_casa_1_6",
+   "modelo": "R03",
+   "giro": 0,
+   "cor": "verde"
+  },
+  {
+   "alvo": "BLD_1_0_casa_4_5",
+   "modelo": "R05",
+   "giro": 0,
+   "cor": "ocre"
+  },
+  {
+   "alvo": "BLD_1_-1_casa_0_8",
+   "modelo": "R04",
+   "giro": 0,
+   "cor": "amarelo"
+  },
+  {
+   "alvo": "BLD_1_-1_casa_5_7",
+   "modelo": "R03",
+   "giro": 0,
+   "cor": "rosa"
+  },
+  {
+   "alvo": "BLD_1_0_casa_5_7",
+   "modelo": "R05",
+   "giro": 0,
+   "cor": "branco"
+  },
+  {
+   "alvo": "BLD_3_-1_casa_5_2",
+   "modelo": "R04",
+   "giro": 0,
+   "cor": "azul"
   }
  ]
 }
