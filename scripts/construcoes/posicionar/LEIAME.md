@@ -23,5 +23,9 @@ os caminhos se rodar em outro lugar).
    oficinas, capelas (Vila e Lagoa) e delegacia.
 8. `lugares_l6.py` (L6): prefeitura no centro da Vila, igreja matriz longe
    da capela, escola e quartel de bombeiros em ruas principais.
+9. `lugares_l7.py` (L7): base militar M05 no planalto do sudoeste (portão
+   virado para a Vila) com as 4 torres M02 e a guarita M03 nas posições de
+   `M05_ANEXOS`; bunkers, torres de madeira espalhadas e posto de controle na
+   entrada da Vila. Prédios com porta ficam girados em ângulo reto (`rua='quad'`).
 
 A saída vai para `catalogo.json` (`substituicoes` e `adicoes`).
