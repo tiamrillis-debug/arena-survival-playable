@@ -93,6 +93,16 @@ export function damageScale(speed, muzzle) {
   return Math.max(0.45, Math.min(1, 0.45 + 0.55 * e));
 }
 
+// Redução adicional por distância: cada calibre informa quando começa a cair,
+// em que distância atinge o piso e qual é o dano mínimo permitido.
+export function distanceDamageScale(distance, rule = {}) {
+  const start = Math.max(0, Number(rule.start ?? 20));
+  const end = Math.max(start + 1, Number(rule.end ?? 300));
+  const minimum = Math.max(0.1, Math.min(1, Number(rule.minimum ?? 0.5)));
+  if (distance <= start) return 1;
+  return Math.max(minimum, 1 - (1 - minimum) * Math.min(1, (distance - start) / (end - start)));
+}
+
 // ---------- Energia (stamina) ----------
 export const STAMINA = {max: 100, sprintCost: 11, jumpCost: 8, breathCost: 3, regenIdle: 14, regenMove: 8, regenDelay: 0.8, unlockAt: 25};
 
@@ -325,7 +335,7 @@ export function createShotSystem(THREE, scene, {groundY = () => -Infinity, onHit
 
   function impact(p, hit, normal) {
     const speed = Math.hypot(...p.vel);
-    const result = onHit({hit, point: hit.point, normal, projectile: p, speed, damage: p.damage * damageScale(speed, p.ball.muzzle)}) || {};
+    const result = onHit({hit, point: hit.point, normal, projectile: p, speed, damage: p.damage * damageScale(speed, p.ball.muzzle) * distanceDamageScale(p.traveled, p.data?.damageRule)}) || {};
     if (result.bot) spawnPuff(hit.point, normal, 0x8a1410, true);
     else {
       spawnPuff(hit.point, normal, surfaceColor(hit.object));
