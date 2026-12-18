@@ -52,9 +52,9 @@ for (const sub of targets) {
     const wp = found.getWorldPosition(new found.position.constructor()), wq = found.getWorldQuaternion(new found.quaternion.constructor());
     const fwd = new found.position.constructor(0, 0, 1).applyQuaternion(wq);
     return {ok: true, x: wp.x, y: wp.y, z: wp.z, yaw: Math.atan2(fwd.x, fwd.z), oldVisible: old?.visible,
-      ownColliders: chunk.colliders.filter(c => /_casa_[sa]\d+_R\d+_/.test(c.name) && Math.hypot(c.x - wp.x, c.z - wp.z) < 14).length,
-      newColliders: chunk.colliders.filter(c => /_casa_[sa]\d+_R\d+_/.test(c.name)).length,
-      doors: M.architecture.doors.filter(d => /_casa_[sa]\d+_R\d+_/.test(d.id)).length, loot: chunk.loot.filter(l => /_[sa]\d+_/.test(l.id)).length};
+      ownColliders: chunk.colliders.filter(c => /_casa_[sa]\d+_[A-Z]\d\d_/.test(c.name) && Math.hypot(c.x - wp.x, c.z - wp.z) < 14).length,
+      newColliders: chunk.colliders.filter(c => /_casa_[sa]\d+_[A-Z]\d\d_/.test(c.name)).length,
+      doors: M.architecture.doors.filter(d => /_casa_[sa]\d+_[A-Z]\d\d_/.test(d.id)).length, loot: chunk.loot.filter(l => /_[sa]\d+_/.test(l.id)).length};
   }, {alvo: sub.alvo, chunkHint: sub.chunk || null});
   check(where.ok, `${sub.modelo} carregada no lugar de ${sub.alvo}` + (where.ok ? '' : ` (${JSON.stringify(where)})`));
   if (!where.ok) continue;
@@ -92,7 +92,8 @@ const irAte = (x, z) => page.evaluate(async ({x, z}) => {
 
 // Escadas dos sobrados: subir do térreo até o andar de cima (coordenadas locais do Blender: x, y).
 const ESCADAS = {R04: {x: -.65, y0: -4.6, y1: .7}, R05: {x: 4.3, y0: -.2, y1: 5.3}, R06: {x: 4.3, y0: -.6, y1: 4.5},
-  R08: {x: 2.45, y0: -2.1, y1: 2.8, sobe: 2.6}, R09: {x: 3.9, y0: .4, y1: 5.2}, R10: {x: -2.4, y0: .4, y1: 5.9, piso: 2.6}};
+  R08: {x: 2.45, y0: -2.1, y1: 2.8, sobe: 2.6}, R09: {x: 3.9, y0: .4, y1: 5.2}, R10: {x: -2.4, y0: .4, y1: 5.9, piso: 2.6},
+  R13: {x: 0, y0: -9.4, y1: -5.0, sobe: .7}, R14: {x: -1.5, y0: .95, y1: 5.3, piso: .4}};
 for (const [modelo, e] of Object.entries(ESCADAS)) {
   const p = placed[modelo]; if (!p) continue;
   await irAte(p.x, p.z);
@@ -132,9 +133,33 @@ if (placed.R10) {
   check(r.porta && r.falta < .8 && r.pe < .6, `R10: porão acessível pela porta dos fundos (porta ${r.porta}, faltou ${r.falta.toFixed(2)} m, pé a ${r.pe.toFixed(2)} m)`);
 }
 
+// Entradas pela porta da frente, saindo do chão do lado de fora (degraus até o piso).
+const ENTRADAS = {R12: {x: -2.4, y0: -8.0, y1: -3.5}, R14: {x: -1.0, y0: -9.0, y1: -3.0}, C01: {x: -2.0, y0: -9.0, y1: -3.0}, C06: {x: -2.2, y0: -3.5, y1: 2.0}};
+for (const [modelo, e] of Object.entries(ENTRADAS)) {
+  const p = placed[modelo]; if (!p) continue;
+  await irAte(p.x, p.z);
+  const r = await page.evaluate(async ({p, e}) => {
+    const A = window.__arena(), P = A.player, c = Math.cos(p.yaw), s = Math.sin(p.yaw);
+    const W = (bx, by) => [p.x + bx * c + (-by) * s, p.z - bx * s + (-by) * c];
+    const [sx, sz] = W(e.x, e.y0), [ex, ez] = W(e.x, e.y1);
+    P.x = sx; P.z = sz; P.verticalPosition = A.playerFeetY(P.x, P.z); P.isGrounded = true;
+    for (let i = 0; i < 10; i++) A.maintainPlayerSupport();
+    const L = Math.hypot(ex - sx, ez - sz), dx = (ex - sx) / L * .06, dz = (ez - sz) / L * .06;
+    let aberta = false;
+    for (let i = 0; i < L / .06 + 25; i++) {
+      A.maintainPlayerSupport(); A.movePlayer(dx, dz); A.maintainPlayerSupport();
+      const d = A.mapState.architecture.doors.find(d => !d.open && Math.hypot(d.collider.x - P.x, d.collider.z - P.z) < 1.3);
+      if (d) { A.toggleNearestDoor(); aberta = true; }
+    }
+    const avanco = ((P.x - sx) * (ex - sx) + (P.z - sz) * (ez - sz)) / L;
+    return {falta: L - avanco, piso: P.verticalPosition - p.y, aberta};
+  }, {p, e});
+  check(r.falta < .6 && r.piso > .3, `${modelo}: entra pela frente subindo os degraus (faltou ${r.falta.toFixed(2)} m, piso a ${r.piso.toFixed(2)} m)`);
+}
+
 // Portas das casas novas: fechada bloqueia, aberta deixa entrar.
 const doorRun = await page.evaluate(() => {
-  const A = window.__arena(), P = A.player, doors = A.mapState.architecture.doors.filter(d => /_casa_[sa]\d+_R\d+_/.test(d.id));
+  const A = window.__arena(), P = A.player, doors = A.mapState.architecture.doors.filter(d => /_casa_[sa]\d+_[A-Z]\d\d_/.test(d.id));
   let entered = 0, blockedClosed = 0; const log = [];
   const sample = doors.slice(0, 12);
   for (const d of sample) {

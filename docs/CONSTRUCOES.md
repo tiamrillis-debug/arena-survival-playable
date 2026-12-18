@@ -17,7 +17,12 @@ jogável o tempo todo.
   com venda) e R07 (fileira de 4 casas de vila); os sobrados têm escada, laje
   com vão e guarda-corpo. `modelos_l2.py`: R08 (chalé com sótão e lareira),
   R09 (casa inacabada), R10 (sede de fazenda com porão alto e varanda em L),
-  R11 (casa de conjunto habitacional) e R15 (cabana de caça de toras). `revisao.py` faz renders de revisão.
+  R11 (casa de conjunto habitacional) e R15 (cabana de caça de toras).
+  `modelos_l3.py`: R12 (casa queimada, meio telhado e entulho), R13 (palafita
+  de pescador: origem no nível da água, estacas, deque e escada até a margem),
+  R14 (casarão de 2 andares com muro, portões, garagem, piscina vazia e
+  edícula), C01 (mercearia de bairro com portas de enrolar) e C06 (bar de
+  estrada com cobertura e banheiros externos). `revisao.py` faz renders de revisão.
 - `exportar()` sempre grava o modelo com a origem em (0, 0, 0), mesmo que ele
   tenha sido gerado deslocado para a revisão lado a lado.
 - `prototype/assets/construcoes/catalogo.json`: modelos, cores de pintura e

@@ -238,6 +238,101 @@
     1320,
     164
    ]
+  },
+  "R12": {
+   "nome": "Casa queimada",
+   "classe": "P",
+   "lods": [
+    "modelos/R12.glb",
+    "modelos/R12_lod1.glb",
+    "modelos/R12_lod2.glb"
+   ],
+   "tris": [
+    2654,
+    1382,
+    180
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ]
+  },
+  "R13": {
+   "nome": "Palafita de pescador",
+   "classe": "P",
+   "lods": [
+    "modelos/R13.glb",
+    "modelos/R13_lod1.glb",
+    "modelos/R13_lod2.glb"
+   ],
+   "tris": [
+    3080,
+    1164,
+    396
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ]
+  },
+  "R14": {
+   "nome": "Casarão murado com piscina",
+   "classe": "G",
+   "lods": [
+    "modelos/R14.glb",
+    "modelos/R14_lod1.glb",
+    "modelos/R14_lod2.glb"
+   ],
+   "tris": [
+    12584,
+    5156,
+    704
+   ],
+   "distancias": [
+    0,
+    60,
+    220
+   ]
+  },
+  "C01": {
+   "nome": "Mercearia de bairro",
+   "classe": "M",
+   "lods": [
+    "modelos/C01.glb",
+    "modelos/C01_lod1.glb",
+    "modelos/C01_lod2.glb"
+   ],
+   "tris": [
+    2772,
+    1168,
+    286
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ]
+  },
+  "C06": {
+   "nome": "Bar de estrada",
+   "classe": "M",
+   "lods": [
+    "modelos/C06.glb",
+    "modelos/C06_lod1.glb",
+    "modelos/C06_lod2.glb"
+   ],
+   "tris": [
+    3376,
+    1980,
+    324
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ]
   }
  },
  "substituicoes": [
@@ -1080,6 +1175,126 @@
    "giro": -170.0,
    "cor": "ocre",
    "zona": "estrada2"
+  },
+  {
+   "id": "L3_00",
+   "modelo": "R13",
+   "x": -606.0,
+   "y": 3.6,
+   "z": 620.0,
+   "giro": 240.0,
+   "cor": "creme",
+   "zona": "lagoa"
+  },
+  {
+   "id": "L3_01",
+   "modelo": "R13",
+   "x": -592.0,
+   "y": 3.6,
+   "z": 596.0,
+   "giro": 210.0,
+   "cor": "verde",
+   "zona": "lagoa"
+  },
+  {
+   "id": "L3_02",
+   "modelo": "R13",
+   "x": -566.0,
+   "y": 3.6,
+   "z": 576.0,
+   "giro": 195.0,
+   "cor": "ocre",
+   "zona": "lagoa"
+  },
+  {
+   "id": "L3_03",
+   "modelo": "R13",
+   "x": -360.0,
+   "y": 3.6,
+   "z": 694.0,
+   "giro": 30.0,
+   "cor": "amarelo",
+   "zona": "lagoa"
+  },
+  {
+   "id": "L3_04",
+   "modelo": "R12",
+   "x": -563.0,
+   "y": 9.53,
+   "z": 487.5,
+   "giro": 62.1,
+   "cor": "rosa",
+   "zona": "lagoa_ruina"
+  },
+  {
+   "id": "L3_05",
+   "modelo": "C01",
+   "x": 223.0,
+   "y": 8.18,
+   "z": 83.0,
+   "giro": -90.0,
+   "cor": "branco",
+   "zona": "vila_venda"
+  },
+  {
+   "id": "L3_06",
+   "modelo": "C01",
+   "x": 196.0,
+   "y": 8.18,
+   "z": -91.0,
+   "giro": 90.0,
+   "cor": "azul",
+   "zona": "vila_venda"
+  },
+  {
+   "id": "L3_07",
+   "modelo": "C06",
+   "x": 495.0,
+   "y": 15.29,
+   "z": 4.0,
+   "giro": 180.0,
+   "cor": "creme",
+   "zona": "estrada_bar"
+  },
+  {
+   "id": "L3_08",
+   "modelo": "C06",
+   "x": -435.0,
+   "y": 11.42,
+   "z": 121.0,
+   "giro": -170.0,
+   "cor": "verde",
+   "zona": "estrada_bar2"
+  },
+  {
+   "id": "L3_09",
+   "modelo": "R14",
+   "x": -52.0,
+   "y": 8.38,
+   "z": 160.0,
+   "giro": 75.0,
+   "cor": "ocre",
+   "zona": "vila_casarao"
+  },
+  {
+   "id": "L3_10",
+   "modelo": "R12",
+   "x": -587.0,
+   "y": 10.28,
+   "z": 151.0,
+   "giro": -175.0,
+   "cor": "amarelo",
+   "zona": "ruina_-650_100"
+  },
+  {
+   "id": "L3_11",
+   "modelo": "C01",
+   "x": -612.0,
+   "y": 8.24,
+   "z": 494.0,
+   "giro": 15.0,
+   "cor": "rosa",
+   "zona": "lagoa_venda"
   }
  ]
 }
