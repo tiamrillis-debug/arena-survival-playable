@@ -70,3 +70,9 @@ Catálogo em `optics` no `armas.json` (modelos e retículos próprios, feitos no
 No jogo: abra o arsenal (tecla I) e escolha em "MIRA DA ARMA NA MÃO". A escolha fica guardada
 por arma no navegador (`arena.miras`). Armas com luneta fixa (Mosin, AWM, SVD, ferrolho) não trocam.
 Miras 1× não aproximam; o retículo fica no vidro. Miras 2× a 8× usam o sistema da luneta 3D.
+
+## Braços e pegada por arma (18/12/2026)
+
+- **Braço:** a manga do antebraço é mais grossa e afina no punho (`arm.wrist` 1,2× no punho, `arm.elbow` 1,6× no cotovelo, `arm.fore` comprimento). `arm.giroL` / `arm.giroR` (graus `[x, y, z]`) giram cada braço em volta do ponto onde a mão segura (guarda-mão ou punho), para o antebraço sair na diagonal em vez de reto junto da arma. Cada arma pode trocar em `pegada.giroL` / `pegada.giroR` (as pistolas usam `giroL: [0, 0, 0]`).
+- **Dedos:** `pegada.L` / `pegada.R` = graus a mais em cada junta `[polegar, indicador, médio, anelar, mínimo]` sobre a pose do clipe (negativo abre). Os valores de todas as armas foram medidos com `arsenal.fitGrip()` (fecha cada dedo até encostar na arma); dá para rodar de novo em `prototype/acoes.html` pelo console e ajustar à mão.
+- **Ferrolho da Mosin:** `parts.bolt.knob: "auto"` acha a bolinha da manivela (ponto mais longe do eixo de giro) e a trilha `armR.knob` (0 a 1) nas ações `mosin_ferrolho`, `mosin_abrir` e `mosin_fechar` leva a mão direita até ela; a mão acompanha a peça (gira e corre junto) e fecha em pinça (`pincaR`). `knobHand` corrige a posição da mão na bolinha.

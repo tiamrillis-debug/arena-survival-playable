@@ -366,9 +366,126 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
   const armRHome = {p: armR?.position.clone(), q: armR?.quaternion.clone()};
   rig.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.castShadow = o.receiveShadow = false; } });
 
+  // Ossos dos dedos na pose de repouso (antes do clipe de pegada): a pegada por arma curva a partir daqui.
+  const FINGERS = ['thumb', 'index', 'middle', 'ring', 'pinky'];
+  const fingerBones = {L: [], R: []};
+  for (const [side, arm] of [['L', armL], ['R', armR]]) arm?.traverse(o => {
+    const m = /^(thumb|index|middle|ring|pinky)_([123])(_\d+)?$/.exec(o.name);
+    if (m) fingerBones[side].push({bone: o, finger: FINGERS.indexOf(m[1]), joint: +m[2], rest: o.quaternion.clone(), axis: new THREE.Vector3(1, 0, 0), angle: 0});
+  });
   const mixer = new THREE.AnimationMixer(rig);
   for (const name of config.basePose || ['Grip_R', 'Grip_L']) for (const clip of findClips(handsGltf.animations, name)) mixer.clipAction(clip).play();
   mixer.update(0);
+  // Eixo de fechar de cada junta: a palma de cada mão sai da própria pose do clipe (lado para onde os dedos já dobram);
+  // o eixo é perpendicular ao osso e à palma. A pegada por arma soma graus a cada junta.
+  rig.updateMatrixWorld(true);
+  for (const [side, list] of Object.entries(fingerBones)) {
+    const n = new THREE.Vector3(), w = p => p.getWorldPosition(new THREE.Vector3());
+    for (let f = 1; f < 5; f++) {
+      const c = list.filter(b => b.finger === f).sort((a, b) => a.joint - b.joint); if (c.length < 3) continue;
+      const p1 = w(c[0].bone), p2 = w(c[1].bone), p3 = w(c[2].bone), d = p2.clone().sub(p1).normalize();
+      const off = p3.clone().sub(p2.clone().add(d.clone().multiplyScalar(p3.distanceTo(p2))));
+      n.add(off.addScaledVector(d, -off.dot(d)));
+    }
+    n.normalize();
+    for (const f of list) {
+      f.base = f.bone.quaternion.clone();
+      const child = f.bone.children.find(c => c.isBone);
+      const d = child ? w(child).sub(w(f.bone)).normalize() : new THREE.Vector3(0, 1, 0).applyQuaternion(f.bone.getWorldQuaternion(new THREE.Quaternion()));
+      const axisW = d.clone().cross(n).normalize();
+      f.axis.copy(axisW.applyQuaternion(f.bone.getWorldQuaternion(new THREE.Quaternion()).invert())).normalize();
+    }
+  }
+  const qCurl = new THREE.Quaternion();
+  // curl: graus a mais em cada junta [polegar, indicador, médio, anelar, mínimo]; 0 = pose do clipe, negativo abre.
+  function applyCurl(side, curl, reset = false) {
+    if (!curl) return;
+    for (const f of fingerBones[side]) {
+      if (reset) f.bone.quaternion.copy(f.base);
+      const k = Number(curl[f.finger]); if (!Number.isFinite(k) || !k) continue;
+      f.bone.quaternion.multiply(qCurl.setFromAxisAngle(f.axis, deg(k) * (f.finger === 0 && f.joint === 1 ? .4 : 1)));
+    }
+  }
+
+  // Ajuste automático da pegada (ferramenta): fecha cada dedo até ele encostar na arma e devolve as curvas
+  // [polegar, indicador, médio, anelar, mínimo] de cada mão, para gravar em armas.json (pegada.L / pegada.R).
+  const fitRay = new THREE.Raycaster(), fitA = new THREE.Vector3(), fitB = new THREE.Vector3(), fitD = new THREE.Vector3();
+  function fitGrip({step = 4, max = 70, open = -30, slack = 4, profile = null} = {}) {
+    if (!current) return null;
+    const meshes = []; current.object.traverse(o => { if (o.isMesh && isShown(o)) meshes.push(o); });
+    const out = {};
+    for (const side of ['L', 'R']) {
+      const arm = side === 'L' ? armL : armR; if (!arm?.visible) continue;
+      const curl = [0, 0, 0, 0, 0];
+      for (let f = 0; f < 5; f++) {
+        const chain = fingerBones[side].filter(b => b.finger === f).sort((a, b) => a.joint - b.joint);
+        const touches = k => {
+          curl[f] = k; applyCurl(side, curl, true); root.updateMatrixWorld(true);
+          const pts = chain.map(c => c.bone.getWorldPosition(new THREE.Vector3()));
+          const last = pts[pts.length - 1], prev = pts[pts.length - 2];
+          pts.push(last.clone().add(fitD.subVectors(last, prev).multiplyScalar(.9)));
+          for (let i = 0; i + 1 < pts.length; i++) {
+            fitA.copy(pts[i]); fitD.subVectors(pts[i + 1], pts[i]); const len = fitD.length(); if (len < 1e-5) continue;
+            fitRay.set(fitA, fitD.normalize()); fitRay.far = len + .004;
+            if (fitRay.intersectObjects(meshes, false).length) return true;
+          }
+          return false;
+        };
+        let found = null;
+        if (profile) for (let k = open; k <= max + 1e-6; k += step) (profile[side + f] ||= []).push(touches(k) ? 1 : 0);
+        if (touches(0)) { for (let k = -step; k >= open - 1e-6; k -= step) if (!touches(k)) { found = k; break; } found ??= open; }
+        else for (let k = step; k <= max + 1e-6; k += step) if (touches(k)) { found = Math.max(0, k - slack); break; }
+        curl[f] = found ?? 0;
+      }
+      applyCurl(side, curl, true);
+      out[side] = curl.map(v => Math.round(v));
+    }
+    return out;
+  }
+
+  // ----- Braços: manga mais grossa e mais curta (antebraço), cotovelo e braço até o ombro -----
+  const armCfg = config.arm || {};
+  const ARM = {fore: armCfg.fore ?? .52, upper: armCfg.upper ?? .16, wrist: armCfg.wrist ?? 1.2, elbow: armCfg.elbow ?? 1.6,
+    shoulder: {L: v3(armCfg.shoulderL, [-.24, -.34, .1]), R: v3(armCfg.shoulderR, [.22, -.32, .1])}};
+  const armInfo = {};
+  for (const [side, arm] of [['L', armL], ['R', armR]]) {
+    if (!arm) continue;
+    let sleeve = null, radius = .06;
+    arm.traverse(o => {
+      if (!o.isMesh || !/^Sleeve_[LR](_Hem)?(_\d+)?$/.test(o.name)) return;
+      const hem = /_Hem/.test(o.name), g = o.geometry = o.geometry.clone(), pos = g.attributes.position;
+      g.computeBoundingBox(); const bb = g.boundingBox, cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2, y0 = bb.min.y, y1 = bb.max.y;
+      for (let i = 0; i < pos.count; i++) {
+        const y = pos.getY(i), t = hem ? 0 : (y - y0) / Math.max(1e-6, y1 - y0), f = ARM.wrist + (ARM.elbow - ARM.wrist) * t;
+        pos.setXYZ(i, cx + (pos.getX(i) - cx) * f, hem ? y : y0 + t * (ARM.fore - y0), cz + (pos.getZ(i) - cz) * f);
+      }
+      pos.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere();
+      if (!hem) { sleeve = o; radius = Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) / 2 * ARM.elbow * .97; }
+    });
+    if (!sleeve) continue;
+    const upperGeo = new THREE.CylinderGeometry(radius * 1.12, radius, 1, 16, 1, true).translate(0, .5, 0);
+    const upper = new THREE.Mesh(upperGeo, sleeve.material), ball = new THREE.Mesh(new THREE.SphereGeometry(radius, 16, 12), sleeve.material);
+    for (const o of [upper, ball]) { o.frustumCulled = false; o.visible = false; o.name = 'braço ' + side; scene.add(o); }
+    armInfo[side] = {arm, sleeve, upper, ball};
+  }
+  const bE = new THREE.Vector3(), bS = new THREE.Vector3(), bU = new THREE.Vector3();
+  const Y = new THREE.Vector3(0, 1, 0);
+  // Cotovelo: a manga (antebraço) termina numa bola e o braço de cima sai dela na direção do ombro.
+  // O antebraço não gira (a mão continua na pegada); o ângulo do cotovelo vem da posição da mão.
+  function bendArm(side) {
+    const info = armInfo[side]; if (!info) return;
+    const {arm, sleeve, upper, ball} = info;
+    upper.visible = ball.visible = arm.visible;
+    if (!arm.visible) return;
+    camera.updateMatrixWorld(true); arm.updateMatrixWorld(true);
+    sleeve.localToWorld(bE.set(0, ARM.fore, 0));
+    // Cotovelo colado no olho (antebraço vindo para a câmera): não desenha o braço de cima.
+    if (bU.copy(bE).applyMatrix4(camera.matrixWorldInverse).length() < (armCfg.minElbow ?? .3)) { upper.visible = ball.visible = false; return; }
+    camera.localToWorld(bS.copy(ARM.shoulder[side]));
+    ball.position.copy(bE);
+    bU.subVectors(bS, bE); const len = Math.min(bU.length() * .9, ARM.upper);
+    upper.position.copy(bE); upper.quaternion.setFromUnitVectors(Y, bU.normalize()); upper.scale.set(1, len, 1);
+  }
 
   // Clarão do cano.
   const flashTexture = (() => {
@@ -440,6 +557,10 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
       hip: v3(cfg.hip || defaults.hip, [.11, -.15, -.3]),
       left: cfg.leftHand ? toHand(cfg.leftHand).sub(v3(config.leftRef, [0, 0, -.29])).add(v3(cfg.left)) : v3(cfg.left), leftRot: v3(cfg.leftRot), right: v3(cfg.right), rightRot: v3(cfg.rightRot),
       hideLeft: !!cfg.hideLeft};
+    // Pegada: giro do braço em volta da mão (graus, [x, y, z]); padrão em config.arm, ajuste por arma em cfg.pegada.
+    const peg = cfg.pegada || {}, armDef = config.arm || {};
+    entry.pivotL = {at: (cfg.leftHand ? toHand(cfg.leftHand) : entry.left.clone().add(v3(config.leftRef, [0, 0, -.29]))).add(v3(peg.pivoL, [0, .035, 0])), r: v3(peg.giroL || armDef.giroL, [0, 0, 0])};
+    entry.pivotR = {at: v3(peg.pivoR, [0, -.045, .02]), r: v3(peg.giroR || armDef.giroR, [0, 0, 0])};
     entry.parts = resolveParts(entry);
     mountOptic(entry, opticChoice[id] || null);
     built[id] = entry;
@@ -511,12 +632,21 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
   }
 
   const tmpQ = new THREE.Quaternion(), tmpE = new THREE.Euler();
-  function placeArm(arm, home, offset, rot, hidden) {
+  const mPivot = new THREE.Matrix4(), mPivot2 = new THREE.Matrix4(), pScale = new THREE.Vector3();
+  function placeArm(arm, home, offset, rot, hidden, pivot) {
     if (!arm) return;
     arm.position.copy(home.p).add(offset);
     tmpQ.setFromEuler(tmpE.set(deg(rot.x), deg(rot.y), deg(rot.z)));
     arm.quaternion.copy(tmpQ).multiply(home.q);
     arm.visible = !hidden;
+    // Giro do braço inteiro em volta do ponto onde a mão segura (guarda-mão ou punho): a mão continua
+    // fechada na arma e o antebraço sai para baixo/para o lado, como num braço de verdade.
+    if (pivot && (pivot.r.x || pivot.r.y || pivot.r.z)) {
+      const o = pivot.at.clone().add(offset);
+      mPivot.makeTranslation(o.x, o.y, o.z).multiply(mPivot2.makeRotationFromEuler(tmpE.set(deg(pivot.r.x), deg(pivot.r.y), deg(pivot.r.z), 'YXZ')))
+        .multiply(mPivot2.makeTranslation(-o.x, -o.y, -o.z)).multiply(mPivot2.compose(arm.position, arm.quaternion, pScale.set(1, 1, 1)));
+      mPivot.decompose(arm.position, arm.quaternion, pScale);
+    }
   }
 
   // ----- Peças móveis e objetos de mão para as ações -----
@@ -527,13 +657,28 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
       const nodes = [];
       for (const nodeName of [].concat(spec.nodes || [])) { const o = entry.object.getObjectByName(nodeName); if (o) nodes.push({o, p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone()}); }
       if (!nodes.length) { console.warn('[arsenal] peça sem nó', entry.id, name, spec.nodes); continue; }
-      parts[name] = {nodes, pivot: v3(spec.pivot), axis: v3(spec.axis, [0, 0, 1]).normalize(), moved: false};
+      parts[name] = {nodes, pivot: v3(spec.pivot), axis: v3(spec.axis, [0, 0, 1]).normalize(), moved: false, delta: new THREE.Matrix4()};
+      if (spec.knob) { parts[name].knob = Array.isArray(spec.knob) ? v3(spec.knob) : null; parts[name].knobAuto = !Array.isArray(spec.knob); parts[name].knobHand = v3(spec.knobHand); }
     }
     return parts;
+  }
+  // Bolinha da manivela: o ponto da peça mais longe do eixo de giro (média dos vértices em volta dele), no quadro da mão.
+  function findKnob(part) {
+    root.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(root.matrixWorld).invert(), pts = [], v = new THREE.Vector3(), r = new THREE.Vector3();
+    for (const n of part.nodes) n.o.traverse(o => {
+      if (!o.isMesh) return; const pos = o.geometry.attributes.position; const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld);
+      for (let i = 0; i < pos.count; i += 1) pts.push(v.fromBufferAttribute(pos, i).applyMatrix4(m).clone());
+    });
+    const dist = p => r.subVectors(p, part.pivot).addScaledVector(part.axis, -r.subVectors(p, part.pivot).dot(part.axis)).length();
+    let far = null, best = -1; for (const p of pts) { const d = dist(p); if (d > best) { best = d; far = p; } }
+    if (!far) return null;
+    const near = pts.filter(p => p.distanceTo(far) < .009), c = new THREE.Vector3(); for (const p of near) c.add(p);
+    return c.multiplyScalar(1 / near.length);
   }
   const mDelta = new THREE.Matrix4(), mTmp = new THREE.Matrix4(), mParent = new THREE.Matrix4(), mHome = new THREE.Matrix4(), mRootInv = new THREE.Matrix4(), qTmp = new THREE.Quaternion();
   function applyPart(part, offset, angle) {
     if (!offset && !angle) {
+      part.delta.identity();
       if (!part.moved) return;
       for (const n of part.nodes) { n.o.position.copy(n.p); n.o.quaternion.copy(n.q); }
       part.moved = false; return;
@@ -543,6 +688,7 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
       .multiply(mTmp.makeRotationAxis(part.axis, deg(angle || 0)))
       .multiply(mTmp.makeTranslation(-part.pivot.x, -part.pivot.y, -part.pivot.z));
     if (offset) mDelta.premultiply(mTmp.makeTranslation(offset[0], offset[1], offset[2]));
+    part.delta.copy(mDelta);
     root.updateMatrixWorld(true); mRootInv.copy(root.matrixWorld).invert();
     for (const n of part.nodes) {
       n.o.position.copy(n.p); n.o.quaternion.copy(n.q); n.o.updateMatrixWorld(true);
@@ -609,7 +755,7 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     }
     return out;
   }
-  const tmpC = new THREE.Vector3();
+  const tmpC = new THREE.Vector3(), tmpK = new THREE.Vector3(), tmpK2 = new THREE.Vector3();
   function applyPose(entry, rawPose) {
     const pose = camToRoot(rawPose);
     for (const [name, part] of Object.entries(entry.parts || {})) applyPart(part, pose?.['part.' + name + '.p'], pose?.['part.' + name + '.r']);
@@ -628,8 +774,14 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     // armX.to: ponto absoluto (quadro da mão direita da arma) para onde vai a mão, igual em todas as armas.
     if (pose?.['armL.to'] && entry.handL) lp = tmpV.fromArray(pose['armL.to']).sub(entry.handL).multiplyScalar(pose.weight).toArray();
     if (pose?.['armR.to'] && entry.handR) rp = tmpV.fromArray(pose['armR.to']).sub(entry.handR).multiplyScalar(pose.weight).toArray();
-    placeArm(armL, armLHome, lp ? entry.left.clone().add(v3(lp)) : entry.left, lr ? entry.leftRot.clone().add(v3(lr)) : entry.leftRot, entry.hideLeft && !pose?.['armL.show']);
-    placeArm(armR, armRHome, rp ? entry.right.clone().add(v3(rp)) : entry.right, rr ? entry.rightRot.clone().add(v3(rr)) : entry.rightRot, false);
+    // armR.knob (0 a 1): a mão direita pega a bolinha da manivela do ferrolho e acompanha a peça (gira e corre junto).
+    const knobW = pose?.['armR.knob'], bolt = entry.parts?.bolt; entry.knobW = knobW || 0;
+    if (knobW > 0 && bolt?.knob && entry.handR && entry.pinchR) {
+      const target = tmpK.copy(bolt.knob).applyMatrix4(bolt.delta).sub(entry.pinchR).sub(entry.handR).add(bolt.knobHand);
+      rp = tmpK2.fromArray(rp || ZERO).lerp(target, Math.min(1, knobW)).toArray();
+    }
+    placeArm(armL, armLHome, lp ? entry.left.clone().add(v3(lp)) : entry.left, lr ? entry.leftRot.clone().add(v3(lr)) : entry.leftRot, entry.hideLeft && !pose?.['armL.show'], entry.pivotL);
+    placeArm(armR, armRHome, rp ? entry.right.clone().add(v3(rp)) : entry.right, rr ? entry.rightRot.clone().add(v3(rr)) : entry.rightRot, false, entry.pivotR);
   }
 
   // Ação da arma na mão. name pode ser o nome lógico (cfg.actions: {bolt: "mosin_ferrolho"}) ou o da biblioteca.
@@ -663,16 +815,21 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     current = entry;
     if (!entry) return;
     root.add(entry.object);
-    placeArm(armL, armLHome, entry.left, entry.leftRot, entry.hideLeft);
-    placeArm(armR, armRHome, entry.right, entry.rightRot, false);
+    placeArm(armL, armLHome, entry.left, entry.leftRot, entry.hideLeft, entry.pivotL);
+    placeArm(armR, armRHome, entry.right, entry.rightRot, false, entry.pivotR);
     if (!entry.handL) {
       root.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
       const handOf = arm => { let h = null; arm?.traverse(o => { if (!h && /^hand(_\d+)?$/.test(o.name)) h = o; }); return h ? h.getWorldPosition(new THREE.Vector3()).applyMatrix4(inv) : null; };
       entry.handL = handOf(armL); entry.handR = handOf(armR) || new THREE.Vector3();
+      // Ponto de pinça da mão direita (entre a ponta do polegar e a do indicador), relativo ao punho.
+      const tip = (finger) => { const c = fingerBones.R.filter(b => b.finger === finger).sort((a, b) => b.joint - a.joint)[0]; return c ? c.bone.getWorldPosition(new THREE.Vector3()).applyMatrix4(inv) : null; };
+      const th = tip(0), ix = tip(1);
+      if (th && ix) entry.pinchR = th.add(ix).multiplyScalar(.5).sub(entry.handR);
     }
     flash.position.copy(entry.muzzle);
     reloadClock = -1; kick = 0;
     actionPlayer.cancel(); applyPose(entry, null);
+    for (const part of Object.values(entry.parts || {})) if (part.knobAuto && !part.knob) part.knob = findKnob(part);
   }
 
   let flashClock = 0, reloadClock = -1, kick = 0, swayX = 0, swayY = 0, time = 0, reloadDuration = 1.6, drawClock = 0;
@@ -725,6 +882,10 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     const rr = pose?.['root.r'];
     if (rr) { root.rotation.x += deg(rr[0]); root.rotation.y += deg(rr[1]); root.rotation.z += deg(rr[2]); }
     if (acted || current.posed) { applyPose(current, pose); current.posed = !!acted; }
+    // Na manivela do ferrolho a mão direita fecha em pinça (polegar e indicador na bolinha).
+    const pegR = current.cfg.pegada?.R || [0, 0, 0, 0, 0], kw = current.knobW || 0, pinch = config.pincaR || [0, 12, 30, 34, 34];
+    applyCurl('R', kw > 0 ? pegR.map((v, i) => v + (pinch[i] - v) * Math.min(1, kw)) : current.cfg.pegada?.R); applyCurl('L', current.cfg.pegada?.L);
+    bendArm('L'); bendArm('R');
   }
   const tmpV = new THREE.Vector3();
 
@@ -775,6 +936,6 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
   }
   function resize() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 
-  return {scopeCamera, scopeTarget, scene, camera, root, rig, mixer, setWeapon, build, trigger, update, syncLighting, resize, settingsFor, renderScope, setOptic, opticsFor, play, hasAction, actionsFor, stopAction: () => actionPlayer.stopAfterCurrent(), cancelAction: () => actionPlayer.cancel(), get acting() { return actionPlayer.playing; }, get actionName() { return actionPlayer.name; }, get actionLibrary() { return actionLibrary; }, opticOf: id => opticChoice[id] || null, hasFixedScope: id => Number(settingsFor(id).scope) > 1,
+  return {scopeCamera, scopeTarget, scene, camera, root, rig, mixer, fitGrip, setWeapon, build, trigger, update, syncLighting, resize, settingsFor, renderScope, setOptic, opticsFor, play, hasAction, actionsFor, stopAction: () => actionPlayer.stopAfterCurrent(), cancelAction: () => actionPlayer.cancel(), get acting() { return actionPlayer.playing; }, get actionName() { return actionPlayer.name; }, get actionLibrary() { return actionLibrary; }, opticOf: id => opticChoice[id] || null, hasFixedScope: id => Number(settingsFor(id).scope) > 1,
     get current() { return current; }, get scopeZoom() { return current?.scopeZoom || 0; }, get hasScope() { return !!current?.scope; }, get hasReflex() { return !!current?.optic?.reflex; }, get scopeActive() { return !!current?.scope && scopeBlend > .55; }, get ready() { return !!current; }};
 }
