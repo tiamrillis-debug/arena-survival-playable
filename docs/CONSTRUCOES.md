@@ -33,7 +33,14 @@ jogável o tempo todo.
   com cobertura das bombas, loja e borracharia), C04 (farmácia com clínica em
   cima), C05 (oficina com rampa de troca de óleo, elevador e pátio de sucata),
   I03 (capela com torre sineira) e I04 (delegacia com celas, sala de armas e
-  pátio de viaturas). `revisao.py` faz renders de revisão.
+  pátio de viaturas). `modelos_l6.py`: I01 (escola em U de 2 andares, pátio
+  coberto, quadra e muro com portão), I02 (igreja matriz com duas torres de 25 m
+  que se sobem por dentro até o campanário, adro murado), I05 (prefeitura de 3
+  andares sobre porão-arquivo, escadaria, colunas, frontão e relógio) e I07
+  (quartel de bombeiros com garagem e torre de treino de 4 andares);
+  `torre_escada()` faz uma torre com escada em U por dentro. Numa mesma parede,
+  não empilhe dois vãos com o mesmo centro (porta e janela em cima): a colisão
+  fecha a porta. `revisao.py` faz renders de revisão.
 - `exportar()` sempre grava o modelo com a origem em (0, 0, 0), mesmo que ele
   tenha sido gerado deslocado para a revisão lado a lado.
 - `prototype/assets/construcoes/catalogo.json`: modelos, cores de pintura e
@@ -59,10 +66,16 @@ ns['gerar']('R01', ns['MODELOS']['R01']); ns['exportar']('R01')
 A pasta de trabalho (`ARENA_CONSTRUCOES`) tem `texturas/` (2k da Poly Haven) e
 `exportados/`. Para o jogo, as texturas vão reduzidas a 1024 px.
 
+Sem o Blender instalado, o módulo `bpy` 5.3.1 do PyPI (Python 3.13) gera o
+mesmo .glb: um script executa `kit.py` e os `modelos_l*.py` num dicionário,
+chama `gerar()` e `exportar()` e roda com `ARENA_CONSTRUCOES` apontando para a
+pasta de saída.
+
 ## Teste
 
 `node scripts/test-construcoes.mjs http://localhost:8765/index.html` (com
 `python3 -m http.server 8765` em `prototype/`): casa antiga escondida, modelo
 novo no lugar (com colisões em volta dele), escadas dos sobrados que levam ao
 andar de cima, colisões, portas que bloqueiam fechadas e deixam passar abertas,
-loot e prints em `/tmp/construcoes`.
+loot e prints em `/tmp/construcoes`. Com `SO=I01,I02` na frente do comando, testa só esses
+modelos (lote novo); sem `SO`, o catálogo inteiro.

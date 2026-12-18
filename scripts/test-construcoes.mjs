@@ -31,8 +31,11 @@ await page.goto(url + '?mapa=blender&graficos=alto'); await page.waitForTimeout(
 await page.click('#mapBtn', {timeout: 120000}); await page.waitForTimeout(6000);
 
 // Vai até a primeira casa substituída de cada modelo.
+// SO=I01,I02 testa só esses modelos (lote novo); sem SO testa o catálogo todo.
+const SO = process.env.SO ? process.env.SO.split(',') : null;
 const targets = [], placed = {};
 for (const id of Object.keys(catalog.modelos)) {
+  if (SO && !SO.includes(id)) continue;
   const s = catalog.substituicoes.find(x => x.modelo === id);
   if (s) { targets.push(s); continue; }
   const i = (catalog.adicoes || []).findIndex(x => x.modelo === id);
