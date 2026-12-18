@@ -372,6 +372,65 @@ body.map-overlay-open #mapClose:active { transform: scale(.96); }
 @keyframes damage-pop { 0% { opacity: 0; transform: translateY(8px) scale(.75); } 15% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-28px) scale(1.04); } }
 @media (pointer: coarse) { #damageFeed { top: 31%; font-size: 13px; } .damage-number.critical { font-size: 17px; } }
 </style>
+<style id="hud-mobile-modelo">
+/* HUD do celular (18/12/2026): botões redondos semitransparentes, posições do modelo pedido.
+   Cada botão: centro (cx, cy) em % da tela e diâmetro em vh. Personalizar (engrenagem) continua por cima. */
+@media (pointer: coarse) and (orientation: landscape) {
+  #brand, #ammo, #releaseInfo { display: none !important; }
+  #hud { padding: 0; }
+  #bodyStatus { left: max(8px, env(safe-area-inset-left)); top: 6px; transform: none; min-width: 0; padding: 4px 7px; background: #0000002e; border: 1px solid #ffffff2e; border-radius: 6px; box-shadow: none; }
+  #compass { top: 4px; left: 50%; width: 30vw; transform: translateX(-50%); background: transparent; border: 0; box-shadow: none; text-shadow: 0 1px 3px #000c; }
+  #mapHud { left: calc(53.7vw); right: auto; top: 9vh; width: 18vh; height: 18vh; padding: 0; border: 1px solid #ffffff55; border-radius: 3px; background: #0003; transform: none; box-shadow: none; }
+  #mapHud canvas { width: 100%; height: 100%; border-radius: 2px; }
+  #stats { left: 53.7vw; right: auto; top: 28vh; padding: 0; background: transparent; border: 0; box-shadow: none; font-size: 7px; text-shadow: 0 1px 3px #000; }
+  #settingsTouch { right: auto !important; left: calc(78vw - 4.5vh) !important; top: calc(6vh - 1vh) !important; width: 9vh !important; height: 9vh !important; font-size: 5vh !important; background: #00000033 !important; border-color: #ffffff66 !important; box-shadow: none !important; }
+
+  #mobile .action { width: var(--d); height: var(--d); left: calc(var(--cx) - var(--d) / 2); top: calc(var(--cy) - var(--d) / 2); right: auto; bottom: auto; transform: none;
+    border: 1.5px solid #ffffff6b; background: radial-gradient(circle, #ffffff14 0 55%, #0000002e 100%); color: #fff; box-shadow: 0 0 6px #0004; backdrop-filter: none; }
+  #mobile .action:active { transform: scale(.93); filter: none; background: radial-gradient(circle, #ffffff40 0 55%, #ffffff1c 100%); }
+  #mobile .action.active { border-color: #ffffffd0; background: radial-gradient(circle, #ffffff3d 0 55%, #ffffff17 100%); box-shadow: 0 0 10px #ffffff44; }
+  #mobile .action svg { width: 56%; height: 56%; opacity: .95; filter: drop-shadow(0 1px 1px #0008); }
+  #mobile .action small { display: none; }
+  body.mobile-settings-customizing #mobile .action small { display: block; position: absolute; bottom: -11px; font-size: 7px; text-shadow: 0 1px 2px #000; }
+
+  #mobile #fire   { --cx: 20.5vw; --cy: 16vh;   --d: 23vh; }
+  #mobile #fire svg { width: 76%; height: 76%; }
+  #mobile #aim svg { width: 62%; height: 62%; }
+  #mobile #aim    { --cx: 88vw;   --cy: 13vh;   --d: 25vh; }
+  #mobile #lamp   { --cx: 81.5vw; --cy: 35vh;   --d: 13vh; }
+  #mobile #breath { --cx: 92.4vw; --cy: 35vh;   --d: 13vh; }
+  #mobile #jump   { --cx: 93vw;   --cy: 68vh;   --d: 11vh; }
+  #mobile #reload { --cx: 87vw;   --cy: 77.5vh; --d: 12.5vh; }
+  #mobile #crouch { --cx: 91vw;   --cy: 90vh;   --d: 14vh; }
+  #mobile #run    { --cx: 82vw;   --cy: 91vh;   --d: 10.5vh; }
+  #mobile #inventoryTouch { --cx: 9.2vw; --cy: 90vh; --d: 10vh; border-radius: 50%; }
+  #mobile #doorTouch.context-active    { --cx: 73.5vw; --cy: 45vh; --d: 11vh; }
+  #mobile #vehicleTouch.context-active { --cx: 66vw;   --cy: 33vh; --d: 11vh; }
+  #mobile #doorTouch small, #mobile #vehicleTouch small { display: block; font-size: 6.5px; font-weight: 900; letter-spacing: .04em; }
+  #mobile .stick { width: 20vh; height: 20vh; left: calc(19.4vw - 10vh); top: calc(69vh - 10vh); bottom: auto; transform: none;
+    border: 1.5px solid #ffffff4d; background: radial-gradient(circle, #ffffff10 0 35%, #00000026 72%); box-shadow: none; }
+  #mobile .stick:before { inset: 18%; border-color: #ffffff22; }
+  #mobile .nub { width: 44%; height: 44%; left: 28%; top: 28%; background: radial-gradient(circle at 40% 35%, #ffffff66, #ffffff26 70%); border: 1px solid #ffffff80; box-shadow: none; }
+
+  /* Armas: caixa da arma na mão com a silhueta e a munição; as outras menores, embaixo. */
+  #weaponQuickSlots { display: block !important; position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 6; pointer-events: none; }
+  #weaponQuickSlots button { position: fixed; display: grid !important; grid-template-columns: auto 1fr; grid-template-rows: 1fr; align-items: center; gap: 4px;
+    margin: 0; padding: 2px 6px; border: 1.5px solid #ffffff55; border-radius: 3px; background: linear-gradient(90deg, #0000004d, #00000026); color: #fff;
+    box-shadow: none; pointer-events: auto; font: 800 9px/1 ui-monospace, monospace; text-shadow: 0 1px 2px #000; opacity: .72; overflow: hidden; }
+  #weaponQuickSlots button.active { opacity: 1; border-color: #f2c46ad9; background: linear-gradient(90deg, #0000005e, #00000030); }
+  #weaponQuickSlots button.empty { opacity: .35; }
+  #weaponQuickSlots .quickWeaponIcon { grid-row: 1; grid-column: 2; justify-self: end; max-width: 100%; max-height: 100%; height: 100%; object-fit: contain; opacity: .95; }
+  #weaponQuickSlots .quickWeaponIcon[hidden] { display: none; }
+  #weaponQuickSlots .quickWeaponName { display: none; }
+  #weaponQuickSlots .quickWeaponAmmo { grid-row: 1; grid-column: 1; font-size: 3.2vh; white-space: nowrap; }
+  #weaponQuickSlots button.empty .quickWeaponName { display: block; grid-column: 1 / -1; font-size: 7px; }
+  #weaponQuickSlots button.empty .quickWeaponAmmo { display: none; }
+  #quickWeaponprimary1 { left: 64vw; top: 71vh; width: 14vw; height: 10vh; }
+  #quickWeaponprimary2 { left: 65vw; top: 83.5vh; width: 12vw; height: 8vh; }
+  #quickWeaponsidearm  { left: 56.5vw; top: 83.5vh; width: 7.5vw; height: 8vh; }
+  body.inventory-open #weaponQuickSlots, body.map-overlay-open #weaponQuickSlots, body.mobile-settings-open #weaponQuickSlots, body.build-mode #weaponQuickSlots { display: none !important; }
+}
+</style>
 </head>
 <body>
 <div id="rotate"><div><span>↻</span>GIRE O CELULAR PARA JOGAR NA HORIZONTAL</div></div>
@@ -825,7 +884,7 @@ function weaponSlotAccepts(slot,id){const p=WEAPON_CATALOG[id];return !!p&&(slot
 function syncWeaponAmmoFromSave(){const data=localSave.get().player.inventory;weaponSlots={...data.weaponSlots};equippedWeaponId=data.equippedWeapon||weaponSlots.primary1||'mosin';weaponProfile=WEAPON_CATALOG[equippedWeaponId]||WEAPON_CATALOG.mosin;const saved=data.weaponAmmo?.[equippedWeaponId];ammo=Number.isFinite(saved?.magazine)?saved.magazine:weaponProfile.capacity;reserve=Number.isFinite(saved?.reserve)?saved.reserve:(data.ammoReserve||0)}
 function saveWeaponRuntime(){bpFlush();localSave.update(state=>{state.player.inventory.weaponSlots={...weaponSlots};state.player.inventory.equippedWeapon=equippedWeaponId;state.player.inventory.weaponAmmo=state.player.inventory.weaponAmmo||{};state.player.inventory.weaponAmmo[equippedWeaponId]={magazine:ammo,reserve};state.player.inventory.ammoReserve=reserve})}
 function addAmmoToWeapon(weaponId,amount){const cal=WEAPON_AMMO[weaponId]?.caliber;if(!cal||!Number.isFinite(amount)||amount<=0)return 0;bpFlush();const added=backpack.addAmmo(cal,amount);bpAmmoChanged();bpUI?.render();return added}
-function updateQuickWeaponHud(){for(const slot of WEAPON_SLOT_ORDER){const button=$(`quickWeapon${slot}`);if(!button)continue;const id=weaponSlots[slot],profile=WEAPON_CATALOG[id];button.classList.toggle('active',activeWeaponSlot===slot&&weaponCarryState==='held');button.classList.toggle('empty',!profile);button.querySelector('.quickWeaponName').textContent=profile?.label||'VAZIO';button.querySelector('.quickWeaponAmmo').textContent=profile&&id===equippedWeaponId?`${ammo} / ${reserve}`:'—';button.setAttribute('aria-label',`${WEAPON_SLOT_LABELS[slot]} ${profile?.label||'vazio'}`)}}
+function updateQuickWeaponHud(){for(const slot of WEAPON_SLOT_ORDER){const button=$(`quickWeapon${slot}`);if(!button)continue;const id=weaponSlots[slot],profile=WEAPON_CATALOG[id];button.classList.toggle('active',activeWeaponSlot===slot&&weaponCarryState==='held');button.classList.toggle('empty',!profile);button.querySelector('.quickWeaponName').textContent=profile?.label||'VAZIO';button.querySelector('.quickWeaponAmmo').textContent=profile&&id===equippedWeaponId?`${ammo} / ${reserve}`:'—';button.setAttribute('aria-label',`${WEAPON_SLOT_LABELS[slot]} ${profile?.label||'vazio'}`);const icon=button.querySelector('.quickWeaponIcon');if(icon){const src=profile?'assets/ui/silhuetas/'+id+'.png':'';if(icon.getAttribute('src')!==src){if(src)icon.src=src;else icon.removeAttribute('src')}icon.hidden=!profile}}}
  const WEAPON_THUMBS=Object.fromEntries(Object.values(WEAPON_CATALOG).map(profile=>[profile.id,profile.thumb]));
 function renderWeaponInventory(){const list=$('weaponInventoryList');if(!list)return;list.replaceChildren();for(const profile of Object.values(WEAPON_CATALOG)){const card=document.createElement('button');card.className='weaponCard';card.type='button';card.draggable=true;card.dataset.weaponDrag=profile.id;card.setAttribute('aria-label','Equipar '+profile.label);const photo=document.createElement('span');photo.className='weaponPhoto';const image=document.createElement('img');image.src=profile.thumb;image.alt='Foto da '+profile.label;image.loading='lazy';photo.append(image);const name=document.createElement('span');name.className='weaponCardName';name.textContent=profile.label;const type=document.createElement('span');type.className='weaponCardType';type.textContent=profile.type;card.append(photo,name,type);if(Object.values(weaponSlots).includes(profile.id))card.classList.add('in-slot');list.append(card)}}
 function renderInventory(){bpFlush();syncSlotsFromBackpack();renderSlotOpticFields();if($('inventoryPanel')?.classList.contains('open'))bpUI?.render();updateQuickWeaponHud()}
@@ -1157,4 +1216,22 @@ $('flightStopTouch').addEventListener('pointerdown',e=>{e.preventDefault();if(cr
 let dragWeaponId=null;for(const slot of WEAPON_SLOT_ORDER){$(`quickWeapon${slot}`)?.addEventListener('click',()=>drawWeaponSlot(slot));$(`weaponSlot${slot}`)?.addEventListener('click',()=>{if(dragWeaponId){assignWeaponSlot(slot,dragWeaponId);dragWeaponId=null;return}const id=weaponSlots[slot];if(id)drawWeaponSlot(slot)})}$('weaponInventoryList')?.addEventListener('dragstart',event=>{const button=event.target.closest('[data-weapon-drag]');if(button)event.dataTransfer?.setData('text/plain',button.dataset.weaponDrag)});$('weaponInventoryList')?.addEventListener('pointerdown',event=>{const button=event.target.closest('[data-weapon-drag]');if(button&&event.pointerType==='touch'){dragWeaponId=button.dataset.weaponDrag;say('ARMA SELECIONADA — TOQUE NO SLOT DESTINO')}});$('weaponInventoryList')?.addEventListener('click',event=>{const button=event.target.closest('[data-weapon-drag]');if(!button)return;if(matchMedia('(pointer:coarse)').matches){dragWeaponId=button.dataset.weaponDrag;say('ARMA SELECIONADA — TOQUE NO SLOT DESTINO')}else equipWeapon(button.dataset.weaponDrag)});document.querySelectorAll('.slotOpticSelect').forEach(select=>select.addEventListener('click',event=>event.stopPropagation()));document.querySelectorAll('.slotOpticSelect').forEach(select=>select.addEventListener('change',()=>{const slot=select.dataset.slotOptic,choice=select.value;if(!backpack.slots[slot])return;let changed=false;if(choice==='__current__')return;if(choice===''){changed=backpack.detachOptic({slot})}else{changed=backpack.attachOptic({slot},choice)}if(changed){bpFlush();renderInventory();const weapon=backpack.slots[slot];say(weapon?.optic?(OPTIC_LABELS[weapon.optic.ref]?.label||weapon.optic.ref)+' NA '+WEAPON_SLOT_LABELS[slot]:'MIRA REMOVIDA DA '+WEAPON_SLOT_LABELS[slot])}else{renderInventory();say('MIRA INCOMPATÍVEL OU SEM ESPAÇO')}}));document.querySelectorAll('[data-weapon-slot]').forEach(slotEl=>{slotEl.addEventListener('dragover',event=>{event.preventDefault();slotEl.classList.add('drag-over')});slotEl.addEventListener('dragleave',()=>slotEl.classList.remove('drag-over'));slotEl.addEventListener('drop',event=>{event.preventDefault();slotEl.classList.remove('drag-over');const id=event.dataTransfer?.getData('text/plain');if(id)assignWeaponSlot(slotEl.dataset.weaponSlot,id)})});document.addEventListener('keydown',event=>{if(!started||$('inventoryPanel')?.classList.contains('open'))return;if(event.code==='Digit1')drawWeaponSlot('primary1');if(event.code==='Digit2')drawWeaponSlot('primary2');if(event.code==='Digit3')drawWeaponSlot('sidearm')});
 </script>
 <div id="modelLibrary" class="model-library" hidden aria-label="Biblioteca de modelos 3D"><div class="ml-panel" role="dialog" aria-modal="true" aria-labelledby="mlTitle"><div class="ml-head"><strong id="mlTitle">MODELOS EM 3D</strong><span id="mlCount"></span><button id="mlClose" type="button">FECHAR ✕</button></div><input id="mlSearch" type="search" placeholder="PESQUISAR MODELO PELO NOME" aria-label="Pesquisar modelo pelo nome" autocomplete="off"><div id="mlChips" class="ml-chips"></div><div id="mlGrid" class="ml-grid"></div><div id="mlEmpty" class="ml-empty" hidden>NENHUM MODELO ENCONTRADO</div></div></div>
+<script id="hud-mobile-modelo-js">
+/* Ícones próprios (brancos, traço grosso) para os botões redondos do HUD do celular. */
+(()=>{const S='fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',F='fill="#fff"';
+const bullet=a=>`<g transform="rotate(${a} 12 12)"><path d="M10.2 5.2C10.4 2.6 11.1 .8 12 .8s1.6 1.8 1.8 4.4z" fill="#f3d9a6"/><path d="M9.9 5.8h4.2v12.4H9.9z" fill="#fff"/><path d="M9.9 5.8h4.2v1.2H9.9z" fill="#c9a36a"/><path d="M9.4 18.6h5.2v2.2H9.4z" fill="#e9e9e9"/></g>`;
+const icons={
+fire:bullet(35)+bullet(-35),
+aim:`<g ${S}><circle cx="12" cy="12" r="6.2"/><path d="M12 3.5v4.3M12 16.2v4.3M3.5 12h4.3M16.2 12h4.3"/><path d="M2 6V2h4M18 2h4v4M22 18v4h-4M6 22H2v-4" stroke-width="1.4"/></g><circle cx="12" cy="12" r="1.3" ${F}/>`,
+lamp:`<g ${S}><path d="M8 3h8v4l-2 3v10h-4V10L8 7z"/><path d="M10.5 13.5h3"/></g><path d="M9 3h6v2.4H9z" ${F}/>`,
+breath:`<g ${S}><path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M3 12.5h15a3 3 0 1 1-3 3"/><path d="M3 17h6"/></g>`,
+jump:`<circle cx="12" cy="4" r="2.1" ${F}/><g ${S}><path d="M12 7.5v6.5M12 9.5l-4 2.5M12 9.5l4 2.5M12 14l-3 5M12 14l3 5"/><path d="M5 5.5L5 1.8M3.2 3.6L5 1.8l1.8 1.8M19 5.5V1.8M17.2 3.6L19 1.8l1.8 1.8" stroke-width="1.4"/></g>`,
+reload:`<g ${S}><path d="M19.5 9.5A8 8 0 0 0 5.2 7.1"/><path d="M4.5 14.5a8 8 0 0 0 14.3 2.4"/><path d="M5 3v4.4h4.4M19 21v-4.4h-4.4"/></g><path d="M10.9 8.1c.2-.8.6-1.2 1.1-1.2s.9.4 1.1 1.2l.2 2.2h-2.6zM10.8 10.8h2.4v5.4h-2.4z" ${F}/>`,
+crouch:`<circle cx="13" cy="4" r="2.2" ${F}/><g ${S} stroke-width="2.2"><path d="M12.5 7.5l-2 5.5 5 1 1 6"/><path d="M10.5 13l-4 2.5 1.5 4.5"/><path d="M12 9l4 2.5"/></g><path d="M3 21.2h18" ${S}/>`,
+run:`<circle cx="15" cy="3.6" r="2.1" ${F}/><g ${S} stroke-width="2.1"><path d="M14 7l-3.5 5 4 2.5-1.5 6"/><path d="M10.5 12L6 13.5l-2.5 4"/><path d="M14 7l3.5 3.2 3.2-.7M13.5 7.2L9.5 8l-2 3"/></g>`,
+inventoryTouch:`<g ${S}><path d="M7 7.5a5 5 0 0 1 10 0V20a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 20z"/><path d="M9.5 5.2V3.5a2.5 2.5 0 0 1 5 0v1.7"/><path d="M9 13h6v4.5H9zM7 11h10"/></g>`};
+for(const [id,svg] of Object.entries(icons)){const el=document.getElementById(id);if(!el)continue;let s=el.querySelector('svg');if(!s){s=document.createElementNS('http://www.w3.org/2000/svg','svg');el.prepend(s)}s.setAttribute('viewBox','0 0 24 24');s.innerHTML=svg}
+/* Silhueta da arma em cada botão de slot. */
+for(const b of document.querySelectorAll('#weaponQuickSlots button')){if(b.querySelector('.quickWeaponIcon'))continue;const i=document.createElement('img');i.className='quickWeaponIcon';i.alt='';i.hidden=true;i.draggable=false;b.append(i)}})();
+</script>
 </body></html>
