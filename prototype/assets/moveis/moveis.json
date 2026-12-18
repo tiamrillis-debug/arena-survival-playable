@@ -1,0 +1,1425 @@
+{
+ "versao": 1,
+ "descricao": "Móveis do plano de mobília (scripts/moveis/moveis.py). Coordenadas do Blender (z para cima), frente para −Y.",
+ "cores": {
+  "branco": "#ffffff",
+  "creme": "#f2e6c7",
+  "cinza": "#9ea19e",
+  "grafite": "#474a4c",
+  "marrom": "#8c6142",
+  "vinho": "#852929",
+  "verde": "#5c7a57",
+  "azul": "#526b94",
+  "mostarda": "#c79e47",
+  "rosa": "#db9e99",
+  "preto": "#1f1f21",
+  "terracota": "#b86140",
+  "palha": "#c7b280",
+  "colchao": "#dbd6c7",
+  "papel": "#e6e0d1",
+  "azul_claro": "#9ebdd6"
+ },
+ "tabelas": {
+  "quarto": {
+   "vazio": 0.72,
+   "itens": [
+    {
+     "item": "CAMISETA",
+     "peso": 4,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "MEIAS",
+     "peso": 3,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "CASACO",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "LANTERNA",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "PILHAS",
+     "peso": 2,
+     "n": [
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  "criado": {
+   "vazio": 0.65,
+   "itens": [
+    {
+     "item": "ANALGÉSICO",
+     "peso": 3,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "PILHAS",
+     "peso": 3,
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "item": "ISQUEIRO",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "VELA",
+     "peso": 2,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "LANTERNA",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "sala": {
+   "vazio": 0.75,
+   "itens": [
+    {
+     "item": "PILHAS",
+     "peso": 3,
+     "n": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "VELA",
+     "peso": 2,
+     "n": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "FÓSFOROS",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "FITA ADESIVA",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "estante": {
+   "vazio": 0.82,
+   "itens": [
+    {
+     "item": "MAPA DA REGIÃO",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "LIVRO",
+     "peso": 3,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "fogao": {
+   "vazio": 0.85,
+   "itens": [
+    {
+     "item": "LATA DE SARDINHA",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "FÓSFOROS",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "geladeira": {
+   "vazio": 0.62,
+   "itens": [
+    {
+     "item": "ÁGUA MINERAL",
+     "peso": 4,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "REFRIGERANTE",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "LATA DE ATUM",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "pia": {
+   "vazio": 0.72,
+   "itens": [
+    {
+     "item": "ÁGUA SANITÁRIA",
+     "peso": 3,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "FACA DE COZINHA",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "PANO DE PRATO",
+     "peso": 2,
+     "n": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  "armario_cozinha": {
+   "vazio": 0.6,
+   "itens": [
+    {
+     "item": "LATA DE FEIJÃO",
+     "peso": 4,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "LATA DE MILHO",
+     "peso": 3,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "BISCOITO",
+     "peso": 3,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "ARROZ 1 KG",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "SAL",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "banheiro": {
+   "vazio": 0.6,
+   "itens": [
+    {
+     "item": "ANALGÉSICO",
+     "peso": 3,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "CURATIVO",
+     "peso": 4,
+     "n": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "ÁLCOOL 70%",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "ATADURA",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "caixa_acoplada": {
+   "vazio": 0.94,
+   "itens": [
+    {
+     "municao": "762x54",
+     "peso": 1,
+     "n": [
+      3,
+      6
+     ]
+    }
+   ]
+  },
+  "radio": {
+   "vazio": 0.5,
+   "itens": [
+    {
+     "item": "PILHAS",
+     "peso": 1,
+     "n": [
+      2,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ "moveis": {
+  "D01": {
+   "nome": "Quadro e relógio",
+   "arquivo": "D01.glb",
+   "tris": 212,
+   "materiais": [
+    "escuro",
+    "madeira",
+    "plastico",
+    "tecido"
+   ],
+   "caixa": [
+    -0.32,
+    -0.027,
+    1.36,
+    0.76,
+    0.02,
+    1.86
+   ],
+   "colisoes": []
+  },
+  "D02": {
+   "nome": "Cortina",
+   "arquivo": "D02.glb",
+   "tris": 116,
+   "materiais": [
+    "inox",
+    "tecido"
+   ],
+   "caixa": [
+    -0.858,
+    -0.075,
+    0.14,
+    0.858,
+    -0.015,
+    2.29
+   ],
+   "colisoes": [],
+   "tinta": "creme"
+  },
+  "D03": {
+   "nome": "Roupas e lixo",
+   "arquivo": "D03.glb",
+   "tris": 644,
+   "materiais": [
+    "inox",
+    "plastico",
+    "tecido"
+   ],
+   "caixa": [
+    -0.61,
+    -0.49,
+    -0.01,
+    0.99,
+    0.61,
+    0.08
+   ],
+   "colisoes": []
+  },
+  "D05": {
+   "nome": "Rádio de pilha",
+   "arquivo": "D05.glb",
+   "tris": 132,
+   "materiais": [
+    "escuro",
+    "inox",
+    "plastico",
+    "vidro"
+   ],
+   "caixa": [
+    -0.15,
+    -0.053,
+    0.01,
+    0.15,
+    0.05,
+    0.56
+   ],
+   "colisoes": [],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.1,
+     0.1
+    ],
+    "tabela": "radio",
+    "tempo": 1.0
+   }
+  },
+  "D06": {
+   "nome": "Vaso de planta seca",
+   "arquivo": "D06.glb",
+   "tris": 172,
+   "materiais": [
+    "ceramica",
+    "concreto",
+    "madeira"
+   ],
+   "caixa": [
+    -0.273,
+    -0.18,
+    0.0,
+    0.272,
+    0.196,
+    0.883
+   ],
+   "colisoes": []
+  },
+  "K01": {
+   "nome": "Mesa de jantar",
+   "arquivo": "K01.glb",
+   "tris": 320,
+   "materiais": [
+    "ceramica",
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -0.6,
+    -0.4,
+    0.0,
+    0.6,
+    0.4,
+    0.855
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.38,
+     1.2,
+     0.8,
+     0.76
+    ]
+   ]
+  },
+  "K02": {
+   "nome": "Cadeira",
+   "arquivo": "K02.glb",
+   "tris": 396,
+   "materiais": [
+    "madeira"
+   ],
+   "caixa": [
+    -0.22,
+    -0.22,
+    0.0,
+    0.22,
+    0.22,
+    0.9
+   ],
+   "colisoes": []
+  },
+  "K02_r": {
+   "nome": "Cadeira (revirado)",
+   "arquivo": "K02_r.glb",
+   "tris": 396,
+   "materiais": [
+    "madeira"
+   ],
+   "caixa": [
+    -0.22,
+    0.22,
+    0.02,
+    0.22,
+    1.12,
+    0.46
+   ],
+   "colisoes": []
+  },
+  "K03": {
+   "nome": "Fogão",
+   "arquivo": "K03.glb",
+   "tris": 600,
+   "materiais": [
+    "escuro",
+    "esmalte",
+    "inox",
+    "plastico"
+   ],
+   "caixa": [
+    -0.28,
+    -0.347,
+    0.01,
+    0.626,
+    0.3,
+    1.04
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.43,
+     0.56,
+     0.6,
+     0.86
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.35,
+     0.45
+    ],
+    "tabela": "fogao",
+    "tempo": 1.5
+   }
+  },
+  "K04": {
+   "nome": "Geladeira",
+   "arquivo": "K04.glb",
+   "tris": 180,
+   "materiais": [
+    "escuro",
+    "esmalte",
+    "inox",
+    "tecido"
+   ],
+   "caixa": [
+    -0.33,
+    -0.385,
+    0.0,
+    0.33,
+    0.33,
+    1.72
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.86,
+     0.66,
+     0.66,
+     1.72
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.38,
+     1.0
+    ],
+    "tabela": "geladeira",
+    "tempo": 1.5
+   }
+  },
+  "K04_r": {
+   "nome": "Geladeira (revirado)",
+   "arquivo": "K04_r.glb",
+   "tris": 256,
+   "materiais": [
+    "escuro",
+    "esmalte",
+    "inox",
+    "tecido",
+    "vidro"
+   ],
+   "caixa": [
+    -0.33,
+    -0.95,
+    0.0,
+    0.335,
+    0.33,
+    1.72
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.86,
+     0.66,
+     0.66,
+     1.72
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.38,
+     1.0
+    ],
+    "tabela": "geladeira",
+    "tempo": 1.5
+   }
+  },
+  "K05": {
+   "nome": "Pia da cozinha",
+   "arquivo": "K05.glb",
+   "tris": 420,
+   "materiais": [
+    "escuro",
+    "esmalte",
+    "inox",
+    "plastico"
+   ],
+   "caixa": [
+    -0.61,
+    -0.292,
+    0.0,
+    0.61,
+    0.28,
+    1.145
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.45,
+     1.2,
+     0.56,
+     0.9
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.33,
+     0.5
+    ],
+    "tabela": "pia",
+    "tempo": 2.0
+   }
+  },
+  "K06": {
+   "nome": "Armário de cozinha",
+   "arquivo": "K06.glb",
+   "tris": 308,
+   "materiais": [
+    "esmalte",
+    "inox"
+   ],
+   "caixa": [
+    -0.6,
+    -0.202,
+    1.5,
+    0.6,
+    0.17,
+    2.12
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     1.81,
+     1.2,
+     0.34,
+     0.62
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.22,
+     1.7
+    ],
+    "tabela": "armario_cozinha",
+    "tempo": 1.5
+   }
+  },
+  "Q01": {
+   "nome": "Cama de casal",
+   "arquivo": "Q01.glb",
+   "tris": 412,
+   "materiais": [
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -0.77,
+    -1.055,
+    0.0,
+    0.77,
+    1.07,
+    1.01
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.3,
+     1.5,
+     2.08,
+     0.6
+    ]
+   ],
+   "tinta": "vinho"
+  },
+  "Q02": {
+   "nome": "Cama de solteiro",
+   "arquivo": "Q02.glb",
+   "tris": 400,
+   "materiais": [
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -0.52,
+    -1.055,
+    0.0,
+    0.52,
+    1.07,
+    1.01
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.3,
+     1.0,
+     2.08,
+     0.6
+    ]
+   ],
+   "tinta": "azul"
+  },
+  "Q05": {
+   "nome": "Guarda-roupa",
+   "arquivo": "Q05.glb",
+   "tris": 276,
+   "materiais": [
+    "inox",
+    "madeira"
+   ],
+   "caixa": [
+    -0.515,
+    -0.322,
+    0.0,
+    0.515,
+    0.295,
+    1.98
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.975,
+     1.0,
+     0.58,
+     1.95
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.34,
+     1.0
+    ],
+    "tabela": "quarto",
+    "tempo": 2.5
+   }
+  },
+  "Q05_r": {
+   "nome": "Guarda-roupa (revirado)",
+   "arquivo": "Q05_r.glb",
+   "tris": 596,
+   "materiais": [
+    "inox",
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -0.54,
+    -0.91,
+    0.0,
+    0.52,
+    0.295,
+    1.98
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.975,
+     1.0,
+     0.58,
+     1.95
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.34,
+     1.0
+    ],
+    "tabela": "quarto",
+    "tempo": 2.5
+   }
+  },
+  "Q06": {
+   "nome": "Guarda-roupa grande",
+   "arquivo": "Q06.glb",
+   "tris": 364,
+   "materiais": [
+    "espelho",
+    "inox",
+    "madeira"
+   ],
+   "caixa": [
+    -0.765,
+    -0.322,
+    0.0,
+    0.765,
+    0.295,
+    1.98
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.975,
+     1.5,
+     0.58,
+     1.95
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.34,
+     1.0
+    ],
+    "tabela": "quarto",
+    "tempo": 2.5
+   }
+  },
+  "Q06_r": {
+   "nome": "Guarda-roupa grande (revirado)",
+   "arquivo": "Q06_r.glb",
+   "tris": 684,
+   "materiais": [
+    "espelho",
+    "inox",
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -0.765,
+    -0.91,
+    0.0,
+    0.765,
+    0.295,
+    1.98
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.975,
+     1.5,
+     0.58,
+     1.95
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.34,
+     1.0
+    ],
+    "tabela": "quarto",
+    "tempo": 2.5
+   }
+  },
+  "Q07": {
+   "nome": "Cômoda",
+   "arquivo": "Q07.glb",
+   "tris": 640,
+   "materiais": [
+    "inox",
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -0.465,
+    -0.255,
+    0.0,
+    0.465,
+    0.235,
+    1.045
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.43,
+     0.9,
+     0.45,
+     0.86
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.275,
+     0.6
+    ],
+    "tabela": "quarto",
+    "tempo": 2.0
+   }
+  },
+  "Q07_r": {
+   "nome": "Cômoda (revirado)",
+   "arquivo": "Q07_r.glb",
+   "tris": 832,
+   "materiais": [
+    "inox",
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -0.465,
+    -0.955,
+    0.0,
+    0.465,
+    0.235,
+    0.89
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.43,
+     0.9,
+     0.45,
+     0.86
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.275,
+     0.6
+    ],
+    "tabela": "quarto",
+    "tempo": 2.0
+   }
+  },
+  "Q08": {
+   "nome": "Criado-mudo",
+   "arquivo": "Q08.glb",
+   "tris": 440,
+   "materiais": [
+    "escuro",
+    "inox",
+    "madeira",
+    "plastico",
+    "tecido"
+   ],
+   "caixa": [
+    -0.235,
+    -0.24,
+    0.0,
+    0.235,
+    0.21,
+    1.0
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.28,
+     0.45,
+     0.4,
+     0.56
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.25,
+     0.4
+    ],
+    "tabela": "criado",
+    "tempo": 1.2
+   }
+  },
+  "S01": {
+   "nome": "Sofá",
+   "arquivo": "S01.glb",
+   "tris": 424,
+   "materiais": [
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -1.0,
+    -0.43,
+    0.0,
+    1.0,
+    0.44,
+    0.82
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.41,
+     2.0,
+     0.88,
+     0.82
+    ]
+   ],
+   "tinta": "mostarda"
+  },
+  "S02": {
+   "nome": "Poltrona",
+   "arquivo": "S02.glb",
+   "tris": 376,
+   "materiais": [
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -0.43,
+    -0.43,
+    0.0,
+    0.43,
+    0.44,
+    0.82
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.41,
+     0.86,
+     0.88,
+     0.82
+    ]
+   ],
+   "tinta": "verde"
+  },
+  "S03": {
+   "nome": "Rack com TV",
+   "arquivo": "S03.glb",
+   "tris": 460,
+   "materiais": [
+    "escuro",
+    "inox",
+    "madeira",
+    "plastico"
+   ],
+   "caixa": [
+    -0.55,
+    -0.26,
+    0.0,
+    0.55,
+    0.3,
+    1.2
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.51,
+     1.1,
+     0.45,
+     1.02
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0.27,
+     -0.275,
+     0.3
+    ],
+    "tabela": "sala",
+    "tempo": 1.5
+   }
+  },
+  "S04": {
+   "nome": "Mesa de centro",
+   "arquivo": "S04.glb",
+   "tris": 276,
+   "materiais": [
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -0.475,
+    -0.26,
+    0.0,
+    0.475,
+    0.26,
+    0.43
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.2,
+     0.95,
+     0.52,
+     0.4
+    ]
+   ]
+  },
+  "S05": {
+   "nome": "Estante de livros",
+   "arquivo": "S05.glb",
+   "tris": 2388,
+   "materiais": [
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -0.5,
+    -0.17,
+    0.0,
+    0.5,
+    0.17,
+    1.85
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.925,
+     1.0,
+     0.34,
+     1.85
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.22,
+     1.1
+    ],
+    "tabela": "estante",
+    "tempo": 2.0
+   }
+  },
+  "S06": {
+   "nome": "Cristaleira",
+   "arquivo": "S06.glb",
+   "tris": 908,
+   "materiais": [
+    "ceramica",
+    "inox",
+    "madeira",
+    "vidro"
+   ],
+   "caixa": [
+    -0.5,
+    -0.257,
+    0.0,
+    0.5,
+    0.225,
+    1.86
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.925,
+     1.0,
+     0.45,
+     1.85
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.275,
+     0.5
+    ],
+    "tabela": "sala",
+    "tempo": 2.0
+   }
+  },
+  "S07": {
+   "nome": "Tapete",
+   "arquivo": "S07.glb",
+   "tris": 36,
+   "materiais": [
+    "tecido"
+   ],
+   "caixa": [
+    -1.0,
+    -0.7,
+    0.0,
+    1.0,
+    0.7,
+    0.015
+   ],
+   "colisoes": [],
+   "tinta": "vinho"
+  },
+  "S08": {
+   "nome": "Luminária de pé",
+   "arquivo": "S08.glb",
+   "tris": 124,
+   "materiais": [
+    "inox",
+    "tecido"
+   ],
+   "caixa": [
+    -0.214,
+    -0.22,
+    0.0,
+    0.214,
+    0.22,
+    1.68
+   ],
+   "colisoes": []
+  },
+  "W01": {
+   "nome": "Vaso sanitário",
+   "arquivo": "W01.glb",
+   "tris": 240,
+   "materiais": [
+    "ceramica",
+    "inox",
+    "plastico"
+   ],
+   "caixa": [
+    -0.21,
+    -0.31,
+    0.0,
+    0.21,
+    0.325,
+    0.858
+   ],
+   "colisoes": [
+    [
+     0,
+     0.02,
+     0.4,
+     0.42,
+     0.62,
+     0.8
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     0.23,
+     0.85
+    ],
+    "tabela": "caixa_acoplada",
+    "tempo": 1.5
+   }
+  },
+  "W02": {
+   "nome": "Pia do banheiro",
+   "arquivo": "W02.glb",
+   "tris": 156,
+   "materiais": [
+    "ceramica",
+    "escuro",
+    "inox"
+   ],
+   "caixa": [
+    -0.26,
+    -0.19,
+    0.0,
+    0.26,
+    0.23,
+    0.993
+   ],
+   "colisoes": []
+  },
+  "W03": {
+   "nome": "Box com chuveiro",
+   "arquivo": "W03.glb",
+   "tris": 252,
+   "materiais": [
+    "ceramica",
+    "escuro",
+    "inox",
+    "vidro"
+   ],
+   "caixa": [
+    -0.46,
+    -0.46,
+    0.0,
+    0.45,
+    0.45,
+    2.015
+   ],
+   "colisoes": [
+    [
+     -0.44,
+     0,
+     1.0,
+     0.04,
+     0.9,
+     2.0
+    ],
+    [
+     -0.225,
+     -0.44,
+     1.0,
+     0.45,
+     0.04,
+     2.0
+    ]
+   ]
+  },
+  "W04": {
+   "nome": "Armário do banheiro",
+   "arquivo": "W04.glb",
+   "tris": 128,
+   "materiais": [
+    "ceramica",
+    "esmalte",
+    "espelho",
+    "plastico"
+   ],
+   "caixa": [
+    -0.28,
+    -0.11,
+    1.15,
+    0.28,
+    0.07,
+    1.82
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     1.51,
+     0.5,
+     0.14,
+     0.62
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.12,
+     1.4
+    ],
+    "tabela": "banheiro",
+    "tempo": 1.5
+   }
+  },
+  "W05": {
+   "nome": "Tanque de lavar",
+   "arquivo": "W05.glb",
+   "tris": 232,
+   "materiais": [
+    "concreto",
+    "escuro",
+    "inox"
+   ],
+   "caixa": [
+    -0.31,
+    -0.28,
+    0.0,
+    0.31,
+    0.28,
+    1.26
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.43,
+     0.62,
+     0.56,
+     0.86
+    ]
+   ]
+  }
+ }
+}

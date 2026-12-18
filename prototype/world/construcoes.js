@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {loadMoveis} from './moveis.js';
 
 // Construções novas feitas no Blender (scripts/construcoes/), que substituem aos
 // poucos as casas simples do mapa da Vila Esperança.
@@ -15,6 +16,11 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 const COLLIDER_NAME = /^(col|colisao|colisão)[_\-. ]/i;
 const LOOT_NAME = /^loot[_\-. ]/i;
+const MOVEL_NAME = /^mov[_\-. ]/i;
+// Materiais lisos (sem textura) dos móveis: cor, rugosidade, metal.
+// liso e metal_liso: vários materiais dos móveis juntados (a cor vem da cor de vértice).
+const FLAT = {ceramica: [0xeeeeea, .15, 0], esmalte: [0xe6e4de, .35, 0], plastico: [0xd8d8d8, .6, 0],
+  espelho: [0xc6ced2, .04, .95], inox: [0xb8babc, .32, .85], liso: [0xffffff, .35, 0], metal_liso: [0xffffff, .3, .45]};
 const DEFAULT_LOD_DISTANCES = [0, 45, 160];
 
 export async function loadConstrucoes(baseUrl) {
@@ -24,7 +30,10 @@ export async function loadConstrucoes(baseUrl) {
     if (!response.ok) return null;
     catalog = await response.json();
   } catch (error) { console.warn('[construções] catálogo indisponível', error); return null; }
-  return createConstrucoes(catalog, baseUrl);
+  const construcoes = createConstrucoes(catalog, baseUrl);
+  // Móveis (scripts/moveis): sem o catálogo de móveis, as casas ficam vazias mas funcionam.
+  construcoes.moveis = await loadMoveis(new URL('../moveis/', baseUrl), construcoes.material).catch(error => { console.warn('[móveis] indisponíveis', error); return null; });
+  return construcoes;
 }
 
 export function createConstrucoes(catalog, baseUrl) {
@@ -70,6 +79,9 @@ export function createConstrucoes(catalog, baseUrl) {
     let m;
     if (name === 'vidro') {
       m = new THREE.MeshStandardMaterial({color: 0x8ca3a8, roughness: .05, metalness: 0, transparent: true, opacity: .22, depthWrite: false, side: THREE.DoubleSide});
+    } else if (FLAT[name]) {
+      const [color, roughness, metalness] = FLAT[name];
+      m = new THREE.MeshStandardMaterial({color, roughness, metalness, vertexColors: true});
     } else if (name === 'escuro') {
       m = new THREE.MeshStandardMaterial({color: 0x15191c, roughness: .4, metalness: 0});
     } else {
@@ -109,7 +121,7 @@ export function createConstrucoes(catalog, baseUrl) {
     const promise = (async () => {
       const files = model.lods || [`modelos/${id}.glb`, `modelos/${id}_lod1.glb`, `modelos/${id}_lod2.glb`];
       const scenes = await Promise.all(files.map(f => loader.loadAsync(new URL(f, baseUrl).href).then(g => g.scene)));
-      const colliders = [], loot = [], visuals = [];
+      const colliders = [], loot = [], visuals = [], moveis = [];
       const position = new THREE.Vector3(), quaternion = new THREE.Quaternion(), scale = new THREE.Vector3();
       scenes.forEach((scene, lod) => {
         scene.updateMatrixWorld(true);
@@ -126,6 +138,12 @@ export function createConstrucoes(catalog, baseUrl) {
             }
             continue;
           }
+          if (MOVEL_NAME.test(name)) {
+            const u = child.userData || {};
+            if (lod === 0 && u.movel) moveis.push({movel: u.movel, x: child.position.x, y: child.position.y, z: child.position.z,
+              giro: Number(u.giro) || 0, grupo: u.grupo || null, v: Number.isFinite(u.v) ? u.v : null, estado: u.estado || null, cor: u.cor || null});
+            continue;
+          }
           if (LOOT_NAME.test(name)) {
             if (lod === 0) loot.push({x: child.position.x, y: child.position.y, z: child.position.z, tier: child.userData.loot_tier || 'comum', local: child.userData.loot_local || ''});
             continue;
@@ -135,7 +153,7 @@ export function createConstrucoes(catalog, baseUrl) {
         prepareVisual(visual);
         visuals.push(visual);
       });
-      const template = {id, colliders, loot, visuals, distances: model.distancias || DEFAULT_LOD_DISTANCES};
+      const template = {id, colliders, loot, visuals, moveis, distances: model.distancias || DEFAULT_LOD_DISTANCES};
       resolved.set(id, template);
       return template;
     })();
@@ -208,6 +226,22 @@ export function createConstrucoes(catalog, baseUrl) {
         const w = toWorld(p, l.x, l.z);
         loot.push({x: w.x, y: p.y + l.y, z: w.z, tier: l.tier, local: l.local, id: `LOOT_${chunk.id}_${tag}_${i}`, chunkId: chunk.id});
       });
+      // Móveis: caixas de colisão e pontos de vasculhar (mesmo sorteio do visual).
+      if (api.moveis && template.moveis.length) {
+        const data = api.moveis.dataFor(template.moveis, `${chunk.id}_${tag}`);
+        data.colliders.forEach((c, i) => {
+          const w = toWorld(p, c.x, c.z);
+          const col = {x: w.x, z: w.z, w: c.w, d: c.d, y: p.y + c.y, h: c.h, chunkId: chunk.id, mapChunk: true, movel: true,
+            name: `COL_${chunk.id}_movel_${tag}_${i}`};
+          if (Math.abs(sin) > 1e-3) { col.yaw = p.yaw; col.cos = cos; col.sin = sin; }
+          colliders.push(col);
+        });
+        data.search.forEach(b => {
+          const w = toWorld(p, b.x, b.z);
+          loot.push({x: w.x, y: p.y + b.y, z: w.z, kind: 'busca', tabela: b.tabela, tempo: b.tempo, movel: b.movel, nome: b.nome,
+            tier: 'comum', local: b.tabela, id: `BUSCA_${chunk.id}_${tag}_${b.k}`, chunkId: chunk.id});
+        });
+      }
     }
   }
 
@@ -251,14 +285,18 @@ export function createConstrucoes(catalog, baseUrl) {
       obj.position.set(p.x, p.y, p.z);
       obj.rotation.y = p.yaw;
       scene.add(obj);
+      if (lod === 0 && api.moveis && template.moveis.length) api.moveis.attach(scene, template.moveis, `${chunk.id}_${(sub.adicao ? 'a' : 's') + sub.index}`, p);
     }
   }
 
-  return {
-    catalog, material, loadTemplate,
+  const api = {
+    catalog, material, loadTemplate, moveis: null,
+    // A cada quadro (posição da câmera): monta e mostra os móveis das casas perto.
+    updateMoveis(position) { api.moveis?.update(position); },
     // Carrega os modelos que o bloco usa (antes de extrair as colisões).
     async ready(chunkId) { await Promise.all(forChunk(chunkId).filter(s => !s.ocultar).map(s => loadTemplate(s.modelo).catch(() => null))); },
     hasChunk: id => forChunk(id).length > 0,
     applyToChunkData, applyToChunkVisual
   };
+  return api;
 }

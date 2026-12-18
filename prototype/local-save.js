@@ -24,7 +24,9 @@ function freshState() {
       defeatedBots: [],
       beds: [{id: 'bed-alpha', x: -300, z: -840, owned: true, lastUsedAt: 0}],
       vehicles: [{id: 'utility-01', x: -285, z: -820, yaw: 0, condition: 1}],
-      corpses: []
+      corpses: [],
+      // Móveis já vasculhados: id do ponto -> {t (quando), x, z, itens que sobraram}.
+      vasculhados: {}
     }
   };
 }
@@ -90,7 +92,11 @@ function normalizeState(value) {
       corpses: (Array.isArray(value.world?.corpses) ? value.world.corpses.filter(corpse => corpse && typeof corpse.corpseId === 'string' && typeof corpse.sourceBotId === 'string' && Number.isFinite(corpse.x) && Number.isFinite(corpse.z) && Number.isFinite(corpse.createdAt)).map(corpse => ({
         corpseId: corpse.corpseId, sourceBotId: corpse.sourceBotId, createdAt: corpse.createdAt, x: corpse.x, z: corpse.z,
         inventory: Array.isArray(corpse.inventory) ? corpse.inventory.filter(item => item && typeof item.id === 'string' && Number.isFinite(item.amount) && item.amount > 0).map(item => ({id: item.id, amount: Math.max(0, Math.floor(item.amount))})) : []
-      })) : base.world.corpses)
+      })) : base.world.corpses),
+      vasculhados: Object.fromEntries(Object.entries(value.world?.vasculhados && typeof value.world.vasculhados === 'object' ? value.world.vasculhados : {})
+        .filter(([id, v]) => typeof id === 'string' && v && Number.isFinite(v.t) && Number.isFinite(v.x) && Number.isFinite(v.z)).slice(-3000)
+        .map(([id, v]) => [id, {t: v.t, x: v.x, z: v.z, itens: Array.isArray(v.itens) ? v.itens.filter(item => item && typeof item.id === 'string' && Number.isFinite(item.amount) && item.amount > 0)
+          .map(item => ({id: item.id, amount: Math.floor(item.amount), ...(item.municao ? {municao: String(item.municao)} : {})})) : []}]))
     }
   };
 }
