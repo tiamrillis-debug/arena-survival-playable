@@ -51,26 +51,42 @@ def C02(s, v):
     s.wall('y', -6.0, 7.5, y1 - TE, z0, z0 + 3.2, .3, [porta(9.6, 1.0)], interior=True, mat_int='azulejo')
     s.wall('y', 4.0, 7.5, y1 - TE, z0, z0 + 3.2, TI, [], interior=True)
     s.box((-10.5, 9.7, z0 + 3.25), (8.8, 4.4, .1), 'metal', bevel=0, lod_max=1, interior=True)     # teto da câmara
-    # gôndolas
-    for x in (-11.0, -7.0, -3.0, 1.0, 5.0):
-        prateleira_z(s, x, 2.8, z0, 6.0, eixo='y', alt=1.7, prof=.9)
-    prateleira_z(s, 10.0, 6.8, z0, 8.0, eixo='x', alt=2.0, prof=.6)                          # refrigeradores do fundo
-    prateleira_z(s, x1 - .55, 1.5, z0, 7.0, eixo='y', alt=2.0, prof=.7)
-    # caixas
-    for x in (-3.0, 0.0, 3.0):
-        movel(s, (x, -1.6, z0 + .45), (.8, 2.0, .9), 'metal', top='madeira')
-    # câmara fria e depósito
-    for y in (8.4, 10.6):
-        prateleira_z(s, -12.5, y, z0, 4.0, eixo='x', alt=2.2, prof=.6, mat='metal')
-    for (x, y) in ((6.0, 9.5), (8.0, 10.6), (11.5, 9.0)):
-        movel(s, (x, y, z0 + .6), (1.2, 1.2, 1.2), 'madeira')
-    entulho_leve(s, -1.0, 5.0, z0 + .02, seed=71)
-    s.loot_point((-7.0, 2.8, z0 + 1.8), 'comum', 'mercado')
-    s.loot_point((1.0, 1.0, z0 + 1.8), 'comum', 'mercado')
-    s.loot_point((x1 - .55, 1.5, z0 + 2.1), 'comum', 'mercado')
-    s.loot_point((0.0, -1.6, z0 + .92), 'incomum', 'caixa')
-    s.loot_point((-12.5, 8.4, z0 + 2.3), 'comum', 'camara_fria')
-    s.loot_point((8.0, 10.6, z0 + 1.22), 'incomum', 'deposito')
+    # loja (scripts/moveis): 5 corredores de gôndolas, açougue, bebidas no fundo, 4 caixas e carrinhos
+    s.comodo('c02_loja', x0 + TE, y0 + TE, x1 - TE, 7.44)
+    s.comodo('c02_camara', x0 + TE, 7.56, -6.15, y1 - TE)
+    s.comodo('c02_corredor', -5.85, 7.56, 3.94, y1 - TE)
+    s.comodo('c02_deposito', 4.06, 7.56, x1 - TE, y1 - TE)
+    g = 'c02_loja'
+    for n, x in enumerate((-11.0, -7.0, -3.0, 1.0, 5.0)):
+        for y in (1.0, 2.8, 4.6):
+            s.mov('L02', x, y, 90 if (n + int(y)) % 2 else -90, grupo=g)
+    for y in (-.6, 1.3, 5.2):
+        encosta(s, 'L02', 'l', x1 - TE, y, grupo=g)
+    for y in (1.0, 3.0, 5.0):
+        encosta(s, 'L03', 'o', x0 + TE, y, grupo=g)
+    for x in (4.9, 5.65, 6.4, 7.15, 10.6, 11.35, 12.1, 12.85, 13.6):
+        encosta(s, 'L04', 'n', 7.44, x, grupo=g)
+    for x in (-9.5, -2.5, 1.5, 9.5):
+        s.mov('L05', x, -1.6, 0, grupo=g)
+    for x in (-12.6, -12.0, 12.4):
+        s.mov('L09', x, -2.8, 0, grupo=g)
+    s.mov('L09', -1.0, 3.0, 35, grupo=g, estado='r')
+    s.mov('D03', 3.0, 3.0, 0, grupo=g, estado='r')
+    s.mov('D03', -9.0, 6.4, 50, grupo=g, estado='r')
+    g = 'c02_camara'
+    for x in (-14.0, -12.9, -11.8, -10.7):
+        encosta(s, 'G02', 'n', y1 - TE, x, grupo=g)
+    encosta(s, 'L03', 's', 7.56, -8.6, grupo=g)
+    encosta(s, 'G02', 's', 7.56, -10.0, grupo=g, v=0)
+    g = 'c02_corredor'
+    encosta(s, 'A07', 'n', y1 - TE, -1.0, grupo=g)
+    s.mov('G05', -4.5, 10.6, 0, grupo=g)
+    s.mov('G03', 2.6, 8.6, 180, grupo=g, v=1)
+    g = 'c02_deposito'
+    encosta(s, 'A07', 'n', y1 - TE, 5.6, grupo=g)
+    encosta(s, 'A07', 'l', x1 - TE, 9.5, grupo=g)
+    s.mov('G05', 12.2, 8.4, 0, grupo=g)
+    s.mov('G03', 11.0, 10.8, 90, grupo=g, v=0)
     faixas(s, x0, x1, y0, y1, z0, z1)
     platibanda(s, x0, x1, y0, y1, z1, 1.2, m)
     letreiro(s, 0.0, y0 - .14, z1 + .5, 10.0)
@@ -118,22 +134,34 @@ def C03(s, v):
     s.wall('x', 6.0, x0 + TE, x1 - TI / 2, z0, z1, TI, [porta(-9.5, .96), porta(-4.5, .96)], interior=True)
     faixas(s, x0, 5.0, y0, y1, z0, z1)
     platibanda(s, x0, 5.0, y0, y1, z1, .8, m)
-    # loja: balcão, gôndolas, geladeiras; banheiros e estoque atrás
-    movel(s, (-4.0, 3.0, z0 + .55), (.7, 2.4, 1.1), 'madeira', top='concreto')
-    for y in (3.2, 4.6):
-        prateleira_z(s, -8.5, y, z0, 3.0, eixo='x', alt=1.5, prof=.6)
-    prateleira_z(s, x0 + .55, 3.5, z0, 3.0, eixo='y', alt=2.0, prof=.7)
-    movel(s, (-10.5, 7.8, z0 + .4), (.5, .4, .8), 'azulejo', col=False)
-    movel(s, (-5.5, 8.2, z0 + .6), (1.4, 1.0, 1.2), 'madeira')
-    s.loot_point((-4.0, 3.0, z0 + 1.12), 'incomum', 'posto')
-    s.loot_point((-8.5, 3.2, z0 + 1.6), 'comum', 'posto')
-    s.loot_point((-5.5, 8.2, z0 + 1.22), 'comum', 'deposito')
-    # borracharia: pneus, bancada, compressor
-    for k in range(5):
-        s.box((3.8, 2.4 + k * .9, z0 + .35), (.7, .7, .3 + .2 * (k % 3)), 'escuro', col=False, bevel=.08, lod_max=1)
-    movel(s, (0.0, 8.4, z0 + .45), (3.0, .7, .9), 'metal', top='madeira')
-    movel(s, (-1.2, 5.0, z0 + .5), (.8, .8, 1.0), 'metal')
-    s.loot_point((0.0, 8.4, z0 + .92), 'incomum', 'oficina')
+    # loja de conveniência, fundos (banheiro, escritório e estoque) e borracharia (scripts/moveis)
+    s.comodo('c03_loja', x0 + TE, y0 + TE, x1 - TE / 2, 5.94)
+    s.comodo('c03_fundos', x0 + TE, 6.06, x1 - TE / 2, y1 - TE)
+    s.comodo('c03_borracharia', x1 + TE / 2, y0 + TE, 5.0 - TE, y1 - TE)
+    g = 'c03_loja'
+    s.mov('L01', -4.0, 3.2, -90, grupo=g)
+    for x in (-9.6, -7.8):
+        s.mov('L02', x, 3.6, 0, grupo=g)
+    for y in (3.0, 3.75, 4.5):
+        encosta(s, 'L04', 'o', x0 + TE, y, grupo=g)
+    encosta(s, 'L03', 'n', 5.94, -6.0, grupo=g)
+    s.mov('D03', -6.0, 2.2, 0, grupo=g, estado='r')
+    g = 'c03_fundos'
+    encosta(s, 'W01', 'n', y1 - TE, -11.2, grupo=g)
+    encosta(s, 'W02', 'o', x0 + TE, 7.3, grupo=g)
+    encosta(s, 'O01', 'n', y1 - TE, -8.4, grupo=g)
+    s.mov('O02', -8.4, 7.4, 180, grupo=g)
+    encosta(s, 'G02', 'n', y1 - TE, -6.6, grupo=g)
+    encosta(s, 'G02', 'n', y1 - TE, -5.55, grupo=g, v=0)
+    encosta(s, 'G03', 'n', y1 - TE, -5.6, grupo=g, v=1)
+    g = 'c03_borracharia'
+    for y in (2.6, 4.2, 5.8):
+        encosta(s, 'G06', 'l', 5.0 - TE, y, grupo=g)
+    encosta(s, 'G01', 'n', y1 - TE, 0.0, grupo=g)
+    encosta(s, 'G07', 'n', y1 - TE, 1.6, grupo=g)
+    encosta(s, 'G09', 'o', x1 + TE / 2, 5.0, grupo=g)
+    s.mov('G04', 3.9, 7.9, 0, grupo=g, cor='vinho')
+    s.mov('D03', 1.0, 5.0, 0, grupo=g, estado='r')
     degraus(s, 'x', fy0, -7.2, 1.6, -1)
     degraus(s, 'x', fy0, 1.5, 4.0, -1)
     degraus(s, 'x', fy1, -4.0, 1.0, 1)
@@ -180,16 +208,34 @@ def C04(s, v):
     s.wall('y', xh, 0.0, y1 - TE, z0, z1, TI, [porta(2.4, 1.0)], interior=True)
     s.wall('x', 0.0, x0 + TE, x1 - TE, z0, z1, TI, [porta(-3.0, .96), vao(.6, 1.4), porta(3.0, .96)], interior=True)
     s.wall('y', -2.0, 0.0, y1 - TE, z0, z1, TI, [porta(4.0, .96)], interior=True)
-    # farmácia: balcão, prateleiras de parede, gôndola
-    movel(s, (0.0, -1.2, z0 + .55), (5.0, .6, 1.1), 'madeira', top='vidro')
-    prateleira_z(s, x0 + .5, -4.0, z0, 4.0, eixo='y', alt=2.0, prof=.5)
-    prateleira_z(s, -1.0, -.4, z0, 3.0, eixo='x', alt=2.0, prof=.5)
-    prateleira_z(s, 2.6, -4.2, z0, 2.4, eixo='y', alt=1.4, prof=.8)
-    prateleira_z(s, -4.0, 4.0, z0, 3.0, eixo='y', alt=2.0, prof=.5)
-    s.loot_point((0.0, -1.2, z0 + 1.12), 'incomum', 'farmacia')
-    s.loot_point((x0 + .5, -4.0, z0 + 1.5), 'incomum', 'farmacia')
-    s.loot_point((-1.0, -.4, z0 + 1.5), 'comum', 'farmacia')
-    s.loot_point((-4.0, 4.0, z0 + 1.5), 'raro', 'medico')
+    # farmácia (scripts/moveis): balcão, estantes; estoque e escritório nos fundos
+    s.comodo('c04_farmacia', x0 + TE, y0 + TE, x1 - TE, -.06)
+    s.comodo('c04_estoque', x0 + TE, .06, -2.06, y1 - TE)
+    s.comodo('c04_escritorio', -1.94, .06, xh - .06, y1 - TE)
+    s.comodo('c04_hall', xh + .06, .06, x1 - TE, y1 - TE)
+    g = 'c04_farmacia'
+    s.mov('L01', -1.0, -2.0, 0, grupo=g)
+    s.mov('L01', .82, -2.0, 0, grupo=g)
+    encosta(s, 'L08', 'n', -.06, -1.8, grupo=g)
+    encosta(s, 'L08', 'n', -.06, 1.9, grupo=g)
+    encosta(s, 'L08', 'o', x0 + TE, -5.2, grupo=g)
+    encosta(s, 'L08', 'o', x0 + TE, -1.4, grupo=g)
+    encosta(s, 'L08', 'l', x1 - TE, -5.6, grupo=g)
+    encosta(s, 'L08', 'l', x1 - TE, -2.4, grupo=g)
+    s.mov('L02', 2.8, -4.4, 90, grupo=g)
+    for x in (-4.6, -4.1, -3.6):
+        s.mov('K02', x, -6.3, 0, grupo=g)
+    s.mov('D03', -1.0, -4.0, 0, grupo=g, estado='r')
+    g = 'c04_estoque'
+    for y in (2.0, 3.4):
+        encosta(s, 'L08', 'o', x0 + TE, y, grupo=g)
+    encosta(s, 'O11', 'n', y1 - TE, -4.5, grupo=g)
+    encosta(s, 'G03', 'n', y1 - TE, -3.0, grupo=g)
+    g = 'c04_escritorio'
+    encosta(s, 'O01', 'n', y1 - TE, 0.0, grupo=g)
+    s.mov('O02', 0.0, 5.7, 180, grupo=g)
+    encosta(s, 'O03', 'o', -1.94, 1.6, grupo=g)
+    encosta(s, 'K11', 'l', xh - .06, 4.0, grupo=g)
     faixas(s, x0, x1, y0, y1, z0, z1 + PISO2)
     # clínica em cima: espera, consultório, enfermaria
     z0, z1 = niv[1], niv[1] + PD
@@ -200,17 +246,37 @@ def C04(s, v):
     s.wall('x', 0.0, x0 + TE, x1 - TE, z0, z1, TI, [porta(-3.0, .96), porta(1.0, .96)], interior=True)
     s.wall('y', -.8, y0 + TE, 0.0, z0, z1, TI, [porta(-3.4, .96)], interior=True)
     s.wall('y', -2.0, 0.0, y1 - TE, z0, z1, TI, [porta(4.0, .96)], interior=True)
-    for x in (-4.6, -2.8):
-        cama_z(s, x, -4.8, z0)
-    movel(s, (-5.4, -1.6, z0 + .9), (.5, 1.4, 1.8), 'metal')
-    movel(s, (2.6, -5.8, z0 + .38), (1.4, .8, .76), 'madeira')
-    movel(s, (4.5, -2.6, z0 + .45), (.7, 1.9, .9), 'reboco_gasto', top='reboco_gasto')                 # maca
-    movel(s, (-4.0, 4.0, z0 + .9), (.5, 1.6, 1.8), 'metal')
-    for y in (2.0, 3.0, 4.0, 5.0):
-        s.box((-1.4, y, z0 + .25), (.45, .45, .5), 'madeira', col=False, bevel=.02, lod_max=1)
-    s.loot_point((-5.4, -1.6, z0 + 1.2), 'raro', 'medico')
-    s.loot_point((2.6, -5.8, z0 + .8), 'incomum', 'medico')
-    s.loot_point((-4.0, 4.0, z0 + 1.2), 'incomum', 'medico')
+    # clínica (scripts/moveis): enfermaria, consultório, espera e arquivo
+    s.no_piso(z0)
+    s.entrada(4.0, 6.0, z0)
+    s.comodo('c04_enfermaria', x0 + TE, y0 + TE, -.86, -.06, z0)
+    s.comodo('c04_consultorio', -.74, y0 + TE, x1 - TE, -.06, z0)
+    s.comodo('c04_arquivo', x0 + TE, .06, -2.06, y1 - TE, z0)
+    s.comodo('c04_espera', -1.94, .06, xh - .06, y1 - TE, z0)
+    s.comodo('c04_hall2', xh + .06, .06, x1 - TE, y1 - TE, z0)
+    g = 'c04_enfermaria'
+    s.mov('O09', -4.6, -4.7, 0, grupo=g)
+    s.mov('O09', -2.6, -4.7, 0, grupo=g, v=0)
+    s.mov('Q02', -2.6, -4.7, 0, grupo=g, cor='azul_claro', v=1)
+    encosta(s, 'O11', 'o', x0 + TE, -1.6, grupo=g)
+    s.mov('D03', -3.6, -2.0, 0, grupo=g, estado='r')
+    g = 'c04_consultorio'
+    encosta(s, 'O01', 'l', x1 - TE, -2.6, grupo=g)
+    s.mov('O02', 4.5, -2.6, 90, grupo=g)
+    s.mov('O09', 2.9, -5.0, 90, grupo=g)
+    encosta(s, 'O11', 'n', -.06, 3.0, grupo=g)
+    encosta(s, 'O03', 'o', -.74, -1.4, grupo=g)
+    g = 'c04_espera'
+    for y in (1.0, 1.6, 2.2):
+        s.mov('K02', -1.6, y, 90, grupo=g)
+    encosta(s, 'S01', 'l', xh - .06, 2.0, grupo=g, cor='azul')
+    s.mov('D03', 0.0, 3.6, 0, grupo=g, estado='r')
+    g = 'c04_arquivo'
+    encosta(s, 'O03', 'n', y1 - TE, -5.2, grupo=g)
+    encosta(s, 'O03', 'n', y1 - TE, -4.6, grupo=g)
+    encosta(s, 'L08', 'o', x0 + TE, 2.0, grupo=g)
+    encosta(s, 'G03', 'n', y1 - TE, -3.2, grupo=g, v=1)
+    s.no_piso(None)
     faixas(s, x0, x1, y0, y1, z0, z1)
     platibanda(s, x0, x1, y0, y1, niv[2], .9, m)
     # cruz verde (placa) e toldo
@@ -251,9 +317,10 @@ def C05(s, v):
     s.wall('y', 4.0, y0 + TE, -3.0, z0, z0 + 2.8, TI, [], interior=True)
     s.wall('x', -3.0, 4.0 - TI / 2, x1 - TE, z0, z0 + 2.8, TI, [porta(5.8, .96)], interior=True)
     s.box((6.0, -5.0, z0 + 2.86), (4.0, 4.0, .12), 'concreto', bevel=0, lod_max=1)
-    movel(s, (6.6, -5.8, z0 + .38), (1.4, .8, .76), 'madeira')
-    movel(s, (7.45, -4.0, z0 + .7), (.5, 1.0, 1.4), 'metal')
-    s.loot_point((7.45, -4.0, z0 + 1.42), 'incomum', 'escritorio')
+    s.comodo('c05_escritorio', 4.06, y0 + TE, x1 - TE, -3.06)
+    encosta(s, 'O01', 'l', x1 - TE, -5.0, grupo='c05_escritorio')
+    s.mov('O02', 6.5, -5.0, 90, grupo='c05_escritorio')
+    encosta(s, 'O03', 'o', 4.06, -5.8, grupo='c05_escritorio')
     # elevador de carro (2 colunas e braços) e carro erguido
     for x in (-.4, 2.4):
         s.box((x, -3.0, z0 + 1.6), (.35, .35, 3.2), 'metal', col=True, bevel=.02)
@@ -261,12 +328,17 @@ def C05(s, v):
     s.box((1.0, -3.0, z0 + 1.95), (1.8, 4.2, .7), {'*': 'madeira_pintada', '+z': 'escuro'}, col=True, bevel=.08)
     carcaca(s, -5.0, -2.5, zr, rot=True)
     # bancadas, ferramentas
-    movel(s, (x0 + .55, 0.0, z0 + .45), (.7, 4.0, .9), 'metal', top='madeira')
-    prateleira_z(s, x0 + .4, -4.5, z0, 2.5, eixo='y', alt=2.0, prof=.5)
-    movel(s, (3.0, 2.3, z0 + .6), (2.0, .8, 1.2), 'metal')
-    s.loot_point((x0 + .55, 0.0, z0 + .92), 'incomum', 'oficina')
-    s.loot_point((x0 + .4, -4.5, z0 + 1.5), 'comum', 'oficina')
-    s.loot_point((3.0, 2.3, z0 + 1.22), 'comum', 'oficina')
+    s.comodo('c05_galpao', x0 + TE, y0 + TE, x1 - TE, y1 - TE)
+    g = 'c05_galpao'
+    encosta(s, 'G01', 'o', x0 + TE, 1.6, grupo=g)
+    encosta(s, 'G02', 'o', x0 + TE, -4.5, grupo=g)
+    encosta(s, 'G07', 'n', y1 - TE, 3.0, grupo=g)
+    encosta(s, 'G06', 'n', y1 - TE, 4.6, grupo=g)
+    encosta(s, 'G09', 'l', x1 - TE, -1.6, grupo=g)
+    s.mov('G04', 7.2, 2.2, 0, grupo=g, cor='vinho')
+    s.mov('G04', 6.55, 2.2, 0, grupo=g, v=0)
+    s.mov('G08', 6.0, .6, 30, grupo=g, v=1)
+    s.mov('D03', -1.6, 1.4, 0, grupo=g, estado='r')
     faixas(s, x0, x1, y0, y1, z0, z1)
     s.roof('duas_aguas', x0, x1, y0, y1, z1, pitch=12, overhang=.4, ridge_axis='x', mat='metal')
     s.gable_wall('y', x0 + TE / 2, y0, y1, z1, 12, TE, m)

@@ -84,6 +84,58 @@ def entulho_leve(s, x, y, z, seed):
     entulho(s, x, y, z, n=3, r=.6, mats=('reboco_gasto', 'madeira', 'tijolo'), seed=seed)
 
 
+def _b01_andar(s, k, z0, xh):
+    """Móveis de um andar do B01: apartamento A (sala ao norte, quarto ao sul) e B (cozinha, quarto e banheiro)."""
+    a = f'b01_{k}_'
+    s.no_piso(z0)
+    s.comodo(a + 'hall', -6.8, -4.8, xh - .06, 4.8, z0)
+    s.comodo(a + 'sala', xh + .06, .66, 1.54, 4.8, z0)
+    s.comodo(a + 'quarto', xh + .06, -4.8, 1.54, .54, z0)
+    s.comodo(a + 'cozinha', 1.66, -4.8, 6.8, .14, z0)
+    s.comodo(a + 'quarto2', 1.66, .26, 4.54, 4.8, z0)
+    s.comodo(a + 'banheiro', 4.66, .26, 6.8, 4.8, z0)
+    if k:
+        s.entrada(-3.8, 3.0, z0)
+    h, sl, q, c, q2, b = (a + n for n in ('hall', 'sala', 'quarto', 'cozinha', 'quarto2', 'banheiro'))
+    if k == 0:
+        encosta(s, 'D11', 'l', xh - .06, -2.4, grupo=h)
+    s.mov('D03', -5.0, 3.6, 0, grupo=h, estado='r')
+    # sala
+    encosta(s, 'S01', 'n', 4.8, -1.6, grupo=sl, cor=('verde', 'vinho', 'mostarda')[k])
+    s.mov('S04', -1.6, 3.3, 0, grupo=sl, v=0)
+    s.mov('S07', -1.6, 3.2, 0, grupo=sl, v=1, cor='azul')
+    encosta(s, 'S03', 's', .66, -.2, grupo=sl)
+    encosta(s, 'S02', 'n', 4.8, .8, grupo=sl, cor='mostarda')
+    encosta(s, 'S05', 'o', xh + .06, 3.7, grupo=sl)
+    if k == 2:
+        s.mov('D08', -.6, 2.2, 90, grupo=sl, v=1)
+    s.mov('D03', -.8, 2.0, 0, grupo=sl, estado='r')
+    # quarto
+    s.mov('Q01', -2.11, -2.2, 90, grupo=q, cor=('vinho', 'azul', 'verde')[k], v=0)
+    s.mov('Q10', -2.3, -2.2, 90, grupo=q, cor='vinho', v=1)
+    encosta(s, 'Q08', 'o', xh + .06, -3.4, grupo=q)
+    encosta(s, 'Q06', 'n', .54, .6, grupo=q)
+    encosta(s, 'Q07', 'l', 1.54, -1.0, grupo=q)
+    s.mov('D03', -.4, -3.6, 0, grupo=q, estado='r')
+    # cozinha
+    encosta(s, 'K05', 's', -4.8, 4.6, grupo=c)
+    encosta(s, 'K04', 'l', 6.8, -4.15, grupo=c)
+    encosta(s, 'K03', 'l', 6.8, -.75, grupo=c)
+    encosta(s, 'K06', 'l', 6.8, -.75, grupo=c)
+    mesa4(s, 3.6, -2.2, c, v=0)
+    s.mov('K09', 3.6, -2.2, 90, grupo=c, v=1)
+    s.mov('D03', 5.2, -1.6, 0, grupo=c, estado='r')
+    # quarto 2 e banheiro
+    encosta(s, 'Q02', 'n', 4.8, 2.6, grupo=q2, cor='azul', v=0)
+    encosta(s, 'Q03', 'n', 4.8, 2.6, grupo=q2, v=1)
+    encosta(s, 'Q05', 'n', 4.8, 4.0, grupo=q2)
+    encosta(s, 'W01', 'l', 6.8, 4.2, grupo=b)
+    encosta(s, 'W03', 's', .26, 6.33, grupo=b)
+    encosta(s, 'W02', 'n', 4.8, 5.3, grupo=b)
+    encosta(s, 'W04', 'n', 4.8, 5.3, grupo=b)
+    s.no_piso(None)
+
+
 # --------------------------------------------------------------------------
 # B01 — Prédio residencial de tijolo (14 × 10 m, 3 andares), escada de canto,
 # apartamentos abertos (abandonados) e laje com parapeito e acesso ao telhado
@@ -115,17 +167,7 @@ def B01(s, v):
         s.wall('x', .2, 1.6 + TI / 2, x1 - TE, z0, z1, TI, [vao(4.0, 1.8)], interior=True)
         s.wall('y', 4.6, .2, y1 - TE, z0, z1, TI, [porta(2.4, .96)], interior=True)
         faixas(s, x0, x1, y0, y1, z0, z1 + (PISO2 if k < N - 1 else 0))
-        # móveis e loot (cada andar com uma variação)
-        if k != 1:
-            cama_z(s, -2.0, 3.6, z0)
-        if k < 2:
-            movel(s, (-1.2, -3.0, z0 + .38), (1.4, .9, .76), 'madeira')
-        movel(s, (x1 - .45, -3.4, z0 + .45), (.6, 2.2, .9), 'madeira', top='concreto')
-        movel(s, (6.2, 4.45, z0 + .4), (.5, .4, .8), 'azulejo', col=False)
-        movel(s, (.6, 4.45, z0 + .95), (1.2, .55, 1.9), 'madeira')
-        entulho_leve(s, 3.2, -2.0 + k, z0 + .02, seed=20 + k)
-        s.loot_point((x1 - .45, -3.4, z0 + .92), 'comum', 'cozinha')
-        s.loot_point((.6, 4.45, z0 + .6), 'comum' if k < 2 else 'incomum', 'quarto')
+        _b01_andar(s, k, z0, xh)
     # cobertura: laje com parapeito e casinha da escada
     zt = niv[N]
     laje(s, x0, x1, y0, y1, zt, furo=furos[N])
@@ -171,6 +213,63 @@ def letreiro(s, cx, y, z, w, mat='madeira_pintada'):
     s.box((cx, y, z), (w, .08, .55), mat, bevel=.01, lod_max=1)
 
 
+def _b02_andar(s, k, z0, xh):
+    """Móveis de um andar do B02: cozinha, quarto e banheiro a oeste, sala e quarto grande no meio."""
+    a = f'b02_{k}_'
+    s.no_piso(z0)
+    s.comodo(a + 'hall', xh + .06, -5.8, 7.8, 5.8, z0)
+    s.comodo(a + 'cozinha', -7.8, -5.8, -2.66, .94, z0)
+    s.comodo(a + 'quarto', -7.8, 1.06, -4.66, 5.8, z0)
+    s.comodo(a + 'banheiro', -4.54, 1.06, -2.66, 5.8, z0)
+    s.comodo(a + 'sala', -2.54, -5.8, xh - .06, 1.54, z0)
+    s.comodo(a + 'quarto2', -2.54, 1.66, xh - .06, 5.8, z0)
+    if k:
+        s.entrada(5.0, 3.0, z0)
+    h, c, q, b, sl, q2 = (a + n for n in ('hall', 'cozinha', 'quarto', 'banheiro', 'sala', 'quarto2'))
+    if k == 0:
+        encosta(s, 'D11', 'o', xh + .06, -3.0, grupo=h)
+    s.mov('D03', 5.2, 3.6, 0, grupo=h, estado='r')
+    # cozinha
+    encosta(s, 'K05', 'o', -7.8, -1.0, grupo=c)
+    encosta(s, 'K06', 'o', -7.8, -1.0, grupo=c)
+    encosta(s, 'K04', 'n', .94, -7.4, grupo=c)
+    encosta(s, 'K03', 'n', .94, -3.6, grupo=c)
+    mesa4(s, -4.6, -3.2, c, v=0)
+    mesa4(s, -4.6, -3.2, c, mesa='K10', cad=0, v=1)
+    s.mov('D03', -6.0, -4.6, 0, grupo=c, estado='r')
+    # quarto
+    encosta(s, 'Q01', 'n', 5.8, -6.6, grupo=q, cor=('vinho', 'azul', 'verde', 'mostarda')[k])
+    encosta(s, 'Q08', 'n', 5.8, -5.5, grupo=q)
+    encosta(s, 'Q05', 's', 1.06, -7.0, grupo=q, v=0)
+    encosta(s, 'Q07', 's', 1.06, -7.0, grupo=q, v=1)
+    s.mov('D03', -6.0, 2.2, 0, grupo=q, estado='r')
+    # banheiro
+    encosta(s, 'W01', 'n', 5.8, -4.1, grupo=b)
+    encosta(s, 'W03', 'n', 5.8, -3.2, grupo=b)
+    encosta(s, 'W02', 'l', -2.66, 4.25, grupo=b)
+    encosta(s, 'W04', 'l', -2.66, 4.25, grupo=b)
+    # sala
+    encosta(s, 'S01', 'o', -2.54, -3.2, grupo=sl, cor=('mostarda', 'verde', 'vinho', 'azul')[k])
+    s.mov('S04', -1.2, -3.2, 90, grupo=sl, v=0)
+    s.mov('S07', -1.2, -3.2, 90, grupo=sl, v=1, cor='vinho')
+    encosta(s, 'S03', 'l', xh - .06, -2.6, grupo=sl)
+    encosta(s, 'S02', 's', -5.8, 3.0, grupo=sl, cor='verde')
+    encosta(s, 'S05', 'n', 1.54, -1.6, grupo=sl)
+    s.mov('D03', 1.0, -3.6, 0, grupo=sl, estado='r')
+    if k == 3:
+        s.mov('D08', 1.4, -1.6, 90, grupo=sl, v=1)
+    # quarto grande com escrivaninha
+    encosta(s, 'Q01', 'n', 5.8, .4, grupo=q2, cor='azul', v=0)
+    encosta(s, 'Q02', 'n', 5.8, .4, grupo=q2, cor='verde', v=1)
+    encosta(s, 'Q08', 'n', 5.8, -.7, grupo=q2)
+    encosta(s, 'Q06', 'n', 5.8, 3.2, grupo=q2)
+    encosta(s, 'Q07', 'o', -2.54, 4.0, grupo=q2)
+    encosta(s, 'O01', 'l', xh - .06, 3.0, grupo=q2)
+    s.mov('O02', 3.1, 3.0, -90, grupo=q2)
+    s.mov('D03', 1.4, 2.6, 0, grupo=q2, estado='r')
+    s.no_piso(None)
+
+
 # --------------------------------------------------------------------------
 # B02 — Prédio com sacadas (16 × 12 m, 4 andares), caixa-d'água na cobertura
 # --------------------------------------------------------------------------
@@ -201,19 +300,12 @@ def B02(s, v):
                'x1': [janela(3.6, .9)]}
         fachada(s, x0, x1, y0, y1, z0, z1, ops, m, shutters=(k > 0), grille=(k == 0))
         s.wall('y', xh, y0 + TE, y1 - TE, z0, z1, TI, [porta(yb + .75, 1.0)], interior=True)
-        s.wall('y', -2.6, y0 + TE, y1 - TE, z0, z1, TI, [porta(1.2, .96)], interior=True)
-        s.wall('x', 1.0, x0 + TE, -2.6 - TI / 2, z0, z1, TI, [porta(-5.0, .96)], interior=True)
+        s.wall('y', -2.6, y0 + TE, y1 - TE, z0, z1, TI, [porta(-.6, .96)], interior=True)     # porta para a cozinha (antes caía no encontro com a parede y=1)
+        s.wall('x', 1.0, x0 + TE, -2.6 - TI / 2, z0, z1, TI, [porta(-5.3, .96)], interior=True)
         s.wall('x', 1.6, -2.6 + TI / 2, xh - TI / 2, z0, z1, TI, [porta(0.0, .96), vao(2.4, 1.4)], interior=True)
         s.wall('y', -4.6, 1.0, y1 - TE, z0, z1, TI, [porta(3.2, .96)], interior=True)
         faixas(s, x0, x1, y0, y1, z0, z1 + (PISO2 if k < N - 1 else 0))
-        cama_z(s, -6.0, 3.4, z0)
-        cama_z(s, .4, 3.6, z0, rot=True)
-        movel(s, (-4.0, -3.4, z0 + .38), (1.4, .9, .76), 'madeira')
-        movel(s, (x0 + .45, -1.0, z0 + .45), (.6, 2.0, .9), 'madeira', top='concreto')
-        movel(s, (-3.6, 5.45, z0 + .4), (.5, .4, .8), 'azulejo', col=False)
-        movel(s, (2.6, 5.5, z0 + .95), (1.2, .55, 1.9), 'madeira')
-        s.loot_point((x0 + .45, -1.0, z0 + .92), 'comum', 'cozinha')
-        s.loot_point((2.6, 5.5, z0 + .6), 'comum' if k % 2 else 'incomum', 'quarto')
+        _b02_andar(s, k, z0, xh)
     zt = niv[N]
     laje(s, x0, x1, y0, y1, zt, furo=furos[N])
     parapeito(s, x0, x1, y0, y1, zt, 1.0, m)
@@ -224,6 +316,52 @@ def B02(s, v):
     degraus(s, 'x', y0 + TE / 2, -2.0, 1.0, -1)
     s.box((xa - .6, y0 - .7, niv[0] + 2.5), (2.6, 1.4, .12), 'concreto', bevel=.01, lod_max=1)
     s.barrado = (1.1, v.get('barra', 'concreto'))
+
+
+def _b03_apto(s, k, n, z0, cx):
+    """Apartamento de uma ala do B03: sala com cozinha na frente, dois quartos atrás."""
+    a = f'b03_{k}{"oe"[n]}_'
+    fora, face_fora = ('o', cx - 3.8) if n == 0 else ('l', cx + 3.8)
+    dentro = -1 if n == 0 else 1
+    s.no_piso(z0)
+    s.comodo(a + 'sala', cx - 3.8, -5.8, cx + 3.8, .54, z0)
+    s.comodo(a + 'quartoA', cx - 3.8, .66, cx - .06, 5.8, z0)
+    s.comodo(a + 'quartoB', cx + .06, .66, cx + 3.8, 5.8, z0)
+    sl, qa, qb = a + 'sala', a + 'quartoA', a + 'quartoB'
+    cor = ('verde', 'vinho', 'mostarda', 'azul', 'cinza')[(k + n) % 5]
+    if k >= 2:
+        # andares de cima: apartamentos esvaziados (só o que não dava para levar), como no plano
+        encosta(s, 'K05', 's', -5.8, cx + 2.0, grupo=sl)
+        s.mov('D09', cx - 1.0, -3.0, (k * 40 + n * 90) % 360, grupo=sl)
+        s.mov('D03', cx + 1.4, -2.0, 0, grupo=sl, estado='r')
+        s.mov('Q10', cx - 2.2, 4.4, 90, grupo=qa, cor=cor, v=0)
+        if (k + n) % 3 == 0:
+            s.mov('D08', cx + 2.0, 3.6, 0, grupo=qb, v=1)
+        s.no_piso(None)
+        return
+    encosta(s, 'K05', 's', -5.8, cx + 2.0, grupo=sl)
+    encosta(s, 'K06', 's', -5.8, cx + 2.0, grupo=sl)
+    encosta(s, 'K04', 's', -5.8, cx + 3.25, grupo=sl)
+    encosta(s, 'K03', 's', -5.8, cx + .85, grupo=sl)
+    mesa4(s, cx + 1.6, -3.0, sl, v=0)
+    s.mov('K09', cx + 1.6, -3.0, 0, grupo=sl, v=1)
+    encosta(s, 'S01', fora, face_fora, -1.9, grupo=sl, cor=cor)
+    s.mov('S04', face_fora - dentro * 1.45, -1.9, 90, grupo=sl, v=0)
+    encosta(s, 'S03', 's', -5.8, cx - 1.0, grupo=sl)
+    s.mov('D03', cx - .6, -3.4, 0, grupo=sl, estado='r')
+    # quarto A: casal
+    encosta(s, 'Q01', 'n', 5.8, cx - 2.4, grupo=qa, cor=cor)
+    encosta(s, 'Q08', 'n', 5.8, cx - 1.3, grupo=qa)
+    encosta(s, 'Q05', 'o', cx - 3.8, 2.0, grupo=qa, v=0)
+    encosta(s, 'Q06', 'o', cx - 3.8, 2.0, grupo=qa, v=1)
+    s.mov('D03', cx - 2.0, 2.0, 0, grupo=qa, estado='r')
+    # quarto B: dois solteiros ou beliche
+    encosta(s, 'Q02', 'n', 5.8, cx + 1.4, grupo=qb, cor='azul', v=0)
+    encosta(s, 'Q02', 'n', 5.8, cx + 3.0, grupo=qb, cor='rosa', v=0)
+    encosta(s, 'Q03', 'n', 5.8, cx + 3.0, grupo=qb, v=1)
+    encosta(s, 'Q11', 'n', 5.8, cx + 1.6, grupo=qb, v=1)
+    encosta(s, 'Q07', 's', .66, cx + 2.8, grupo=qb)
+    s.no_piso(None)
 
 
 # --------------------------------------------------------------------------
@@ -262,14 +400,7 @@ def B03(s, v):
             # apartamento: sala na frente, dois quartos atrás
             s.wall('x', .6, a0 + TE, a1 - TE, z0, z1, TI, [porta(cx - 2.0, .96), vao(cx + 1.6, 1.4)], interior=True)
             s.wall('y', cx, .6, Y1 - TE, z0, z1, TI, [porta(3.4, .96)], interior=True)
-            cama_z(s, cx - 2.2, 4.4, z0, rot=True)
-            movel(s, (cx + 2.0, Y0 + .5, z0 + .45), (2.0, .6, .9), 'madeira', top='concreto')
-            movel(s, (a0 + .45 if n == 0 else a1 - .45, -2.0, z0 + .38), (.6, 1.4, .76), 'madeira')
-            if (k + n) % 2 == 0:
-                s.loot_point((cx + 2.0, Y0 + .5, z0 + .92), 'comum', 'cozinha')
-            else:
-                entulho_leve(s, cx - 1.0, -2.5, z0 + .02, seed=40 + k * 2 + n)
-                s.loot_point((cx - 2.2, 4.4, z0 + .5), 'comum', 'quarto')
+            _b03_apto(s, k, n, z0, cx)
         # bloco central da escada: frente e fundos
         frente = [porta(0.0, 1.4)] if k == 0 else [janela(-2.6, 1.0), janela(2.6, 1.0)]
         s.wall('x', cy0 + TE / 2, -4.0, 4.0, z0, z1, TE, frente, ext=-1, mat_ext=m, grille=(k == 0))
@@ -287,7 +418,13 @@ def B03(s, v):
     caixa_dagua(s, -8.0, 0.0, zt)
     caixa_dagua(s, 8.0, 0.0, zt)
     s.loot_point((10.0, 4.5, zt + .1), 'raro', 'telhado')
-    s.loot_point((-1.6, -3.4, niv[0] + .1), 'comum', 'hall')
+    s.mov('D08', 8.0, -4.0, 90, z=zt, grupo='b03_telhado')
+    for k in range(N):
+        s.comodo(f'b03_{k}_hall', -3.8, -3.8, 3.8, 3.8, niv[k])
+        if k:
+            s.entrada(-2.4, 2.0, niv[k])
+        s.mov('D03', 2.4, -2.6 + k * .4, k * 70, z=niv[k], grupo=f'b03_{k}_hall', estado='r')
+    s.mov('D11', -3.79 + .21, -2.6, 90, grupo='b03_0_hall')
     degraus(s, 'x', cy0 + TE / 2, 0.0, 1.4, -1)
     degraus(s, 'x', cy1 - TE / 2, -2.6, 1.0, 1)
     s.box((0, cy0 - .7, niv[0] + 2.5), (2.6, 1.4, .12), 'concreto', bevel=.01, lod_max=1)
@@ -324,18 +461,40 @@ def B04(s, v):
     s.wall('y', -1.4, y0 + TE, y1 - TE, z0, z1, TI, [porta(3.5, .96)], interior=True)
     s.wall('y', 4.4, y0 + TE, y1 - TE, z0, z1, TI, [], interior=True)
     s.wall('x', 2.4, -1.4 + TI / 2, 4.4 - TI / 2, z0, z1, TI, [porta(0.0, .96)], interior=True)
-    # lojas: farmácia (prateleiras), loja de ferragens (bancadas), loja vazia
-    for y in (-3.5, -1.0, 1.5):
-        prateleira(s, xh + .4, y, 2.0, eixo='y')
-    movel(s, (-4.5, -3.6, z0 + .5), (2.4, .6, 1.0), 'madeira', top='concreto')
-    prateleira(s, 4.0, -2.0, 3.0, eixo='y')
-    movel(s, (1.5, -1.5, z0 + .45), (2.4, 1.0, .9), 'metal')
-    movel(s, (1.5, 4.0, z0 + .6), (2.0, 1.2, 1.2), 'madeira')
-    entulho_leve(s, 7.0, 0.0, z0 + .02, seed=51)
-    s.loot_point((xh + .4, -1.0, z0 + 1.2), 'incomum', 'farmacia')
-    s.loot_point((-4.5, -3.6, z0 + 1.02), 'comum', 'farmacia')
-    s.loot_point((1.5, -1.5, z0 + .92), 'incomum', 'ferragens')
-    s.loot_point((1.5, 4.0, z0 + 1.22), 'comum', 'deposito')
+    # lojas (scripts/moveis): roupas, eletro com depósito, papelaria
+    s.comodo('b04_hall', x0 + TE, y0 + TE, xh - .06, y1 - TE, z0)
+    s.comodo('b04_roupas', xh + .06, y0 + TE, -1.46, y1 - TE, z0)
+    s.comodo('b04_eletro', -1.34, y0 + TE, 4.34, 2.34, z0)
+    s.comodo('b04_deposito', -1.34, 2.46, 4.34, y1 - TE, z0)
+    s.comodo('b04_papelaria', 4.46, y0 + TE, x1 - TE, y1 - TE, z0)
+    encosta(s, 'D11', 'l', xh - .06, 3.0, grupo='b04_hall')
+    g = 'b04_roupas'
+    s.mov('L01', -4.5, 3.0, 0, grupo=g)
+    s.mov('L10', -3.8, -2.2, 0, grupo=g)
+    s.mov('L10', -3.8, .4, 0, grupo=g, v=0)
+    s.mov('L10', -3.6, .4, 20, grupo=g, v=1)
+    encosta(s, 'G02', 'o', xh + .06, -1.0, grupo=g)
+    encosta(s, 'Q05', 'l', -1.46, -.8, grupo=g, v=1)
+    s.mov('D03', -2.6, -.9, 0, grupo=g, estado='r')
+    g = 'b04_eletro'
+    s.mov('L01', 1.5, .8, 0, grupo=g)
+    encosta(s, 'S03', 'l', 4.34, -3.5, grupo=g)
+    encosta(s, 'S03', 'l', 4.34, -2.0, grupo=g)
+    encosta(s, 'S03', 'o', -1.34, -3.0, grupo=g)
+    encosta(s, 'G02', 'o', -1.34, -1.4, grupo=g, v=1)
+    s.mov('D03', 2.0, -2.0, 0, grupo=g, estado='r')
+    g = 'b04_deposito'
+    encosta(s, 'G02', 'n', y1 - TE, -.5, grupo=g)
+    encosta(s, 'G03', 'n', y1 - TE, 3.4, grupo=g)
+    s.mov('G05', 3.2, 3.5, 0, grupo=g)
+    g = 'b04_papelaria'
+    s.mov('L01', 7.1, 2.4, 0, grupo=g)
+    for x in (5.1, 6.2):
+        encosta(s, 'S05', 'n', y1 - TE, x, grupo=g)
+    encosta(s, 'S05', 'l', x1 - TE, -3.0, grupo=g)
+    encosta(s, 'S05', 'l', x1 - TE, -1.9, grupo=g, v=0)
+    encosta(s, 'G03', 'n', y1 - TE, 8.9, grupo=g, v=1)
+    s.mov('D03', 6.4, -1.0, 0, grupo=g, estado='r')
     # escritórios em cima
     z0, z1 = niv[1], niv[1] + PD
     fachada(s, x0, x1, y0, y1, z0, z1, {'y0': [janela(xa + .55, 1.0)] + [janela(x, 1.6) for x in (-5.0, -2.2, .6, 3.4, 6.2, 8.6)],
@@ -346,11 +505,43 @@ def B04(s, v):
     s.wall('x', -.8, xh + TI / 2, x1 - TE, z0, z1, TI, [porta(-1.0, .96), porta(5.0, .96)], interior=True)
     s.wall('y', -1.0 + 2.5, y0 + TE, -.8, z0, z1, TI, [], interior=True)
     s.wall('y', 3.8, .8, y1 - TE, z0, z1, TI, [], interior=True)
-    for (x, y) in ((-4.0, -3.5), (3.6, -3.5), (-1.0, 3.6), (6.5, 3.6)):
-        movel(s, (x, y, z0 + .38), (1.6, .8, .76), 'madeira')
-    movel(s, (x1 - .45, -3.0, z0 + .7), (.6, 1.0, 1.4), 'metal')
-    s.loot_point((x1 - .45, -3.0, z0 + 1.42), 'incomum', 'escritorio')
-    s.loot_point((-1.0, 3.6, z0 + .8), 'comum', 'escritorio')
+    # escritórios (scripts/moveis)
+    s.no_piso(z0)
+    s.entrada(-7.0, 3.0, z0)
+    s.comodo('b04_hall2', x0 + TE, y0 + TE, xh - .06, y1 - TE, z0)
+    s.comodo('b04_corredor', xh + .06, -.74, x1 - TE, .74, z0)
+    s.comodo('b04_esc_so', xh + .06, y0 + TE, 1.44, -.86, z0)
+    s.comodo('b04_esc_se', 1.56, y0 + TE, x1 - TE, -.86, z0)
+    s.comodo('b04_esc_no', xh + .06, .86, 3.74, y1 - TE, z0)
+    s.comodo('b04_esc_ne', 3.86, .86, x1 - TE, y1 - TE, z0)
+
+    def mesa_esc(x, y, g, **kw):
+        s.mov('O01', x, y, 0, grupo=g, **kw)
+        s.mov('O02', x, y - .7, 180, grupo=g, **kw)
+    g = 'b04_esc_so'
+    mesa_esc(-4.0, -3.5, g)
+    mesa_esc(-.6, -3.5, g, v=0)
+    encosta(s, 'O03', 'o', xh + .06, -2.0, grupo=g)
+    encosta(s, 'O03', 'o', xh + .06, -1.45, grupo=g)
+    s.mov('D03', -2.4, -2.0, 0, grupo=g, estado='r')
+    g = 'b04_esc_se'
+    mesa_esc(3.6, -3.5, g)
+    mesa_esc(7.0, -3.5, g, v=1)
+    encosta(s, 'O03', 'n', -.86, 8.6, grupo=g)
+    encosta(s, 'S05', 'n', -.86, 2.4, grupo=g)
+    g = 'b04_esc_no'
+    for x in (-4.0, -1.0, 2.0):
+        mesa_esc(x, 3.6, g)
+    encosta(s, 'O03', 'n', y1 - TE, -5.6, grupo=g)
+    encosta(s, 'O03', 'n', y1 - TE, -5.05, grupo=g)
+    encosta(s, 'S05', 'n', y1 - TE, .4, grupo=g)
+    s.mov('D03', -2.5, 1.8, 0, grupo=g, estado='r')
+    g = 'b04_esc_ne'
+    mesa_esc(6.5, 3.6, g)
+    encosta(s, 'S01', 'l', x1 - TE, 4.6, grupo=g, cor='grafite')
+    encosta(s, 'O03', 'o', 3.86, 4.5, grupo=g)
+    s.mov('D03', 0.0, 0.0, 0, grupo='b04_corredor', estado='r')
+    s.no_piso(None)
     faixas(s, x0, x1, y0, y1, niv[0], niv[1])
     faixas(s, x0, x1, y0, y1, niv[1], niv[2])
     platibanda(s, x0, x1, y0, y1, niv[2], 1.0, m)
@@ -359,6 +550,73 @@ def B04(s, v):
     degraus(s, 'x', y1 - TE / 2, xa + .55, 1.0, 1)
     degraus(s, 'x', y1 - TE / 2, 1.5, 1.0, 1)
     s.barrado = (1.0, v.get('barra', 'azulejo'))
+
+
+def _b05_terreo(s, z0, xh):
+    """Recepção (frente) e restaurante (fundos) do hotel."""
+    s.comodo('b05_hall', -8.8, -6.8, xh - .06, 6.8, z0)
+    s.comodo('b05_recepcao', xh + .06, -6.8, 8.8, 2.24, z0)
+    s.comodo('b05_restaurante', xh + .06, 2.36, 8.8, 6.8, z0)
+    g = 'b05_recepcao'
+    s.mov('L01', 4.6, -2.6, 0, grupo=g)
+    encosta(s, 'D01', 'n', 2.24, 4.6, grupo=g)
+    encosta(s, 'S01', 's', -6.8, -3.0, grupo=g, cor='vinho')
+    s.mov('S04', -3.0, -5.3, 0, grupo=g)
+    encosta(s, 'S02', 'o', xh + .06, -4.4, grupo=g, cor='verde')
+    encosta(s, 'S02', 's', -6.8, 6.2, grupo=g, cor='verde', v=0)
+    encosta(s, 'D06', 's', -6.8, -1.2, grupo=g)
+    s.mov('S08', -4.6, -6.3, 0, grupo=g)
+    s.mov('D03', 1.0, -1.0, 0, grupo=g, estado='r')
+    g = 'b05_restaurante'
+    encosta(s, 'L12', 'l', 8.8, 4.6, grupo=g)
+    encosta(s, 'K04', 'n', 6.8, 7.4, grupo=g)
+    encosta(s, 'L03', 'o', xh + .06, 4.6, grupo=g, v=1)
+    mesa4(s, -3.0, 4.6, g)
+    mesa4(s, .4, 4.6, g, v=0)
+    mesa4(s, .4, 4.6, g, mesa='K10', cad=0, v=1)
+    mesa4(s, 3.4, 5.6, g, cad=2)
+    s.mov('D03', 2.0, 3.2, 0, grupo=g, estado='r')
+
+
+def _b05_andar(s, k, z0, xh, quartos):
+    """Andar de quartos do hotel: 4 quartos ao sul e 4 ao norte do corredor."""
+    s.no_piso(z0)
+    s.comodo(f'b05_{k}_hall', -8.8, -6.8, xh - .06, 6.8, z0)
+    s.comodo(f'b05_{k}_corredor', xh + .06, .26, 8.8, 1.74, z0)
+    s.entrada(-6.0, 3.0, z0)
+    s.mov('D03', 1.0 + k, 1.0, 0, grupo=f'b05_{k}_corredor', estado='r')
+    for n, (a, b) in enumerate(quartos):
+        af, bf = a + .06, (b - .06) if n < 3 else b
+        c = (af + bf) / 2
+        cor = ('vinho', 'azul', 'verde', 'mostarda', 'creme')[(n + k) % 5]
+        g = f'b05_{k}{n}s'
+        s.comodo(g, af, -6.8, bf, .14, z0)
+        if k >= 2:
+            # andares de cima: só as camas (o hotel foi esvaziado), como no plano (8 quartos montados)
+            encosta(s, 'Q02', 's', -6.8, c, grupo=g, cor=cor)
+            s.mov('D03', c, -3.2, 0, grupo=g, estado='r')
+            g = f'b05_{k}{n}n'
+            s.comodo(g, af, 1.86, bf, 6.8, z0)
+            encosta(s, 'Q02', 'n', 6.8, c, grupo=g, cor=cor)
+            continue
+        encosta(s, 'Q01', 's', -6.8, c, grupo=g, cor=cor, v=0)
+        encosta(s, 'Q08', 's', -6.8, c + 1.1, grupo=g, v=0)
+        encosta(s, 'Q02', 's', -6.8, c - .75, grupo=g, cor=cor, v=1)
+        encosta(s, 'Q02', 's', -6.8, c + .75, grupo=g, cor=cor, v=1)
+        encosta(s, 'K11', 'n', .14, bf - .4, grupo=g)
+        encosta(s, 'S03', 'l', bf, -2.6, grupo=g)
+        encosta(s, 'Q05', 'o', af, -2.2, grupo=g)
+        s.mov('D03', c, -3.2, 0, grupo=g, estado='r')
+        g = f'b05_{k}{n}n'
+        s.comodo(g, af, 1.86, bf, 6.8, z0)
+        encosta(s, 'Q01', 'n', 6.8, c, grupo=g, cor=cor, v=1)
+        encosta(s, 'Q08', 'n', 6.8, c - 1.1, grupo=g, v=1)
+        encosta(s, 'Q02', 'n', 6.8, c - .75, grupo=g, cor=cor, v=0)
+        encosta(s, 'Q02', 'n', 6.8, c + .75, grupo=g, cor=cor, v=0)
+        encosta(s, 'K11', 's', 1.86, af + .4, grupo=g)
+        encosta(s, 'S03', 'o', af, 4.0, grupo=g)
+        s.mov('D03', c, 3.4, 0, grupo=g, estado='r')
+    s.no_piso(None)
 
 
 # --------------------------------------------------------------------------
@@ -393,31 +651,14 @@ def B05(s, v):
         if k == 0:
             # recepção (frente), restaurante (fundos)
             s.wall('x', cy1 + .5, xh + TI / 2, x1 - TE, z0, z1, TI, [vao(-1.0, 1.8), porta(4.5, .96)], interior=True)
-            movel(s, (1.0, -3.5, z0 + .55), (3.6, .7, 1.1), 'madeira', top='concreto')
-            movel(s, (1.0, -2.55, z0 + 1.0), (2.4, .4, 2.0), 'madeira')
-            for (x, y) in ((-3.5, 4.5), (0.0, 4.5), (3.5, 5.2)):
-                s.box((x, y, z0 + .75), (1.2, 1.2, .06), 'madeira', bevel=.01, lod_max=1)
-                s.box((x, y, z0 + .38), (.12, .12, .72), 'metal', col=True, bevel=0, lod_max=1)
-            movel(s, (x1 - .45, 4.5, z0 + .45), (.6, 3.0, .9), 'metal', top='concreto')
-            s.loot_point((1.0, -3.5, z0 + 1.12), 'incomum', 'recepcao')
-            s.loot_point((1.0, -2.55, z0 + 1.2), 'comum', 'recepcao')
-            s.loot_point((x1 - .45, 4.5, z0 + .92), 'comum', 'cozinha')
+            _b05_terreo(s, z0, xh)
         else:
             s.wall('x', cy0, xh + TI / 2, x1 - TE, z0, z1, TI, [porta(a + .8, .96) for (a, b) in quartos], interior=True)
             s.wall('x', cy1, xh + TI / 2, x1 - TE, z0, z1, TI, [porta(b - .8, .96) for (a, b) in quartos], interior=True)
             for (a, b) in quartos[1:]:
                 s.wall('y', a, y0 + TE, cy0 - TI / 2, z0, z1, TI, [], interior=True)
                 s.wall('y', a, cy1 + TI / 2, y1 - TE, z0, z1, TI, [], interior=True)
-            for n, (a, b) in enumerate(quartos):
-                c = (a + b) / 2
-                cama_z(s, c - .3, -4.6, z0)
-                cama_z(s, c + .3, 4.6, z0)
-                movel(s, (b - .4, -1.2, z0 + .4), (.5, .5, .8), 'madeira')
-                if (n + k) % 2 == 0:
-                    s.loot_point((b - .4, -1.2, z0 + .82), 'comum', 'quarto')
-                else:
-                    s.loot_point((c + .3, 4.6, z0 + .5), 'comum' if (n + k) % 3 else 'incomum', 'quarto')
-            entulho_leve(s, 3.0 + k, 1.0, z0 + .02, seed=60 + k)
+            _b05_andar(s, k, z0, xh, quartos)
         faixas(s, x0, x1, y0, y1, z0, z1 + (PISO2 if k < N - 1 else 0))
     # terraço
     zt = niv[N]
@@ -472,6 +713,63 @@ def parede_diag(s, p0, p1, z0, z1, t, mat, vao_c=None, vao_w=1.2, vao_top=2.3):
         peca(a, b, z0 + vao_top, z1, col=False)
 
 
+def _b06_bar(s, z0, xh):
+    """Bar do térreo do B06: balcão, bebidas, sinuca e mesas; cozinha e depósito atrás."""
+    s.comodo('b06_hall', -5.8, -5.8, xh - .06, 5.8, z0)
+    s.comodo('b06_bar', xh + .06, -2.8, 5.8, 2.54, z0)
+    s.comodo('b06_cozinha', xh + .06, 2.66, 2.94, 5.8, z0)
+    s.comodo('b06_deposito', 3.06, 2.66, 5.8, 5.8, z0)
+    g = 'b06_bar'
+    s.mov('L01', .6, -.2, 0, grupo=g)
+    encosta(s, 'L04', 'n', 2.54, -1.2, grupo=g)
+    encosta(s, 'L03', 'n', 2.54, 3.0, grupo=g)
+    for x in (-.3, .6, 1.5):
+        s.mov('L07', x, -1.0, 0, grupo=g)
+    s.mov('L11', 3.7, -1.0, 0, grupo=g, v=0)
+    s.mov('L06', 3.7, -1.0, 0, grupo=g, v=1, cor='vinho')
+    s.mov('L06', -1.0, -3.8, 0, grupo=g)
+    s.mov('L06', 1.4, -4.4, 0, grupo=g, cor='mostarda')
+    s.mov('D03', .6, -2.4, 0, grupo=g, estado='r')
+    g = 'b06_cozinha'
+    encosta(s, 'L12', 'n', 5.8, 0.0, grupo=g)
+    encosta(s, 'K04', 'n', 5.8, 2.4, grupo=g)
+    encosta(s, 'K05', 'o', xh + .06, 4.0, grupo=g)
+    g = 'b06_deposito'
+    encosta(s, 'G03', 'n', 5.8, 3.8, grupo=g)
+    s.mov('G04', 3.5, 3.2, 0, grupo=g, cor='vinho')
+    s.mov('G04', 3.5, 3.85, 0, grupo=g, v=0)
+
+
+def _b06_apto(s, k, z0, xh):
+    """Apartamento inteiro de um andar do B06: sala com cozinha, quarto de casal e quarto de solteiro."""
+    a = f'b06_{k}_'
+    s.no_piso(z0)
+    s.entrada(-3.5, 3.0, z0)
+    s.comodo(a + 'hall', -5.8, -5.8, xh - .06, 5.8, z0)
+    s.comodo(a + 'sala', xh + .06, -5.8, 5.8, 1.34, z0)
+    s.comodo(a + 'quarto', xh + .06, 1.46, 1.54, 5.8, z0)
+    s.comodo(a + 'quarto2', 1.66, 1.46, 5.8, 5.8, z0)
+    sl, q, q2 = a + 'sala', a + 'quarto', a + 'quarto2'
+    encosta(s, 'S01', 'o', xh + .06, -2.6, grupo=sl, cor=('vinho', 'verde')[k - 1])
+    s.mov('S04', -.9, -2.6, 90, grupo=sl)
+    encosta(s, 'S03', 's', -5.8, 1.0, grupo=sl)
+    encosta(s, 'K05', 'n', 1.34, 1.2, grupo=sl)
+    encosta(s, 'K06', 'n', 1.34, 1.2, grupo=sl)
+    encosta(s, 'K04', 'n', 1.34, 2.3, grupo=sl)
+    encosta(s, 'K03', 'l', 5.8, -1.6, grupo=sl)
+    mesa4(s, 2.6, -2.2, sl, v=0)
+    s.mov('K09', 2.6, -2.2, 0, grupo=sl, v=1)
+    s.mov('D03', .4, -4.2, 0, grupo=sl, estado='r')
+    encosta(s, 'Q01', 'n', 5.8, -.6, grupo=q, cor='azul')
+    encosta(s, 'Q08', 'n', 5.8, .6, grupo=q)
+    encosta(s, 'Q05', 'o', xh + .06, 3.0, grupo=q)
+    encosta(s, 'Q02', 'n', 5.8, 4.9, grupo=q2, cor='mostarda', v=0)
+    encosta(s, 'Q03', 'n', 5.8, 4.9, grupo=q2, v=1)
+    encosta(s, 'Q07', 'l', 5.8, 3.0, grupo=q2)
+    s.mov('D03', 3.4, 2.4, 0, grupo=q2, estado='r')
+    s.no_piso(None)
+
+
 def B06(s, v):
     s.floor = FH
     N = 3
@@ -505,16 +803,7 @@ def B06(s, v):
     s.wall('y', xh, y0 + TE, y1 - TE, z0, z1, TI, [porta(yb + .75, 1.0)], interior=True)
     s.wall('x', 2.6, xh + TI / 2, x1 - TE, z0, z1, TI, [porta(1.0, .96), porta(4.6, .96)], interior=True)
     s.wall('y', 3.0, 2.6, y1 - TE, z0, z1, TI, [], interior=True)
-    # bar
-    movel(s, (0.0, -.6, z0 + .55), (3.6, .7, 1.1), 'madeira', top='concreto')
-    movel(s, (0.0, 2.25, z0 + 1.0), (3.6, .4, 2.0), 'madeira')
-    for (x, y) in ((-1.6, -3.8), (1.4, -4.0)):
-        s.box((x, y, z0 + .75), (1.0, 1.0, .06), 'madeira', bevel=.01, lod_max=1)
-        s.box((x, y, z0 + .38), (.12, .12, .72), 'metal', col=True, bevel=0, lod_max=1)
-    movel(s, (x1 - .45, 4.2, z0 + .45), (.6, 2.2, .9), 'metal', top='concreto')
-    s.loot_point((0.0, 2.25, z0 + 1.2), 'comum', 'bar')
-    s.loot_point((0.0, -.6, z0 + 1.12), 'incomum', 'bar')
-    s.loot_point((x1 - .45, 4.2, z0 + .92), 'comum', 'cozinha')
+    _b06_bar(s, z0, xh)
     faixas(s, x0, x1, y0, y1, z0, z1 + PISO2)
     s.box((x1 - C / 2 - .3, y0 + C / 2 - .3, z1 - .1), (2.6, .08, .5), 'madeira_pintada', bevel=0, lod_max=1)   # letreiro no chanfro (aprox.)
     # andares de cima: apartamentos inteiros, com sacada na esquina
@@ -533,11 +822,7 @@ def B06(s, v):
         s.wall('y', xh, y0 + TE, y1 - TE, z0, z1, TI, [porta(yb + .75, 1.0)], interior=True)
         s.wall('x', 1.4, xh + TI / 2, x1 - TE, z0, z1, TI, [porta(-1.0, .96), vao(3.6, 1.4)], interior=True)
         s.wall('y', 1.6, 1.4, y1 - TE, z0, z1, TI, [porta(2.8, .96)], interior=True)
-        cama_z(s, -.8, 4.2, z0)
-        movel(s, (3.6, 5.45, z0 + .45), (1.8, .6, .9), 'madeira', top='concreto')
-        movel(s, (1.0, -3.0, z0 + .38), (1.4, .9, .76), 'madeira')
-        s.loot_point((3.6, 5.45, z0 + .92), 'comum', 'cozinha')
-        s.loot_point((-.8, 4.2, z0 + .5), 'comum' if k == 1 else 'incomum', 'quarto')
+        _b06_apto(s, k, z0, xh)
         faixas(s, x0, x1, y0, y1, z0, z1 + (PISO2 if k < N - 1 else 0))
     platibanda(s, x0, x1, y0, y1, niv[N], .9, m)
     degraus(s, 'x', y1 - TE / 2, xa + .55, 1.0, 1)

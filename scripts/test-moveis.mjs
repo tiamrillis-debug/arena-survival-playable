@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Teste dos móveis (plano de mobília, lotes M0 e M1) no mapa da Vila Esperança.
-// Para as casas mobiliadas (R01 a R15; SO=R03,R04 testa só essas): móveis montados e visíveis por dentro, escondidos
+// Teste dos móveis (plano de mobília, lotes M0 a M2) no mapa da Vila Esperança.
+// Para as construções mobiliadas (R01 a R15, B01 a B06, C01 a C06; SO=R03,B01 testa só essas): móveis montados e visíveis por dentro, escondidos
 // de longe, poucas malhas por casa, colisões e pontos de vasculhar dos móveis, entrada
 // pela porta da frente sem enroscar, vasculhar segurando E. Salva prints em /tmp/moveis.
 //
@@ -31,7 +31,7 @@ await page.goto(url + '?mapa=blender&graficos=alto'); await page.waitForTimeout(
 await page.click('#mapBtn', {timeout: 120000}); await page.waitForTimeout(6000);
 await page.evaluate(() => window.__arena().localSave.update(s => { s.world.vasculhados = {}; }));
 
-// Frente da casa (coordenadas do Blender: porta x, de y0 fora até y1 dentro) e fotos [x, y, alvo x, alvo y].
+// Frente da casa (coordenadas do Blender: porta x, de y0 fora até y1 dentro; x1 se a entrada for na diagonal) e fotos [x, y, alvo x, alvo y].
 const CASAS = {
   R01: {porta: {x: -2.4, y0: -7.5, y1: -4.1}, fotos: {sala: [-1.0, -1.2, -3.4, -3.6], cozinha: [1.0, -.9, 3.6, -3.2], quarto: [-1.2, 1.4, -2.6, 4.2], banheiro: [.2, 1.2, -.2, 4.2]}},
   R02: {porta: {x: -1.0, y0: -10.0, y1: -4.6}, fotos: {sala: [-.2, -1.2, -4.4, -4.6], cozinha: [2.0, -.9, 4.5, -3.6], quarto: [1.2, 1.4, 4.2, 4.6], varanda: [3.6, -10.5, -3.0, -7.0]}},
@@ -47,7 +47,20 @@ const CASAS = {
   R12: {porta: {x: -2.4, y0: -6.5, y1: -2.0}, fotos: {sala: [2.5, -4.2, -3.5, -2.5], quarto: [-1.0, .9, -2.0, 3.5]}},
   R13: {porta: {x: -1.2, y0: -6.0, y1: -2.0, z: 1.5}, fotos: {cozinha: [-1.8, -3.2, 2.5, -1.5], quarto: [-1.6, 1.2, 2.6, 2.4]}},
   R14: {porta: {x: -1.0, y0: -9.0, y1: -3.0}, fotos: {jantar: [-5.6, -.6, -8.0, -3.5], estar: [-3.5, -5.0, 3.0, -2.0]}},
-  R15: {porta: {x: -.5, y0: -5.3, y1: -1.0}, fotos: {cabana: [0, -2.4, -1.5, 1.8], fogao: [-1.5, -1.0, 1.6, 2.2]}}
+  R15: {porta: {x: -.5, y0: -5.3, y1: -1.0}, fotos: {cabana: [0, -2.4, -1.5, 1.8], fogao: [-1.5, -1.0, 1.6, 2.2]}},
+  // M2: prédios e comércio
+  B01: {porta: {x: -5.65, y0: -7.0, y1: -4.2}, fotos: {sala: [.5, 1.4, -2.5, 4.2], cozinha: [2.4, -.5, 6.0, -4.2]}},
+  B02: {porta: {x: -2.0, y0: -8.0, y1: -4.5}, fotos: {sala: [3.0, -.5, -2.0, -3.4], cozinha: [-3.4, -3.0, -7.5, -.5]}},
+  B03: {porta: {x: 0, y0: -6.5, y1: -3.0}, fotos: {sala: [5.0, -1.0, 11.0, -4.5], quarto: [8.5, 1.2, 5.0, 5.0]}},
+  B04: {porta: {x: 1.5, y0: -8.0, y1: -3.0}, fotos: {eletro: [1.5, -4.5, 3.5, -1.0], roupas: [-2.0, -4.0, -5.5, 2.0]}},
+  B05: {porta: {x: 1.0, y0: -9.0, y1: -4.0}, fotos: {recepcao: [-1.0, -1.0, 4.6, -3.0], restaurante: [0, 3.0, 7.0, 5.0]}},
+  B06: {porta: {x: 5.3, y0: -5.3, x1: 3.4, y1: -3.4}, fotos: {bar: [-1.5, -2.5, 3.5, 1.5], cozinha: [2.4, 3.0, -1.0, 5.5]}},
+  C01: {porta: {x: 3.4, y0: 8.0, y1: 4.0}, fotos: {loja: [-2.0, -4.5, 2.0, 1.0], deposito: [0, 3.0, -.5, 5.5]}},
+  C02: {porta: {x: -5.5, y0: -7.0, y1: -2.6}, fotos: {loja: [-5.5, -3.0, 0, 4.0], deposito: [6.0, 8.0, 12.0, 11.0]}},
+  C03: {porta: {x: -7.2, y0: -1.0, y1: 2.2}, fotos: {loja: [-7.2, 1.8, -4.0, 4.5], borracharia: [1.5, 2.0, 1.0, 8.0]}},
+  C04: {porta: {x: .4, y0: -9.0, y1: -3.0}, fotos: {farmacia: [-4.0, -6.0, 1.0, -1.0], escritorio: [0, 1.0, 0, 6.0]}},
+  C05: {porta: {x: 5.8, y0: -9.0, y1: -5.5}, fotos: {galpao: [5.0, 1.5, -7.0, .5], escritorio: [5.0, -3.8, 7.5, -5.0]}},
+  C06: {porta: {x: -2.2, y0: -4.0, y1: 1.0}, fotos: {salao: [.5, 1.5, -2.0, 4.5], cozinha: [3.4, .5, 6.5, 2.6]}}
 };
 const PISO = {R10: 2.6, R13: 1.5};   // piso do térreo acima da origem (os outros: 0,4)
 const SO = process.env.SO ? process.env.SO.split(',') : Object.keys(CASAS);
@@ -75,8 +88,11 @@ for (const [modelo, casa] of Object.entries(CASAS).filter(([m]) => SO.includes(m
     const houses = () => M.construcoes.moveis.houses.filter(h => Math.hypot(h.x - wp.x, h.z - wp.z) < .1);
     for (let i = 0; i < 60; i++) { await new Promise(r => setTimeout(r, 250)); M.updateView(A.camera.position); if (houses()[0]?.state === 'ready') break; }
     const h = houses()[0];
-    let meshes = 0, tris = 0;
-    h?.holder.traverse(o => { if (o.isMesh) { meshes++; tris += o.geometry.index.count / 3; } });
+    // o que fica na tela com o jogador no térreo (prédio: só o andar dele e o de baixo)
+    M.construcoes.moveis.update(A.camera.position, true);
+    let meshes = 0, tris = 0, todos = 0;
+    h?.holder.traverse(o => { if (o.isMesh) todos += o.geometry.index.count / 3; });
+    if (h?.holder.visible) h.holder.traverseVisible(o => { if (o.isMesh) { meshes++; tris += o.geometry.index.count / 3; } });
     const near = chunk.colliders.filter(c => c.movel && Math.hypot(c.x - wp.x, c.z - wp.z) < 22).length;
     const busca = chunk.loot.filter(l => l.kind === 'busca' && Math.hypot(l.x - wp.x, l.z - wp.z) < 22);
     const visibleNear = !!h?.holder.visible;
@@ -84,13 +100,13 @@ for (const [modelo, casa] of Object.entries(CASAS).filter(([m]) => SO.includes(m
     A.camera.position.set(wp.x + 70, wp.y + 1.6, wp.z); M.construcoes.moveis.update(A.camera.position, true);
     const visibleFar = !!h?.holder.visible;
     A.camera.position.set(wp.x, wp.y + 1.6, wp.z); M.construcoes.moveis.update(A.camera.position, true);
-    return {ok: true, x: wp.x, y: wp.y, z: wp.z, yaw: found.rotation.y, state: h?.state, meshes, tris, near, busca: busca.length,
+    return {ok: true, x: wp.x, y: wp.y, z: wp.z, yaw: found.rotation.y, state: h?.state, meshes, tris, todos, near, busca: busca.length,
       tabelas: [...new Set(busca.map(b => b.tabela))], visibleNear, visibleFar, chunkId};
   }, {alvo: sub.alvo, chunkHint});
   check(where.ok && where.state === 'ready', `${modelo}: móveis montados na casa ${sub.alvo} (${where.state})`);
   if (!where.ok) continue;
   check(where.visibleNear && !where.visibleFar, `${modelo}: móveis aparecem por dentro e somem a 70 m (perto ${where.visibleNear}, longe ${where.visibleFar})`);
-  check(where.meshes > 0 && where.meshes <= 12, `${modelo}: móveis da casa em ${where.meshes} malhas (uma por material), ${where.tris} triângulos`);
+  check(where.meshes > 0 && where.meshes <= 12, `${modelo}: móveis do térreo em ${where.meshes} malhas (uma por material), ${where.tris} triângulos na tela (${where.todos} na construção toda)`);
   check(where.near >= 3, `${modelo}: colisões dos móveis no bloco (${where.near})`);
   check(where.busca >= 1, `${modelo}: pontos de vasculhar (${where.busca}: ${where.tabelas.join(', ')})`);
 
@@ -98,7 +114,7 @@ for (const [modelo, casa] of Object.entries(CASAS).filter(([m]) => SO.includes(m
   const r = await page.evaluate(async ({p, e}) => {
     const A = window.__arena(), P = A.player, c = Math.cos(p.yaw), s = Math.sin(p.yaw);
     const W = (bx, by) => [p.x + bx * c + (-by) * s, p.z - bx * s + (-by) * c];
-    const [sx, sz] = W(e.x, e.y0), [ex, ez] = W(e.x, e.y1);
+    const [sx, sz] = W(e.x, e.y0), [ex, ez] = W(e.x1 ?? e.x, e.y1);   // x1: entrada na diagonal (esquina chanfrada)
     P.x = sx; P.z = sz; P.verticalPosition = e.z ? p.y + e.z : A.playerFeetY(P.x, P.z); P.isGrounded = true;   // e.z: começa num deque
     for (let i = 0; i < 10; i++) A.maintainPlayerSupport();
     const L = Math.hypot(ex - sx, ez - sz), dx = (ex - sx) / L * .06, dz = (ez - sz) / L * .06;
@@ -181,7 +197,7 @@ const perf = await page.evaluate(async () => {
   let calls = 0, tris = 0, sombra = 0;
   for (const h of M.construcoes.moveis.houses) {
     if (!h.holder.visible) continue;
-    h.holder.traverse(o => { if (o.isMesh && o.visible) { calls++; tris += o.geometry.index.count / 3; if (o.castShadow) sombra++; } });
+    h.holder.traverseVisible(o => { if (o.isMesh) { calls++; tris += o.geometry.index.count / 3; if (o.castShadow) sombra++; } });
   }
   return {calls, tris, sombra, casas: M.construcoes.moveis.houses.filter(h => h.holder.visible).length, info: {calls: A.renderer.info.render.calls, tris: A.renderer.info.render.triangles}};
 });

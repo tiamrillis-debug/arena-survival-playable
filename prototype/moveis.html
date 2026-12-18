@@ -10,7 +10,7 @@
 button{background:#1d232a;color:#eee;border:1px solid #6b7785;padding:5px 8px;border-radius:4px}</style>
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 </head><body>
-<div id="topo"><b>VITRINE DE MÓVEIS</b><br><small>Lote M0 · arraste para girar · roda ou pinça para aproximar · <span id="conta"></span></small></div>
+<div id="topo"><b>VITRINE DE MÓVEIS</b><br><small>Lotes M0 a M2 · arraste para girar · roda ou pinça para aproximar · <span id="conta"></span></small></div>
 <div id="estado"><button id="rev">MOSTRAR REVIRADOS</button></div>
 <script type="module">
 import * as THREE from 'three';
@@ -31,7 +31,8 @@ const piso = C.material('piso').clone(); piso.vertexColors = false; const floor 
 floor.geometry.attributes.uv.array.forEach((v, i, a) => { a[i] = v * 20; }); scene.add(floor);
 const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, .05, 200);
 let alvo = new THREE.Vector3(0, .6, -2), ang = .5, alt = .55, dist = 16;
-const ids = Object.keys(catalog.moveis).filter(id => !id.endsWith('_r')).sort();
+const so = new URLSearchParams(location.search).get('so');   // ?so=L,O,G07 mostra só esses móveis (prefixos)
+const ids = Object.keys(catalog.moveis).filter(id => !id.endsWith('_r') && (!so || so.split(',').some(p => id.startsWith(p)))).sort();
 document.getElementById('conta').textContent = ids.length + ' móveis';
 let grupo = null, rotulos = [];
 async function montar(revirado) {

@@ -9,12 +9,15 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 // - sorteia (sempre igual para a mesma casa) o arranjo de cada cômodo e se ele está
 //   arrumado ou revirado (revirado usa a versão _r do móvel, quando existe);
 // - devolve as caixas de colisão e os pontos de vasculhar dos móveis;
-// - junta todos os móveis da casa numa malha por material, montada só quando o jogador
-//   chega perto e desenhada só até DISTANCIA metros (poucas chamadas de desenho).
+// - junta todos os móveis da casa numa malha por material e por andar, montada só quando o
+//   jogador chega perto e desenhada só até DISTANCIA metros, nas MAX_CASAS casas mais perto
+//   e só no andar do jogador e no de baixo (poucas chamadas de desenho e triângulos).
 
 const DISTANCIA = 35;          // móveis aparecem até aqui (mais o raio da casa)
 const MONTAR = 50;             // monta a malha da casa antes de ela aparecer
 const REVIRADO = .45;          // chance de um cômodo estar revirado
+const ANDAR = 3.0;             // de piso a piso nos prédios: cada andar vira um grupo próprio
+const MAX_CASAS = 5;           // só as casas mais perto mostram móveis (rua cheia de prédios: até ~35 chamadas)
 const MAGENTA = c => c[0] > .97 && c[1] < .03 && c[2] > .97;
 // Materiais lisos juntados num só (a cor vai na cor de vértice): menos chamadas de desenho.
 const JUNTA = {ceramica: ['liso', 0xf0f0ec], esmalte: ['liso', 0xe6e4de], plastico: ['liso', 0xd4d4d4],
@@ -137,7 +140,8 @@ export function createMoveis(catalog, baseUrl, material) {
   // Junta os móveis da casa: uma malha por material, cores da casa já aplicadas.
   function buildMesh(entry) {
     const chosen = choose(entry.list, entry.tag, entry.force);
-    const byMat = new Map();
+    const base0 = chosen.reduce((a, m) => Math.min(a, m.y), Infinity);
+    const byMat = new Map();   // andar|material -> peças
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3(), nm = new THREE.Matrix3();
     for (const m of chosen) {
       const parts = ready.get(m.id);
@@ -147,14 +151,24 @@ export function createMoveis(catalog, baseUrl, material) {
       m4.compose(v.set(m.x, m.y, m.z), q, new THREE.Vector3(1, 1, 1)); nm.getNormalMatrix(m4);
       for (const part of parts) {
         const [mat, base] = JUNTA[part.name] || [part.name, null];
-        if (!byMat.has(mat)) byMat.set(mat, []);
-        byMat.get(mat).push({part, matrix: m4.clone(), normalMatrix: nm.clone(), color, base: base === null ? null : new THREE.Color(base)});
+        const andar = Math.max(0, Math.floor((m.y - base0 + 1.2) / ANDAR));
+        const chave = andar + '|' + mat;
+        if (!byMat.has(chave)) byMat.set(chave, []);
+        byMat.get(chave).push({part, matrix: m4.clone(), normalMatrix: nm.clone(), color, base: base === null ? null : new THREE.Color(base)});
       }
     }
     const group = new THREE.Group();
     group.name = 'móveis';
+    const andares = new Map();
     const p = new THREE.Vector3(), n = new THREE.Vector3();
-    for (const [name, items] of byMat) {
+    for (const [chave, items] of byMat) {
+      const [andarTxt, name] = chave.split('|'), andar = +andarTxt;
+      if (!andares.has(andar)) {
+        const ga = new THREE.Group();
+        ga.name = 'móveis andar ' + andar;
+        ga.userData.piso = base0 + andar * ANDAR;      // altura do piso do andar (espaço da casa)
+        andares.set(andar, ga); group.add(ga);
+      }
       let verts = 0, idx = 0;
       for (const it of items) { verts += it.part.count; idx += it.part.index ? it.part.index.length : it.part.count; }
       const pos = new Float32Array(verts * 3), nor = new Float32Array(verts * 3), uv = new Float32Array(verts * 2), col = new Float32Array(verts * 3);
@@ -188,7 +202,7 @@ export function createMoveis(catalog, baseUrl, material) {
       // Dentro de casa a sombra do sol já vem das paredes: móvel não projeta sombra (metade das chamadas).
       mesh.castShadow = false; mesh.receiveShadow = true;
       if (transparent) mesh.renderOrder = 2;
-      group.add(mesh);
+      andares.get(andar).add(mesh);
     }
     return group;
   }
@@ -227,7 +241,19 @@ export function createMoveis(catalog, baseUrl, material) {
           if (mesh) { h.holder.add(mesh); h.state = 'ready'; } else h.state = 'idle';
         }).catch(() => { h.state = 'failed'; });
       }
-      h.holder.visible = h.state === 'ready' && d < DISTANCIA;
+      h.dist = d;
+      h.holder.visible = false;
+    }
+    // as MAX_CASAS mais perto dentro de DISTANCIA; em cada uma, só o andar do jogador e o de baixo
+    // (de fora, no chão, só o térreo): andares de cima de prédio não custam nada.
+    const perto = houses.filter(h => h.state === 'ready' && h.dist < DISTANCIA).sort((a, b) => a.dist - b.dist).slice(0, MAX_CASAS);
+    for (const h of perto) {
+      h.holder.visible = true;
+      const olho = position.y - h.holder.position.y;
+      for (const ga of h.holder.children[0]?.children || []) {
+        const piso = ga.userData.piso;
+        ga.visible = piso === undefined || (piso <= olho - .4 && piso >= olho - 1.8 - ANDAR - .6);
+      }
     }
   }
 
