@@ -167,7 +167,7 @@ body.map-mode,body.build-mode{background:#9fb5b1}
 .settings-actions{display:grid;gap:10px}.settings-actions button,.settings-footer button{min-height:48px;padding:11px 14px;border:1px solid #d8dfd944;border-radius:8px;background:linear-gradient(100deg,#b9673f,#6e3327);color:#fff5e9;font-size:11px;letter-spacing:.08em}.settings-actions button.secondary,.settings-footer button.secondary{background:#ffffff12}
 .settings-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.settings-footer button{min-width:120px}
 .settings-note{margin:10px 0 0;color:#aebbb1;font-size:10px;line-height:1.5}.settings-warning{display:none;margin:10px 0 0;padding:9px;border:1px solid #e2ad6a66;border-radius:7px;background:#7b4a2022;color:#f2c890;font-size:10px;line-height:1.45}.settings-warning.open{display:block}
-#settingsControlList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:13px}.settings-control-choice{padding:9px 7px;border:1px solid #d8dfd933;border-radius:7px;background:#ffffff0d;color:#dce5dd;font-size:9px}.settings-control-choice.active{border-color:#e2b57e;background:#8a5b3b55;color:#fff1d5}
+
 .settings-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,1.4fr) 48px;gap:9px;align-items:center;margin:10px 0;color:#dce5dd;font-size:10px}.settings-row input{width:100%;accent-color:#d88551}.settings-value{text-align:right;color:#f2c09b;font:800 10px ui-monospace,monospace}
 body.mobile-settings-open #hud,body.mobile-settings-open #mobile,body.mobile-settings-open #settingsTouch{display:none!important}
 body.mobile-settings-open #mobileSettings{display:flex}
@@ -395,7 +395,6 @@ body.map-overlay-open #mapClose:active { transform: scale(.96); }
     </section>
     <section id="settingsCustomize" class="settings-view" hidden>
       <h2>CUSTOMIZAR BOTÕES</h2><p class="settings-kicker">SELECIONE UM CONTROLE, ARRASTE-O E AJUSTE O TAMANHO</p>
-      <div id="settingsControlList"></div>
       <label class="settings-row"><span>TAMANHO DO CONTROLE</span><input id="settingsControlSize" type="range" min="60" max="150" step="1" value="100"><b id="settingsControlSizeValue" class="settings-value">100%</b></label>
       <p class="settings-note">Arraste os controles na tela para escolher a posição. O joystick também pode ser movido.</p>
       <div id="settingsCustomizeWarning" class="settings-warning">Você editou os controles. Escolha SALVAR para manter as alterações ou SAIR SEM SALVAR para descartá-las.</div>
@@ -448,7 +447,7 @@ function currentTouchSensitivity(){if(!aiming)return weaponCarryState==='held'?m
 function openMobileSettings(){if(!matchMedia('(pointer: coarse)').matches)return;mobileSettingsDraft=cloneMobileSettings(mobileSettings);mobileSettingsView='home';$('mobileSettings').classList.add('open');document.body.classList.add('mobile-settings-open');releaseHeldControls();setAim(false);document.exitPointerLock?.();renderMobileSettingsHome()}
 function closeMobileSettings(){document.body.classList.remove('mobile-settings-open','mobile-settings-customizing');$('mobileSettings').classList.remove('open');$('customizeStage').style.display='none';mobileSettingsDraft=null;applyHudLayout()}
 function renderMobileSettingsHome(){for(const id of ['settingsHome','settingsCustomize','settingsSensitivity'])$(id).hidden=id!=='settingsHome'}
-function renderControlChoices(){const list=$('settingsControlList');list.replaceChildren();for(const [id,label] of MOBILE_CONTROLS){const button=document.createElement('button');button.type='button';button.className='settings-control-choice'+(mobileSettingsSelected===id?' active':'');button.textContent=label;button.addEventListener('click',()=>selectMobileControl(id));list.append(button)}}
+function renderControlChoices(){}
 function selectMobileControl(id){mobileSettingsSelected=id;const item=mobileSettingsDraft.layout[id]||{x:.5,y:.5,scale:1};mobileSettingsDraft.layout[id]={...item};$('settingsControlSize').value=Math.round(item.scale*100);$('settingsControlSizeValue').textContent=Math.round(item.scale*100)+'%';for(const el of document.querySelectorAll('.settings-control-choice'))el.classList.toggle('active',el.textContent===MOBILE_CONTROLS.find(x=>x[0]===id)?.[1]);for(const [controlId] of MOBILE_CONTROLS)$(controlId)?.classList.toggle('selected',controlId===id)}
 function beginMobileCustomize(){mobileSettingsDraft=cloneMobileSettings(mobileSettings);mobileSettingsView='customize';document.body.classList.add('mobile-settings-customizing');$('mobileSettings').classList.add('open');$('customizeStage').style.display='block';renderCustomizeView();applyHudLayout(mobileSettingsDraft);selectMobileControl(mobileSettingsSelected)}
 function renderCustomizeView(){for(const id of ['settingsHome','settingsCustomize','settingsSensitivity'])$(id).hidden=id!=='settingsCustomize';renderControlChoices();$('settingsCustomizeWarning').classList.remove('open')}
