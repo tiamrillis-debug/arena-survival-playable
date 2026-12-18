@@ -121,7 +121,7 @@ function addHouse(root, colliders, doors, lights, lootSpawns, x, z, w, d, rotati
   // Casas residenciais maiores para permitir circulação confortável no interior.
   w *= 2; d *= 2;
   const p = toWorld(x, z), y = terrainHeight(x, z), g = new THREE.Group(); g.name = `R01 ${label}`; g.position.set(p.x, y, p.z); g.rotation.y = rotation;
-  shellWalls(g, w, 3.2, d, label.includes('azul') ? m.blue : m.plaster, [{center: 0, width: 1.3}]);
+  shellWalls(g, w, 3.2, d, label.includes('azul') ? m.blue : m.plaster, [{center: 0, width: 1.8}]);
   const foundation = new THREE.Mesh(new THREE.BoxGeometry(w + 1.1, .28, d + 1.1), m.concrete); foundation.position.y = .14; foundation.receiveShadow = true; g.add(foundation);
   addFloor(g, w - .5, d - .5, m.wood, .3);
   const roofA = new THREE.Mesh(new THREE.BoxGeometry(w + 1.8, .18, d * .72), m.roofRust); roofA.position.set(0, 3.65, -d * .21); roofA.rotation.z = -.47; roofA.castShadow = true; g.add(roofA);
@@ -131,12 +131,12 @@ function addHouse(root, colliders, doors, lights, lootSpawns, x, z, w, d, rotati
   addWindow(g, -w * .23, 1.85, d / 2 + .035, 1.45, 1.05, m.glass, m.wood);
   addWindow(g, w * .23, 1.85, d / 2 + .035, 1.45, 1.05, m.glass, m.wood);
   addWindow(g, -w / 2 - .035, 1.85, 0, 1.25, 1.0, m.glass, m.wood, Math.PI / 2);
-  addDoor(g, doors, colliders, 'Entrada ' + label, 'Entrar na construção', 0, d / 2 + .06, 1.15, 2.25, m.wood, toWorld(x, z - d / 2), .86, 1.15);
+  addDoor(g, doors, colliders, 'Entrada ' + label, 'Entrar na construção', 0, d / 2 + .06, 1.8, 3.0, m.wood, toWorld(x, z - d / 2), .86, 1.8);
   const chimney = new THREE.Mesh(new THREE.BoxGeometry(.72, 1.25, .72), m.brick); chimney.position.set(w * .25, 4.1, -d * .15); chimney.castShadow = true; g.add(chimney);
   addInteriorFurniture(g, w, d, m, label);
   addInteriorLight(g, lights, 0, 2.4, 0, 0xffd4a0, 3.5);
   addAmbientLootMarker(root, lootSpawns, toWorld(x + .8, z - .2), terrainHeight(x + .8, z - .2), 'suprimentos domésticos');
-  root.add(g); addPerimeterColliders(colliders, x, z, w, d, [{center: 0, width: 1.3}], toWorld);
+  root.add(g); addPerimeterColliders(colliders, x, z, w, d, [{center: 0, width: 1.8}], toWorld);
 }
 
 function addGasStation(root, colliders, doors, lights, lootSpawns, x, z, terrainHeight, toWorld, m) {
