@@ -447,6 +447,120 @@
     60,
     220
    ]
+  },
+  "C02": {
+   "nome": "Supermercado",
+   "classe": "G",
+   "lods": [
+    "modelos/C02.glb",
+    "modelos/C02_lod1.glb",
+    "modelos/C02_lod2.glb"
+   ],
+   "tris": [
+    4044,
+    1792,
+    282
+   ],
+   "distancias": [
+    0,
+    70,
+    260
+   ]
+  },
+  "C03": {
+   "nome": "Posto de combustível com loja",
+   "classe": "M",
+   "lods": [
+    "modelos/C03.glb",
+    "modelos/C03_lod1.glb",
+    "modelos/C03_lod2.glb"
+   ],
+   "tris": [
+    3508,
+    1524,
+    386
+   ],
+   "distancias": [
+    0,
+    60,
+    220
+   ]
+  },
+  "C04": {
+   "nome": "Farmácia e clínica",
+   "classe": "M",
+   "lods": [
+    "modelos/C04.glb",
+    "modelos/C04_lod1.glb",
+    "modelos/C04_lod2.glb"
+   ],
+   "tris": [
+    7552,
+    2956,
+    294
+   ],
+   "distancias": [
+    0,
+    60,
+    220
+   ]
+  },
+  "C05": {
+   "nome": "Oficina mecânica",
+   "classe": "M",
+   "lods": [
+    "modelos/C05.glb",
+    "modelos/C05_lod1.glb",
+    "modelos/C05_lod2.glb"
+   ],
+   "tris": [
+    3724,
+    1500,
+    412
+   ],
+   "distancias": [
+    0,
+    60,
+    220
+   ]
+  },
+  "I03": {
+   "nome": "Capela de bairro",
+   "classe": "P",
+   "lods": [
+    "modelos/I03.glb",
+    "modelos/I03_lod1.glb",
+    "modelos/I03_lod2.glb"
+   ],
+   "tris": [
+    3064,
+    1664,
+    190
+   ],
+   "distancias": [
+    0,
+    45,
+    160
+   ]
+  },
+  "I04": {
+   "nome": "Delegacia",
+   "classe": "M",
+   "lods": [
+    "modelos/I04.glb",
+    "modelos/I04_lod1.glb",
+    "modelos/I04_lod2.glb"
+   ],
+   "tris": [
+    8828,
+    3716,
+    392
+   ],
+   "distancias": [
+    0,
+    60,
+    220
+   ]
   }
  },
  "substituicoes": [
@@ -1519,6 +1633,106 @@
    "giro": 5.0,
    "cor": "amarelo",
    "zona": "conjunto_bloco"
+  },
+  {
+   "id": "L5_00",
+   "modelo": "C02",
+   "x": 178.0,
+   "y": 8.18,
+   "z": 94.0,
+   "giro": 85.0,
+   "cor": "amarelo",
+   "zona": "supermercado"
+  },
+  {
+   "id": "L5_01",
+   "modelo": "C03",
+   "x": 564.0,
+   "y": 18.11,
+   "z": -6.0,
+   "giro": -175.0,
+   "cor": "rosa",
+   "zona": "posto"
+  },
+  {
+   "id": "L5_02",
+   "modelo": "C03",
+   "x": -58.0,
+   "y": 8.18,
+   "z": 14.0,
+   "giro": 5.0,
+   "cor": "branco",
+   "zona": "posto2"
+  },
+  {
+   "id": "L5_03",
+   "modelo": "C04",
+   "x": 222.0,
+   "y": 8.19,
+   "z": 202.0,
+   "giro": -95.0,
+   "cor": "azul",
+   "zona": "farmacia"
+  },
+  {
+   "id": "L5_04",
+   "modelo": "C04",
+   "x": -52.0,
+   "y": 8.2,
+   "z": -98.0,
+   "giro": 120.0,
+   "cor": "creme",
+   "zona": "farmacia"
+  },
+  {
+   "id": "L5_05",
+   "modelo": "C05",
+   "x": 22.0,
+   "y": 8.18,
+   "z": 110.0,
+   "giro": 85.0,
+   "cor": "verde",
+   "zona": "oficina"
+  },
+  {
+   "id": "L5_06",
+   "modelo": "C05",
+   "x": 208.0,
+   "y": 8.29,
+   "z": 234.0,
+   "giro": -165.0,
+   "cor": "ocre",
+   "zona": "oficina"
+  },
+  {
+   "id": "L5_07",
+   "modelo": "I03",
+   "x": 232.0,
+   "y": 8.18,
+   "z": -140.0,
+   "giro": 0.0,
+   "cor": "amarelo",
+   "zona": "capela"
+  },
+  {
+   "id": "L5_08",
+   "modelo": "I03",
+   "x": -592.0,
+   "y": 8.88,
+   "z": 484.0,
+   "giro": 25.0,
+   "cor": "rosa",
+   "zona": "capela_lagoa"
+  },
+  {
+   "id": "L5_09",
+   "modelo": "I04",
+   "x": 28.0,
+   "y": 8.18,
+   "z": -4.0,
+   "giro": 85.0,
+   "cor": "branco",
+   "zona": "delegacia"
   }
  ]
 }

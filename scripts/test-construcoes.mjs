@@ -135,9 +135,12 @@ if (placed.R10) {
 
 // Entradas pela porta da frente, saindo do chão do lado de fora (degraus até o piso).
 const ENTRADAS = {R12: {x: -2.4, y0: -8.0, y1: -3.5}, R14: {x: -1.0, y0: -9.0, y1: -3.0}, C01: {x: -2.0, y0: -9.0, y1: -3.0}, C06: {x: -2.2, y0: -3.5, y1: 2.0},
-  B05: {x: 1.0, y0: -10.0, y1: -4.5}};
+  B05: {x: 1.0, y0: -10.0, y1: -4.5}, C02: {x: -5.5, y0: -11.0, y1: -1.0}, C04: {x: .4, y0: -10.0, y1: -3.0},
+  I03: {x: 0.0, y0: -10.0, y1: -6.0}, I04: {x: 0.0, y0: -10.0, y1: -5.5},
+  I05: {x: 0.0, y0: -14.5, y1: -6.0}, I01: {x: 0.0, y0: -18.0, y1: 7.6}, I02: {x: 0.0, y0: -31.0, y1: -12.0},
+  M04: {x: -3.5, y0: -9.5, y1: -3.0}, 'M05 comando': {modelo: 'M05', x: 22.0, y0: -40.0, y1: -33.0}};
 for (const [modelo, e] of Object.entries(ENTRADAS)) {
-  const p = placed[modelo]; if (!p) continue;
+  const p = placed[e.modelo || modelo]; if (!p) continue;
   await irAte(p.x, p.z);
   const r = await page.evaluate(async ({p, e}) => {
     const A = window.__arena(), P = A.player, c = Math.cos(p.yaw), s = Math.sin(p.yaw);
@@ -161,14 +164,20 @@ for (const [modelo, e] of Object.entries(ENTRADAS)) {
 // Prédios: sobe a escada em U lance por lance até o último andar (ou o telhado).
 const PREDIOS = {B01: {xa: -6.2, xb: -4.95, ya: -3.5, lances: 3}, B02: {xa: 7.2, xb: 5.95, ya: -4.5, lances: 4},
   B03: {xa: -.65, xb: .65, ya: -2.6, lances: 5}, B04: {xa: -9.2, xb: -7.95, ya: -4.5, lances: 1},
-  B05: {xa: -8.2, xb: -6.95, ya: -5.5, lances: 4}, B06: {xa: -5.2, xb: -3.95, ya: -4.5, lances: 2}};
+  B05: {xa: -8.2, xb: -6.95, ya: -5.5, lances: 4}, B06: {xa: -5.2, xb: -3.95, ya: -4.5, lances: 2},
+  C04: {xa: 5.2, xb: 3.95, ya: 1.2, lances: 1}, I04: {xa: -8.2, xb: -6.95, ya: -5.5, lances: 1},
+  I07: {xa: 9.2, xb: 7.95, ya: -6.5, lances: 1}, 'I07 torre': {modelo: 'I07', xa: -8.2, xb: -6.95, ya: 11.4, lances: 4},
+  I05: {xa: -.65, xb: .65, ya: 3.44, lances: 2, piso: 2.7}, I01: {xa: -.65, xb: .65, ya: 8.4, lances: 1},
+  'I02 torre': {modelo: 'I02', xa: -7.3, xb: -8.55, ya: -18.6, lances: 8},
+  M01: {xa: -.55, xb: .55, ya: -1.6, lances: 2, L: 2.5, piso: 0, topo: 6.0}, M02: {xa: -.95, xb: .95, ya: -1.75, lances: 3, L: 3.12},
+  'M05 comando': {modelo: 'M05', xa: 31.2, xb: 29.95, ya: -34.6, lances: 1, piso: .8}};
 for (const [modelo, e] of Object.entries(PREDIOS)) {
-  const p = placed[modelo]; if (!p) continue;
+  const p = placed[e.modelo || modelo]; if (!p) continue;
   await irAte(p.x, p.z);
   const r = await page.evaluate(async ({p, e}) => {
     const A = window.__arena(), P = A.player, c = Math.cos(p.yaw), s = Math.sin(p.yaw);
     const W = (bx, by) => [p.x + bx * c + (-by) * s, p.z - bx * s + (-by) * c];
-    const yb = e.ya + 16 * .26, ante = e.ya - .7, depois = yb + .7;
+    const yb = e.ya + (e.L || 16 * .26), ante = e.ya - .7, depois = yb + .7;
     const anda = (bx, by) => {
       const [tx, tz] = W(bx, by);
       for (let i = 0; i < 400; i++) {
@@ -180,7 +189,7 @@ for (const [modelo, e] of Object.entries(PREDIOS)) {
       const [tx2, tz2] = W(bx, by);
       return Math.hypot(tx2 - P.x, tz2 - P.z);
     };
-    [P.x, P.z] = W(e.xa, ante); P.verticalPosition = p.y + .4; P.isGrounded = true;
+    [P.x, P.z] = W(e.xa, ante); P.verticalPosition = p.y + (e.piso ?? .4); P.isGrounded = true;
     for (let i = 0; i < 20; i++) A.maintainPlayerSupport();
     const base = P.verticalPosition, log = [];
     let erro = 0;
@@ -192,9 +201,9 @@ for (const [modelo, e] of Object.entries(PREDIOS)) {
       log.push((P.verticalPosition - base).toFixed(2));
       if (k < e.lances - 1) erro = Math.max(erro, anda(par ? e.xb : e.xa, par ? depois : ante));
     }
-    return {subiu: P.verticalPosition - base, erro, log: log.join(' ')};
+    return {subiu: P.verticalPosition - base, base: base - p.y, erro, log: log.join(' ')};
   }, {p, e});
-  const alvo = e.lances * 3.0;
+  const alvo = e.topo !== undefined ? e.topo - r.base : e.lances * 3.0;
   check(Math.abs(r.subiu - alvo) < .3 && r.erro < .6, `${modelo}: escada do prédio sobe ${e.lances} andar(es) (subiu ${r.subiu.toFixed(2)} m de ${alvo.toFixed(1)}; por lance ${r.log}; desvio ${r.erro.toFixed(2)} m)`);
 }
 

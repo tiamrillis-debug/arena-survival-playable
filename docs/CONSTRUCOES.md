@@ -28,7 +28,12 @@ jogável o tempo todo.
   terraço, 4) e B06 (misto de esquina chanfrada com bar, 3). Todos usam
   `caixa_escada()`: escada em U (um lance por andar, colunas lado a lado,
   guarda-corpo nos furos e faixa de passagem de 1,1 m ao lado) e casinha de
-  acesso ao telhado quando o último lance chega na cobertura. `revisao.py` faz renders de revisão.
+  acesso ao telhado quando o último lance chega na cobertura. `modelos_l5.py`:
+  C02 (supermercado com estacionamento, caixas, câmara fria e doca), C03 (posto
+  com cobertura das bombas, loja e borracharia), C04 (farmácia com clínica em
+  cima), C05 (oficina com rampa de troca de óleo, elevador e pátio de sucata),
+  I03 (capela com torre sineira) e I04 (delegacia com celas, sala de armas e
+  pátio de viaturas). `revisao.py` faz renders de revisão.
 - `exportar()` sempre grava o modelo com a origem em (0, 0, 0), mesmo que ele
   tenha sido gerado deslocado para a revisão lado a lado.
 - `prototype/assets/construcoes/catalogo.json`: modelos, cores de pintura e

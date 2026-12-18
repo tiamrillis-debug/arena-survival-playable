@@ -19,5 +19,7 @@ os caminhos se rodar em outro lugar).
    `adicoes` já feitas como ocupadas e testa água pela caixa de cada triângulo.
 6. `lugares_l4.py` (L4): prédios no centro da Vila (lojas e esquinas perto das
    ruas, hotel, prédios residenciais) e o bloco de conjunto na periferia.
+7. `lugares_l5.py` (L5): supermercado, dois postos nas estradas, farmácias,
+   oficinas, capelas (Vila e Lagoa) e delegacia.
 
 A saída vai para `catalogo.json` (`substituicoes` e `adicoes`).
