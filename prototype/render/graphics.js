@@ -280,7 +280,7 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
     hemi.color.copy(nightHemiSky).lerp(dayHemiSky, day); hemi.groundColor.copy(nightHemiGround).lerp(dayHemiGround, day);
     // Noite escura de verdade: só a lua fraca e o céu quase sem luz; a lanterna passa a fazer diferença.
     hemi.intensity = .12 + .66 * day;
-    renderer.toneMappingExposure = 1 + .05 * nightFactor;
+    renderer.toneMappingExposure = 1 - .10 * nightFactor;
     // O céu físico ainda brilha avermelhado com o sol abaixo do horizonte; à noite ele quase apaga.
     skyUniforms.skyGain.value = SKY_GAIN * (1 - .6 * THREE.MathUtils.smoothstep(nightFactor, .15, .95));
     stars.visible = nightFactor > .05; stars.material.opacity = nightFactor * .9;
