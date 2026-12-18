@@ -15,12 +15,17 @@ jogável o tempo todo.
   (casa com varanda). `modelos_l1.py`: R03 (casa de madeira com alpendre), R04
   (sobrado geminado), R05 (sobrado com garagem e sacada), R06 (casa de esquina
   com venda) e R07 (fileira de 4 casas de vila); os sobrados têm escada, laje
-  com vão e guarda-corpo. `revisao.py` faz renders de revisão.
+  com vão e guarda-corpo. `modelos_l2.py`: R08 (chalé com sótão e lareira),
+  R09 (casa inacabada), R10 (sede de fazenda com porão alto e varanda em L),
+  R11 (casa de conjunto habitacional) e R15 (cabana de caça de toras). `revisao.py` faz renders de revisão.
 - `exportar()` sempre grava o modelo com a origem em (0, 0, 0), mesmo que ele
   tenha sido gerado deslocado para a revisão lado a lado.
 - `prototype/assets/construcoes/catalogo.json`: modelos, cores de pintura e
   `substituicoes` (casa antiga `BLD_<bloco>_<nome>` → modelo, `giro` em graus,
-  `cor`).
+  `cor`) e `adicoes` (construção em lugar vazio: `x`, `y`, `z` do mundo, `giro`
+  absoluto em graus, `cor`; o bloco sai da posição). Os lugares vazios são
+  escolhidos fora do jogo: terreno plano (variação de até 0,3–0,45 m), sem
+  árvores, colisões, ruas nem água no terreno, de frente para a rua mais perto.
 - `prototype/world/construcoes.js`: carrega o catálogo; ao carregar um bloco do
   mapa, esconde a casa antiga, tira as colisões e o loot de dentro dela e coloca
   o modelo novo no mesmo lugar (colisões, portas e loot do modelo). Cada material
