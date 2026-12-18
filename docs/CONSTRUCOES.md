@@ -55,7 +55,14 @@ jogável o tempo todo.
   rolante e pátio de toras) e F06 (caixa-d'água elevada com escada até a
   plataforma de vigia a 16 m). `cilindro()`/`cone()` fazem silos e tanques;
   `GUARDA_PASSO` (modelos_l1) afasta as barras dos guarda-corpos das torres
-  industriais. `revisao.py` faz renders de revisão.
+  industriais. `modelos_l9.py`: I06 (hospital regional: bloco de 60 × 16 m
+  com 4 andares de enfermarias, dois núcleos de escada até a laje, heliponto,
+  ala do pronto-socorro com marquise de ambulância e casa do gerador), F05
+  (fábrica com dois galpões, escritório de 3 andares, tanques com passarela e
+  torre de escada, chaminé de 40 m e cerca) e F07 (estação de trem com prédio
+  de 2 andares, plataforma de 70 m coberta, duas linhas, vagões parados, um
+  deles aberto com loot, e caixa-d'água de locomotiva). Com o L9, o catálogo
+  tem os 46 modelos do plano. `revisao.py` faz renders de revisão.
 - `exportar()` sempre grava o modelo com a origem em (0, 0, 0), mesmo que ele
   tenha sido gerado deslocado para a revisão lado a lado.
 - `prototype/assets/construcoes/catalogo.json`: modelos, cores de pintura e

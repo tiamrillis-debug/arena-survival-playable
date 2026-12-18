@@ -30,5 +30,8 @@ os caminhos se rodar em outro lugar).
 10. `lugares_l8.py` (L8): celeiro, silos e caixa-d'água na fazenda do
    sudoeste, serraria junto das cabanas do oeste, galpões nas bordas da Vila e
    um segundo conjunto de celeiro e silos no leste.
+11. `lugares_l9.py` (L9): hospital, fábrica e estação de trem, escolhendo o
+   lugar plano mais perto da Vila (variação de até 1,2–1,4 m) com giro em
+   ângulo reto.
 
 A saída vai para `catalogo.json` (`substituicoes` e `adicoes`).

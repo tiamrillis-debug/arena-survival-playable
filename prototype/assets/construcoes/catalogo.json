@@ -827,6 +827,63 @@
     45,
     160
    ]
+  },
+  "I06": {
+   "nome": "Hospital regional",
+   "classe": "XG",
+   "lods": [
+    "modelos/I06.glb",
+    "modelos/I06_lod1.glb",
+    "modelos/I06_lod2.glb"
+   ],
+   "tris": [
+    39832,
+    21560,
+    1334
+   ],
+   "distancias": [
+    0,
+    90,
+    400
+   ]
+  },
+  "F05": {
+   "nome": "Fábrica com chaminé",
+   "classe": "XG",
+   "lods": [
+    "modelos/F05.glb",
+    "modelos/F05_lod1.glb",
+    "modelos/F05_lod2.glb"
+   ],
+   "tris": [
+    19408,
+    9036,
+    1448
+   ],
+   "distancias": [
+    0,
+    90,
+    400
+   ]
+  },
+  "F07": {
+   "nome": "Estação de trem e pátio",
+   "classe": "XG",
+   "lods": [
+    "modelos/F07.glb",
+    "modelos/F07_lod1.glb",
+    "modelos/F07_lod2.glb"
+   ],
+   "tris": [
+    12244,
+    4832,
+    876
+   ],
+   "distancias": [
+    0,
+    90,
+    400
+   ]
   }
  },
  "substituicoes": [
@@ -2299,6 +2356,36 @@
    "giro": -90.0,
    "cor": "branco",
    "zona": "caixa_lagoa"
+  },
+  {
+   "id": "L9_00",
+   "modelo": "I06",
+   "x": 130.0,
+   "y": 8.18,
+   "z": -40.0,
+   "giro": 0.0,
+   "cor": "branco",
+   "zona": "hospital"
+  },
+  {
+   "id": "L9_01",
+   "modelo": "F05",
+   "x": 264.0,
+   "y": 8.18,
+   "z": 86.0,
+   "giro": -90.0,
+   "cor": "ocre",
+   "zona": "fabrica"
+  },
+  {
+   "id": "L9_02",
+   "modelo": "F07",
+   "x": 108.0,
+   "y": 8.18,
+   "z": 220.0,
+   "giro": 180.0,
+   "cor": "amarelo",
+   "zona": "estacao"
   }
  ]
 }
