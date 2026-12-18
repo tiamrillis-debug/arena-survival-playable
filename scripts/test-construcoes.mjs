@@ -134,7 +134,8 @@ if (placed.R10) {
 }
 
 // Entradas pela porta da frente, saindo do chão do lado de fora (degraus até o piso).
-const ENTRADAS = {R12: {x: -2.4, y0: -8.0, y1: -3.5}, R14: {x: -1.0, y0: -9.0, y1: -3.0}, C01: {x: -2.0, y0: -9.0, y1: -3.0}, C06: {x: -2.2, y0: -3.5, y1: 2.0}};
+const ENTRADAS = {R12: {x: -2.4, y0: -8.0, y1: -3.5}, R14: {x: -1.0, y0: -9.0, y1: -3.0}, C01: {x: -2.0, y0: -9.0, y1: -3.0}, C06: {x: -2.2, y0: -3.5, y1: 2.0},
+  B05: {x: 1.0, y0: -10.0, y1: -4.5}};
 for (const [modelo, e] of Object.entries(ENTRADAS)) {
   const p = placed[modelo]; if (!p) continue;
   await irAte(p.x, p.z);
@@ -155,6 +156,46 @@ for (const [modelo, e] of Object.entries(ENTRADAS)) {
     return {falta: L - avanco, piso: P.verticalPosition - p.y, aberta};
   }, {p, e});
   check(r.falta < .6 && r.piso > .3, `${modelo}: entra pela frente subindo os degraus (faltou ${r.falta.toFixed(2)} m, piso a ${r.piso.toFixed(2)} m)`);
+}
+
+// Prédios: sobe a escada em U lance por lance até o último andar (ou o telhado).
+const PREDIOS = {B01: {xa: -6.2, xb: -4.95, ya: -3.5, lances: 3}, B02: {xa: 7.2, xb: 5.95, ya: -4.5, lances: 4},
+  B03: {xa: -.65, xb: .65, ya: -2.6, lances: 5}, B04: {xa: -9.2, xb: -7.95, ya: -4.5, lances: 1},
+  B05: {xa: -8.2, xb: -6.95, ya: -5.5, lances: 4}, B06: {xa: -5.2, xb: -3.95, ya: -4.5, lances: 2}};
+for (const [modelo, e] of Object.entries(PREDIOS)) {
+  const p = placed[modelo]; if (!p) continue;
+  await irAte(p.x, p.z);
+  const r = await page.evaluate(async ({p, e}) => {
+    const A = window.__arena(), P = A.player, c = Math.cos(p.yaw), s = Math.sin(p.yaw);
+    const W = (bx, by) => [p.x + bx * c + (-by) * s, p.z - bx * s + (-by) * c];
+    const yb = e.ya + 16 * .26, ante = e.ya - .7, depois = yb + .7;
+    const anda = (bx, by) => {
+      const [tx, tz] = W(bx, by);
+      for (let i = 0; i < 400; i++) {
+        const dx = tx - P.x, dz = tz - P.z, d = Math.hypot(dx, dz);
+        if (d < .05) break;
+        const st = Math.min(.06, d);
+        A.maintainPlayerSupport(); A.movePlayer(dx / d * st, dz / d * st); A.maintainPlayerSupport();
+      }
+      const [tx2, tz2] = W(bx, by);
+      return Math.hypot(tx2 - P.x, tz2 - P.z);
+    };
+    [P.x, P.z] = W(e.xa, ante); P.verticalPosition = p.y + .4; P.isGrounded = true;
+    for (let i = 0; i < 20; i++) A.maintainPlayerSupport();
+    const base = P.verticalPosition, log = [];
+    let erro = 0;
+    for (let k = 0; k < e.lances; k++) {
+      const par = k % 2 === 0, x = par ? e.xa : e.xb;
+      erro = Math.max(erro, anda(x, par ? ante : depois));
+      erro = Math.max(erro, anda(x, par ? depois : ante));
+      for (let i = 0; i < 20; i++) A.maintainPlayerSupport();
+      log.push((P.verticalPosition - base).toFixed(2));
+      if (k < e.lances - 1) erro = Math.max(erro, anda(par ? e.xb : e.xa, par ? depois : ante));
+    }
+    return {subiu: P.verticalPosition - base, erro, log: log.join(' ')};
+  }, {p, e});
+  const alvo = e.lances * 3.0;
+  check(Math.abs(r.subiu - alvo) < .3 && r.erro < .6, `${modelo}: escada do prédio sobe ${e.lances} andar(es) (subiu ${r.subiu.toFixed(2)} m de ${alvo.toFixed(1)}; por lance ${r.log}; desvio ${r.erro.toFixed(2)} m)`);
 }
 
 // Portas das casas novas: fechada bloqueia, aberta deixa entrar.

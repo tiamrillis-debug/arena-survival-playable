@@ -333,6 +333,120 @@
     45,
     160
    ]
+  },
+  "B01": {
+   "nome": "Prédio residencial de tijolo",
+   "classe": "M",
+   "lods": [
+    "modelos/B01.glb",
+    "modelos/B01_lod1.glb",
+    "modelos/B01_lod2.glb"
+   ],
+   "tris": [
+    15836,
+    6500,
+    548
+   ],
+   "distancias": [
+    0,
+    60,
+    220
+   ]
+  },
+  "B02": {
+   "nome": "Prédio com sacadas",
+   "classe": "G",
+   "lods": [
+    "modelos/B02.glb",
+    "modelos/B02_lod1.glb",
+    "modelos/B02_lod2.glb"
+   ],
+   "tris": [
+    24948,
+    8560,
+    752
+   ],
+   "distancias": [
+    0,
+    70,
+    260
+   ]
+  },
+  "B03": {
+   "nome": "Bloco de conjunto habitacional",
+   "classe": "G",
+   "lods": [
+    "modelos/B03.glb",
+    "modelos/B03_lod1.glb",
+    "modelos/B03_lod2.glb"
+   ],
+   "tris": [
+    31236,
+    16324,
+    1502
+   ],
+   "distancias": [
+    0,
+    70,
+    260
+   ]
+  },
+  "B04": {
+   "nome": "Prédio comercial com lojas",
+   "classe": "M",
+   "lods": [
+    "modelos/B04.glb",
+    "modelos/B04_lod1.glb",
+    "modelos/B04_lod2.glb"
+   ],
+   "tris": [
+    7112,
+    3632,
+    440
+   ],
+   "distancias": [
+    0,
+    60,
+    220
+   ]
+  },
+  "B05": {
+   "nome": "Hotel de cidade pequena",
+   "classe": "G",
+   "lods": [
+    "modelos/B05.glb",
+    "modelos/B05_lod1.glb",
+    "modelos/B05_lod2.glb"
+   ],
+   "tris": [
+    21636,
+    8148,
+    710
+   ],
+   "distancias": [
+    0,
+    70,
+    260
+   ]
+  },
+  "B06": {
+   "nome": "Prédio misto de esquina",
+   "classe": "M",
+   "lods": [
+    "modelos/B06.glb",
+    "modelos/B06_lod1.glb",
+    "modelos/B06_lod2.glb"
+   ],
+   "tris": [
+    13040,
+    4480,
+    528
+   ],
+   "distancias": [
+    0,
+    60,
+    220
+   ]
   }
  },
  "substituicoes": [
@@ -1295,6 +1409,116 @@
    "giro": 15.0,
    "cor": "rosa",
    "zona": "lagoa_venda"
+  },
+  {
+   "id": "L4_00",
+   "modelo": "B04",
+   "x": 40.0,
+   "y": 8.18,
+   "z": -62.0,
+   "giro": 90.0,
+   "cor": "branco",
+   "zona": "centro_lojas"
+  },
+  {
+   "id": "L4_01",
+   "modelo": "B04",
+   "x": 190.0,
+   "y": 8.18,
+   "z": 32.0,
+   "giro": -180.0,
+   "cor": "ocre",
+   "zona": "centro_lojas"
+  },
+  {
+   "id": "L4_02",
+   "modelo": "B06",
+   "x": 196.0,
+   "y": 8.18,
+   "z": -66.0,
+   "giro": 95.0,
+   "cor": "azul",
+   "zona": "centro_esquina"
+  },
+  {
+   "id": "L4_03",
+   "modelo": "B06",
+   "x": -64.0,
+   "y": 8.18,
+   "z": 58.0,
+   "giro": -165.0,
+   "cor": "amarelo",
+   "zona": "centro_esquina"
+  },
+  {
+   "id": "L4_04",
+   "modelo": "B05",
+   "x": 70.0,
+   "y": 8.18,
+   "z": -8.0,
+   "giro": -95.0,
+   "cor": "creme",
+   "zona": "hotel"
+  },
+  {
+   "id": "L4_05",
+   "modelo": "B01",
+   "x": 100.0,
+   "y": 8.18,
+   "z": -104.0,
+   "giro": -175.0,
+   "cor": "rosa",
+   "zona": "centro_predios"
+  },
+  {
+   "id": "L4_06",
+   "modelo": "B01",
+   "x": 124.0,
+   "y": 8.18,
+   "z": 40.0,
+   "giro": -175.0,
+   "cor": "verde",
+   "zona": "centro_predios"
+  },
+  {
+   "id": "L4_07",
+   "modelo": "B01",
+   "x": 224.0,
+   "y": 8.18,
+   "z": 30.0,
+   "giro": -95.0,
+   "cor": "branco",
+   "zona": "centro_predios"
+  },
+  {
+   "id": "L4_08",
+   "modelo": "B02",
+   "x": 216.0,
+   "y": 8.18,
+   "z": 180.0,
+   "giro": -95.0,
+   "cor": "ocre",
+   "zona": "centro_sacadas"
+  },
+  {
+   "id": "L4_09",
+   "modelo": "B02",
+   "x": 294.0,
+   "y": 8.18,
+   "z": 24.0,
+   "giro": -175.0,
+   "cor": "azul",
+   "zona": "centro_sacadas"
+  },
+  {
+   "id": "L4_10",
+   "modelo": "B03",
+   "x": -6.0,
+   "y": 8.18,
+   "z": 156.0,
+   "giro": 5.0,
+   "cor": "amarelo",
+   "zona": "conjunto_bloco"
   }
  ]
 }
