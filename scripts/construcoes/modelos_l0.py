@@ -66,6 +66,34 @@ def mesa4(s, x, y, grupo, mesa='K01', v=None, estado=None, z=None, cad=4, giro=0
         s.mov('K02', x + dx, y + dy, g, z=z, grupo=grupo, v=v, estado=estado)
 
 
+_FUNDO = {}
+
+
+def _fundo(ident):
+    """Quanto o móvel avança para trás (+Y) da origem, lido de assets/moveis/moveis.json."""
+    if not _FUNDO:
+        import json as _j, os as _o
+        cam = globals().get('MOVEIS_JSON') or _o.environ.get('MOVEIS_JSON') or _o.path.join(
+            _o.environ.get('ARENA_REPO', _o.getcwd()), 'prototype', 'assets', 'moveis', 'moveis.json')
+        for k, it in _j.load(open(cam, encoding='utf-8'))['moveis'].items():
+            _FUNDO[k] = it['caixa'][4]
+    return _FUNDO[ident]
+
+
+def encosta(s, ident, lado, face, pos, **kw):
+    """Móvel com as costas na parede: lado 'n' (parede em +Y), 's' (−Y), 'l' (+X) ou 'o' (−X);
+    face = coordenada da face da parede; pos = posição ao longo da parede."""
+    f = _fundo(ident) + .01
+    if lado == 'n':
+        s.mov(ident, pos, face - f, 0, **kw)
+    elif lado == 's':
+        s.mov(ident, pos, face + f, 180, **kw)
+    elif lado == 'o':
+        s.mov(ident, face + f, pos, 90, **kw)
+    else:
+        s.mov(ident, face - f, pos, -90, **kw)
+
+
 # --------------------------------------------------------------------------
 # R01 — Casa térrea de alvenaria (8 × 10 m) com quintal murado
 # --------------------------------------------------------------------------

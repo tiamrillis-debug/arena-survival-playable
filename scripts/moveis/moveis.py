@@ -958,6 +958,432 @@ def D10_a(s, v):
 
 
 # ---------------------------------------------------------------------------
+# M2: comércio (L), escritório e saúde (O), depósito (G07, G09, A07), hotel (K11) e hall (D11)
+# ---------------------------------------------------------------------------
+_PROD = ['vinho', 'azul', 'verde', 'mostarda', 'creme', 'terracota', 'azul_claro', 'branco', 'rosa', 'grafite']
+
+
+def _produtos(s, x0, x1, y, z, prof, k0=0, alto=.24, falha=0, frente=-1):
+    """Fileira de produtos numa prateleira: caixas e latas coloridas, de x0 a x1."""
+    x, k = x0, k0
+    while x < x1 - .1:
+        k += 1
+        bw = .12 + (k * 7 % 3) * .04
+        if falha and (k * 5) % falha == 0:
+            x += bw + .03
+            continue
+        h = alto * (.6 + (k * 3 % 5) * .1)
+        cor = _PROD[(k * 3) % len(_PROD)]
+        if k % 3 == 0:
+            s.cil((x + bw / 2, y, z + h / 2), bw / 2 - .005, h, 'plastico', cor=cor, seg=6)
+        else:
+            s.box((x + bw / 2, y, z + h / 2), (bw, prof, h), 'tecido', cor=cor, bevel=0)
+        x += bw + .015
+
+
+def _caidos(s, n, x0, y0, seed=1, esp=1.0):
+    for k in range(n):
+        x = x0 + ((seed * 7 + k * 13) % 11 - 5) * .12 * esp
+        y = y0 + ((seed * 3 + k * 5) % 7 - 3) * .1 * esp
+        antes = set(s.bm.faces)
+        s.box((x, y, .05 + (k % 2) * .03), (.16, .1, .1 + (k % 2) * .06), 'tecido', cor=_PROD[(seed + k * 3) % len(_PROD)], bevel=0)
+        s.girar(k * 1.1, 'Z', centro=(x, y, 0), faces=list(set(s.bm.faces) - antes))
+
+
+def L01(s, v):
+    # balcão de loja: base de madeira, vitrine de vidro em cima, produtos dentro
+    w, d, h = 1.8, .6, 1.0
+    s.box((0, .05, .4), (w, d - .1, .8), 'esmalte', cor='creme', bevel=.008)
+    s.box((0, 0, .03), (w - .04, d - .14, .06), 'escuro', bevel=0)
+    s.box((0, 0, .81), (w + .02, d, .03), 'madeira', bevel=.006)
+    for x in (-w / 2 + .015, w / 2 - .015):
+        s.box((x, 0, .9), (.03, d - .02, .16), 'metal', bevel=.003)
+    s.box((0, 0, h - .01), (w, d - .02, .02), 'vidro', bevel=0)
+    s.box((0, -d / 2 + .02, .9), (w - .04, .01, .16), 'vidro', bevel=0)
+    _produtos(s, -w / 2 + .08, w / 2 - .08, -.05, .83, .16, k0=2, alto=.12)
+    s.box((.55, .2, h + .1), (.32, .24, .2), 'plastico', cor='grafite', bevel=.01)          # caixa registradora
+    s.box((.55, .12, h + .22), (.26, .04, .06), 'escuro', bevel=0)
+    s.cols.append(((0, 0, h / 2), (w, d, h), None))
+    s.vasculhar((0, d / 2 + .05, .7), 'loja', 2.0)
+
+
+def _gondola(s, revirado=False):
+    w, d, h = 1.8, .9, 1.6
+    s.box((0, 0, h / 2), (w, .06, h), 'esmalte', cor='branco', bevel=.004)
+    for x in (-w / 2 + .02, w / 2 - .02):
+        s.box((x, 0, h / 2), (.04, d, h), 'esmalte', cor='branco', bevel=.004)
+    s.box((0, 0, .06), (w, d, .12), 'esmalte', cor='grafite', bevel=.004)
+    for i in range(4):
+        z = .12 + i * .38
+        for sy in (-1, 1):
+            s.box((0, sy * (d / 4 + .02), z), (w - .06, d / 2 - .06, .02), 'esmalte', cor='branco', bevel=0)
+            _produtos(s, -w / 2 + .06, w / 2 - .06, sy * (d / 4 + .04), z + .01, .26, k0=i * 5 + (sy > 0) * 3,
+                      falha=2 if revirado else 7)
+    s.box((0, -d / 2 - .002, 1.55), (w * .6, .01, .1), 'plastico', cor='vinho', bevel=0)   # placa
+    if revirado:
+        _caidos(s, 8, 0, -d / 2 - .5, 3)
+        _caidos(s, 6, .2, d / 2 + .45, 5)
+    s.cols.append(((0, 0, h / 2), (w, d, h), None))
+    s.vasculhar((0, -d / 2 - .05, .9), 'gondola', 2.0)
+
+
+def L02(s, v):
+    _gondola(s)
+
+
+def L02_r(s, v):
+    _gondola(s, True)
+
+
+def L03(s, v):
+    # freezer horizontal com tampa de vidro
+    w, d, h = 1.5, .7, .85
+    s.box((0, 0, h / 2 + .03), (w, d, h - .06), 'esmalte', bevel=.03)
+    s.box((0, 0, .03), (w - .1, d - .1, .06), 'escuro', bevel=0)
+    s.box((0, 0, h + .01), (w - .06, d - .06, .02), 'metal', cor='cinza', bevel=.004)
+    s.box((0, 0, h + .025), (w - .14, d - .14, .01), 'vidro', bevel=0)
+    _produtos(s, -w / 2 + .1, w / 2 - .1, 0, h - .2, .4, k0=4, alto=.15, falha=3)
+    s.box((0, -d / 2 - .002, .55), (.9, .01, .14), 'plastico', cor='azul', bevel=0)
+    s.cols.append(((0, 0, h / 2), (w, d, h), None))
+    s.vasculhar((0, -d / 2 - .05, h), 'freezer', 1.5)
+
+
+def L04(s, v):
+    # geladeira de bebidas com porta de vidro
+    w, d, h = .7, .7, 2.0
+    s.box((0, .03, h / 2), (w, d - .06, h), 'esmalte', cor=(.75, .18, .16), bevel=.02)
+    s.box((0, -d / 2 + .04, 1.0), (w - .1, .02, 1.6), 'escuro', bevel=0)
+    for i in range(5):
+        z = .22 + i * .33
+        s.box((0, 0, z), (w - .1, d - .14, .02), 'metal', bevel=0)
+        for k in range(5):
+            if (i + k) % 6 == 5:
+                continue
+            s.cil((-.24 + k * .12, -.12, z + .12), .035, .22, 'plastico',
+                  cor=['vinho', 'verde', 'mostarda', 'azul_claro', 'creme'][(i + k) % 5], seg=6)
+    s.box((0, -d / 2 + .01, 1.0), (w - .06, .02, 1.66), 'vidro', bevel=0)
+    s.box((0, -d / 2 + .01, 1.86), (w, .04, .22), 'plastico', cor='branco', bevel=.006)
+    s.box((w / 2 - .06, -d / 2 - .02, 1.0), (.03, .03, .5), 'inox', bevel=.004)
+    s.cols.append(((0, 0, h / 2), (w, d, h), None))
+    s.vasculhar((0, -d / 2 - .05, 1.0), 'bebidas', 1.5)
+
+
+def L05(s, v):
+    # caixa de supermercado: esteira, registradora e banco do operador
+    w, d, h = 1.8, .8, .9
+    s.box((0, .1, h / 2), (w, .6, h), 'esmalte', cor='cinza', bevel=.01)
+    s.box((-.2, .1, h + .01), (1.3, .44, .02), 'escuro', bevel=0)
+    s.box((.72, .1, h + .1), (.3, .3, .2), 'plastico', cor='grafite', bevel=.01)
+    s.box((.72, .02, h + .3), (.26, .04, .18), 'escuro', bevel=0)
+    s.box((-.9, .1, h + .35), (.04, .04, .7), 'metal', bevel=.004)
+    s.box((-.9, .1, h + .75), (.08, .08, .16), 'plastico', cor='verde', bevel=.01)          # sinal do caixa
+    s.cil((.6, -.3, .3), .03, .6, 'metal', seg=8)
+    s.cil((.6, -.3, .62), .18, .05, 'plastico', cor='grafite', seg=12)
+    s.cols.append(((0, .1, h / 2), (w, .6, h), None))
+
+
+def L06(s, v):
+    # mesa de plástico de bar com 4 cadeiras
+    c = v.get('cor', 'branco')
+    s.box((0, 0, .71), (.7, .7, .03), 'plastico', cor=c, bevel=.01)
+    for x in (-.31, .31):
+        for y in (-.31, .31):
+            s.box((x, y, .35), (.05, .05, .7), 'plastico', cor=c, bevel=.006)
+    for k, (x, y, a) in enumerate(((0, -.62, 0), (0, .62, math.pi), (-.62, 0, -math.pi / 2), (.62, 0, math.pi / 2))):
+        antes = set(s.bm.faces)
+        s.box((0, 0, .42), (.44, .42, .03), 'plastico', cor=c, bevel=.01)
+        s.box((0, -.2, .7), (.44, .03, .5), 'plastico', cor=c, bevel=.01)
+        for px in (-.19, .19):
+            for py in (-.18, .18):
+                s.box((px, py, .21), (.04, .04, .42), 'plastico', cor=c, bevel=.005)
+        novas = list(set(s.bm.faces) - antes)
+        s.girar(a, 'Z', faces=novas)
+        vs = list({vv for f in novas for vv in f.verts})
+        bmesh.ops.translate(s.bm, verts=vs, vec=Vector((x, y, 0)))
+    s.cols.append(((0, 0, .37), (.72, .72, .74), None))
+
+
+def L07(s, v):
+    # banqueta alta de bar
+    s.cil((0, 0, .74), .18, .06, 'tecido', cor=v.get('cor', 'vinho'), seg=12)
+    s.cil((0, 0, .37), .025, .7, 'inox', seg=8)
+    s.cil((0, 0, .25), .14, .02, 'inox', seg=10)
+    s.cil((0, 0, .015), .2, .03, 'metal', cor='grafite', seg=12)
+
+
+def _farmacia(s, revirado=False):
+    w, d, h = 1.2, .4, 2.0
+    s.box((0, d / 2 - .01, h / 2), (w, .02, h), 'esmalte', bevel=0)
+    for x in (-w / 2 + .015, w / 2 - .015):
+        s.box((x, 0, h / 2), (.03, d, h), 'esmalte', bevel=.004)
+    s.box((0, 0, h - .02), (w, d, .04), 'esmalte', bevel=.004)
+    s.box((0, 0, .05), (w, d, .1), 'plastico', cor='verde', bevel=.004)
+    for i in range(5):
+        z = .1 + i * .36
+        s.box((0, 0, z), (w - .04, d - .02, .02), 'esmalte', bevel=0)
+        _produtos(s, -w / 2 + .05, w / 2 - .05, -.02, z + .01, .18, k0=i * 4 + 1, alto=.16, falha=2 if revirado else 9)
+    s.box((0, -d / 2 - .003, h + .08), (w, .02, .16), 'plastico', cor='verde', bevel=.004)
+    if revirado:
+        _caidos(s, 9, 0, -d / 2 - .4, 2, .8)
+    s.cols.append(((0, 0, h / 2), (w, d, h), None))
+    s.vasculhar((0, -d / 2 - .05, 1.0), 'farmacia', 2.0)
+
+
+def L08(s, v):
+    _farmacia(s)
+
+
+def L08_r(s, v):
+    _farmacia(s, True)
+
+
+def L09(s, v):
+    # carrinho de supermercado (grade de arame resumida em barras)
+    w, d = .55, .85
+    s.box((0, 0, .5), (w, d, .02), 'inox', bevel=0)
+    for z in (.62, .78, .94):
+        for x in (-w / 2, w / 2):
+            s.box((x, 0, z), (.015, d, .015), 'inox', bevel=0)
+        s.box((0, d / 2, z), (w, .015, .015), 'inox', bevel=0)
+        s.box((0, -d / 2, z), (w, .015, .015), 'inox', bevel=0)
+    for k in range(5):
+        x = -w / 2 + k * w / 4
+        s.box((x, d / 2, .73), (.012, .012, .44), 'inox', bevel=0)
+        s.box((x, -d / 2, .73), (.012, .012, .44), 'inox', bevel=0)
+    for y in (-d / 2 + .1, -d / 4, 0, d / 4):
+        for x in (-w / 2, w / 2):
+            s.box((x, y, .73), (.012, .012, .44), 'inox', bevel=0)
+    s.box((0, d / 2 + .12, 1.0), (w, .03, .03), 'plastico', cor='vinho', bevel=.006)
+    for x in (-w / 2, w / 2):
+        s.box((x, d / 2 + .06, .97), (.02, .14, .02), 'inox', bevel=0)
+        s.box((x, 0, .25), (.025, d - .1, .025), 'inox', bevel=0)
+        for y in (-d / 2 + .06, d / 2 - .06):
+            s.box((x, y, .27), (.02, .02, .46), 'inox', bevel=0)
+            s.cil((x, y, .05), .045, .03, 'plastico', cor='preto', seg=8, eixo='x')
+    s.cols.append(((0, 0, .5), (w, d, 1.0), None))
+
+
+def L10(s, v):
+    # arara de roupas e manequim
+    s.box((0, 0, 1.5), (1.4, .03, .03), 'inox', bevel=0)
+    for x in (-.69, .69):
+        s.box((x, 0, .75), (.03, .03, 1.5), 'inox', bevel=0)
+        s.box((x, 0, .02), (.03, .5, .03), 'inox', bevel=0)
+    cores = ['azul', 'vinho', 'cinza', 'mostarda', 'verde', 'branco', 'grafite', 'rosa', 'creme', 'azul_claro']
+    for k in range(11):
+        x = -.6 + k * .12
+        s.box((x, 0, 1.18), (.04, .44, .6 + (k % 3) * .08), 'tecido', cor=cores[k % 10], bevel=.01)
+    # manequim
+    mx = .2
+    s.cil((mx, -.6, .02), .18, .04, 'plastico', cor='grafite', seg=12)
+    s.cil((mx, -.6, .5), .02, .9, 'inox', seg=6)
+    s.box((mx, -.6, 1.2), (.38, .2, .55), 'plastico', cor='creme', bevel=.06)
+    s.box((mx, -.6, 1.15), (.4, .22, .35), 'tecido', cor='vinho', bevel=.04)
+    s.cil((mx, -.6, 1.52), .05, .1, 'plastico', cor='creme', seg=8)
+    s.cil((mx, -.6, 1.66), .1, .2, 'plastico', cor='creme', seg=10)
+    s.cols.append(((0, 0, .8), (1.4, .5, 1.6), None))
+    s.vasculhar((0, -.35, 1.1), 'roupas', 2.0)
+
+
+def L11(s, v):
+    # mesa de sinuca
+    w, d, h = 2.4, 1.3, .8
+    s.box((0, 0, h - .1), (w, d, .14), 'madeira', bevel=.02)
+    s.box((0, 0, h - .02), (w - .2, d - .2, .02), 'tecido', cor=(.15, .42, .24), bevel=0)
+    for x in (-w / 2 + .05, w / 2 - .05):
+        s.box((x, 0, h - .01), (.1, d, .06), 'madeira', bevel=.01)
+    for y in (-d / 2 + .05, d / 2 - .05):
+        s.box((0, y, h - .01), (w, .1, .06), 'madeira', bevel=.01)
+    for x in (-w / 2 + .2, w / 2 - .2):
+        for y in (-d / 2 + .2, d / 2 - .2):
+            s.box((x, y, (h - .17) / 2), (.16, .16, h - .17), 'madeira', bevel=.01)
+    for k in range(6):
+        s.cil((-.5 + (k % 3) * .14, -.1 + (k // 3) * .14, h + .03), .03, .05, 'plastico', cor=_PROD[k], seg=6)
+    s.box((.2, .25, h + .02), (1.4, .02, .02), 'madeira', cor='creme', bevel=0)              # taco
+    s.cols.append(((0, 0, h / 2), (w, d, h), None))
+
+
+def L12(s, v):
+    # chapa e coifa de cozinha industrial
+    w, d, h = 2.0, .8, .9
+    s.box((0, 0, h / 2), (w, d, h), 'inox', bevel=.01)
+    s.box((-.45, -.02, h + .02), (1.0, .66, .04), 'escuro', bevel=0)                         # chapa
+    for k in range(2):
+        s.cil((.45 + k * .3, 0, h + .03), .12, .04, 'metal', cor='preto', seg=10)            # bocas
+    s.box((.6, -.05, h + .15), (.3, .3, .26), 'inox', bevel=.01)                             # panela
+    for k in range(4):
+        s.cil((-.7 + k * .45, -d / 2 - .01, .78), .025, .03, 'plastico', cor='preto', seg=6, eixo='y')
+    s.box((0, .05, 2.2), (w + .1, d + .1, .1), 'inox', bevel=.01)                            # coifa
+    s.box((0, .1, 2.02), (w, d - .1, .24), 'inox', bevel=.01)
+    s.box((0, d / 2 - .1, 2.6), (.4, .3, .7), 'inox', bevel=.006)                            # duto
+    s.cols.append(((0, 0, h / 2), (w, d, h), None))
+
+
+def O01(s, v):
+    # mesa de escritório com gaveteiro, monitor de tubo e papéis
+    w, d, h = 1.4, .7, .75
+    s.box((0, 0, h - .015), (w, d, .03), 'madeira', bevel=.006)
+    s.box((-w / 2 + .02, 0, (h - .03) / 2), (.03, d - .04, h - .03), 'esmalte', cor='cinza', bevel=.004)
+    s.box((0, d / 2 - .03, .45), (w - .06, .02, .5), 'esmalte', cor='cinza', bevel=0)
+    gx = w / 2 - .22
+    s.box((gx, 0, (h - .03) / 2), (.42, d - .04, h - .03), 'esmalte', cor='cinza', bevel=.004)
+    for i in range(3):
+        _gaveta(s, gx, .4, -d / 2 + .02, .06 + i * .22, .2, cor='cinza', mat='esmalte')
+    s.box((-.2, .1, h + .18), (.4, .36, .34), 'plastico', cor='creme', bevel=.02)            # monitor
+    s.box((-.2, -.081, h + .2), (.3, .01, .22), 'escuro', bevel=0)
+    s.box((-.2, -.18, h + .015), (.44, .15, .02), 'plastico', cor='creme', bevel=.004)       # teclado
+    for k in range(3):
+        s.box((.35 + k * .02, -.05 + k * .03, h + .006 + k * .005), (.22, .3, .004), 'tecido', cor='papel', bevel=0)
+    s.cols.append(((0, 0, h / 2), (w, d, h), None))
+    s.vasculhar((gx, -d / 2 - .05, .5), 'escritorio', 2.0)
+
+
+def O02(s, v):
+    # cadeira giratória
+    for k in range(5):
+        a = k * 2 * math.pi / 5
+        antes = set(s.bm.faces)
+        s.box((0, .16, .06), (.04, .32, .03), 'metal', cor='preto', bevel=0)
+        s.cil((0, .31, .025), .025, .04, 'plastico', cor='preto', seg=6)
+        s.girar(a, 'Z', faces=list(set(s.bm.faces) - antes))
+    s.cil((0, 0, .27), .03, .4, 'inox', seg=8)
+    s.box((0, 0, .48), (.48, .46, .07), 'tecido', cor=v.get('cor', 'grafite'), bevel=.025)
+    s.box((0, .22, .82), (.44, .06, .5), 'tecido', cor=v.get('cor', 'grafite'), bevel=.025)
+    s.box((0, .2, .58), (.04, .04, .2), 'metal', cor='preto', bevel=0)
+
+
+def _arquivo(s, revirado=False):
+    w, d, h = .47, .62, 1.32
+    s.box((0, 0, h / 2), (w, d, h), 'esmalte', cor='cinza', bevel=.008)
+    for i in range(4):
+        ab = (.3 if i == 1 else .18 if i == 2 else 0) if revirado else 0
+        z0 = .03 + i * .32
+        _gaveta(s, 0, w - .04, -d / 2 + .005, z0, .3, cor='cinza', aberta=ab, mat='esmalte')
+        s.box((0, -d / 2 - .02 - ab, z0 + .24), (.1, .01, .04), 'tecido', cor='papel', bevel=0)
+    if revirado:
+        for k in range(5):
+            s.box((-.3 + k * .14, -d / 2 - .55 - (k % 2) * .15, .005), (.22, .3, .006), 'tecido', cor='papel', bevel=0)
+    s.cols.append(((0, 0, h / 2), (w, d, h), None))
+    s.vasculhar((0, -d / 2 - .05, .9), 'arquivo', 2.0)
+
+
+def O03(s, v):
+    _arquivo(s)
+
+
+def O03_r(s, v):
+    _arquivo(s, True)
+
+
+def O09(s, v):
+    # maca de pronto-socorro
+    w, d, h = .7, 1.9, .8
+    s.box((0, 0, h - .1), (w, d, .06), 'inox', bevel=.006)
+    s.box((0, -.15, h - .02), (w - .06, d - .4, .1), 'tecido', cor=(.3, .45, .5), bevel=.03)
+    s.box((0, d / 2 - .3, h + .1), (w - .06, .5, .1), 'tecido', cor=(.3, .45, .5), bevel=.03)
+    for x in (-w / 2 + .05, w / 2 - .05):
+        s.box((x, 0, h - .02), (.03, d - .2, .03), 'inox', bevel=0)
+        for y in (-d / 2 + .1, d / 2 - .1):
+            s.box((x, y, (h - .13) / 2 + .08), (.04, .04, h - .21), 'inox', bevel=0)
+            s.cil((x, y, .05), .05, .03, 'plastico', cor='preto', seg=8, eixo='x')
+    s.box((0, 0, .2), (w - .1, d - .3, .03), 'metal', cor='cinza', bevel=0)
+    s.cols.append(((0, 0, h / 2), (w, d, h), None))
+
+
+def O11(s, v):
+    # armário de remédios de aço branco com portas de vidro
+    w, d, h = 1.0, .4, 1.9
+    s.box((0, 0, h / 2), (w, d, h), 'esmalte', bevel=.008)
+    s.box((0, -d / 2 + .02, 1.25), (w - .08, .02, 1.1), 'escuro', bevel=0)
+    for i in range(3):
+        z = .76 + i * .36
+        s.box((0, 0, z), (w - .06, d - .06, .015), 'vidro', bevel=0)
+        _produtos(s, -w / 2 + .06, w / 2 - .06, -.04, z + .01, .14, k0=i * 3 + 7, alto=.14, falha=3)
+    for i in range(2):
+        s.box((-w / 4 + i * w / 2, -d / 2 - .005, 1.25), (w / 2 - .03, .012, 1.1), 'vidro', bevel=0)
+        s.box((-w / 4 + i * w / 2, -d / 2 - .006, 1.25), (w / 2 - .02, .01, .03), 'esmalte', bevel=0)
+    for i in range(2):
+        _porta_armario(s, -w / 4 + i * w / 2, w / 2 - .02, -d / 2, .06, .58, mat='esmalte', dobradica=-1 if i == 0 else 1)
+    s.box((0, -d / 2 - .01, 1.6), (.16, .01, .16), 'plastico', cor='vinho', bevel=0)           # cruz
+    s.box((0, -d / 2 - .012, 1.6), (.05, .01, .12), 'plastico', cor='branco', bevel=0)
+    s.box((0, -d / 2 - .012, 1.6), (.12, .01, .05), 'plastico', cor='branco', bevel=0)
+    s.cols.append(((0, 0, h / 2), (w, d, h), None))
+    s.vasculhar((0, -d / 2 - .05, 1.2), 'medico', 2.5)
+
+
+def G07(s, v):
+    # armário de ferramentas com rodinhas
+    w, d, h = .7, .45, 1.0
+    s.box((0, 0, h / 2 + .06), (w, d, h - .12), 'esmalte', cor='vinho', bevel=.01)
+    for i in range(6):
+        _gaveta(s, 0, w - .06, -d / 2 + .005, .14 + i * .135, .125, cor='vinho', mat='esmalte')
+    s.box((0, 0, h + .01), (w + .02, d + .02, .03), 'plastico', cor='preto', bevel=.004)
+    for x in (-w / 2 + .06, w / 2 - .06):
+        for y in (-d / 2 + .06, d / 2 - .06):
+            s.cil((x, y, .04), .04, .03, 'plastico', cor='preto', seg=8, eixo='x')
+    s.box((w / 2 + .03, 0, .85), (.02, .3, .02), 'inox', bevel=0)
+    s.box((-.1, 0, h + .06), (.3, .08, .06), 'metal', cor='cinza', bevel=.004)
+    s.cols.append(((0, 0, h / 2), (w, d, h), None))
+    s.vasculhar((0, -d / 2 - .05, .7), 'bancada', 2.0)
+
+
+def G09(s, v):
+    # compressor de ar
+    s.cil((0, 0, .32), .22, .9, 'esmalte', cor=(.75, .2, .15), seg=12, eixo='x')
+    for x in (-.32, .32):
+        s.box((x, 0, .08), (.06, .4, .16), 'metal', cor='grafite', bevel=.004)
+    s.box((.1, 0, .66), (.34, .26, .22), 'metal', cor='grafite', bevel=.01)
+    s.cil((-.2, 0, .62), .08, .14, 'metal', cor='grafite', seg=8)
+    s.cil((.3, -.12, .62), .05, .02, 'plastico', cor='branco', seg=8, eixo='y')
+    s.cols.append(((0, 0, .38), (1.0, .45, .76), None))
+
+
+def A07(s, v):
+    # estante porta-palete de 2 vãos e 3 níveis, com paletes e caixas
+    w, d, h = 2.8, 1.0, 3.0
+    for x in (-w / 2 + .04, 0, w / 2 - .04):
+        for y in (-d / 2 + .04, d / 2 - .04):
+            s.box((x, y, h / 2), (.08, .07, h), 'esmalte', cor=(.2, .32, .55), bevel=.004)
+        s.box((x, 0, 1.0), (.04, d - .1, .04), 'esmalte', cor=(.2, .32, .55), bevel=0)
+    for z in (.15, 1.35, 2.55):
+        for y in (-d / 2 + .04, d / 2 - .04):
+            s.box((0, y, z), (w, .06, .12), 'esmalte', cor=(.88, .48, .14), bevel=.004)
+        for c in (-w / 4, w / 4):
+            k = int((z + c) * 10) % 5
+            s.box((c, 0, z + .13), (1.2, .95, .14), 'madeira', bevel=.004)
+            if k == 3:
+                continue
+            n = 2 if k % 2 else 3
+            for i in range(n):
+                s.box((c - .4 + i * (.8 / max(1, n - 1)), 0, z + .2 + .25), (.36, .8, .5), 'tecido', cor=(.68, .52, .34), bevel=.008)
+            if k == 0:
+                s.box((c, 0, z + .95), (1.0, .8, .4), 'tecido', cor=(.6, .62, .6), bevel=.02)
+    s.cols.append(((0, 0, h / 2), (w, d, h), None))
+    s.vasculhar((0, -d / 2 - .05, 1.0), 'caixas', 2.5)
+
+
+def K11(s, v):
+    # frigobar
+    w, d, h = .5, .5, .85
+    s.box((0, 0, h / 2), (w, d, h), 'esmalte', bevel=.02)
+    s.box((0, -d / 2 - .005, h / 2 + .02), (w - .02, .01, h - .08), 'esmalte', bevel=.004)
+    s.box((w / 2 - .05, -d / 2 - .02, h / 2 + .1), (.02, .02, .2), 'inox', bevel=.003)
+    s.cols.append(((0, 0, h / 2), (w, d, h), None))
+    s.vasculhar((0, -d / 2 - .05, .5), 'geladeira', 1.2)
+
+
+def D11(s, v):
+    # caixas de correio de prédio (parede em +Y), sem colisão
+    for r in range(2):
+        for c in range(4):
+            x, z = -.42 + c * .28, 1.2 + r * .3
+            s.box((x, .1, z), (.26, .2, .28), 'esmalte', cor='grafite' if (r + c) % 2 else 'cinza', bevel=.004)
+            s.box((x, -.002, z + .07), (.16, .01, .02), 'escuro', bevel=0)
+            s.box((x, -.002, z - .05), (.06, .01, .03), 'tecido', cor='papel', bevel=0)
+    s.box((-.2, -.1, 1.04), (.2, .1, .02), 'tecido', cor='papel', bevel=0)
+
+
+# ---------------------------------------------------------------------------
 NOMES = {
     'Q01': 'Cama de casal', 'Q02': 'Cama de solteiro', 'Q05': 'Guarda-roupa', 'Q06': 'Guarda-roupa grande',
     'Q07': 'Cômoda', 'Q08': 'Criado-mudo', 'S01': 'Sofá', 'S02': 'Poltrona', 'S03': 'Rack com TV',
@@ -974,11 +1400,17 @@ NOMES = {
     'G06': 'Pilha de pneus', 'G08': 'Carrinho de mão', 'A04': 'Pilha de lenha', 'D04': 'Lampião e velas',
     'D07': 'Tábuas na janela', 'D08': 'Acampamento de sobrevivente', 'D09': 'Entulho',
     'D10': 'Cama queimada', 'D10_s': 'Sofá queimado', 'D10_a': 'Guarda-roupa queimado',
+    'L01': 'Balcão da loja', 'L02': 'Gôndola', 'L03': 'Freezer', 'L04': 'Geladeira de bebidas',
+    'L05': 'Caixa do mercado', 'L06': 'Mesa de bar', 'L07': 'Banqueta', 'L08': 'Estante da farmácia',
+    'L09': 'Carrinho de compras', 'L10': 'Arara de roupas', 'L11': 'Mesa de sinuca', 'L12': 'Chapa e coifa',
+    'O01': 'Mesa de escritório', 'O02': 'Cadeira giratória', 'O03': 'Arquivo de aço', 'O09': 'Maca',
+    'O11': 'Armário de remédios', 'G07': 'Armário de ferramentas', 'G09': 'Compressor de ar',
+    'A07': 'Estante porta-palete', 'K11': 'Frigobar', 'D11': 'Caixas de correio',
 }
 
 MOVEIS = {}
 for _k, _f in list(globals().items()):
-    if len(_k) in (3, 5) and _k[0] in 'QSKWDGA' and _k[1:3].isdigit() and callable(_f):
+    if len(_k) in (3, 5) and _k[0] in 'QSKWDGALO' and _k[1:3].isdigit() and callable(_f):
         MOVEIS[_k] = _f
 
 
@@ -1071,6 +1503,22 @@ TABELAS = {
     'tambor': {'vazio': .9, 'itens': [{'item': 'GASOLINA 1 L', 'peso': 1, 'n': [1, 2]}]},
     'acampamento': {'vazio': .5, 'itens': [{'item': 'LATA DE SARDINHA', 'peso': 3, 'n': [1, 1]}, {'item': 'FÓSFOROS', 'peso': 2, 'n': [1, 1]},
                     {'item': 'ATADURA', 'peso': 1, 'n': [1, 1]}, {'item': 'ÁGUA MINERAL', 'peso': 2, 'n': [1, 1]}]},
+    'loja': {'vazio': .7, 'itens': [{'item': 'ISQUEIRO', 'peso': 3, 'n': [1, 1]}, {'item': 'PILHAS', 'peso': 3, 'n': [2, 4]},
+             {'item': 'CHOCOLATE', 'peso': 2, 'n': [1, 2]}, {'item': 'CANIVETE', 'peso': 1, 'n': [1, 1]}]},
+    'gondola': {'vazio': .7, 'itens': [{'item': 'LATA DE FEIJÃO', 'peso': 3, 'n': [1, 2]}, {'item': 'BISCOITO', 'peso': 3, 'n': [1, 2]},
+                {'item': 'ARROZ 1 KG', 'peso': 2, 'n': [1, 1]}, {'item': 'SABONETE', 'peso': 2, 'n': [1, 2]}, {'item': 'PAPEL HIGIÊNICO', 'peso': 1, 'n': [1, 1]}]},
+    'freezer': {'vazio': .8, 'itens': [{'item': 'CARNE ESTRAGADA', 'peso': 3, 'n': [1, 1]}, {'item': 'GELO DERRETIDO', 'peso': 1, 'n': [1, 1]}]},
+    'bebidas': {'vazio': .65, 'itens': [{'item': 'ÁGUA MINERAL', 'peso': 4, 'n': [1, 2]}, {'item': 'REFRIGERANTE', 'peso': 3, 'n': [1, 2]},
+                {'item': 'ISOTÔNICO', 'peso': 1, 'n': [1, 1]}]},
+    'farmacia': {'vazio': .7, 'itens': [{'item': 'ANALGÉSICO', 'peso': 3, 'n': [1, 2]}, {'item': 'CURATIVO', 'peso': 3, 'n': [1, 3]},
+                 {'item': 'ATADURA', 'peso': 2, 'n': [1, 2]}, {'item': 'ANTIBIÓTICO', 'peso': 1, 'n': [1, 1]}, {'item': 'ÁLCOOL 70%', 'peso': 2, 'n': [1, 1]}]},
+    'roupas': {'vazio': .6, 'itens': [{'item': 'CAMISETA', 'peso': 4, 'n': [1, 1]}, {'item': 'CALÇA', 'peso': 3, 'n': [1, 1]},
+               {'item': 'CASACO', 'peso': 2, 'n': [1, 1]}, {'item': 'BONÉ', 'peso': 2, 'n': [1, 1]}]},
+    'escritorio': {'vazio': .75, 'itens': [{'item': 'CANETA', 'peso': 3, 'n': [1, 2]}, {'item': 'CHAVE', 'peso': 1, 'n': [1, 1]},
+                   {'item': 'MAPA DA REGIÃO', 'peso': 1, 'n': [1, 1]}, {'item': 'FITA ADESIVA', 'peso': 2, 'n': [1, 1]}]},
+    'arquivo': {'vazio': .8, 'itens': [{'item': 'DOCUMENTO', 'peso': 4, 'n': [1, 1]}, {'item': 'CHAVE', 'peso': 1, 'n': [1, 1]}]},
+    'medico': {'vazio': .6, 'itens': [{'item': 'ATADURA', 'peso': 3, 'n': [1, 2]}, {'item': 'SORO', 'peso': 2, 'n': [1, 1]},
+               {'item': 'ANTIBIÓTICO', 'peso': 1, 'n': [1, 1]}, {'item': 'LUVAS', 'peso': 2, 'n': [1, 2]}, {'item': 'ANALGÉSICO', 'peso': 2, 'n': [1, 2]}]},
 }
 
 

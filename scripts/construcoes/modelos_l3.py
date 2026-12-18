@@ -416,24 +416,27 @@ def C01(s, v):
     s.poly_prism([[(x0 + .3, y0 - .1, z0 + 2.95), (x1 - .3, y0 - .1, z0 + 2.95), (x1 - .3, y0 - 1.5, z0 + 2.55), (x0 + .3, y0 - 1.5, z0 + 2.55)]], 'madeira_pintada', 'madeira_pintada', 'metal', .04, lod_max=1)
     s.box((0, y0 - .12, z1 + .45), (7.0, .08, .7), 'madeira_pintada', bevel=.01, lod_max=1)
     s.box((0, y0 - .4, .1), (8.0, .8, .2), 'concreto', col=True, bevel=.01)
-    # loja: balcão em L, prateleiras em corredores, freezer
-    movel(s, (-3.6, -.2, FH + .5), (2.4, .7, 1.0), 'madeira', top='concreto')
-    movel(s, (-4.45, -1.6, FH + .5), (.7, 2.2, 1.0), 'madeira', top='concreto')
-    prateleira(s, x1 - .4, -1.8, 4.4)
-    for x in (-.6, 1.8):
-        prateleira(s, x, -2.2, 3.2, alt=1.6, prof=.7)
-    s.box((-1.0, 1.65, FH + .45), (2.4, .8, .9), {'*': 'metal', '+z': 'vidro'}, col=True, bevel=.03)
-    # depósito nos fundos
-    for y in (3.4, 4.6):
-        prateleira(s, x0 + .5, y + .2, 1.0, eixo='y', mat='madeira')
-    for (x, y) in ((-.8, 4.8), (-.1, 4.8), (-.45, 4.1)):
-        s.box((x, y, FH + .35), (.6, .6, .7), 'madeira', col=True, bevel=.04)
-    s.loot_point((x1 - .4, -2.8, FH + 1.1), 'comum', 'comida')
-    s.loot_point((x1 - .4, -.6, FH + .7), 'comum', 'comida')
-    s.loot_point((-.6, -3.0, FH + 1.0), 'comum', 'comida')
-    s.loot_point((1.8, -1.2, FH + 1.0), 'comum', 'comida')
-    s.loot_point((-3.6, -.2, FH + 1.02), 'incomum', 'balcao')
-    s.loot_point((-.45, 4.1, FH + .72), 'incomum', 'deposito')
+    # loja (scripts/moveis): balcão, gôndolas em dois corredores, bebidas e freezer; depósitos nos fundos
+    s.comodo('c01_loja', x0 + TE, y0 + TE, x1 - TE, 2.34)
+    s.comodo('c01_dep_o', x0 + TE, 2.46, -2.66, y1 - TE)
+    s.comodo('c01_dep_l', -2.54, 2.46, x1 - TE, y1 - TE)
+    g = 'c01_loja'
+    s.mov('L01', -3.6, .95, 0, grupo=g)
+    for x in (-.4, 2.0):
+        for y in (-3.0, -1.1):
+            s.mov('L02', x, y, 90, grupo=g)
+    encosta(s, 'L02', 'o', x0 + TE, -4.2, grupo=g)
+    encosta(s, 'L04', 'l', x1 - TE, -3.6, grupo=g)
+    encosta(s, 'L04', 'l', x1 - TE, -2.85, grupo=g)
+    encosta(s, 'L03', 'l', x1 - TE, -.8, grupo=g)
+    s.mov('D03', .8, -4.2, 0, grupo=g, estado='r')
+    g = 'c01_dep_o'
+    encosta(s, 'G02', 'n', y1 - TE, -4.2, grupo=g)
+    encosta(s, 'G03', 'o', x0 + TE, 4.4, grupo=g)
+    g = 'c01_dep_l'
+    encosta(s, 'A07', 'n', y1 - TE, .9, grupo=g)
+    s.mov('G05', -1.5, 3.6, 0, grupo=g)
+    s.mov('G03', 1.0, 3.4, 180, grupo=g, v=1)
 
 
 # --------------------------------------------------------------------------
@@ -466,9 +469,8 @@ def C06(s, v):
     for x in (x0 + .2, -2.4, 2.4, x1 - .2):
         s.box((x, cy0 + .2, 1.45), (.2, .2, 2.9), 'metal', col=True, bevel=0)
     s.poly_prism([[(x0 - .4, cy0 - .3, 2.95), (x1 + .4, cy0 - .3, 2.95), (x1 + .4, y0, z1 - .2), (x0 - .4, y0, z1 - .2)]], 'metal', 'metal', 'metal', .06)
-    for (x, y) in ((-5.0, -3.2), (-1.0, -3.2), (3.0, -4.2)):
-        s.box((x, y, .75), (1.2, 1.2, .06), 'madeira', bevel=.01, lod_max=1)
-        s.box((x, y, .38), (.12, .12, .72), 'metal', col=True, bevel=0, lod_max=1)
+    for (x, y, c) in ((-5.0, -3.2, 'branco'), (-1.0, -3.2, 'vinho'), (3.0, -4.2, 'branco')):
+        s.mov('L06', x, y, 0, z=.1, grupo='c06_varanda', cor=c)
     # banheiros externos (bloco 3 × 2 m com duas portas)
     bx0, bx1, by0, by1 = x1 + 1.5, x1 + 4.5, 1.0, 3.2
     s.box(((bx0 + bx1) / 2, (by0 + by1) / 2, .1), (bx1 - bx0 + .1, by1 - by0 + .1, .2), {'*': 'concreto', '+z': 'azulejo'}, col=True, bevel=.01)
@@ -479,21 +481,28 @@ def C06(s, v):
     s.wall('y', (bx0 + bx1) / 2, by0 + .2, by1 - .2, .2, 2.6, .12, [], interior=True)
     s.box(((bx0 + bx1) / 2, (by0 + by1) / 2, 2.7), (bx1 - bx0 + .5, by1 - by0 + .5, .1), 'metal', bevel=0)
     for x in (bx0 + .75, bx1 - .75):
-        s.box((x, by1 - .5, .2 + .4), (.45, .55, .8), 'azulejo', col=False, bevel=.05, lod_max=0)
-    # salão: balcão do bar, mesas; cozinha: fogão, bancada, freezer
-    movel(s, (-2.0, 4.4, FH + .55), (5.0, .7, 1.1), 'madeira', top='concreto')
-    movel(s, (-2.0, 5.55, FH + 1.0), (5.0, .4, 2.0), 'madeira')                                # prateleira de garrafas
-    for (x, y) in ((-5.4, 1.2), (-5.4, 3.4), (.6, 1.4)):
-        s.box((x, y, FH + .75), (1.1, 1.1, .06), 'madeira', bevel=.01, lod_max=1)
-        s.box((x, y, FH + .38), (.12, .12, .72), 'metal', col=True, bevel=0, lod_max=1)
-    movel(s, (6.45, 2.0, FH + .45), (.6, 3.0, .9), 'metal', top='concreto')
-    movel(s, (4.0, 5.4, FH + .45), (1.6, .8, .9), 'metal')
-    movel(s, (3.2, .6, FH + .9), (.8, .8, 1.8), 'metal')
-    s.loot_point((-2.0, 5.55, FH + 1.2), 'comum', 'bar')
-    s.loot_point((-2.0, 4.4, FH + 1.12), 'incomum', 'bar')
-    s.loot_point((6.45, 2.0, FH + .92), 'comum', 'cozinha')
-    s.loot_point((3.2, .6, FH + 1.0), 'comum', 'comida')
-    s.loot_point((bx1 - .75, by1 - .5, 1.05), 'comum', 'banheiro')
+        encosta(s, 'W01', 'n', by1 - .2, x, z=.2, grupo='c06_banheiros')
+    # salão (scripts/moveis): balcão comprido, banquetas e mesas de bar; cozinha com chapa
+    s.comodo('c06_salao', x0 + TE, y0 + TE, 2.54, y1 - TE)
+    s.comodo('c06_cozinha', 2.66, y0 + TE, x1 - TE, y1 - TE)
+    g = 'c06_salao'
+    s.mov('L01', -2.0, 4.2, 0, grupo=g)
+    s.mov('L01', -.2, 4.2, 0, grupo=g)
+    encosta(s, 'L04', 'n', y1 - TE, -3.6, grupo=g)
+    encosta(s, 'G02', 'n', y1 - TE, -.8, grupo=g)
+    for x in (-2.6, -1.6, -.6, .3):
+        s.mov('L07', x, 3.5, 0, grupo=g)
+    s.mov('L06', -5.4, 1.2, 0, grupo=g)
+    s.mov('L06', -5.4, 3.6, 0, grupo=g, cor='mostarda', v=0)
+    s.mov('L11', -5.2, 3.8, 90, grupo=g, v=1)
+    s.mov('L06', .6, 1.2, 0, grupo=g, cor='vinho')
+    s.mov('D03', -2.4, 1.8, 0, grupo=g, estado='r')
+    g = 'c06_cozinha'
+    encosta(s, 'L12', 'l', x1 - TE, 2.6, grupo=g)
+    encosta(s, 'K05', 'n', y1 - TE, 3.6, grupo=g)
+    encosta(s, 'L03', 's', y0 + TE, 4.0, grupo=g)
+    encosta(s, 'K04', 's', y0 + TE, 5.8, grupo=g)
+    s.mov('G04', 3.2, .3, 0, grupo=g, v=1)
 
 
 MODELOS.update({'R12': R12, 'R13': R13, 'R14': R14, 'C01': C01, 'C06': C06})

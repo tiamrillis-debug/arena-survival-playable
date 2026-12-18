@@ -7,7 +7,7 @@ import sys, os, json, bpy
 REPO = os.environ.get('ARENA_REPO') or os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 os.environ.setdefault('ARENA_CONSTRUCOES', '/tmp/construcoes_blender')
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-g = {'__name__': 'kit'}
+g = {'__name__': 'kit', 'MOVEIS_JSON': REPO + '/prototype/assets/moveis/moveis.json'}
 exec(open(f'{REPO}/scripts/construcoes/kit.py', encoding='utf-8').read(), g)
 exec(open(f'{REPO}/scripts/moveis/moveis.py', encoding='utf-8').read(), g)
 exec(open(f'{REPO}/scripts/moveis/passagem.py', encoding='utf-8').read(), g)

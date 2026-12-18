@@ -581,6 +581,323 @@
      ]
     }
    ]
+  },
+  "loja": {
+   "vazio": 0.7,
+   "itens": [
+    {
+     "item": "ISQUEIRO",
+     "peso": 3,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "PILHAS",
+     "peso": 3,
+     "n": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "CHOCOLATE",
+     "peso": 2,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "CANIVETE",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "gondola": {
+   "vazio": 0.7,
+   "itens": [
+    {
+     "item": "LATA DE FEIJÃO",
+     "peso": 3,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "BISCOITO",
+     "peso": 3,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "ARROZ 1 KG",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "SABONETE",
+     "peso": 2,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "PAPEL HIGIÊNICO",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "freezer": {
+   "vazio": 0.8,
+   "itens": [
+    {
+     "item": "CARNE ESTRAGADA",
+     "peso": 3,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "GELO DERRETIDO",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "bebidas": {
+   "vazio": 0.65,
+   "itens": [
+    {
+     "item": "ÁGUA MINERAL",
+     "peso": 4,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "REFRIGERANTE",
+     "peso": 3,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "ISOTÔNICO",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "farmacia": {
+   "vazio": 0.7,
+   "itens": [
+    {
+     "item": "ANALGÉSICO",
+     "peso": 3,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "CURATIVO",
+     "peso": 3,
+     "n": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "ATADURA",
+     "peso": 2,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "ANTIBIÓTICO",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "ÁLCOOL 70%",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "roupas": {
+   "vazio": 0.6,
+   "itens": [
+    {
+     "item": "CAMISETA",
+     "peso": 4,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "CALÇA",
+     "peso": 3,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "CASACO",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "BONÉ",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "escritorio": {
+   "vazio": 0.75,
+   "itens": [
+    {
+     "item": "CANETA",
+     "peso": 3,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "CHAVE",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "MAPA DA REGIÃO",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "FITA ADESIVA",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "arquivo": {
+   "vazio": 0.8,
+   "itens": [
+    {
+     "item": "DOCUMENTO",
+     "peso": 4,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "CHAVE",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "medico": {
+   "vazio": 0.6,
+   "itens": [
+    {
+     "item": "ATADURA",
+     "peso": 3,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "SORO",
+     "peso": 2,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "ANTIBIÓTICO",
+     "peso": 1,
+     "n": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "LUVAS",
+     "peso": 2,
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "ANALGÉSICO",
+     "peso": 2,
+     "n": [
+      1,
+      2
+     ]
+    }
+   ]
   }
  },
  "moveis": {
@@ -609,6 +926,43 @@
      0.64
     ]
    ]
+  },
+  "A07": {
+   "nome": "Estante porta-palete",
+   "arquivo": "A07.glb",
+   "tris": 1400,
+   "materiais": [
+    "esmalte",
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -1.4,
+    -0.495,
+    0.0,
+    1.4,
+    0.495,
+    3.25
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     1.5,
+     2.8,
+     1.0,
+     3.0
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.55,
+     1.0
+    ],
+    "tabela": "caixas",
+    "tempo": 2.5
+   }
   },
   "D01": {
    "nome": "Quadro e relógio",
@@ -900,6 +1254,25 @@
     ]
    ]
   },
+  "D11": {
+   "nome": "Caixas de correio",
+   "arquivo": "D11.glb",
+   "tris": 556,
+   "materiais": [
+    "escuro",
+    "esmalte",
+    "tecido"
+   ],
+   "caixa": [
+    -0.55,
+    -0.15,
+    1.03,
+    0.55,
+    0.2,
+    1.64
+   ],
+   "colisoes": []
+  },
   "G01": {
    "nome": "Bancada de ferramentas",
    "arquivo": "G01.glb",
@@ -1135,6 +1508,44 @@
     ]
    ]
   },
+  "G07": {
+   "nome": "Armário de ferramentas",
+   "arquivo": "G07.glb",
+   "tris": 784,
+   "materiais": [
+    "esmalte",
+    "inox",
+    "metal",
+    "plastico"
+   ],
+   "caixa": [
+    -0.36,
+    -0.26,
+    0.0,
+    0.39,
+    0.235,
+    1.09
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.5,
+     0.7,
+     0.45,
+     1.0
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.275,
+     0.7
+    ],
+    "tabela": "bancada",
+    "tempo": 2.0
+   }
+  },
   "G08": {
    "nome": "Carrinho de mão",
    "arquivo": "G08.glb",
@@ -1159,6 +1570,34 @@
      0.6,
      1.3,
      0.7
+    ]
+   ]
+  },
+  "G09": {
+   "nome": "Compressor de ar",
+   "arquivo": "G09.glb",
+   "tris": 232,
+   "materiais": [
+    "esmalte",
+    "metal",
+    "plastico"
+   ],
+   "caixa": [
+    -0.45,
+    -0.22,
+    0.0,
+    0.45,
+    0.22,
+    0.77
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.38,
+     1.0,
+     0.45,
+     0.76
     ]
    ]
   },
@@ -1534,6 +1973,710 @@
      0.78
     ]
    ]
+  },
+  "K11": {
+   "nome": "Frigobar",
+   "arquivo": "K11.glb",
+   "tris": 100,
+   "materiais": [
+    "esmalte",
+    "inox"
+   ],
+   "caixa": [
+    -0.25,
+    -0.28,
+    0.0,
+    0.25,
+    0.25,
+    0.85
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.425,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.3,
+     0.5
+    ],
+    "tabela": "geladeira",
+    "tempo": 1.2
+   }
+  },
+  "L01": {
+   "nome": "Balcão da loja",
+   "arquivo": "L01.glb",
+   "tris": 400,
+   "materiais": [
+    "escuro",
+    "esmalte",
+    "madeira",
+    "metal",
+    "plastico",
+    "tecido",
+    "vidro"
+   ],
+   "caixa": [
+    -0.91,
+    -0.3,
+    0.0,
+    0.91,
+    0.32,
+    1.25
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.5,
+     1.8,
+     0.6,
+     1.0
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     0.35,
+     0.7
+    ],
+    "tabela": "loja",
+    "tempo": 2.0
+   }
+  },
+  "L02": {
+   "nome": "Gôndola",
+   "arquivo": "L02.glb",
+   "tris": 1196,
+   "materiais": [
+    "esmalte",
+    "plastico",
+    "tecido"
+   ],
+   "caixa": [
+    -0.9,
+    -0.457,
+    0.0,
+    0.9,
+    0.45,
+    1.6
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.8,
+     1.8,
+     0.9,
+     1.6
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.5,
+     0.9
+    ],
+    "tabela": "gondola",
+    "tempo": 2.0
+   }
+  },
+  "L02_r": {
+   "nome": "Gôndola (revirado)",
+   "arquivo": "L02_r.glb",
+   "tris": 980,
+   "materiais": [
+    "esmalte",
+    "plastico",
+    "tecido"
+   ],
+   "caixa": [
+    -0.9,
+    -1.344,
+    0.0,
+    0.9,
+    1.294,
+    1.6
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.8,
+     1.8,
+     0.9,
+     1.6
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.5,
+     0.9
+    ],
+    "tabela": "gondola",
+    "tempo": 2.0
+   }
+  },
+  "L03": {
+   "nome": "Freezer",
+   "arquivo": "L03.glb",
+   "tris": 184,
+   "materiais": [
+    "escuro",
+    "esmalte",
+    "metal",
+    "plastico",
+    "tecido",
+    "vidro"
+   ],
+   "caixa": [
+    -0.75,
+    -0.357,
+    0.0,
+    0.75,
+    0.35,
+    0.88
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.425,
+     1.5,
+     0.7,
+     0.85
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.4,
+     0.85
+    ],
+    "tabela": "freezer",
+    "tempo": 1.5
+   }
+  },
+  "L04": {
+   "nome": "Geladeira de bebidas",
+   "arquivo": "L04.glb",
+   "tris": 636,
+   "materiais": [
+    "escuro",
+    "esmalte",
+    "inox",
+    "metal",
+    "plastico",
+    "vidro"
+   ],
+   "caixa": [
+    -0.35,
+    -0.385,
+    0.0,
+    0.35,
+    0.35,
+    2.0
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     1.0,
+     0.7,
+     0.7,
+     2.0
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.4,
+     1.0
+    ],
+    "tabela": "bebidas",
+    "tempo": 1.5
+   }
+  },
+  "L05": {
+   "nome": "Caixa do mercado",
+   "arquivo": "L05.glb",
+   "tris": 272,
+   "materiais": [
+    "escuro",
+    "esmalte",
+    "metal",
+    "plastico"
+   ],
+   "caixa": [
+    -0.94,
+    -0.48,
+    0.0,
+    0.9,
+    0.4,
+    1.73
+   ],
+   "colisoes": [
+    [
+     0,
+     0.1,
+     0.45,
+     1.8,
+     0.6,
+     0.9
+    ]
+   ]
+  },
+  "L06": {
+   "nome": "Mesa de bar",
+   "arquivo": "L06.glb",
+   "tris": 988,
+   "materiais": [
+    "plastico"
+   ],
+   "caixa": [
+    -0.835,
+    -0.835,
+    0.0,
+    0.835,
+    0.835,
+    0.95
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.37,
+     0.72,
+     0.72,
+     0.74
+    ]
+   ]
+  },
+  "L07": {
+   "nome": "Banqueta",
+   "arquivo": "L07.glb",
+   "tris": 152,
+   "materiais": [
+    "inox",
+    "metal",
+    "tecido"
+   ],
+   "caixa": [
+    -0.2,
+    -0.2,
+    0.0,
+    0.2,
+    0.2,
+    0.77
+   ],
+   "colisoes": []
+  },
+  "L08": {
+   "nome": "Estante da farmácia",
+   "arquivo": "L08.glb",
+   "tris": 672,
+   "materiais": [
+    "esmalte",
+    "plastico",
+    "tecido"
+   ],
+   "caixa": [
+    -0.6,
+    -0.213,
+    0.0,
+    0.6,
+    0.2,
+    2.16
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     1.0,
+     1.2,
+     0.4,
+     2.0
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.25,
+     1.0
+    ],
+    "tabela": "farmacia",
+    "tempo": 2.0
+   }
+  },
+  "L08_r": {
+   "nome": "Estante da farmácia (revirado)",
+   "arquivo": "L08_r.glb",
+   "tris": 620,
+   "materiais": [
+    "esmalte",
+    "plastico",
+    "tecido"
+   ],
+   "caixa": [
+    -0.6,
+    -0.902,
+    0.0,
+    0.6,
+    0.2,
+    2.16
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     1.0,
+     1.2,
+     0.4,
+     2.0
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.25,
+     1.0
+    ],
+    "tabela": "farmacia",
+    "tempo": 2.0
+   }
+  },
+  "L09": {
+   "nome": "Carrinho de compras",
+   "arquivo": "L09.glb",
+   "tris": 624,
+   "materiais": [
+    "inox",
+    "plastico"
+   ],
+   "caixa": [
+    -0.29,
+    -0.433,
+    0.005,
+    0.29,
+    0.56,
+    1.015
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.5,
+     0.55,
+     0.85,
+     1.0
+    ]
+   ]
+  },
+  "L10": {
+   "nome": "Arara de roupas",
+   "arquivo": "L10.glb",
+   "tris": 376,
+   "materiais": [
+    "inox",
+    "plastico",
+    "tecido"
+   ],
+   "caixa": [
+    -0.705,
+    -0.78,
+    0.0,
+    0.705,
+    0.25,
+    1.76
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.8,
+     1.4,
+     0.5,
+     1.6
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.35,
+     1.1
+    ],
+    "tabela": "roupas",
+    "tempo": 2.0
+   }
+  },
+  "L11": {
+   "nome": "Mesa de sinuca",
+   "arquivo": "L11.glb",
+   "tris": 540,
+   "materiais": [
+    "madeira",
+    "plastico",
+    "tecido"
+   ],
+   "caixa": [
+    -1.2,
+    -0.65,
+    0.0,
+    1.2,
+    0.65,
+    0.855
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.4,
+     2.4,
+     1.3,
+     0.8
+    ]
+   ]
+  },
+  "L12": {
+   "nome": "Chapa e coifa",
+   "arquivo": "L12.glb",
+   "tris": 384,
+   "materiais": [
+    "escuro",
+    "inox",
+    "metal",
+    "plastico"
+   ],
+   "caixa": [
+    -1.05,
+    -0.425,
+    0.0,
+    1.05,
+    0.5,
+    2.95
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.45,
+     2.0,
+     0.8,
+     0.9
+    ]
+   ]
+  },
+  "O01": {
+   "nome": "Mesa de escritório",
+   "arquivo": "O01.glb",
+   "tris": 544,
+   "materiais": [
+    "escuro",
+    "esmalte",
+    "inox",
+    "madeira",
+    "plastico",
+    "tecido"
+   ],
+   "caixa": [
+    -0.7,
+    -0.37,
+    0.0,
+    0.7,
+    0.35,
+    1.1
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.375,
+     1.4,
+     0.7,
+     0.75
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0.48,
+     -0.4,
+     0.5
+    ],
+    "tabela": "escritorio",
+    "tempo": 2.0
+   }
+  },
+  "O02": {
+   "nome": "Cadeira giratória",
+   "arquivo": "O02.glb",
+   "tris": 224,
+   "materiais": [
+    "inox",
+    "metal",
+    "plastico",
+    "tecido"
+   ],
+   "caixa": [
+    -0.319,
+    -0.274,
+    0.005,
+    0.319,
+    0.335,
+    1.07
+   ],
+   "colisoes": []
+  },
+  "O03": {
+   "nome": "Arquivo de aço",
+   "arquivo": "O03.glb",
+   "tris": 444,
+   "materiais": [
+    "esmalte",
+    "inox",
+    "tecido"
+   ],
+   "caixa": [
+    -0.235,
+    -0.345,
+    0.0,
+    0.235,
+    0.31,
+    1.32
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.66,
+     0.47,
+     0.62,
+     1.32
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.36,
+     0.9
+    ],
+    "tabela": "arquivo",
+    "tempo": 2.0
+   }
+  },
+  "O03_r": {
+   "nome": "Arquivo de aço (revirado)",
+   "arquivo": "O03_r.glb",
+   "tris": 576,
+   "materiais": [
+    "esmalte",
+    "inox",
+    "madeira",
+    "tecido"
+   ],
+   "caixa": [
+    -0.41,
+    -1.16,
+    0.0,
+    0.37,
+    0.31,
+    1.32
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.66,
+     0.47,
+     0.62,
+     1.32
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.36,
+     0.9
+    ],
+    "tabela": "arquivo",
+    "tempo": 2.0
+   }
+  },
+  "O09": {
+   "nome": "Maca",
+   "arquivo": "O09.glb",
+   "tris": 264,
+   "materiais": [
+    "inox",
+    "metal",
+    "plastico",
+    "tecido"
+   ],
+   "caixa": [
+    -0.35,
+    -0.95,
+    0.0,
+    0.35,
+    0.95,
+    0.95
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.4,
+     0.7,
+     1.9,
+     0.8
+    ]
+   ]
+  },
+  "O11": {
+   "nome": "Armário de remédios",
+   "arquivo": "O11.glb",
+   "tris": 460,
+   "materiais": [
+    "escuro",
+    "esmalte",
+    "inox",
+    "plastico",
+    "tecido",
+    "vidro"
+   ],
+   "caixa": [
+    -0.5,
+    -0.242,
+    0.0,
+    0.5,
+    0.2,
+    1.9
+   ],
+   "colisoes": [
+    [
+     0,
+     0,
+     0.95,
+     1.0,
+     0.4,
+     1.9
+    ]
+   ],
+   "vasculhar": {
+    "p": [
+     0,
+     -0.25,
+     1.2
+    ],
+    "tabela": "medico",
+    "tempo": 2.5
+   }
   },
   "Q01": {
    "nome": "Cama de casal",
