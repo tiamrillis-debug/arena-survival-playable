@@ -42,7 +42,8 @@ for (const id of Object.keys(catalog.modelos)) {
   if (i >= 0) { const a = catalog.adicoes[i]; targets.push({...a, alvo: `ADD_${a.id || i}`, chunk: `${Math.floor(a.x / 250)}_${Math.floor(a.z / 250)}`}); }
 }
 for (const sub of targets) {
-  const where = await page.evaluate(async ({alvo, chunkHint}) => {
+  const raio = catalog.modelos[sub.modelo]?.classe === 'XG' ? 80 : 14;
+  const where = await page.evaluate(async ({alvo, chunkHint, raio}) => {
     const A = window.__arena(), M = A.mapState;
     const chunkId = chunkHint || /^BLD_(-?\d+_-?\d+)_/.exec(alvo)[1], chunk = M.chunks.find(c => c.id === chunkId);
     const cx = (chunk.bounds[0] + chunk.bounds[2]) / 2, cz = (chunk.bounds[1] + chunk.bounds[3]) / 2;
@@ -55,10 +56,10 @@ for (const sub of targets) {
     const wp = found.getWorldPosition(new found.position.constructor()), wq = found.getWorldQuaternion(new found.quaternion.constructor());
     const fwd = new found.position.constructor(0, 0, 1).applyQuaternion(wq);
     return {ok: true, x: wp.x, y: wp.y, z: wp.z, yaw: Math.atan2(fwd.x, fwd.z), oldVisible: old?.visible,
-      ownColliders: chunk.colliders.filter(c => /_casa_[sa]\d+_[A-Z]\d\d_/.test(c.name) && Math.hypot(c.x - wp.x, c.z - wp.z) < 14).length,
+      ownColliders: chunk.colliders.filter(c => /_casa_[sa]\d+_[A-Z]\d\d_/.test(c.name) && Math.hypot(c.x - wp.x, c.z - wp.z) < raio).length,
       newColliders: chunk.colliders.filter(c => /_casa_[sa]\d+_[A-Z]\d\d_/.test(c.name)).length,
       doors: M.architecture.doors.filter(d => /_casa_[sa]\d+_[A-Z]\d\d_/.test(d.id)).length, loot: chunk.loot.filter(l => /_[sa]\d+_/.test(l.id)).length};
-  }, {alvo: sub.alvo, chunkHint: sub.chunk || null});
+  }, {alvo: sub.alvo, chunkHint: sub.chunk || null, raio});
   check(where.ok, `${sub.modelo} carregada no lugar de ${sub.alvo}` + (where.ok ? '' : ` (${JSON.stringify(where)})`));
   if (!where.ok) continue;
   placed[sub.modelo] = where;
@@ -96,7 +97,8 @@ const irAte = (x, z) => page.evaluate(async ({x, z}) => {
 // Escadas dos sobrados: subir do térreo até o andar de cima (coordenadas locais do Blender: x, y).
 const ESCADAS = {R04: {x: -.65, y0: -4.6, y1: .7}, R05: {x: 4.3, y0: -.2, y1: 5.3}, R06: {x: 4.3, y0: -.6, y1: 4.5},
   R08: {x: 2.45, y0: -2.1, y1: 2.8, sobe: 2.6}, R09: {x: 3.9, y0: .4, y1: 5.2}, R10: {x: -2.4, y0: .4, y1: 5.9, piso: 2.6},
-  R13: {x: 0, y0: -9.4, y1: -5.0, sobe: .7}, R14: {x: -1.5, y0: .95, y1: 5.3, piso: .4}};
+  R13: {x: 0, y0: -9.4, y1: -5.0, sobe: .7}, R14: {x: -1.5, y0: .95, y1: 5.3, piso: .4},
+  F01: {x: -9.1, y0: -1.5, y1: 2.6, piso: .2, sobe: 3.0}, F03: {x: 5.6, y0: -1.2, y1: 3.4, piso: .2, sobe: 3.2}};
 for (const [modelo, e] of Object.entries(ESCADAS)) {
   const p = placed[modelo]; if (!p) continue;
   await irAte(p.x, p.z);
@@ -173,7 +175,9 @@ const PREDIOS = {B01: {xa: -6.2, xb: -4.95, ya: -3.5, lances: 3}, B02: {xa: 7.2,
   I05: {xa: -.65, xb: .65, ya: 3.44, lances: 2, piso: 2.7}, I01: {xa: -.65, xb: .65, ya: 8.4, lances: 1},
   'I02 torre': {modelo: 'I02', xa: -7.3, xb: -8.55, ya: -18.6, lances: 8},
   M01: {xa: -.55, xb: .55, ya: -1.6, lances: 2, L: 2.5, piso: 0, topo: 6.0}, M02: {xa: -.95, xb: .95, ya: -1.75, lances: 3, L: 3.12},
-  'M05 comando': {modelo: 'M05', xa: 31.2, xb: 29.95, ya: -34.6, lances: 1, piso: .8}};
+  'M05 comando': {modelo: 'M05', xa: 31.2, xb: 29.95, ya: -34.6, lances: 1, piso: .8},
+  'F02 torre': {modelo: 'F02', xa: 9.5, xb: 10.7, ya: -1.6, lances: 6, L: 2.86, piso: .2, topo: 16.3},
+  F06: {xa: -.6, xb: .6, ya: -1.85, lances: 5, L: 3.38, piso: .2, topo: 16.0}};
 for (const [modelo, e] of Object.entries(PREDIOS)) {
   const p = placed[e.modelo || modelo]; if (!p) continue;
   await irAte(p.x, p.z);
@@ -217,7 +221,7 @@ const doorRun = await page.evaluate(() => {
   const sample = doors.slice(0, 12);
   for (const d of sample) {
     const c = d.collider, yaw = c.yaw || 0, inside = d.openRotation < 0 ? 1 : -1, nx = Math.sin(yaw) * inside, nz = Math.cos(yaw) * inside;
-    const start = () => { P.x = c.x - nx * .75; P.z = c.z - nz * .75; P.yaw = Math.atan2(-nx, -nz); P.verticalPosition = A.playerFeetY(P.x, P.z); P.isGrounded = true; };
+    const start = () => { P.x = c.x - nx * .75; P.z = c.z - nz * .75; P.yaw = Math.atan2(-nx, -nz); const fy = A.playerFeetY(P.x, P.z); P.verticalPosition = c.y > fy && c.y - fy < 1.2 ? c.y : fy; P.isGrounded = true; };
     const walk = () => { for (let i = 0; i < 45; i++) { A.maintainPlayerSupport(); A.movePlayer(nx * .08, nz * .08); A.maintainPlayerSupport(); } return (P.x - c.x) * nx + (P.z - c.z) * nz; };
     if (d.open) { d.open = false; c.active = true; d.group.rotation.y = 0; }
     start(); if (walk() < 0) blockedClosed++;

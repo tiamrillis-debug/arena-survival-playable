@@ -40,7 +40,15 @@ jogável o tempo todo.
   (quartel de bombeiros com garagem e torre de treino de 4 andares);
   `torre_escada()` faz uma torre com escada em U por dentro. Numa mesma parede,
   não empilhe dois vãos com o mesmo centro (porta e janela em cima): a colisão
-  fecha a porta. `revisao.py` faz renders de revisão.
+  fecha a porta. `modelos_l7.py`: M01 (torre de vigia de madeira com escada
+  íngreme em U até a plataforma a 6 m), M02 (torre de concreto com cabine a 9 m),
+  M03 (guarita com cancela, sacos de areia e barreiras), M04 (bunker meio
+  enterrado com aterro, rampa, sala de rádio e paiol) e M05 (base militar de
+  150 × 100 m com cerca dupla, comando, alojamentos, refeitório, hangar, paiol,
+  heliponto e contêineres; as torres M02 e a guarita M03 entram como construções
+  próprias, nas posições de `M05_ANEXOS`). Os prédios da base têm piso a 0,8 m e
+  degraus. `lance_ingreme()`/`escada_u_ingreme()` fazem escadas de torre (degrau
+  até 0,3 m). `revisao.py` faz renders de revisão.
 - `exportar()` sempre grava o modelo com a origem em (0, 0, 0), mesmo que ele
   tenha sido gerado deslocado para a revisão lado a lado.
 - `prototype/assets/construcoes/catalogo.json`: modelos, cores de pintura e
