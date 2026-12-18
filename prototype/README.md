@@ -14,9 +14,9 @@ Abra `http://localhost:8000/prototype/`. No celular, use orientação horizontal
 
 ## Modos
 
-A tela inicial tem dois botões. **Treinamento** mantém o estande com divisória e quatro bots passivos. **Mapa** carrega o blockout procedural do Arquipélago de Várzea, em escala de 10 × 10 km, com três massas terrestres separadas, duas pontes elevadas caminháveis, grade de 10 × 10 setores, rios, estradas, vegetação, 18 POIs, minimapa e seis soldados hostis na área inicial.
+A tela inicial tem dois botões. **Treinamento** mantém o estande com divisória e quatro bots passivos. **Mapa** carrega o blockout procedural do Arquipélago de Várzea, em escala de 10 × 10 km, com três massas terrestres separadas, duas pontes elevadas caminháveis, grade de 10 × 10 setores, rios, estradas, vegetação, 18 POIs, minimapa e 60 soldados hostis: seis perto da entrada e 54 em grupos junto aos POIs.
 
-Os soldados do Mapa têm pontos de vida, patrulham perto do ponto inicial, miram no jogador e disparam em intervalos. Os tiros causam dano. Ao serem eliminados, os soldados permanecem no local como cadáveres persistentes. O inventário é saqueado pela ação LUTEAR a até 2 metros; não há drop automático de bot no chão. Os quatro bots do Treinamento permanecem passivos.
+Os soldados do Mapa têm pontos de vida, patrulham, miram no jogador e disparam em intervalos. Ao serem eliminados, permanecem como cadáveres saqueáveis a até 2 metros pela ação LUTEAR. Ao entrar novamente no Mapa, os 60 soldados reaparecem; cadáveres ainda dentro do período de persistência conservam o saque. Não há drop automático de bot no chão. Os quatro bots do Treinamento permanecem passivos.
 
 ## Controles
 

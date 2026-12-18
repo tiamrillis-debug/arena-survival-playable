@@ -140,7 +140,8 @@ if(graph.size){
   while(stack.length){const id=stack.pop();if(visited.has(id))continue;visited.add(id);for(const next of graph.get(id)||[])if(!visited.has(next))stack.push(next);}
   check(visited.size===graph.size,`grafo de estradas desconectado: alcançáveis ${visited.size}/${graph.size}`);
 }
+check(spawn.map_enemy_total===60,'map_enemy_total deve manter a quantidade de 60 soldados (10x o encontro inicial)');
 for(const [type,count] of Object.entries(spawn.poi_enemy_counts||{})) check(Number.isFinite(count)&&count>=0,`spawn inválido para ${type}`);
 check(loot.schema_version,'loot_tables sem schema_version');
 if(failures.length){console.error(failures.join('\n'));process.exit(1)}
-console.log(JSON.stringify({sectors:sectors.length,pois:pois.length,roads:roads.roads?.length??0,landmasses:Object.fromEntries(Object.entries(islands).map(([name,poly])=>[name,`${(area(poly)/1e6).toFixed(2)} km²`])),bridges:[...bridgeRoads],validated:'geometry-and-reference-integrity',blockoutNotFinal:true},null,2));
+console.log(JSON.stringify({sectors:sectors.length,pois:pois.length,roads:roads.roads?.length??0,mapEnemyTotal:spawn.map_enemy_total,landmasses:Object.fromEntries(Object.entries(islands).map(([name,poly])=>[name,`${(area(poly)/1e6).toFixed(2)} km²`])),bridges:[...bridgeRoads],validated:'geometry-and-reference-integrity',blockoutNotFinal:true},null,2));

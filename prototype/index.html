@@ -364,7 +364,7 @@ function makeRifleModel(firstPerson=false){
 	 const bones={},rest={};model.traverse(o=>{if(o.isBone){bones[o.name]=o;rest[o.name]=o.quaternion.clone()}});
 	 const rifle=makeRifleModel();rifle.position.set(0,1.08,.16);root.add(rifle);
 	 const mixer=soldierClips.length?new THREE.AnimationMixer(model):null;if(mixer)attachBotRifle(root,model,mixer,bones,rifle);
-	 bots.push({mixer,clip:null,animAcc:0,lastX:x,lastZ:z,root,model,bones,rest,rifle,x,z,homeX:x,homeZ:z,id:String(id),phase:Number(id)*2.35,range:(gameMode==='map'||gameMode==='build')?16:1.45,hp:100,alive:true,hostile:gameMode==='map',fireTimer:3.5+Math.random()*2.5,state:'walk',targetX:x,targetZ:z,aiClock:1+Math.random()*2,animPhase:Number(id)*1.8,stuckClock:0,inventory:[{id:'mosin',amount:1},{id:'mosin_ammo',amount:6+Math.floor(Math.random()*7)}]});
+	 bots.push({mixer,clip:null,animAcc:0,lastX:x,lastZ:z,root,model,bones,rest,rifle,x,z,homeX:x,homeZ:z,id:String(id),phase:(Number(id)%997)*2.35,range:(gameMode==='map'||gameMode==='build')?16:1.45,hp:100,alive:true,hostile:gameMode==='map',fireTimer:3.5+Math.random()*2.5,state:'walk',targetX:x,targetZ:z,aiClock:1+Math.random()*2,animPhase:(Number(id)%997)*1.8,stuckClock:0,inventory:[{id:'mosin',amount:1},{id:'mosin_ammo',amount:6+Math.floor(Math.random()*7)}]});
 	}
 	function clearPickups(){for(const p of pickups)scene.remove(p.group);pickups.length=0}
 function clearCorpses(){for(const corpse of corpses)scene.remove(corpse.root);corpses.length=0;openCorpseId=null;closeLootPanel()}
@@ -381,13 +381,39 @@ function closeLootPanel(){openCorpseId=null;lootOpen=false;$('lootPanel')?.class
 function renderLootPanel(){const corpse=corpses.find(item=>item.corpseId===openCorpseId);if(!corpse){closeLootPanel();return}const render=(container,items,action)=>{container.innerHTML=items.length?items.map(item=>'<div class="lootItem"><span>'+item.id.toUpperCase()+' ×'+item.amount+'</span>'+(action?'<button type="button" data-loot-id="'+item.id+'" data-loot-action="'+action+'">TRANSFERIR</button>':'')+'</div>').join(''):'<div class="lootItem"><span>Nenhum item</span></div>'};render($('corpseItems'),corpse.inventory,'take');const playerItems=bpLootSummary();render($('playerLootItems'),playerItems,null);$('lootMeta').textContent='Cadáver '+corpse.sourceBotId+' · '+corpse.inventory.length+' tipo'+(corpse.inventory.length===1?'':'s')+' restante'+(corpse.inventory.length===1?'':'s')}
 function transferCorpseItem(itemId){const corpse=corpses.find(item=>item.corpseId===openCorpseId);if(!corpse)return;if(Math.hypot(player.x-corpse.root.position.x,player.z-corpse.root.position.z)>2){say('AFASTE-SE DO CADÁVER');return}let moved=0;localSave.update(state=>{const target=state.world.corpses.find(item=>item.corpseId===openCorpseId),source=target?.inventory.find(item=>item.id===itemId);if(!source||source.amount<=0)return;const amount=Math.floor(source.amount);if(itemId==='mosin'){moved=backpack.addWeapon('mosin')?1:0}else if(itemId==='mosin_ammo'){moved=backpack.addAmmo('762x54',amount)}else{moved=backpack.addMisc(itemId,amount)?amount:0}if(moved>0){source.amount-=moved;target.inventory=target.inventory.filter(item=>item.amount>0)}});const latest=localSave.get().world.corpses.find(item=>item.corpseId===openCorpseId);if(latest)corpse.inventory=latest.inventory;if(moved){if(itemId==='mosin')corpse.bot.rifle.visible=false;bpAmmoChanged();renderInventory();renderLootPanel();say('ITEM TRANSFERIDO — '+itemId.toUpperCase())}else say(itemId==='mosin_ammo'?'SEM ESPAÇO PARA MUNIÇÃO':itemId==='mosin'?'SEM ESPAÇO PARA ARMA':'ITEM INDISPONÍVEL')}
 function expireCorpses(){const now=Date.now();for(let i=corpses.length-1;i>=0;i--){const corpse=corpses[i];if(lootOpen&&corpse.corpseId===openCorpseId)continue;if(now-corpse.createdAt<300000)continue;scene.remove(corpse.root);corpses.splice(i,1);localSave.update(state=>{state.world.corpses=state.world.corpses.filter(item=>item.corpseId!==corpse.corpseId)});if(openCorpseId===corpse.corpseId)closeLootPanel()}}
-	function resetBots(){bots.forEach(b=>scene.remove(b.root));bots.length=0;clearPickups();clearCorpses();
-	 if(gameReady&&(gameMode==='map'||gameMode==='build')&&mapState){const points=[[-250,-790],[-330,-760],[-380,-820],[-240,-920],[-430,-880],[-160,-820]],sp=mapSpawn();points.forEach((p,i)=>makeBot(p[0]+300+sp.x,p[1]+840+sp.z,i))}
-	 else if(gameReady){makeBot(-6,2,0);makeBot(-2,-8,1);makeBot(2,-8,2);makeBot(6,2,3)}
-	 if(gameReady&&gameMode==='map')restoreCorpses();
-	 $('enemies').textContent=bots.filter(b=>b.alive).length;
-	}
-	function setBotBone(bot,name,x=0,y=0,z=0){const bone=bot.bones[name],base=bot.rest[name];if(!bone||!base)return;botPoseEuler.set(x,y,z,'XYZ');botPoseQuat.setFromEuler(botPoseEuler);bone.quaternion.copy(base).multiply(botPoseQuat)}
+	function resetBots(){
+ bots.forEach(b=>scene.remove(b.root));bots.length=0;clearPickups();clearCorpses();
+ if(gameReady&&gameMode==='map'&&mapState){
+  const savedWorld=localSave.get().world;
+  const previousIds=[...(savedWorld.defeatedBots||[]),...(savedWorld.corpses||[]).map(c=>c.sourceBotId)].map(Number).filter(Number.isSafeInteger);
+  const firstId=Math.max(Date.now()*100,...previousIds.map(id=>id+100));
+  // As baixas da partida anterior não bloqueiam a próxima entrada; o loot dos cadáveres segue persistido.
+  localSave.update(state=>{state.world.defeatedBots=[]});
+  const sp=mapSpawn();
+  const points=[[-250,-790],[-330,-760],[-380,-820],[-240,-920],[-430,-880],[-160,-820]].map(([x,z])=>[x+300+sp.x,z+840+sp.z]);
+  const poiList=mapData?.pois||[],targetCount=Number(mapData?.spawnRules?.map_enemy_total)||60;
+  for(let offset=0;points.length<targetCount&&poiList.length;offset++){
+   const poiIndex=offset%poiList.length,slot=Math.floor(offset/poiList.length),poi=poiList[poiIndex];
+   const center=poi?.center;if(!Number.isFinite(center?.x)||!Number.isFinite(center?.z))continue;
+   let placed=null;
+   for(let attempt=0;attempt<36&&!placed;attempt++){
+    const angle=poiIndex*2.399963229728653+slot*2.0943951023931953+attempt*.5235987755982988;
+    const radius=34+Math.floor(attempt/12)*22;
+    const mapX=center.x+Math.cos(angle)*radius,mapZ=center.z+Math.sin(angle)*radius;
+    const localX=mapX-5000,localZ=5000-mapZ;
+    if(mapState.terrainHeight(mapX,mapZ)>.5&&!blocked(localX,localZ)&&points.every(([x,z])=>Math.hypot(x-localX,z-localZ)>15))placed=[localX,localZ];
+   }
+   if(!placed)placed=[center.x-5000,5000-center.z];
+   points.push(placed);
+  }
+  points.forEach(([x,z],index)=>makeBot(x,z,firstId+index));
+ }
+ else if(gameReady&&gameMode==='build'&&mapState){const sp=mapSpawn(),points=[[-250,-790],[-330,-760],[-380,-820],[-240,-920],[-430,-880],[-160,-820]];points.forEach((p,i)=>makeBot(p[0]+300+sp.x,p[1]+840+sp.z,i))}
+ else if(gameReady){makeBot(-6,2,0);makeBot(-2,-8,1);makeBot(2,-8,2);makeBot(6,2,3)}
+ if(gameReady&&gameMode==='map')restoreCorpses();
+ $('enemies').textContent=bots.filter(b=>b.alive).length;
+}
+function setBotBone(bot,name,x=0,y=0,z=0){const bone=bot.bones[name],base=bot.rest[name];if(!bone||!base)return;botPoseEuler.set(x,y,z,'XYZ');botPoseQuat.setFromEuler(botPoseEuler);bone.quaternion.copy(base).multiply(botPoseQuat)}
 	function chooseBotTarget(b,nearPlayer=false){
 	 const cx=nearPlayer?player.x:b.homeX,cz=nearPlayer?player.z:b.homeZ;
 	 for(let attempt=0;attempt<8;attempt++){const angle=Math.random()*Math.PI*2, radius=nearPlayer?18+Math.random()*22:16+Math.random()*58;const tx=THREE.MathUtils.clamp(cx+Math.cos(angle)*radius,-4650,4650),tz=THREE.MathUtils.clamp(cz+Math.sin(angle)*radius,-4650,4650);if(!blocked(tx,tz)){b.targetX=tx;b.targetZ=tz;break}}
