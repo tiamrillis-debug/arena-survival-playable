@@ -1,0 +1,245 @@
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+
+// Construções novas feitas no Blender (scripts/construcoes/), que substituem aos
+// poucos as casas simples do mapa da Vila Esperança.
+//
+// assets/construcoes/catalogo.json lista os modelos (3 níveis de detalhe cada) e as
+// substituições: qual casa antiga (nó BLD_ de um bloco) dá lugar a qual modelo.
+// A casa antiga é escondida, as colisões e o loot dentro dela saem, e o modelo novo
+// entra no mesmo lugar com as próprias colisões, portas e pontos de loot.
+//
+// Os .glb vêm sem imagens: cada material M_<nome> vira um material compartilhado
+// com as texturas de assets/construcoes/texturas/<nome>_{diff,nor,arm}.jpg.
+
+const COLLIDER_NAME = /^(col|colisao|colisão)[_\-. ]/i;
+const LOOT_NAME = /^loot[_\-. ]/i;
+const DEFAULT_LOD_DISTANCES = [0, 45, 160];
+
+export async function loadConstrucoes(baseUrl) {
+  let catalog;
+  try {
+    const response = await fetch(new URL('catalogo.json', baseUrl).href, {cache: 'no-cache'});
+    if (!response.ok) return null;
+    catalog = await response.json();
+  } catch (error) { console.warn('[construções] catálogo indisponível', error); return null; }
+  return createConstrucoes(catalog, baseUrl);
+}
+
+export function createConstrucoes(catalog, baseUrl) {
+  const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+  const textureLoader = new THREE.TextureLoader();
+  const textures = new Map(), materials = new Map(), templates = new Map(), resolved = new Map();
+  const tints = catalog.cores || {};
+  const byChunk = new Map();
+  (catalog.substituicoes || []).forEach((sub, index) => {
+    const m = /^BLD_(-?\d+_-?\d+)_/.exec(sub.alvo || '');
+    if (!m || !catalog.modelos?.[sub.modelo]) return;
+    const entry = {...sub, chunkId: m[1], index};
+    if (!byChunk.has(entry.chunkId)) byChunk.set(entry.chunkId, []);
+    byChunk.get(entry.chunkId).push(entry);
+  });
+
+  function texture(file, srgb) {
+    if (!textures.has(file)) {
+      const t = textureLoader.load(new URL('texturas/' + file, baseUrl).href);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.flipY = false;          // UV no padrão do glTF
+      t.anisotropy = 4;
+      if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+      textures.set(file, t);
+    }
+    return textures.get(file);
+  }
+
+  // Material compartilhado por nome (+ cor de pintura opcional).
+  function material(name, tint) {
+    const key = name + '|' + (tint || '');
+    if (materials.has(key)) return materials.get(key);
+    let m;
+    if (name === 'vidro') {
+      m = new THREE.MeshStandardMaterial({color: 0x8ca3a8, roughness: .05, metalness: 0, transparent: true, opacity: .22, depthWrite: false, side: THREE.DoubleSide});
+    } else if (name === 'escuro') {
+      m = new THREE.MeshStandardMaterial({color: 0x15191c, roughness: .4, metalness: 0});
+    } else {
+      const arm = texture(name + '_arm.jpg', false);
+      m = new THREE.MeshStandardMaterial({
+        map: texture(name + '_diff.jpg', true), normalMap: texture(name + '_nor.jpg', false),
+        roughnessMap: arm, metalnessMap: arm, aoMap: arm, aoMapIntensity: .8, roughness: 1, metalness: 1,
+        vertexColors: true, color: tint ? new THREE.Color(tint) : 0xffffff
+      });
+      if (name === 'metal') m.metalness = .6;
+      // Papel de parede e reboco de dentro: sem sol, ficam escuros demais com a cor original.
+      if (name === 'interno') m.color.multiplyScalar(1.45);
+    }
+    m.name = 'M_' + name + (tint ? '_' + tint : '');
+    m.userData.shared = true;
+    materials.set(key, m);
+    return m;
+  }
+
+  function materialName(m) { return (m?.name || '').replace(/^M_/, '').replace(/\.\d+$/, ''); }
+
+  // Troca os materiais do .glb pelos compartilhados e marca a geometria como compartilhada.
+  function prepareVisual(root) {
+    root.traverse(o => {
+      if (!o.isMesh) return;
+      o.geometry.userData.shared = true;
+      const list = Array.isArray(o.material) ? o.material : [o.material];
+      const swapped = list.map(m => material(materialName(m)));
+      o.material = Array.isArray(o.material) ? swapped : swapped[0];
+      o.userData.baseMaterials = swapped.map(m => materialName(m).replace(/_#.*/, ''));
+    });
+  }
+
+  async function loadTemplate(id) {
+    if (templates.has(id)) return templates.get(id);
+    const model = catalog.modelos[id];
+    const promise = (async () => {
+      const files = model.lods || [`modelos/${id}.glb`, `modelos/${id}_lod1.glb`, `modelos/${id}_lod2.glb`];
+      const scenes = await Promise.all(files.map(f => loader.loadAsync(new URL(f, baseUrl).href).then(g => g.scene)));
+      const colliders = [], loot = [], visuals = [];
+      const position = new THREE.Vector3(), quaternion = new THREE.Quaternion(), scale = new THREE.Vector3();
+      scenes.forEach((scene, lod) => {
+        scene.updateMatrixWorld(true);
+        const visual = new THREE.Group();
+        for (const child of [...scene.children]) {
+          const name = child.name || '';
+          if (COLLIDER_NAME.test(name)) {
+            if (lod === 0) {
+              child.matrixWorld.decompose(position, quaternion, scale);
+              const g = child.geometry; if (!g.boundingBox) g.computeBoundingBox();
+              const b = g.boundingBox, center = b.getCenter(new THREE.Vector3()).multiply(scale).add(position);
+              colliders.push({x: center.x, z: center.z, y: center.y - (b.max.y - b.min.y) * scale.y / 2,
+                w: (b.max.x - b.min.x) * Math.abs(scale.x), h: (b.max.y - b.min.y) * Math.abs(scale.y), d: (b.max.z - b.min.z) * Math.abs(scale.z)});
+            }
+            continue;
+          }
+          if (LOOT_NAME.test(name)) {
+            if (lod === 0) loot.push({x: child.position.x, y: child.position.y, z: child.position.z, tier: child.userData.loot_tier || 'comum', local: child.userData.loot_local || ''});
+            continue;
+          }
+          visual.add(child);
+        }
+        prepareVisual(visual);
+        visuals.push(visual);
+      });
+      const template = {id, colliders, loot, visuals, distances: model.distancias || DEFAULT_LOD_DISTANCES};
+      resolved.set(id, template);
+      return template;
+    })();
+    promise.catch(error => { console.warn('[construções] modelo indisponível', id, error); templates.delete(id); });
+    templates.set(id, promise);
+    return promise;
+  }
+
+  const forChunk = id => byChunk.get(id) || [];
+
+  // Posição, giro e caixa (no espaço do nó) da casa antiga dentro da cena do bloco.
+  function placement(scene, sub) {
+    const node = scene.getObjectByName(sub.alvo);
+    if (!node) return null;
+    scene.updateMatrixWorld(true);
+    const position = new THREE.Vector3(), quaternion = new THREE.Quaternion(), scale = new THREE.Vector3();
+    node.matrixWorld.decompose(position, quaternion, scale);
+    const yaw = new THREE.Euler().setFromQuaternion(quaternion, 'YXZ').y;
+    const inverse = node.matrixWorld.clone().invert(), box = new THREE.Box3(), tmp = new THREE.Box3();
+    node.traverse(o => {
+      if (!o.isMesh) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      tmp.copy(o.geometry.boundingBox).applyMatrix4(new THREE.Matrix4().multiplyMatrices(inverse, o.matrixWorld));
+      box.union(tmp);
+    });
+    const extra = THREE.MathUtils.degToRad(Number(sub.giro) || 0);
+    return {node, x: position.x, y: position.y, z: position.z, oldYaw: yaw, yaw: yaw + extra, box};
+  }
+
+  // Dentro da casa antiga (com folga), no espaço do nó.
+  function insideOld(p, x, z, pad = .35) {
+    const dx = x - p.x, dz = z - p.z, c = Math.cos(p.oldYaw), s = Math.sin(p.oldYaw);
+    const lx = dx * c - dz * s, lz = dx * s + dz * c;
+    return lx >= p.box.min.x - pad && lx <= p.box.max.x + pad && lz >= p.box.min.z - pad && lz <= p.box.max.z + pad;
+  }
+
+  // Do espaço do modelo para o mundo (giro em Y).
+  function toWorld(p, x, z) {
+    const c = Math.cos(p.yaw), s = Math.sin(p.yaw);
+    return {x: p.x + x * c + z * s, z: p.z - x * s + z * c};
+  }
+
+  // Aplica as substituições do bloco às colisões e ao loot extraídos do LOD0.
+  function applyToChunkData(chunk, scene, colliders, loot) {
+    const subs = forChunk(chunk.id);
+    if (!subs.length) return;
+    for (const sub of subs) {
+      const template = resolved.get(sub.modelo);
+      const p = placement(scene, sub);
+      if (!p || !template) continue;
+      for (let i = colliders.length - 1; i >= 0; i--) if (insideOld(p, colliders[i].x, colliders[i].z)) colliders.splice(i, 1);
+      for (let i = loot.length - 1; i >= 0; i--) if (insideOld(p, loot[i].x, loot[i].z)) loot.splice(i, 1);
+      const cos = Math.cos(p.yaw), sin = Math.sin(p.yaw);
+      template.colliders.forEach((c, i) => {
+        const w = toWorld(p, c.x, c.z);
+        const col = {x: w.x, z: w.z, w: c.w, d: c.d, y: p.y + c.y, h: c.h, chunkId: chunk.id, mapChunk: true,
+          name: `COL_${chunk.id}_casa_s${sub.index}_${sub.modelo}_${i}`};
+        if (Math.abs(sin) > 1e-3) { col.yaw = p.yaw; col.cos = cos; col.sin = sin; }
+        colliders.push(col);
+      });
+      template.loot.forEach((l, i) => {
+        const w = toWorld(p, l.x, l.z);
+        loot.push({x: w.x, y: p.y + l.y, z: w.z, tier: l.tier, local: l.local, id: `LOOT_${chunk.id}_s${sub.index}_${i}`, chunkId: chunk.id});
+      });
+    }
+  }
+
+  function tintFor(sub) {
+    const key = sub.cor || Object.keys(tints)[sub.index % Math.max(1, Object.keys(tints).length)];
+    return tints[key] || null;
+  }
+
+  function instance(template, lod, tint) {
+    const make = level => {
+      const obj = template.visuals[level].clone(true);
+      obj.traverse(o => {
+        if (!o.isMesh) return;
+        if (tint) {
+          const list = Array.isArray(o.material) ? o.material : [o.material];
+          const swapped = list.map(m => /^M_reboco$/.test(m.name) ? material('reboco', tint) : m);
+          o.material = Array.isArray(o.material) ? swapped : swapped[0];
+        }
+        const glassOnly = (Array.isArray(o.material) ? o.material : [o.material]).every(m => m.transparent);
+        o.castShadow = level < 2 && !glassOnly; o.receiveShadow = true;
+      });
+      return obj;
+    };
+    if (lod !== 0) return make(2);
+    const group = new THREE.LOD();
+    template.visuals.forEach((_, level) => group.addLevel(make(level), template.distances[level] ?? DEFAULT_LOD_DISTANCES[level]));
+    return group;
+  }
+
+  // Esconde as casas antigas e coloca os modelos novos no grupo visual do bloco.
+  function applyToChunkVisual(chunk, scene, lod) {
+    for (const sub of forChunk(chunk.id)) {
+      const template = resolved.get(sub.modelo);
+      const p = placement(scene, sub);
+      if (!p) continue;
+      if (!template) { if (lod !== 0) loadTemplate(sub.modelo); continue; }
+      p.node.visible = false;
+      const obj = instance(template, lod, tintFor(sub));
+      obj.name = `construção ${sub.modelo} (${sub.alvo})`;
+      obj.position.set(p.x, p.y, p.z);
+      obj.rotation.y = p.yaw;
+      scene.add(obj);
+    }
+  }
+
+  return {
+    catalog, material, loadTemplate,
+    // Carrega os modelos que o bloco usa (antes de extrair as colisões).
+    async ready(chunkId) { await Promise.all(forChunk(chunkId).map(s => loadTemplate(s.modelo).catch(() => null))); },
+    hasChunk: id => forChunk(id).length > 0,
+    applyToChunkData, applyToChunkVisual
+  };
+}

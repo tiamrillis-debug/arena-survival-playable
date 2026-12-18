@@ -1,0 +1,41 @@
+# Construções novas (Blender) no mapa da Vila Esperança
+
+Plano completo: catálogo de 46 modelos em lotes (L0 a L9). As construções novas
+substituem **aos poucos** as casas simples do mapa atual de 2 × 2 km
+(`?mapa=blender`): cada publicação troca um grupo de casas e o mapa continua
+jogável o tempo todo.
+
+## Como funciona
+
+- `scripts/construcoes/kit.py`: kit modular para o Blender 5.x (paredes com
+  aberturas, molduras, venezianas, grades, telhados de duas e quatro águas,
+  pisos, móveis, colisões `COL_`, loot `LOOT_`, UV em metros, sujeira em cor de
+  vértice, 3 níveis de detalhe e exportação `.glb` sem imagens).
+- `scripts/construcoes/modelos_l0.py`: R01 (casa térrea de alvenaria) e R02
+  (casa com varanda). `revisao.py` faz renders de revisão.
+- `prototype/assets/construcoes/catalogo.json`: modelos, cores de pintura e
+  `substituicoes` (casa antiga `BLD_<bloco>_<nome>` → modelo, `giro` em graus,
+  `cor`).
+- `prototype/world/construcoes.js`: carrega o catálogo; ao carregar um bloco do
+  mapa, esconde a casa antiga, tira as colisões e o loot de dentro dela e coloca
+  o modelo novo no mesmo lugar (colisões, portas e loot do modelo). Cada material
+  `M_<nome>` vira um material compartilhado com as texturas de
+  `assets/construcoes/texturas/` (Poly Haven, CC0).
+
+## Gerar no Blender
+
+```
+exec(open(r'...\scripts\kit.py', encoding='utf-8').read(), ns)
+exec(open(r'...\scripts\modelos_l0.py', encoding='utf-8').read(), ns)
+ns['gerar']('R01', ns['MODELOS']['R01']); ns['exportar']('R01')
+```
+
+A pasta de trabalho (`ARENA_CONSTRUCOES`) tem `texturas/` (2k da Poly Haven) e
+`exportados/`. Para o jogo, as texturas vão reduzidas a 1024 px.
+
+## Teste
+
+`node scripts/test-construcoes.mjs http://localhost:8765/index.html` (com
+`python3 -m http.server 8765` em `prototype/`): casa antiga escondida, modelo
+novo no lugar, colisões, portas que bloqueiam fechadas e deixam passar abertas,
+loot e prints em `/tmp/construcoes`.
