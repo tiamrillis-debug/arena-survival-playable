@@ -49,7 +49,8 @@ class Construcao:
         self.cols = []
         self.loot = []
         self.moveis = []      # móveis do kit de mobília (scripts/moveis): vazios MOV_ no LOD0
-        self.comodos = []     # cômodos (nome, x0, y0, x1, y1) para o teste de passagem
+        self.comodos = []     # cômodos (nome, x0, y0, x1, y1, z) para o teste de passagem
+        self.entradas = []    # pontos alcançáveis nos andares de cima (topo de escada)
         self.eave = 3.0
         self.floor = .4
         h = int(hashlib.md5(ident.encode()).hexdigest()[:6], 16)
@@ -164,12 +165,24 @@ class Construcao:
         grupo: cômodo (arranjo); v: variante do arranjo (None = em todas); estado: 'a' só arrumado,
         'r' só revirado (None = nos dois; o móvel troca para a versão _r quando ela existe)."""
         if self.lod == 0:
-            self.moveis.append({'movel': ident, 'p': (x, y, self.floor if z is None else z), 'giro': giro,
+            if z is None:
+                z = self.floor if getattr(self, 'piso_mov', None) is None else self.piso_mov
+            self.moveis.append({'movel': ident, 'p': (x, y, z), 'giro': giro,
                                 'grupo': grupo, 'v': v, 'estado': estado, 'cor': cor})
 
-    def comodo(self, nome, x0, y0, x1, y1):
+    def comodo(self, nome, x0, y0, x1, y1, z=None):
+        """Cômodo (só para o teste de passagem), no piso z (padrão: s.floor)."""
         if self.lod == 0:
-            self.comodos.append((nome, x0, y0, x1, y1))
+            self.comodos.append((nome, x0, y0, x1, y1, self.floor if z is None else z))
+
+    def no_piso(self, z):
+        """Os próximos s.mov() sem z vão para o piso z (None volta ao térreo)."""
+        self.piso_mov = z
+
+    def entrada(self, x, y, z):
+        """Ponto alcançável num andar de cima (topo da escada), para o teste de passagem."""
+        if self.lod == 0:
+            self.entradas.append((x, y, z))
 
     def loot_point(self, p, tier='comum', local='casa'):
         if self.lod == 0:
@@ -555,7 +568,7 @@ def gerar(ident, builder, variante=None, offset=(0, 0, 0)):
                         e[k] = m[k]
                 col.objects.link(e)
             stats.update(colisoes=len(s.cols), loot=len(s.loot), materiais=sorted(set(s.mats)),
-                         moveis=len(s.moveis), comodos=list(s.comodos), cols=list(s.cols), lista_moveis=list(s.moveis))
+                         moveis=len(s.moveis), comodos=list(s.comodos), entradas=list(getattr(s, 'entradas', [])), cols=list(s.cols), lista_moveis=list(s.moveis))
         stats[f'tris_lod{lod}'] = tris
         s.bm.free()
     return stats

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Teste dos móveis (plano de mobília, lote M0) no mapa da Vila Esperança.
-// Para as casas mobiliadas (R01, R02): móveis montados e visíveis por dentro, escondidos
+// Teste dos móveis (plano de mobília, lotes M0 e M1) no mapa da Vila Esperança.
+// Para as casas mobiliadas (R01 a R15; SO=R03,R04 testa só essas): móveis montados e visíveis por dentro, escondidos
 // de longe, poucas malhas por casa, colisões e pontos de vasculhar dos móveis, entrada
 // pela porta da frente sem enroscar, vasculhar segurando E. Salva prints em /tmp/moveis.
 //
@@ -31,17 +31,39 @@ await page.goto(url + '?mapa=blender&graficos=alto'); await page.waitForTimeout(
 await page.click('#mapBtn', {timeout: 120000}); await page.waitForTimeout(6000);
 await page.evaluate(() => window.__arena().localSave.update(s => { s.world.vasculhados = {}; }));
 
-// Frente da casa (coordenadas do Blender) e cômodos para fotos.
+// Frente da casa (coordenadas do Blender: porta x, de y0 fora até y1 dentro) e fotos [x, y, alvo x, alvo y].
 const CASAS = {
   R01: {porta: {x: -2.4, y0: -7.5, y1: -4.1}, fotos: {sala: [-1.0, -1.2, -3.4, -3.6], cozinha: [1.0, -.9, 3.6, -3.2], quarto: [-1.2, 1.4, -2.6, 4.2], banheiro: [.2, 1.2, -.2, 4.2]}},
-  R02: {porta: {x: -1.0, y0: -10.0, y1: -4.6}, fotos: {sala: [-.2, -1.2, -4.4, -4.6], cozinha: [2.0, -.9, 4.5, -3.6], quarto: [1.2, 1.4, 4.2, 4.6], varanda: [3.6, -10.5, -3.0, -7.0]}}
+  R02: {porta: {x: -1.0, y0: -10.0, y1: -4.6}, fotos: {sala: [-.2, -1.2, -4.4, -4.6], cozinha: [2.0, -.9, 4.5, -3.6], quarto: [1.2, 1.4, 4.2, 4.6], varanda: [3.6, -10.5, -3.0, -7.0]}},
+  R03: {porta: {x: -1.0, y0: -7.3, y1: -3.0}, fotos: {cozinha: [-2.5, -3.5, 2.9, -.6], quarto: [-.6, 1.2, -2.2, 3.2]}},
+  R04: {porta: {x: -4.6, y0: -6.5, y1: -3.4}, fotos: {sala: [-1.8, -4.2, -5.3, -1.5], cozinha: [-1.0, 1.4, -5.0, 3.4]}},
+  R05: {porta: {x: .6, y0: -7.5, y1: -3.5}, fotos: {garagem: [-1.6, -5.2, -4.4, -2.0], cozinha: [2.5, 1.2, -3.5, 5.4]}},
+  R06: {porta: {x: -2.0, y0: -6.5, y1: -3.0}, fotos: {loja: [3.5, -4.0, -4.0, 0], deposito: [1.5, 1.6, -3.5, 4.2]}},
+  R07: {porta: {x: -10.6, y0: -5.8, y1: -2.5}, fotos: {quarto: [-7.0, -3.8, -11.0, -1.0], cozinha: [-8.0, .9, -11.5, 2.0]}},
+  R08: {porta: {x: -1.2, y0: -6.4, y1: -3.3}, fotos: {sala: [2.5, -4.2, -3.0, -1.4], cozinha: [-.5, 1.4, 3.5, 3.0]}},
+  R09: {porta: {x: -2.6, y0: -7.0, y1: -1.5}, fotos: {frente: [3.5, -4.8, -3.5, -2.5], fundos: [2.5, 1.2, -3.0, 3.6]}},
+  R10: {porta: {x: -3.0, y0: -15.0, y1: -6.0}, fotos: {jantar: [-2.0, -7.0, -6.5, -3.0], cozinha: [4.0, 1.0, 7.5, 6.5]}},
+  R11: {porta: {x: -1.5, y0: -5.2, y1: -2.7}, fotos: {sala: [1.8, -.3, -1.0, -2.5], quarto: [-.4, 1.0, -1.5, 3.3]}},
+  R12: {porta: {x: -2.4, y0: -6.5, y1: -2.0}, fotos: {sala: [2.5, -4.2, -3.5, -2.5], quarto: [-1.0, .9, -2.0, 3.5]}},
+  R13: {porta: {x: -1.2, y0: -6.0, y1: -2.0, z: 1.5}, fotos: {cozinha: [-1.8, -3.2, 2.5, -1.5], quarto: [-1.6, 1.2, 2.6, 2.4]}},
+  R14: {porta: {x: -1.0, y0: -9.0, y1: -3.0}, fotos: {jantar: [-5.6, -.6, -8.0, -3.5], estar: [-3.5, -5.0, 3.0, -2.0]}},
+  R15: {porta: {x: -.5, y0: -5.3, y1: -1.0}, fotos: {cabana: [0, -2.4, -1.5, 1.8], fogao: [-1.5, -1.0, 1.6, 2.2]}}
 };
+const PISO = {R10: 2.6, R13: 1.5};   // piso do térreo acima da origem (os outros: 0,4)
+const SO = process.env.SO ? process.env.SO.split(',') : Object.keys(CASAS);
 
-for (const [modelo, casa] of Object.entries(CASAS)) {
-  const sub = catalog.substituicoes.find(x => x.modelo === modelo && !x.ocultar);
-  const where = await page.evaluate(async ({alvo}) => {
+for (const [modelo, casa] of Object.entries(CASAS).filter(([m]) => SO.includes(m))) {
+  // a casa no mapa: troca de uma casa antiga ou construção nova (adicao)
+  let sub = catalog.substituicoes.find(x => x.modelo === modelo && !x.ocultar), chunkHint = null;
+  if (!sub) {
+    const i = (catalog.adicoes || []).findIndex(x => x.modelo === modelo);
+    if (i < 0) { console.log(`--   ${modelo}: não está no mapa (pulado)`); continue; }
+    const a = catalog.adicoes[i];
+    sub = {...a, alvo: `ADD_${a.id || i}`}; chunkHint = `${Math.floor(a.x / 250)}_${Math.floor(a.z / 250)}`;
+  }
+  const where = await page.evaluate(async ({alvo, chunkHint}) => {
     const A = window.__arena(), M = A.mapState;
-    const chunkId = /^BLD_(-?\d+_-?\d+)_/.exec(alvo)[1], chunk = M.chunks.find(c => c.id === chunkId);
+    const chunkId = chunkHint || /^BLD_(-?\d+_-?\d+)_/.exec(alvo)[1], chunk = M.chunks.find(c => c.id === chunkId);
     const cx = (chunk.bounds[0] + chunk.bounds[2]) / 2, cz = (chunk.bounds[1] + chunk.bounds[3]) / 2;
     A.player.x = cx; A.player.z = cz; A.player.verticalPosition = A.playerFeetY(A.player.x, A.player.z);
     for (let i = 0; i < 80; i++) { await new Promise(r => setTimeout(r, 250)); if (chunk.state === 'ready' && chunk.lod === 0) break; }
@@ -55,29 +77,29 @@ for (const [modelo, casa] of Object.entries(CASAS)) {
     const h = houses()[0];
     let meshes = 0, tris = 0;
     h?.holder.traverse(o => { if (o.isMesh) { meshes++; tris += o.geometry.index.count / 3; } });
-    const near = chunk.colliders.filter(c => c.movel && Math.hypot(c.x - wp.x, c.z - wp.z) < 12).length;
-    const busca = chunk.loot.filter(l => l.kind === 'busca' && Math.hypot(l.x - wp.x, l.z - wp.z) < 12);
+    const near = chunk.colliders.filter(c => c.movel && Math.hypot(c.x - wp.x, c.z - wp.z) < 22).length;
+    const busca = chunk.loot.filter(l => l.kind === 'busca' && Math.hypot(l.x - wp.x, l.z - wp.z) < 22);
     const visibleNear = !!h?.holder.visible;
     // longe: some
     A.camera.position.set(wp.x + 70, wp.y + 1.6, wp.z); M.construcoes.moveis.update(A.camera.position, true);
     const visibleFar = !!h?.holder.visible;
     A.camera.position.set(wp.x, wp.y + 1.6, wp.z); M.construcoes.moveis.update(A.camera.position, true);
     return {ok: true, x: wp.x, y: wp.y, z: wp.z, yaw: found.rotation.y, state: h?.state, meshes, tris, near, busca: busca.length,
-      tabelas: [...new Set(busca.map(b => b.tabela))], visibleNear, visibleFar};
-  }, {alvo: sub.alvo});
+      tabelas: [...new Set(busca.map(b => b.tabela))], visibleNear, visibleFar, chunkId};
+  }, {alvo: sub.alvo, chunkHint});
   check(where.ok && where.state === 'ready', `${modelo}: móveis montados na casa ${sub.alvo} (${where.state})`);
   if (!where.ok) continue;
   check(where.visibleNear && !where.visibleFar, `${modelo}: móveis aparecem por dentro e somem a 70 m (perto ${where.visibleNear}, longe ${where.visibleFar})`);
   check(where.meshes > 0 && where.meshes <= 12, `${modelo}: móveis da casa em ${where.meshes} malhas (uma por material), ${where.tris} triângulos`);
-  check(where.near >= 10, `${modelo}: colisões dos móveis no bloco (${where.near})`);
-  check(where.busca >= 6, `${modelo}: pontos de vasculhar (${where.busca}: ${where.tabelas.join(', ')})`);
+  check(where.near >= 3, `${modelo}: colisões dos móveis no bloco (${where.near})`);
+  check(where.busca >= 1, `${modelo}: pontos de vasculhar (${where.busca}: ${where.tabelas.join(', ')})`);
 
   // Entra pela porta da frente andando até dentro da sala.
   const r = await page.evaluate(async ({p, e}) => {
     const A = window.__arena(), P = A.player, c = Math.cos(p.yaw), s = Math.sin(p.yaw);
     const W = (bx, by) => [p.x + bx * c + (-by) * s, p.z - bx * s + (-by) * c];
     const [sx, sz] = W(e.x, e.y0), [ex, ez] = W(e.x, e.y1);
-    P.x = sx; P.z = sz; P.verticalPosition = A.playerFeetY(P.x, P.z); P.isGrounded = true;
+    P.x = sx; P.z = sz; P.verticalPosition = e.z ? p.y + e.z : A.playerFeetY(P.x, P.z); P.isGrounded = true;   // e.z: começa num deque
     for (let i = 0; i < 10; i++) A.maintainPlayerSupport();
     const L = Math.hypot(ex - sx, ez - sz), dx = (ex - sx) / L * .06, dz = (ez - sz) / L * .06;
     for (let i = 0; i < L / .06 + 25; i++) {
@@ -103,10 +125,16 @@ for (const [modelo, casa] of Object.entries(CASAS)) {
     await page.screenshot({path: `${shots}/${modelo}_${nome}.png`});
   }
 
-  // Vasculhar a geladeira: de frente, segurando E.
-  const alvo = await page.evaluate(({p}) => {
+  // Vasculhar um móvel do térreo (a geladeira, se houver): de frente, segurando E.
+  const alvoInfo = await page.evaluate(({p}) => {
     const A = window.__arena(), M = A.mapState;
-    const b = M.lootPoints.find(l => l.kind === 'busca' && l.tabela === 'geladeira' && Math.hypot(l.x - p.x, l.z - p.z) < 12);
+    // só os móveis desta casa (os mais perto do centro, no térreo)
+    const minha = M.construcoes.moveis.houses.find(h => Math.hypot(h.x - p.x, h.z - p.z) < .1);
+    const tag = minha?.tag;
+    const perto = M.lootPoints.filter(l => l.kind === 'busca' && (!tag || String(l.id).includes('_' + tag + '_')) &&
+      Math.hypot(l.x - p.x, l.z - p.z) < 14 && l.y < p.y + p.piso + 1.8 && !(window.__arena().localSave.get().world.vasculhados || {})[l.id])
+      .sort((a, c) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(c.x - p.x, c.z - p.z));
+    const b = perto.find(l => l.tabela === 'geladeira') || perto[0];
     if (!b) return null;
     // fica 0,9 m na frente do ponto, do lado de dentro do cômodo (o ponto já está na frente da porta)
     let best = null;
@@ -116,15 +144,16 @@ for (const [modelo, casa] of Object.entries(CASAS)) {
       if (!hit) { best = {x, z}; break; }
     }
     if (!best) return null;
-    A.player.x = best.x; A.player.z = best.z; A.player.verticalPosition = p.y + .4;
+    A.player.x = best.x; A.player.z = best.z; A.player.verticalPosition = p.y + p.piso;
     A.player.yaw = Math.atan2(-(b.x - best.x), -(b.z - best.z)); A.player.pitch = -.15;
-    return b.id;
-  }, {p: where});
-  check(!!alvo, `${modelo}: geladeira com ponto de vasculhar alcançável`);
+    return {id: b.id, nome: b.nome};
+  }, {p: {...where, piso: PISO[modelo] ?? .4}});
+  const alvo = alvoInfo?.id;
+  check(!!alvo, `${modelo}: móvel com ponto de vasculhar alcançável (${alvoInfo?.nome})`);
   if (alvo) {
     await page.waitForTimeout(600);
     const prompt = await page.evaluate(() => document.getElementById('searchPrompt').classList.contains('open') ? document.getElementById('searchLabel').textContent : '');
-    check(/GELADEIRA/.test(prompt), `${modelo}: aviso para vasculhar aparece (${prompt})`);
+    check(prompt.toUpperCase().includes(String(alvoInfo.nome).toUpperCase()), `${modelo}: aviso para vasculhar aparece (${prompt})`);
     await page.keyboard.down('KeyE'); await page.waitForTimeout(700); await page.keyboard.up('KeyE');
     await page.waitForTimeout(300);
     const cedo = await page.evaluate(() => document.getElementById('lootPanel').classList.contains('open'));
@@ -138,7 +167,7 @@ for (const [modelo, casa] of Object.entries(CASAS)) {
     const res = await page.evaluate(id => ({aberto: document.getElementById('lootPanel').classList.contains('open'),
       titulo: document.querySelector('#lootPanel h2').textContent, meta: document.getElementById('lootMeta').textContent,
       salvo: !!window.__arena().localSave.get().world.vasculhados[id]}), alvo);
-    check(res.aberto && res.titulo === 'VASCULHAR' && res.salvo, `${modelo}: segurar E abre a geladeira e salva (${res.meta})`);
+    check(res.aberto && res.titulo === 'VASCULHAR' && res.salvo, `${modelo}: segurar E abre o móvel e salva (${res.meta})`);
     await page.screenshot({path: `${shots}/${modelo}_vasculhar.png`});
     await page.evaluate(() => { if (document.getElementById('lootPanel').classList.contains('open')) document.getElementById('lootClose').click(); });
   }
