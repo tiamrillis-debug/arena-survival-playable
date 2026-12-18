@@ -27,7 +27,23 @@
     0,
     0.04,
     -0.62
-   ]
+   ],
+   "pegada": {
+    "L": [
+     0,
+     0,
+     -30,
+     -30,
+     -20
+    ],
+    "R": [
+     0,
+     36,
+     -4,
+     -16,
+     -30
+    ]
+   }
   },
   "mosin": {
    "modelId": "mosin_rifle",
@@ -76,6 +92,12 @@
       0,
       0,
       1
+     ],
+     "knob": "auto",
+     "knobHand": [
+      0,
+      0.065,
+      0.01
      ]
     },
     "cock": {
@@ -88,6 +110,22 @@
     "bolt": "mosin_ferrolho",
     "reload": "mosin_recarga",
     "reload_clip": "mosin_recarga_pente"
+   },
+   "pegada": {
+    "L": [
+     0,
+     12,
+     28,
+     0,
+     0
+    ],
+    "R": [
+     -30,
+     28,
+     28,
+     0,
+     0
+    ]
    }
   },
   "pistol": {
@@ -124,7 +162,28 @@
     -0.36
    ],
    "eyeRelief": 0.36,
-   "rail": "pistol"
+   "rail": "pistol",
+   "pegada": {
+    "L": [
+     0,
+     0,
+     12,
+     12,
+     8
+    ],
+    "R": [
+     0,
+     44,
+     -16,
+     -20,
+     0
+    ],
+    "giroL": [
+     0,
+     0,
+     0
+    ]
+   }
   },
   "romero": {
    "modelId": "romero_shotgun",
@@ -144,7 +203,23 @@
    ],
    "rear": 0.66,
    "front": 0.01,
-   "notch": 0
+   "notch": 0,
+   "pegada": {
+    "L": [
+     -20,
+     16,
+     28,
+     0,
+     0
+    ],
+    "R": [
+     -30,
+     24,
+     20,
+     28,
+     0
+    ]
+   }
   },
   "akm": {
    "modelId": "akm_reload_animation",
@@ -184,6 +259,22 @@
    "actions": {
     "reload": "fuzil_troca",
     "reload_empty": "fuzil_troca_vazio"
+   },
+   "pegada": {
+    "L": [
+     0,
+     -12,
+     -12,
+     -20,
+     24
+    ],
+    "R": [
+     0,
+     40,
+     20,
+     20,
+     0
+    ]
    }
   },
   "animated_shotgun": {
@@ -224,6 +315,22 @@
     "pump": "espingarda_bomba",
     "reload": "espingarda_recarga",
     "reload_empty": "espingarda_recarga_vazia"
+   },
+   "pegada": {
+    "L": [
+     0,
+     4,
+     20,
+     0,
+     0
+    ],
+    "R": [
+     -30,
+     36,
+     0,
+     0,
+     0
+    ]
    }
   },
   "awm": {
@@ -260,7 +367,23 @@
     "lens": 0.0145,
     "eyeRelief": 0.055
    },
-   "reticle": "mildot"
+   "reticle": "mildot",
+   "pegada": {
+    "L": [
+     0,
+     -30,
+     0,
+     12,
+     0
+    ],
+    "R": [
+     0,
+     -30,
+     -30,
+     -30,
+     -30
+    ]
+   }
   },
   "beretta92": {
    "modelId": "beretta_92_fs",
@@ -288,7 +411,28 @@
     -0.36
    ],
    "eyeRelief": 0.36,
-   "rail": "pistol"
+   "rail": "pistol",
+   "pegada": {
+    "L": [
+     0,
+     -30,
+     12,
+     16,
+     0
+    ],
+    "R": [
+     0,
+     40,
+     0,
+     0,
+     0
+    ],
+    "giroL": [
+     0,
+     0,
+     0
+    ]
+   }
   },
   "beretta_pmx": {
    "modelId": "beretta_pmx_pmxs_comune",
@@ -309,7 +453,23 @@
     0.15
    ],
    "rear": 0.345,
-   "front": 0.085
+   "front": 0.085,
+   "pegada": {
+    "L": [
+     0,
+     0,
+     -28,
+     -30,
+     -24
+    ],
+    "R": [
+     0,
+     40,
+     0,
+     0,
+     0
+    ]
+   }
   },
   "g17": {
    "modelId": "g17_gen_5_handgun__olight_-_nsw_police_force",
@@ -357,6 +517,27 @@
    "actions": {
     "reload": "pistola_troca",
     "reload_empty": "pistola_troca_vazio"
+   },
+   "pegada": {
+    "L": [
+     0,
+     12,
+     12,
+     12,
+     8
+    ],
+    "R": [
+     0,
+     36,
+     -8,
+     -20,
+     0
+    ],
+    "giroL": [
+     0,
+     0,
+     0
+    ]
    }
   },
   "spas12": {
@@ -378,7 +559,23 @@
     0.4
    ],
    "rear": 0.615,
-   "front": 0.07
+   "front": 0.07,
+   "pegada": {
+    "L": [
+     -16,
+     24,
+     36,
+     0,
+     0
+    ],
+    "R": [
+     -30,
+     40,
+     8,
+     8,
+     -8
+    ]
+   }
   },
   "lmg": {
    "modelId": "lmg",
@@ -399,7 +596,23 @@
     0.4
    ],
    "rear": 0.705,
-   "front": 0.215
+   "front": 0.215,
+   "pegada": {
+    "L": [
+     0,
+     0,
+     -30,
+     -16,
+     0
+    ],
+    "R": [
+     0,
+     36,
+     -16,
+     0,
+     0
+    ]
+   }
   },
   "hk_g3": {
    "modelId": "low-poly_hk_g3",
@@ -428,7 +641,23 @@
     0.35
    ],
    "rear": 0.705,
-   "front": 0.145
+   "front": 0.145,
+   "pegada": {
+    "L": [
+     0,
+     -20,
+     -4,
+     4,
+     0
+    ],
+    "R": [
+     0,
+     28,
+     -20,
+     -30,
+     0
+    ]
+   }
   },
   "honey_badger": {
    "modelId": "low-poly_q_honey_badger",
@@ -458,7 +687,23 @@
     0.25
    ],
    "rear": 0.475,
-   "front": 0.095
+   "front": 0.095,
+   "pegada": {
+    "L": [
+     0,
+     0,
+     0,
+     -30,
+     -12
+    ],
+    "R": [
+     0,
+     40,
+     0,
+     0,
+     0
+    ]
+   }
   },
   "rpk16": {
    "modelId": "low-poly_rpk-16",
@@ -488,7 +733,23 @@
     0.4
    ],
    "rear": 0.8,
-   "front": 0.32
+   "front": 0.32,
+   "pegada": {
+    "L": [
+     0,
+     0,
+     16,
+     32,
+     0
+    ],
+    "R": [
+     -30,
+     60,
+     24,
+     0,
+     0
+    ]
+   }
   },
   "m4": {
    "modelId": "m4_-_fps_weapon_animations_pack_v.1",
@@ -515,7 +776,23 @@
     0.3
    ],
    "rear": 0.56,
-   "front": 0.165
+   "front": 0.165,
+   "pegada": {
+    "L": [
+     0,
+     0,
+     -20,
+     -30,
+     -4
+    ],
+    "R": [
+     0,
+     40,
+     -28,
+     -30,
+     0
+    ]
+   }
   },
   "svd": {
    "modelId": "svd_63_-_dragunov",
@@ -553,7 +830,23 @@
     -0.14,
     0.5
    ],
-   "reticle": "chevron"
+   "reticle": "chevron",
+   "pegada": {
+    "L": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "R": [
+     -30,
+     40,
+     0,
+     12,
+     0
+    ]
+   }
   },
   "service_pistol": {
    "modelId": "service_pistol_4k",
@@ -590,7 +883,28 @@
     -0.36
    ],
    "eyeRelief": 0.36,
-   "rail": "pistol"
+   "rail": "pistol",
+   "pegada": {
+    "L": [
+     0,
+     0,
+     0,
+     16,
+     12
+    ],
+    "R": [
+     0,
+     36,
+     -12,
+     24,
+     0
+    ],
+    "giroL": [
+     0,
+     0,
+     0
+    ]
+   }
   },
   "bolt_action": {
    "modelId": "bolt_action_rifle_7_62_4k",
@@ -628,6 +942,22 @@
     "body": false,
     "lens": 0.0058,
     "eyeRelief": 0.03
+   },
+   "pegada": {
+    "L": [
+     -16,
+     28,
+     0,
+     0,
+     0
+    ],
+    "R": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
    }
   }
  },
@@ -636,6 +966,18 @@
   0.04,
   -0.29
  ],
+ "arm": {
+  "giroL": [
+   30,
+   0,
+   -35
+  ],
+  "giroR": [
+   0,
+   -30,
+   0
+  ]
+ },
  "optics": {
   "holo": {
    "label": "HOLOGRÁFICA 1×",
