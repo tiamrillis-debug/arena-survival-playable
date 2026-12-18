@@ -121,7 +121,7 @@ function addHouse(root, colliders, doors, lights, lootSpawns, x, z, w, d, rotati
   // Casas residenciais maiores para permitir circulação confortável no interior.
   w *= 2; d *= 2;
   const p = toWorld(x, z), y = terrainHeight(x, z), g = new THREE.Group(); g.name = `R01 ${label}`; g.position.set(p.x, y, p.z); g.rotation.y = rotation;
-  shellWalls(g, w, 3.2, d, label.includes('azul') ? m.blue : m.plaster, [{center: 0, width: 1.8}]);
+  shellWalls(g, w, 3.2, d, label.includes('azul') ? m.blue : m.plaster, [{center: 0, width: 2.4}]);
   const foundation = new THREE.Mesh(new THREE.BoxGeometry(w + 1.1, .28, d + 1.1), m.concrete); foundation.position.y = .14; foundation.receiveShadow = true; g.add(foundation);
   addFloor(g, w - .5, d - .5, m.wood, .3);
   const roofA = new THREE.Mesh(new THREE.BoxGeometry(w + 1.8, .18, d * .72), m.roofRust); roofA.position.set(0, 3.65, -d * .21); roofA.rotation.z = -.47; roofA.castShadow = true; g.add(roofA);
@@ -131,22 +131,22 @@ function addHouse(root, colliders, doors, lights, lootSpawns, x, z, w, d, rotati
   addWindow(g, -w * .23, 1.85, d / 2 + .035, 1.45, 1.05, m.glass, m.wood);
   addWindow(g, w * .23, 1.85, d / 2 + .035, 1.45, 1.05, m.glass, m.wood);
   addWindow(g, -w / 2 - .035, 1.85, 0, 1.25, 1.0, m.glass, m.wood, Math.PI / 2);
-  addDoor(g, doors, colliders, 'Entrada ' + label, 'Entrar na construção', 0, d / 2 + .06, 1.8, 3.0, m.wood, toWorld(x, z - d / 2), .86, 1.8);
+  addDoor(g, doors, colliders, 'Entrada ' + label, 'Entrar na construção', 0, d / 2 + .06, 2.4, 3.0, m.wood, toWorld(x, z - d / 2), .86, 2.4);
   const chimney = new THREE.Mesh(new THREE.BoxGeometry(.72, 1.25, .72), m.brick); chimney.position.set(w * .25, 4.1, -d * .15); chimney.castShadow = true; g.add(chimney);
   addInteriorFurniture(g, w, d, m, label);
   addInteriorLight(g, lights, 0, 2.4, 0, 0xffd4a0, 3.5);
   addAmbientLootMarker(root, lootSpawns, toWorld(x + .8, z - .2), terrainHeight(x + .8, z - .2), 'suprimentos domésticos');
-  root.add(g); addPerimeterColliders(colliders, x, z, w, d, [{center: 0, width: 1.8}], toWorld);
+  root.add(g); addPerimeterColliders(colliders, x, z, w, d, [{center: 0, width: 2.4}], toWorld);
 }
 
 function addGasStation(root, colliders, doors, lights, lootSpawns, x, z, terrainHeight, toWorld, m) {
   const p = toWorld(x, z), y = terrainHeight(x, z), g = new THREE.Group(); g.name = 'R01 Posto Aurora e Oficina'; g.position.set(p.x, y, p.z);
-  shellWalls(g, 18, 4.1, 11, m.plaster, [{center: 5.5, width: 1.3}], 0, 2.6);
+  shellWalls(g, 18, 4.1, 11, m.plaster, [{center: 5.5, width: 1.8}], 0, 2.6);
   addFloor(g, 17.5, 10.5, m.concrete, .03, 0, 2.6);
   const stripe = new THREE.Mesh(new THREE.BoxGeometry(18.2, .34, 11.2), m.yellow); stripe.position.set(0, 3.2, 2.6); g.add(stripe);
   addWindow(g, -5.5, 2.1, 8.1, 3.2, 1.25, m.glass, m.frame);
   addWindow(g, 0, 2.1, 8.1, 2.4, 1.25, m.glass, m.frame);
-  addDoor(g, doors, colliders, 'Porta da loja', 'Entrar na loja do posto', 5.5, 8.1, 1.3, 2.45, m.dark, toWorld(x + 5.5, z - 8.1), 1.0, 1.3);
+  addDoor(g, doors, colliders, 'Porta da loja', 'Entrar na loja do posto', 5.5, 8.1, 1.8, 2.45, m.dark, toWorld(x + 5.5, z - 8.1), 1.0, 1.8);
   const canopy = new THREE.Mesh(new THREE.BoxGeometry(24, .32, 14), m.roof); canopy.position.set(0, 5.0, -7.4); canopy.castShadow = true; g.add(canopy);
   for (const cx of [-9.5, 9.5]) for (const cz of [-12.5, -2.3]) { const col = new THREE.Mesh(new THREE.CylinderGeometry(.18, .22, 5, 10), m.frame); col.position.set(cx, 2.5, cz); col.castShadow = true; g.add(col); }
   for (const px of [-5.5, 5.5]) { const pump = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.5, .65), m.red); pump.position.set(px, .75, -7.1); pump.castShadow = true; g.add(pump); const hose = new THREE.Mesh(new THREE.TorusGeometry(.42, .035, 6, 14, Math.PI), m.dark); hose.rotation.z = Math.PI / 2; hose.position.set(px + .55, 1.1, -7.1); g.add(hose); }
@@ -156,7 +156,7 @@ function addGasStation(root, colliders, doors, lights, lootSpawns, x, z, terrain
   addCounter(g, -2.5, 1.1, 2.8, m.wood); addInteriorWorkbench(g, 14, 2.0, m);
   addInteriorLight(g, lights, 0, 3.3, 2.6, 0xffd09b, 5.5); addInteriorLight(g, lights, 15, 3.4, 1.5, 0xffc483, 5.0);
   addAmbientLootMarker(root, lootSpawns, toWorld(x - 2.5, z + 2.6 + 1.1), terrainHeight(x - 2.5, z + 2.6 + 1.1), 'caixa do balcão');
-  root.add(g); addPerimeterColliders(colliders, x, z + 2.6, 18, 11, [{center: 5.5, width: 1.3}], toWorld); addPerimeterColliders(colliders, x + 15, z + 1.5, 12, 9, [{center: -3, width: 4.2}, {center: 3, width: 4.2}], toWorld);
+  root.add(g); addPerimeterColliders(colliders, x, z + 2.6, 18, 11, [{center: 5.5, width: 1.8}], toWorld); addPerimeterColliders(colliders, x + 15, z + 1.5, 12, 9, [{center: -3, width: 4.2}, {center: 3, width: 4.2}], toWorld);
 }
 
 function addWarehouse(root, colliders, doors, lights, lootSpawns, x, z, w, d, terrainHeight, toWorld, m) {
@@ -186,16 +186,16 @@ function addStorageShed(root, colliders, doors, x, z, w, d, terrainHeight, toWor
 
 function addMilitaryCheckpoint(root, colliders, doors, lights, lootSpawns, x, z, terrainHeight, toWorld, m) {
   const p = toWorld(x, z), y = terrainHeight(x, z), g = new THREE.Group(); g.name = 'R01 Instalação militar — guarita'; g.position.set(p.x, y, p.z);
-  shellWalls(g, 8, 3.1, 6, m.dark, [{center: 0, width: 1.1}]);
+  shellWalls(g, 8, 3.1, 6, m.dark, [{center: 0, width: 1.8}]);
   addFloor(g, 7.5, 5.5, m.concrete, .03);
   addWindow(g, -2.1, 1.8, 3.035, 1.45, 1.05, m.glass, m.frame);
   addWindow(g, 2.1, 1.8, 3.035, 1.45, 1.05, m.glass, m.frame);
-  addDoor(g, doors, colliders, 'Entrada da guarita', 'Entrar na guarita militar', 0, 3.06, 1.1, 2.25, m.yellow, toWorld(x, z - 3), .82, 1.1);
+  addDoor(g, doors, colliders, 'Entrada da guarita', 'Entrar na guarita militar', 0, 3.06, 1.8, 2.25, m.yellow, toWorld(x, z - 3), .82, 1.8);
   addCounter(g, 1.7, -.8, 2.4, m.wood);
   addInteriorWorkbench(g, -1.7, -1.0, m);
   addInteriorLight(g, lights, 0, 2.45, 0, 0xb9d7e5, 4.2);
   addAmbientLootMarker(root, lootSpawns, toWorld(x + 1.8, z + .2), terrainHeight(x + 1.8, z + .2), 'rádio da guarita');
-  root.add(g); addPerimeterColliders(colliders, x, z, 8, 6, [{center: 0, width: 1.1}], toWorld);
+  root.add(g); addPerimeterColliders(colliders, x, z, 8, 6, [{center: 0, width: 1.8}], toWorld);
   addWatchTower(root, colliders, x + 13, z + 2, terrainHeight, toWorld, m);
   addFenceLine(root, x - 13, z + 1, 22, 0, terrainHeight, toWorld, m);
   addMilitaryDepot(root, colliders, doors, lights, lootSpawns, x, z + 12, terrainHeight, toWorld, m);
@@ -204,14 +204,14 @@ function addMilitaryCheckpoint(root, colliders, doors, lights, lootSpawns, x, z,
 
 function addMilitaryDepot(root, colliders, doors, lights, lootSpawns, x, z, terrainHeight, toWorld, m) {
   const p = toWorld(x, z), y = terrainHeight(x, z), g = new THREE.Group(); g.name = 'R01 Instalação militar — depósito técnico'; g.position.set(p.x, y, p.z);
-  shellWalls(g, 7, 3.2, 5, m.brick, [{center: 0, width: 1.2}]);
+  shellWalls(g, 7, 3.2, 5, m.brick, [{center: 0, width: 1.8}]);
   addFloor(g, 6.5, 4.5, m.concrete, .03);
   const roof = new THREE.Mesh(new THREE.BoxGeometry(8, .22, 6), m.roofRust); roof.position.y = 3.35; roof.rotation.z = .04; roof.castShadow = true; g.add(roof);
-  addDoor(g, doors, colliders, 'Porta do depósito militar', 'Abrir depósito militar', 0, 2.56, 1.2, 2.35, m.yellow, toWorld(x, z - 2.5), .95, 1.2);
+  addDoor(g, doors, colliders, 'Porta do depósito militar', 'Abrir depósito militar', 0, 2.56, 1.8, 2.35, m.yellow, toWorld(x, z - 2.5), .95, 1.8);
   addInteriorRacks(g, 6.2, 4.2, m);
   addInteriorLight(g, lights, 0, 2.45, 0, 0xb9d7e5, 4.5);
   addAmbientLootMarker(root, lootSpawns, toWorld(x - 1.6, z + .3), terrainHeight(x - 1.6, z + .3), 'suprimentos do depósito militar');
-  root.add(g); addPerimeterColliders(colliders, x, z, 7, 5, [{center: 0, width: 1.2}], toWorld);
+  root.add(g); addPerimeterColliders(colliders, x, z, 7, 5, [{center: 0, width: 1.8}], toWorld);
 }
 
 function addMilitaryCover(root, colliders, x, z, terrainHeight, toWorld, m) {
