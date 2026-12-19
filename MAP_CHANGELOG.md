@@ -1,3 +1,10 @@
+## 1.53.1 — 19/12/2026
+
+### Correções da Fase 2 (revisão do patch)
+
+- **Bot que dormia não teleporta ao acordar:** o tempo acumulado enquanto o soldado estava longe (>150 m) agora tem teto; antes, ao aproximar, ele podia dar um salto de uma vez.
+- **Interior de casa:** o registro de paredes internas agora é limpo quando o bloco do mapa descarrega (antes acumulava a cada recarga) e a distância é medida até a borda da construção, para o interior não sumir com o jogador dentro de prédio grande.
+
 ## 1.53.0 — 19/12/2026
 
 ### Desempenho: CPU e desenho sem perder qualidade gráfica (Fase 2)

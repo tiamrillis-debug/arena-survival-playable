@@ -273,12 +273,16 @@ export function createConstrucoes(catalog, baseUrl) {
   const interiorMeshes = [];
   let interiorClock = 0, interiorX = Infinity, interiorZ = Infinity;
   function registerInteriors(obj, x, z) {
+    // Raio da construção: a distância é medida até a borda, não até a
+    // origem, para o interior não sumir com o jogador dentro de prédio grande.
+    const box = new THREE.Box3().setFromObject(obj);
+    const reach = Number.isFinite(box.min.x) ? Math.hypot(box.max.x - box.min.x, box.max.z - box.min.z) / 2 : 0;
     obj.traverse(o => {
       if (!o.isMesh) return;
       const names = o.userData.baseMaterials || [];
       if (!names.length || !names.every(n => n === 'interno')) return;
       o.castShadow = false;
-      interiorMeshes.push({mesh: o, root: obj, x, z, shown: true});
+      interiorMeshes.push({mesh: o, root: obj, x, z, reach, shown: true});
     });
   }
   function updateInteriors(position) {
@@ -287,8 +291,10 @@ export function createConstrucoes(catalog, baseUrl) {
     interiorClock = now; interiorX = position.x; interiorZ = position.z;
     for (let i = interiorMeshes.length - 1; i >= 0; i--) {
       const e = interiorMeshes[i];
-      if (!e.root.parent) { interiorMeshes.splice(i, 1); continue; }
-      const d = Math.hypot(position.x - e.x, position.z - e.z);
+      // Poda: se o bloco descarregou, o topo da hierarquia não é mais a cena.
+      let top = e.root; while (top.parent) top = top.parent;
+      if (!top.isScene) { interiorMeshes.splice(i, 1); continue; }
+      const d = Math.max(0, Math.hypot(position.x - e.x, position.z - e.z) - (e.reach || 0));
       const show = e.shown ? d < 27 : d < 22;
       if (show !== e.shown) { e.shown = show; e.mesh.visible = show; }
     }
