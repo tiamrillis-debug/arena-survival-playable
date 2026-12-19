@@ -1037,15 +1037,15 @@ function repairVehicle(){if(gameMode!=='map'||!vehicleGroup)return;const state=l
    a versao e invalida; valor identico ao de terrainHeight, sem aproximacao. */
 const terrainHeightCacheSlots=Array.from({length:8},()=>({map:null,version:-1,x:NaN,z:NaN,value:0}));
 let terrainHeightCacheNext=0;
-function terrainHeightCached(x,z){
+function terrainHeight(mapX,mapZ){
   if(!mapState)return 0;
   const version=mapState.chunksVersion??-1;
-  for(const slot of terrainHeightCacheSlots)if(slot.map===mapState&&slot.version===version&&slot.x===x&&slot.z===z)return slot.value;
-  const value=Number(mapState.terrainHeight(x+5000,5000-z));
+  for(const slot of terrainHeightCacheSlots)if(slot.map===mapState&&slot.version===version&&slot.x===mapX&&slot.z===mapZ)return slot.value;
+  const value=Number(mapState.terrainHeight(mapX,mapZ));
   const slot=terrainHeightCacheSlots[terrainHeightCacheNext];terrainHeightCacheNext=(terrainHeightCacheNext+1)%terrainHeightCacheSlots.length;
-  slot.map=mapState;slot.version=version;slot.x=x;slot.z=z;slot.value=value;return value;
+  slot.map=mapState;slot.version=version;slot.x=mapX;slot.z=mapZ;slot.value=value;return value;
 }
-function playerFeetY(x,z){if(!(gameMode==='map'||gameMode==='build')||!mapState)return 0;const height=terrainHeightCached(x,z);return Number.isFinite(height)?height:0}
+function playerFeetY(x,z){if(!(gameMode==='map'||gameMode==='build')||!mapState)return 0;const height=terrainHeight(x+5000,5000-z);return Number.isFinite(height)?height:0}
 // Distância ao centro da caixa no sistema da própria caixa (caixas do Blender podem girar em Y).
 // Círculo do jogador contra a caixa: caixas do Blender giram em qualquer ângulo (yaw); as da construção, em quartos de volta (rotation).
 // Consulta espacial de colisores (Fase 2): só as caixas perto do ponto.
@@ -1096,7 +1096,7 @@ function colliderBlocksPlayer(s,x,z){if(s.active===false||!circleHitsCollider(s,
 // Fase 3 (CPU): limites+agua separados dos colisores para a linha de vista
 // reusar sem repetir a consulta espacial em cada ponto. A agua ja e barata:
 // waterDepth responde 0 so com a busca do bloco quando ele nao tem agua.
-function blockedByWaterOrLimits(x,z){const lim=mapState?.limits;if(lim?(x<lim[0]+3||z<lim[1]+3||x>lim[2]-3||z>lim[3]-3):(Math.abs(x)>4800||Math.abs(z)>4800))return true;return mapState?.waterDepth?(mapState.waterDepth(x,z)>BLENDER_WATER_WADE_DEPTH):!!(mapState&&terrainHeightCached(x,z)<WATER_WALK_LIMIT)}
+function blockedByWaterOrLimits(x,z){const lim=mapState?.limits;if(lim?(x<lim[0]+3||z<lim[1]+3||x>lim[2]-3||z>lim[3]-3):(Math.abs(x)>4800||Math.abs(z)>4800))return true;return mapState?.waterDepth?(mapState.waterDepth(x,z)>BLENDER_WATER_WADE_DEPTH):!!(mapState&&terrainHeight(x+5000,5000-z)<WATER_WALK_LIMIT)}
 function blocked(x,z){if(gameMode==='map'||gameMode==='build'){if(blockedByWaterOrLimits(x,z))return true;const list=collidersNearPoint(x,z,PARKOUR.playerRadius+1,blockedColliderScratch);for(let i=0;i<list.length;i++)if(colliderBlocksPlayer(list[i],x,z))return true;return false}if(Math.abs(x)>13.15||z < 8.55||z > 17.1)return true;for(let i=0;i<solids.length;i++)if(colliderBlocksPlayer(solids[i],x,z))return true;return false}
 // Limite de água rasa: abaixo disso o personagem não entra (não há natação no protótipo).
 const WATER_WALK_LIMIT=-0.35;
@@ -1247,7 +1247,7 @@ function setLean(side){leanTarget=proning?0:side;$('leanLeft')?.classList.toggle
 function toggleLean(side){setLean(leanTarget===side?0:side)}
 function setCrouch(v){if(v&&proning)proning=false;$('prone')?.classList.toggle('active',proning);if($('proneLabel'))$('proneLabel').textContent=proning?'LEVANTAR':'DEITAR';crouching=v;$('crouch').classList.toggle('active',crouching);$('crouch').setAttribute('aria-pressed',String(crouching));$('crouch').setAttribute('aria-label',crouching?'Levantar':'Agachar');$('crouchLabel').textContent=crouching?'LEVANTAR':'AGACHAR'}
 
-function parkourTerrainY(x=player.x,z=player.z){return (gameMode==='map'||gameMode==='build')&&mapState?terrainHeightCached(x,z)||0:0}
+function parkourTerrainY(x=player.x,z=player.z){return (gameMode==='map'||gameMode==='build')&&mapState?terrainHeight(x+5000,5000-z)||0:0}
 function parkourColliders(x=player.x,z=player.z,radius=PARKOUR.detectDistance+8){if(gameMode==='training')return solids.map(s=>({...s,y:0,h:s.h||1.2,active:true}));return collidersNearPoint(x,z,radius,parkourColliderScratch)}
 function parkourObstacle(forwardX,forwardZ){const rightX=-forwardZ,rightZ=forwardX,baseY=parkourTerrainY();let best=null;for(const c of parkourColliders()){if(c.active===false)continue;const dx=c.x-player.x,dz=c.z-player.z,fd=dx*forwardX+dz*forwardZ,lat=Math.abs(dx*rightX+dz*rightZ),fX=c.yaw?forwardX*c.cos-forwardZ*c.sin:forwardX,fZ=c.yaw?forwardX*c.sin+forwardZ*c.cos:forwardZ,halfF=Math.abs(fX)*((c.w||1)/2)+Math.abs(fZ)*((c.d||1)/2),halfL=Math.abs(fZ)*((c.w||1)/2)+Math.abs(fX)*((c.d||1)/2);if(fd<halfF-PARKOUR.playerRadius*.35||fd>PARKOUR.detectDistance+halfF||lat>halfL+PARKOUR.playerRadius)continue;const top=Number(c.y||0)+Number(c.h||1.2),height=top-baseY;if(height<=PARKOUR.stepHeight-.04||height>PARKOUR.mantleMaxHeight+.12)continue;if(!best||fd<best.forwardDistance)best={collider:c,forwardX,forwardZ,forwardDistance:fd,halfForward:halfF,top,height,baseY,rightX,rightZ}}return best}
 function parkourSpaceFree(x,z,baseY){const bottom=baseY+.05,top=bottom+PARKOUR.playerHeight;return !parkourColliders(x,z,PARKOUR.playerRadius+2).some(c=>{if(c.active===false||!circleHitsCollider(c,x,z,PARKOUR.playerRadius,1))return false;const cBottom=Number(c.y||0),cTop=cBottom+Number(c.h||1.2);return cTop>bottom+.08&&cBottom<top-.08})}
