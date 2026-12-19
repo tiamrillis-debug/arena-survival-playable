@@ -1,3 +1,12 @@
+## 1.55.0 — 19/12/2026
+
+### Desempenho: casas e blocos do mapa leves no site publicado
+
+- **Construções da Vila de 63 MB para ~19 MB no site:** na publicação, os modelos das casas (138 arquivos, 66 MB → 19 MB) e os blocos do mapa (128 arquivos, 51 MB → 31 MB) passam por compressão Meshopt da geometria, sem perda visual e com os originais intactos no repositório. As vias já vinham comprimidas do export. Baixar e abrir a Vila Esperança pesa bem menos, principalmente no celular.
+- **Casas longe desenhadas juntas:** em bloco distante, as casas repetidas do mesmo tipo e pintura viram um desenho só por material (antes cada casa distante custava 6–12 chamadas de desenho). Perto, nada muda: colisão, portas, loot, interior e sombra iguais.
+- **Casa parada não recalcula posição:** as matrizes das construções ficam fixas, sem trabalho repetido a cada quadro.
+- Medido no pipeline local sobre os arquivos reais; sem medição de FPS em aparelho físico nesta entrega. Decimação dos prédios grandes foi testada e descartada por enquanto: a geometria é de caixas e esquadrias e a redução ficou em ~2% com risco visual.
+
 ## 1.54.0 — 19/12/2026
 
 ### Desempenho: armas leves no site publicado e kit pré-carregado

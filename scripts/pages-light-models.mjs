@@ -6,6 +6,14 @@
 //   decimação das 5 armas de geometria excessiva para ~20 mil triângulos.
 //   Antes: 19 armas = 196 MiB servidos quase como estão (a pistola de serviço,
 //   75 MiB com textura 4K, era a única alcançada pelo limiar antigo de 20 MB).
+// - Casas da Vila, blocos do mapa e vias: geometria comprimida com Meshopt
+//   (os loaders de construções, blocos e vias já registram o decoder).
+//   Antes: templates de construção 63 MiB + blocos 48 MiB de geometria crua
+//   (~100 bytes/triângulo), retidos/baixados a cada sessão; as vias já vinham
+//   comprimidas do export e são puladas. Sem perda visual: a compressão é
+//   sem perda e a quantização usa o volume da cena (colisores conferidos
+//   idênticos ao carregar). Arquivo pequeno (<32 KB) ou já comprimido fica
+//   como está; se o resultado não encolher, mantém o original.
 // - Demais modelos .glb acima de LIMITE_MB (4 MB): texturas reduzidas para
 //   TEXTURA px (4K → 1K), como antes, só que o limiar baixou de 20 para 4 MB
 //   (são ~20 arquivos a mais no deploy, medido na árvore do repositório).
@@ -13,7 +21,8 @@
 // Uso: node scripts/pages-light-models.mjs <pasta-do-site>
 import fs from 'node:fs';
 import path from 'node:path';
-import {execFileSync} from 'node:child_process';
+import {execFile, execFileSync} from 'node:child_process';
+import {promisify} from 'node:util';
 
 const site = process.argv[2];
 if (!site || !fs.existsSync(site)) { console.error('uso: pages-light-models.mjs <pasta-do-site>'); process.exit(1); }
@@ -96,7 +105,51 @@ for (const [rel, ratio] of ARMAS) {
 }
 console.log(`armas: ${armasLeves}/${ARMAS.length} aligeiradas; ${armasAntes.toFixed(1)} MB → ${armasDepois.toFixed(1)} MB`);
 
-// 2) Demais modelos pesados: textura → TEXTURA px (comportamento anterior,
+// 2) Casas, blocos do mapa e vias: Meshopt na geometria. As vias já saem
+//    comprimidas do export (68/68 conferidas); o passo pula quem já tem a
+//    extensão para não recomprimir à toa.
+const MAPA = [
+  ['assets/construcoes/modelos', 'construções'],
+  ['assets/map/chunks', 'blocos do mapa'],
+  ['assets/map/vias', 'vias'],
+];
+const jaMeshopt = file => fs.readFileSync(file).includes('EXT_meshopt_compression');
+const gtAsync = promisify(execFile);
+// São centenas de arquivos: comprimir em paralelo (4 por vez) para o deploy
+// não levar vários minutos só neste passo.
+async function comprimir(file) {
+  const size = mb(file);
+  if (size * 1e6 < 32768 || jaMeshopt(file)) return {size, depois: size, leve: false};
+  const backup = file + '.orig.glb';
+  fs.copyFileSync(file, backup);
+  try {
+    const tmp = file + '.passo.glb';
+    await gtAsync('npx', ['--yes', '@gltf-transform/cli@4', 'meshopt', '--quantization-volume', 'scene', file, tmp]);
+    fs.renameSync(tmp, file);
+  } catch (error) {
+    fs.renameSync(backup, file);
+    throw new Error(`falha ao comprimir ${path.relative(site, file)}: ${error.message}`);
+  }
+  if (mb(file) >= size) { fs.renameSync(backup, file); return {size, depois: size, leve: false}; }
+  fs.rmSync(backup);
+  return {size, depois: mb(file), leve: true};
+}
+for (const [rel, rotulo] of MAPA) {
+  const dir = path.join(site, rel);
+  if (!fs.existsSync(dir)) { console.warn(`pasta não encontrada no site: ${rel}`); continue; }
+  const files = walk(dir).filter(f => f.endsWith('.glb'));
+  const results = new Array(files.length);
+  let next = 0;
+  await Promise.all(Array.from({length: Math.min(4, files.length)}, async () => {
+    while (next < files.length) { const i = next++; results[i] = await comprimir(files[i]); }
+  }));
+  const leves = results.filter(r => r.leve).length;
+  const antes = results.reduce((s, r) => s + r.size, 0);
+  const depois = results.reduce((s, r) => s + r.depois, 0);
+  console.log(`${rotulo}: ${leves} comprimidos, ${files.length - leves} como estavam; ${antes.toFixed(1)} MB → ${depois.toFixed(1)} MB`);
+}
+
+// 3) Demais modelos pesados: textura → TEXTURA px (comportamento anterior,
 //    limiar menor). Armas já tratadas ficam fora para não cair para 1K.
 let resized = 0;
 for (const file of walk(site).filter(f => f.endsWith('.glb') && !armaPaths.has(f) && mb(f) > LIMITE_MB)) {

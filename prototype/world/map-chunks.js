@@ -537,6 +537,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
 
 function disposeObject(object) {
   object.traverse(o => {
+    if (o.isInstancedMesh) o.dispose();   // buffers de instância das casas longe
     if (o.geometry && !o.geometry.userData?.shared) o.geometry.dispose();
     (Array.isArray(o.material) ? o.material : o.material ? [o.material] : []).forEach(m => {
       if (m.userData?.shared) return;

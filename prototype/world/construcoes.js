@@ -304,6 +304,8 @@ export function createConstrucoes(catalog, baseUrl) {
     const make = level => {
       const obj = template.visuals[level].clone(true);
       obj.traverse(o => {
+        // Casa não se move: matriz fixa, sem recalcular a cada quadro.
+        o.matrixAutoUpdate = false; o.updateMatrix();
         if (!o.isMesh) return;
         if (tint) {
           const list = Array.isArray(o.material) ? o.material : [o.material];
@@ -322,8 +324,41 @@ export function createConstrucoes(catalog, baseUrl) {
     return group;
   }
 
+  // Bloco longe: as casas repetidas do mesmo tipo e pintura viram um
+  // InstancedMesh por material (antes: um clone por casa, 6–12 chamadas de
+  // desenho cada, centenas por bloco). Só o nível distante, sem sombra e
+  // sem interior (longe ele já não desenhava). Estrutura inesperada do
+  // modelo (mais de uma malha, vidro, transformada) volta ao clone comum.
+  function instanceFar(template, tint, placements) {
+    const level = [2, 1, 0].find(l => template.visuals[l]);
+    if (level === undefined) return null;
+    const meshes = [];
+    template.visuals[level].traverse(o => { if (o.isMesh) meshes.push(o); });
+    if (!meshes.length || meshes.some(m => Array.isArray(m.material) || m.material.transparent ||
+        !m.geometry.index || !m.matrix.equals(new THREE.Matrix4()))) return null;
+    const group = new THREE.Group();
+    const matrix = new THREE.Matrix4(), quaternion = new THREE.Quaternion(),
+      euler = new THREE.Euler(), position = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
+    for (const mesh of meshes) {
+      let mat = mesh.material;
+      if (/^M_interno/.test(mat.name)) continue;
+      if (tint && /^M_reboco$/.test(mat.name)) mat = material('reboco', tint);
+      const inst = new THREE.InstancedMesh(mesh.geometry, mat, placements.length);
+      placements.forEach((p, i) => {
+        euler.set(0, p.yaw, 0); quaternion.setFromEuler(euler); position.set(p.x, p.y, p.z);
+        inst.setMatrixAt(i, matrix.compose(position, quaternion, one));
+      });
+      inst.instanceMatrix.needsUpdate = true;
+      inst.castShadow = false; inst.receiveShadow = true;
+      inst.frustumCulled = false; inst.matrixAutoUpdate = false;
+      group.add(inst);
+    }
+    return group.children.length ? group : null;
+  }
+
   // Esconde as casas antigas e coloca os modelos novos no grupo visual do bloco.
   function applyToChunkVisual(chunk, scene, lod) {
+    const far = new Map();
     for (const sub of forChunk(chunk.id)) {
       const p = placement(scene, sub);
       if (!p) continue;
@@ -331,13 +366,30 @@ export function createConstrucoes(catalog, baseUrl) {
       const template = resolved.get(sub.modelo);
       if (!template) { loadTemplate(sub.modelo, lod === 0 ? [0, 1] : [2]); continue; }
       if (p.node) p.node.visible = false;
+      if (lod !== 0) {
+        const tint = tintFor(sub), key = sub.modelo + '|' + (tint || '');
+        if (!far.has(key)) far.set(key, {template, tint, placements: []});
+        far.get(key).placements.push(p);
+        continue;
+      }
       const obj = instance(template, lod, tintFor(sub));
       obj.name = `construção ${sub.modelo} (${sub.alvo})`;
       obj.position.set(p.x, p.y, p.z);
       obj.rotation.y = p.yaw;
       scene.add(obj);
       registerInteriors(obj, p.x, p.z);
-      if (lod === 0 && api.moveis && template.moveis.length) api.moveis.attach(scene, template.moveis, `${chunk.id}_${(sub.adicao ? 'a' : 's') + sub.index}`, p);
+      if (api.moveis && template.moveis.length) api.moveis.attach(scene, template.moveis, `${chunk.id}_${(sub.adicao ? 'a' : 's') + sub.index}`, p);
+    }
+    for (const {template, tint, placements} of far.values()) {
+      const group = placements.length >= 3 ? instanceFar(template, tint, placements) : null;
+      if (group) { group.name = `construções longe ${template.id} ×${placements.length}`; scene.add(group); continue; }
+      for (const p of placements) {
+        const obj = instance(template, lod, tint);
+        obj.position.set(p.x, p.y, p.z);
+        obj.rotation.y = p.yaw;
+        scene.add(obj);
+        registerInteriors(obj, p.x, p.z);
+      }
     }
   }
 
