@@ -1,0 +1,3676 @@
+{
+  "schema": 1,
+  "version": "2026.12.18-content-1",
+  "baseUrl": "https://tiamrillis-debug.github.io/arena-survival-playable/",
+  "initialPack": {
+    "id": "training-vila-2x2",
+    "title": "Treinamento + Vila Esperança 2 x 2 km",
+    "files": [
+      {
+        "path": "assets/construcoes/catalogo.json",
+        "bytes": 77774,
+        "sha256": "c1c85b507aab4d4127ca3d2a8af7bbbeeccad29d5f90745ec3fe17804a0b264a"
+      },
+      {
+        "path": "assets/construcoes/modelos/B01.glb",
+        "bytes": 1480672,
+        "sha256": "b961a90aeb3052a1fc21ffbf853baf60fb133647af66912c40d699afed254176"
+      },
+      {
+        "path": "assets/construcoes/modelos/B01_lod1.glb",
+        "bytes": 615424,
+        "sha256": "b431afbf8323103e9fef2199de95065c2348c85a52a45bb563b5efc8211f2c46"
+      },
+      {
+        "path": "assets/construcoes/modelos/B01_lod2.glb",
+        "bytes": 59164,
+        "sha256": "43e3cc01e284cc3d494482a45571dffa679ac1a3a1a0196e35251929ecbaa570"
+      },
+      {
+        "path": "assets/construcoes/modelos/B02.glb",
+        "bytes": 2360012,
+        "sha256": "84c64204218b2effc9bba0d5dda2f78f580edbb67442327465a36aa7bc549f49"
+      },
+      {
+        "path": "assets/construcoes/modelos/B02_lod1.glb",
+        "bytes": 812600,
+        "sha256": "b75cc41eb6343a16f954f8a32f17c23f08dc2b8a1c58874deeeb35443cd8994a"
+      },
+      {
+        "path": "assets/construcoes/modelos/B02_lod2.glb",
+        "bytes": 78292,
+        "sha256": "1ec33a2a2379e4e7fc5f5fd86d8e8c41f4df37ca68a9b4b07ab3b838172f315d"
+      },
+      {
+        "path": "assets/construcoes/modelos/B03.glb",
+        "bytes": 2899892,
+        "sha256": "ef67e4834e8c85faea6f0c99cd7e0c1d745c74bf54e53cfc163424814d20cc44"
+      },
+      {
+        "path": "assets/construcoes/modelos/B03_lod1.glb",
+        "bytes": 1533536,
+        "sha256": "eb75902bba012cfe6bafa40e7edc509df5bb4b120a8fb4cbe3de705571fe427d"
+      },
+      {
+        "path": "assets/construcoes/modelos/B03_lod2.glb",
+        "bytes": 147672,
+        "sha256": "268ee4769ffa7c79400008f4b282078c43763fa004f91ffc1194d7648733f031"
+      },
+      {
+        "path": "assets/construcoes/modelos/B04.glb",
+        "bytes": 644816,
+        "sha256": "240859aa3043201c127c08d9100c33b13b5ffe6378c8ae35f1808a38b3ef436b"
+      },
+      {
+        "path": "assets/construcoes/modelos/B04_lod1.glb",
+        "bytes": 344608,
+        "sha256": "7fe9b68b404e4e1ba17c773917cc2f69ea712d974d9294a92f59ec0e5ed372a6"
+      },
+      {
+        "path": "assets/construcoes/modelos/B04_lod2.glb",
+        "bytes": 50220,
+        "sha256": "21fc8c4314ddfb680e7550d439be3c86c5978d5d43f5f737f044c8bcdb9809a7"
+      },
+      {
+        "path": "assets/construcoes/modelos/B05.glb",
+        "bytes": 1924076,
+        "sha256": "07ec40617bb5bc17df90d70795bb4c90501662385b353fdc3872b68890a1806f"
+      },
+      {
+        "path": "assets/construcoes/modelos/B05_lod1.glb",
+        "bytes": 765680,
+        "sha256": "3a81c5b9d4f4bc63f57775654683fc443a5239f32646f135e5deef0675e21320"
+      },
+      {
+        "path": "assets/construcoes/modelos/B05_lod2.glb",
+        "bytes": 74380,
+        "sha256": "051eca6870b55d2308f0400d9edcd50fd8d1495aa5e8f402a0de2bc8431752e9"
+      },
+      {
+        "path": "assets/construcoes/modelos/B06.glb",
+        "bytes": 1247944,
+        "sha256": "e996e18aa21c99c00ddba5ad29dd15ac9fe4b736e30691b5c1693d3b899b86be"
+      },
+      {
+        "path": "assets/construcoes/modelos/B06_lod1.glb",
+        "bytes": 425592,
+        "sha256": "0179b667f1e34364708c0e0c0f811850915a48c58ee24e7e65ced400a8cac2e7"
+      },
+      {
+        "path": "assets/construcoes/modelos/B06_lod2.glb",
+        "bytes": 58580,
+        "sha256": "cdbdb394bf59eefc0a086b0dad490d33c9269efe6f0847059e2ebb3b417bf9ae"
+      },
+      {
+        "path": "assets/construcoes/modelos/C01.glb",
+        "bytes": 222808,
+        "sha256": "704f7da197fb3220cad2a8dbb3c3704ddccfb990931853c9bf2c171919b9ce14"
+      },
+      {
+        "path": "assets/construcoes/modelos/C01_lod1.glb",
+        "bytes": 107572,
+        "sha256": "527878ddeb26cfe0e99e559951d73444bcc975cc829370f552e9ff24a4153160"
+      },
+      {
+        "path": "assets/construcoes/modelos/C01_lod2.glb",
+        "bytes": 29924,
+        "sha256": "7a951e739aa1963041b5c32666b1b6a907893969d397f2f6ca17912800688b7f"
+      },
+      {
+        "path": "assets/construcoes/modelos/C02.glb",
+        "bytes": 312600,
+        "sha256": "0b88d4ad37127246269e3412ae90e80777a030db2c97d7d839a2391d4e3176d8"
+      },
+      {
+        "path": "assets/construcoes/modelos/C02_lod1.glb",
+        "bytes": 167220,
+        "sha256": "34753e4bb077f06f9a938a2dd8e883713e32c1cac178c0bb2c5576d765840e43"
+      },
+      {
+        "path": "assets/construcoes/modelos/C02_lod2.glb",
+        "bytes": 36508,
+        "sha256": "10f5ae5b44e863893db18e7af4094dd60e20ecbf84f4e156f276f11f720896a1"
+      },
+      {
+        "path": "assets/construcoes/modelos/C03.glb",
+        "bytes": 308280,
+        "sha256": "b79e42512d4b2cf6a6a6fcadba5c359da3342bd8b94fed666e237be50aa093d9"
+      },
+      {
+        "path": "assets/construcoes/modelos/C03_lod1.glb",
+        "bytes": 145348,
+        "sha256": "890890d9ff7cdbd2c1e86a7af34e59049ccf66c6728c2150b854502bd38f154a"
+      },
+      {
+        "path": "assets/construcoes/modelos/C03_lod2.glb",
+        "bytes": 46264,
+        "sha256": "f7a244ddff8735547fdd48b20e5faa438de06e9fc92d92a31e1dd0d62d716033"
+      },
+      {
+        "path": "assets/construcoes/modelos/C04.glb",
+        "bytes": 679040,
+        "sha256": "1ddfb980412a6157d1c23f292b4bcaba9559f0abc7a29e09acd8eb890c9653ba"
+      },
+      {
+        "path": "assets/construcoes/modelos/C04_lod1.glb",
+        "bytes": 277828,
+        "sha256": "61e047f5017bfd1293163a13ad0e45e71ca9733d3f1912105f48652d29a705e0"
+      },
+      {
+        "path": "assets/construcoes/modelos/C04_lod2.glb",
+        "bytes": 35264,
+        "sha256": "a1e4aed0e8107a219a53e443b2a41b1bc22c09d6b2f0c1cb36255920ca855ee8"
+      },
+      {
+        "path": "assets/construcoes/modelos/C05.glb",
+        "bytes": 363748,
+        "sha256": "bd6b5ddd6baf68fef237fd74b1c76ade1cbd95b58619ec620a4acf1caf0ee2fd"
+      },
+      {
+        "path": "assets/construcoes/modelos/C05_lod1.glb",
+        "bytes": 151144,
+        "sha256": "cfbb55153b277d34b55c1a172f430be5457839ed8d3fb3cd1e3aaf1e977ffeb1"
+      },
+      {
+        "path": "assets/construcoes/modelos/C05_lod2.glb",
+        "bytes": 48676,
+        "sha256": "92eb4e3b14c398098f8b2192bf75e88e2952ed20d1e38906ca1ca9151644affd"
+      },
+      {
+        "path": "assets/construcoes/modelos/C06.glb",
+        "bytes": 287356,
+        "sha256": "d346229180c31057834320456e53b9488aff5251cebf2b6c876e43c1f3fa8412"
+      },
+      {
+        "path": "assets/construcoes/modelos/C06_lod1.glb",
+        "bytes": 183832,
+        "sha256": "e174c19d382b9778c07fd59de8f9ac79340179f089b1bb5484d069f7faad49fb"
+      },
+      {
+        "path": "assets/construcoes/modelos/C06_lod2.glb",
+        "bytes": 40344,
+        "sha256": "7ea04c15a05b0f0915b5fd1477e2075de5e9bcc3988cdb918bec6141296ee6d8"
+      },
+      {
+        "path": "assets/construcoes/modelos/F01.glb",
+        "bytes": 404384,
+        "sha256": "f6327a7e06baeb39154120415bb2d594763a4966a8b75c21ff4674e1b0bf6237"
+      },
+      {
+        "path": "assets/construcoes/modelos/F01_lod1.glb",
+        "bytes": 95780,
+        "sha256": "d66b0465c358a106166926f3e69f5d47e537494c8d5197785fa0d565379e1a6e"
+      },
+      {
+        "path": "assets/construcoes/modelos/F01_lod2.glb",
+        "bytes": 27332,
+        "sha256": "4e6f138912c76c8adf68cef1824889b4c07050104bd2781b34995ecf025f958c"
+      },
+      {
+        "path": "assets/construcoes/modelos/F02.glb",
+        "bytes": 822480,
+        "sha256": "aa5ec369149d1c95752a50cecf6cb91da8b28d29645fa639d7d6c4abd6b94a8f"
+      },
+      {
+        "path": "assets/construcoes/modelos/F02_lod1.glb",
+        "bytes": 259744,
+        "sha256": "97d7ea8e3b8e6cef790035bc1616106ecd2cfa856e20e71c2598ecef540c24a4"
+      },
+      {
+        "path": "assets/construcoes/modelos/F02_lod2.glb",
+        "bytes": 76628,
+        "sha256": "204af72de16798e40560889f3921ab0b519a0e464c639acc0d4e4b49eca25ffe"
+      },
+      {
+        "path": "assets/construcoes/modelos/F03.glb",
+        "bytes": 345560,
+        "sha256": "924100da33f2b1c588efc908978da5a457cf2e171f92a1a6c63e6759649ff41d"
+      },
+      {
+        "path": "assets/construcoes/modelos/F03_lod1.glb",
+        "bytes": 127176,
+        "sha256": "ed4ece0794f091ce0f4a4e9b89aa0df9b90b4709c7489bcbf2315a21f6a5f349"
+      },
+      {
+        "path": "assets/construcoes/modelos/F03_lod2.glb",
+        "bytes": 23116,
+        "sha256": "72cd31d766243e63b58c71cadf387512ebf9ea9cd8d89c42985b1d854fba6607"
+      },
+      {
+        "path": "assets/construcoes/modelos/F04.glb",
+        "bytes": 254724,
+        "sha256": "cc22a7324ad5527ce98b2baeb3ead08dbc2fbd8a08eb8aa85cce142342e34214"
+      },
+      {
+        "path": "assets/construcoes/modelos/F04_lod1.glb",
+        "bytes": 124464,
+        "sha256": "10e22f23b33d8de6ccc7df38a69766404aae5d4044d584bf47ebd675b4a33317"
+      },
+      {
+        "path": "assets/construcoes/modelos/F04_lod2.glb",
+        "bytes": 46164,
+        "sha256": "c07ede84cd3c7449d3dfa4fca9b6d207ee802fdd5337bde53e695d097e3c8176"
+      },
+      {
+        "path": "assets/construcoes/modelos/F05.glb",
+        "bytes": 1915456,
+        "sha256": "234eed995d89ade98fac6fcc496f8bef72a16b593b3a4dacc357d57ace1805a3"
+      },
+      {
+        "path": "assets/construcoes/modelos/F05_lod1.glb",
+        "bytes": 858480,
+        "sha256": "712d9e75b12d4e943b04e625dfbe2c4e1fccf8cbe2b2bbd6839417b68517a451"
+      },
+      {
+        "path": "assets/construcoes/modelos/F05_lod2.glb",
+        "bytes": 141948,
+        "sha256": "f065b912b885d61ded7253bddb9d26cccf4f373580d624705af84b1b8f5f066b"
+      },
+      {
+        "path": "assets/construcoes/modelos/F06.glb",
+        "bytes": 708040,
+        "sha256": "3b9eb7152407c4e9779ab29c5e26d83b347b276cb567a90f42bfdfc76d042006"
+      },
+      {
+        "path": "assets/construcoes/modelos/F06_lod1.glb",
+        "bytes": 172744,
+        "sha256": "bf0bb62680e58ea1945ae78d63d6cd6a36319b7ee96a0f14b3596320d555a3ef"
+      },
+      {
+        "path": "assets/construcoes/modelos/F06_lod2.glb",
+        "bytes": 44060,
+        "sha256": "10d747d65d16d392562f34566a1bfdcad36aeed5ea72f3291592d0a84a50aa5a"
+      },
+      {
+        "path": "assets/construcoes/modelos/F07.glb",
+        "bytes": 1213212,
+        "sha256": "6be398e7930dce428eed0282c0b043aefeec37be83a6060185db4d069bf5902c"
+      },
+      {
+        "path": "assets/construcoes/modelos/F07_lod1.glb",
+        "bytes": 465612,
+        "sha256": "5b9f73b8ee1ecc4b6481ac7df3c86db5c3a3743f2049c2f73d8caad79f966e1c"
+      },
+      {
+        "path": "assets/construcoes/modelos/F07_lod2.glb",
+        "bytes": 93864,
+        "sha256": "1c54f39eadb14bd480a4fc4cb5e8890f965d73d35ec9c65906d86966cd65bf57"
+      },
+      {
+        "path": "assets/construcoes/modelos/I01.glb",
+        "bytes": 1798808,
+        "sha256": "ba39c044001579517e03cc32d54ffbdfb61abf7649fb68b9475cf6f3c61137d0"
+      },
+      {
+        "path": "assets/construcoes/modelos/I01_lod1.glb",
+        "bytes": 973360,
+        "sha256": "762ad06c542ba41539182e0b4e74a847b89f8b0c1422ac88b788898abb12fef3"
+      },
+      {
+        "path": "assets/construcoes/modelos/I01_lod2.glb",
+        "bytes": 97296,
+        "sha256": "5079281045d6a08a39715be02879db389492d43b2450ab906a523fbae9eed532"
+      },
+      {
+        "path": "assets/construcoes/modelos/I02.glb",
+        "bytes": 3095756,
+        "sha256": "17a93454426c2ebf7ee898d443c34c2b19ff6d270f92a2d731c0f5e077c40384"
+      },
+      {
+        "path": "assets/construcoes/modelos/I02_lod1.glb",
+        "bytes": 889428,
+        "sha256": "3aa67323845a7cfac2bd7e9563a89e821cab1dbe8c35bd095b24409947a86b28"
+      },
+      {
+        "path": "assets/construcoes/modelos/I02_lod2.glb",
+        "bytes": 188840,
+        "sha256": "333cda7fe4a71fea374f325edf5dc460e5f9a3ddee3efa3296f369e47d98485a"
+      },
+      {
+        "path": "assets/construcoes/modelos/I03.glb",
+        "bytes": 318948,
+        "sha256": "2e69b62a5a46eb4c7a897653a2144aff92ac5787cff3c5465c877d3cdd03f64c"
+      },
+      {
+        "path": "assets/construcoes/modelos/I03_lod1.glb",
+        "bytes": 165948,
+        "sha256": "93b8031b98039a173ee7f0fafd47d43f7b9c27746ff2c754c61e5b41d8f77f94"
+      },
+      {
+        "path": "assets/construcoes/modelos/I03_lod2.glb",
+        "bytes": 26616,
+        "sha256": "f7cf607835a21d4bdb1050778e247bc25602bbe8f65b4eca80f3867e5e04c23d"
+      },
+      {
+        "path": "assets/construcoes/modelos/I04.glb",
+        "bytes": 881840,
+        "sha256": "c8e34d9c6ca627cc623903c23dd7f13618717cb754eaeca14fb15e1ae59efa21"
+      },
+      {
+        "path": "assets/construcoes/modelos/I04_lod1.glb",
+        "bytes": 357396,
+        "sha256": "31dfd830e7e7d903df211cae59b794dcb8afe2f57929c9d6f9d08d48280f0c47"
+      },
+      {
+        "path": "assets/construcoes/modelos/I04_lod2.glb",
+        "bytes": 44240,
+        "sha256": "a137f780c7c53de28c411c03a886478e2a3a1c8b4d95f0b3139f21117f77f0ef"
+      },
+      {
+        "path": "assets/construcoes/modelos/I05.glb",
+        "bytes": 2791068,
+        "sha256": "61c4eced722bfd596c6a52665718b84c848cfc37f7f4cca72d9c23c24d689b60"
+      },
+      {
+        "path": "assets/construcoes/modelos/I05_lod1.glb",
+        "bytes": 1077980,
+        "sha256": "224bd9f9991f20b92b9d9c089bbd0c6b2fa0b0e8ce527ddc73cf7988ae60048e"
+      },
+      {
+        "path": "assets/construcoes/modelos/I05_lod2.glb",
+        "bytes": 87204,
+        "sha256": "12998dcef5fb65b58f8634f300c85562d27b18a532fcdff58a50af4a463475a7"
+      },
+      {
+        "path": "assets/construcoes/modelos/I06.glb",
+        "bytes": 3970556,
+        "sha256": "782b1a78b33251569f5918b91f16b621d1600b01bb963b680dc5be6c2c03e182"
+      },
+      {
+        "path": "assets/construcoes/modelos/I06_lod1.glb",
+        "bytes": 2033464,
+        "sha256": "b591bd5c9085d7c6375d4b7a8151ad0ddc2ae165b16545a71229cac1ac3fcbc5"
+      },
+      {
+        "path": "assets/construcoes/modelos/I06_lod2.glb",
+        "bytes": 132992,
+        "sha256": "1918db288c975a56bce2756c5907cb3d08a54ebab690f2203391a1f3137fdf28"
+      },
+      {
+        "path": "assets/construcoes/modelos/I07.glb",
+        "bytes": 1235624,
+        "sha256": "9b7977880926013584644d43c57bdbeccba6ef03a3de8cd9f4460fcba84611bc"
+      },
+      {
+        "path": "assets/construcoes/modelos/I07_lod1.glb",
+        "bytes": 431100,
+        "sha256": "634bfe15ddd35023e6d80fed9cbf3914d7c211d17d82f660bec66ab0aa75dd44"
+      },
+      {
+        "path": "assets/construcoes/modelos/I07_lod2.glb",
+        "bytes": 95716,
+        "sha256": "45a9889e5ed58adda7e9bb1a5a8935f5177ab3899213e71d3f7574a727a06ef1"
+      },
+      {
+        "path": "assets/construcoes/modelos/M01.glb",
+        "bytes": 177976,
+        "sha256": "f852233216187dbcc8e2df43b3cba2563b862bbeb5a25b2091ee20e90512853e"
+      },
+      {
+        "path": "assets/construcoes/modelos/M01_lod1.glb",
+        "bytes": 65796,
+        "sha256": "d8b0f1648140ddd917c54918004a314aab07bec5473d3ffbc57dba0129c4dcc7"
+      },
+      {
+        "path": "assets/construcoes/modelos/M01_lod2.glb",
+        "bytes": 19432,
+        "sha256": "d22c361a0b1a6b2384f8ba80ad4c43e16793988e79394f86e385189a31a4f23b"
+      },
+      {
+        "path": "assets/construcoes/modelos/M02.glb",
+        "bytes": 554472,
+        "sha256": "c3b0b6147726a1e8135e8797132c05077737cb92fb7acd2ca50cce30ef3ac688"
+      },
+      {
+        "path": "assets/construcoes/modelos/M02_lod1.glb",
+        "bytes": 257112,
+        "sha256": "c9fbd0bc67c3a3cf5b90f5e6e5a41a406aa2f2127d02241ad72ad7070ca7e2f5"
+      },
+      {
+        "path": "assets/construcoes/modelos/M02_lod2.glb",
+        "bytes": 50720,
+        "sha256": "9ca98ec248932e1bd46f7f117e7d6fb5a6d7eb26c74076d29dde703c312bbd89"
+      },
+      {
+        "path": "assets/construcoes/modelos/M03.glb",
+        "bytes": 294320,
+        "sha256": "c8684841cb66a0d8d317682484a85283e8040e4ee2f3fa65d3c222e8e07b0945"
+      },
+      {
+        "path": "assets/construcoes/modelos/M03_lod1.glb",
+        "bytes": 111272,
+        "sha256": "d3d2de718b882abf6eaf33b9eb9d7cbf6c57e221425d8eb10853ea56d12c857b"
+      },
+      {
+        "path": "assets/construcoes/modelos/M03_lod2.glb",
+        "bytes": 28796,
+        "sha256": "74df23fe0c9bb0350b463ed57f34688787b1aeafc411214e9945a784812be366"
+      },
+      {
+        "path": "assets/construcoes/modelos/M04.glb",
+        "bytes": 177640,
+        "sha256": "0728c1fc77cc92aedde656cebcc6ebdc2069f00f16bd59dfcdbf360fcc2de966"
+      },
+      {
+        "path": "assets/construcoes/modelos/M04_lod1.glb",
+        "bytes": 80568,
+        "sha256": "ece03fec4d8b53312c86a66d7a35a6702d8d2e9183fddf8d72168ecb6c6b6066"
+      },
+      {
+        "path": "assets/construcoes/modelos/M04_lod2.glb",
+        "bytes": 21964,
+        "sha256": "6b243ad1e1a21cc3e0a9b219beed0ba1ca67e9efb3c4ad321441213ea13b4fae"
+      },
+      {
+        "path": "assets/construcoes/modelos/M05.glb",
+        "bytes": 2982612,
+        "sha256": "53629245cf0c7623303ed13d10297f12af69d500b51e0fc43966976b6e60a7cf"
+      },
+      {
+        "path": "assets/construcoes/modelos/M05_lod1.glb",
+        "bytes": 1598476,
+        "sha256": "8b040b02b9757d11985835524c6076b00c79cdc17bf82b0e3e134783366f18f1"
+      },
+      {
+        "path": "assets/construcoes/modelos/M05_lod2.glb",
+        "bytes": 163664,
+        "sha256": "301463b423afb452e8459bc2cef075f090a742cc2074d76ebbc6dd05a793549f"
+      },
+      {
+        "path": "assets/construcoes/modelos/R01.glb",
+        "bytes": 400632,
+        "sha256": "eff53281aeedb0597934529d15bf9c6c491e7d54a6c4e5e7030b45356c86e07c"
+      },
+      {
+        "path": "assets/construcoes/modelos/R01_lod1.glb",
+        "bytes": 195392,
+        "sha256": "711cf8ac8ac5c28db20d5a6914d1d6594c75f56f9a0ad4ef71c0e3fe159ad81b"
+      },
+      {
+        "path": "assets/construcoes/modelos/R01_lod2.glb",
+        "bytes": 24404,
+        "sha256": "d39e3d22e3793ad1a2ecc4474347d1407e0f1164b958b12ba4767b7701dd353d"
+      },
+      {
+        "path": "assets/construcoes/modelos/R02.glb",
+        "bytes": 466828,
+        "sha256": "1a6a87ae9a6568cfeef683422d14abc1da55b9bb70280e5fc6f39b3f14cc3c91"
+      },
+      {
+        "path": "assets/construcoes/modelos/R02_lod1.glb",
+        "bytes": 219148,
+        "sha256": "7aea88c942083a94cc703bae9fdd7b59eb58e89eb0524e59af95e3d7340ba85c"
+      },
+      {
+        "path": "assets/construcoes/modelos/R02_lod2.glb",
+        "bytes": 32004,
+        "sha256": "43a481fdd132f2781d630d9fda3fcd699a9f82eb36be3a3cbcd6c1d22fb3df7c"
+      },
+      {
+        "path": "assets/construcoes/modelos/R03.glb",
+        "bytes": 262640,
+        "sha256": "886524d8c7ff51cbae46cee8575f618cf9f665f025d7f08b147e961d082d6fca"
+      },
+      {
+        "path": "assets/construcoes/modelos/R03_lod1.glb",
+        "bytes": 115976,
+        "sha256": "632ce39cc335054eb062de1f870bf15b5ebc42271ed58c8d8928e28b8937f8aa"
+      },
+      {
+        "path": "assets/construcoes/modelos/R03_lod2.glb",
+        "bytes": 25816,
+        "sha256": "a648e9e2c3e3aecd4f6b9c631c247df78f4b18e804a6354351447782706068b8"
+      },
+      {
+        "path": "assets/construcoes/modelos/R04.glb",
+        "bytes": 824096,
+        "sha256": "85f462c1fd71b3bb483ad624a8ba3aef5958a9fb2f33df62e0d1516658b7730a"
+      },
+      {
+        "path": "assets/construcoes/modelos/R04_lod1.glb",
+        "bytes": 359232,
+        "sha256": "bba16dffe119326cfc870de6380ed315099f574379b474c4462df2ac1104d382"
+      },
+      {
+        "path": "assets/construcoes/modelos/R04_lod2.glb",
+        "bytes": 42588,
+        "sha256": "493d7db5db289a5ddb8be6f03e050b81583b9c973292dcd66e6f8ba4d52ffdc2"
+      },
+      {
+        "path": "assets/construcoes/modelos/R05.glb",
+        "bytes": 620096,
+        "sha256": "8803ff6f998f6a21a6630a01474123f8f05eba5496a856d420f086b75cbabc38"
+      },
+      {
+        "path": "assets/construcoes/modelos/R05_lod1.glb",
+        "bytes": 266452,
+        "sha256": "605722a5e7ce30a4fa112d1c490aad4bb4b7c90080c5bc26e417804597231920"
+      },
+      {
+        "path": "assets/construcoes/modelos/R05_lod2.glb",
+        "bytes": 36796,
+        "sha256": "119983521838c0c83b1bbb3c447cb2e0872a5ffe0e6ca6dccca5949d9ea0b3a4"
+      },
+      {
+        "path": "assets/construcoes/modelos/R06.glb",
+        "bytes": 507532,
+        "sha256": "26c5583cd94763154cbe500246a5438bd9defc39814aa37dee96663f76da4d35"
+      },
+      {
+        "path": "assets/construcoes/modelos/R06_lod1.glb",
+        "bytes": 220968,
+        "sha256": "28a5fbd8f68f96e799f1976df3f546f4e575857ba217ab683e8dd67a56febb1f"
+      },
+      {
+        "path": "assets/construcoes/modelos/R06_lod2.glb",
+        "bytes": 38540,
+        "sha256": "b8a641671bb591c92381e2c93356ab194845c2a05b26c24a61b398fce78e5d48"
+      },
+      {
+        "path": "assets/construcoes/modelos/R07.glb",
+        "bytes": 483624,
+        "sha256": "87396b36a189458824e62c0a4fa304b9fdaadd93eb58e2482596eec1f2002b4e"
+      },
+      {
+        "path": "assets/construcoes/modelos/R07_lod1.glb",
+        "bytes": 266716,
+        "sha256": "699fadec2386187188f6605792e09c01c0016f1bb4c9cb77771e715bdb6ad936"
+      },
+      {
+        "path": "assets/construcoes/modelos/R07_lod2.glb",
+        "bytes": 40276,
+        "sha256": "442468328733934248eda7fc24880b411c935f1f636f48239b21bb9081287057"
+      },
+      {
+        "path": "assets/construcoes/modelos/R08.glb",
+        "bytes": 363600,
+        "sha256": "7ac47a7f1e2a9d9dc00ecfb7c5645038c1fdeb285aeac2e4e647533c5c464212"
+      },
+      {
+        "path": "assets/construcoes/modelos/R08_lod1.glb",
+        "bytes": 144260,
+        "sha256": "59496a8384dd6e172b5e8af6fbdcf7edc190cd2d7052618de816ac333c2bc09a"
+      },
+      {
+        "path": "assets/construcoes/modelos/R08_lod2.glb",
+        "bytes": 32876,
+        "sha256": "90e6646bbc9362c60ba987d4842e48db65f49f59e7bb4af00e24f66c7cabf7ab"
+      },
+      {
+        "path": "assets/construcoes/modelos/R09.glb",
+        "bytes": 197684,
+        "sha256": "b9b2d0348f1cdd90656a40b63e0ac0e9fcaa92f93764d74381126eeeccafaf38"
+      },
+      {
+        "path": "assets/construcoes/modelos/R09_lod1.glb",
+        "bytes": 82960,
+        "sha256": "5b2772df490d6cf062ca74c8afafe8f43af92b102b2a95d0478c43fc5a19a609"
+      },
+      {
+        "path": "assets/construcoes/modelos/R09_lod2.glb",
+        "bytes": 30912,
+        "sha256": "6432d36ee400e5c0a649588c206b4cfeaaec8064c88bf28f89eebe1bc3a8f114"
+      },
+      {
+        "path": "assets/construcoes/modelos/R10.glb",
+        "bytes": 1326000,
+        "sha256": "a38f2a959cda9bead9110024c6688eb0e6aeac91461d8ac7b704713dd4a9a607"
+      },
+      {
+        "path": "assets/construcoes/modelos/R10_lod1.glb",
+        "bytes": 528244,
+        "sha256": "befd3d03fdc1fc65266d1d002c227bab49cb245374f3476c0589a2ea373d4dc0"
+      },
+      {
+        "path": "assets/construcoes/modelos/R10_lod2.glb",
+        "bytes": 92700,
+        "sha256": "83bd116675050a7daeeb218627d8c488c4d2c8956e8bda67c2d50c01df33f942"
+      },
+      {
+        "path": "assets/construcoes/modelos/R11.glb",
+        "bytes": 212412,
+        "sha256": "f4faaf3522f87ef37d5ff51d6819b474f31d6bcaf84ddd263c9f1b18c5ac87ae"
+      },
+      {
+        "path": "assets/construcoes/modelos/R11_lod1.glb",
+        "bytes": 113104,
+        "sha256": "3c10f28ec6d5b3bab29db1fc42395bb3f38af43ead72359c4053c046d78b4fbc"
+      },
+      {
+        "path": "assets/construcoes/modelos/R11_lod2.glb",
+        "bytes": 21112,
+        "sha256": "0fd6ec21e29a50a0494ba1dd47ca008fd1dc6af2ab8c3977fb015a416eecd564"
+      },
+      {
+        "path": "assets/construcoes/modelos/R12.glb",
+        "bytes": 255900,
+        "sha256": "ee2256ab3af16bef7a2af46a7ff29ce4f2e95018882a51cf6256a80e643d5cae"
+      },
+      {
+        "path": "assets/construcoes/modelos/R12_lod1.glb",
+        "bytes": 135920,
+        "sha256": "e9067fff5fad806a80aa3fe87f94404f4121f8c361f1c0bb9f58385923cf4151"
+      },
+      {
+        "path": "assets/construcoes/modelos/R12_lod2.glb",
+        "bytes": 22140,
+        "sha256": "27f51420c8403343b3124a3de50d2fe8f52f5adc6d276124372f0229cd354369"
+      },
+      {
+        "path": "assets/construcoes/modelos/R13.glb",
+        "bytes": 301200,
+        "sha256": "d575f9bf75773a71f12180c57bdf605b4cafd790db3059ede1e1e0929ef0704b"
+      },
+      {
+        "path": "assets/construcoes/modelos/R13_lod1.glb",
+        "bytes": 117104,
+        "sha256": "886fd0203a14005452ced935405b8394ae31b30adfc5c189040dd4561c06dd7c"
+      },
+      {
+        "path": "assets/construcoes/modelos/R13_lod2.glb",
+        "bytes": 42360,
+        "sha256": "0b3176def7e4193260d694791c3be43891d806fe7cda059105f8b15aa67347ae"
+      },
+      {
+        "path": "assets/construcoes/modelos/R14.glb",
+        "bytes": 1205652,
+        "sha256": "eb54b6ce91b39322ff23e685e34dcaff2cd727f50d9d3cc767e04f823fdbf5fa"
+      },
+      {
+        "path": "assets/construcoes/modelos/R14_lod1.glb",
+        "bytes": 497372,
+        "sha256": "08d82aa70287f19b020c6607de0fccacaa90ec6887d378f1a65205e38871fcc6"
+      },
+      {
+        "path": "assets/construcoes/modelos/R14_lod2.glb",
+        "bytes": 81216,
+        "sha256": "945944e603438a8ec7ab44cb39d6c390b30136f9f82cd4e95ea55921654d4f5c"
+      },
+      {
+        "path": "assets/construcoes/modelos/R15.glb",
+        "bytes": 395148,
+        "sha256": "12343ec03f305a692fb682d918e1c86ebd998686ed86bbdb2fb35251f5a13195"
+      },
+      {
+        "path": "assets/construcoes/modelos/R15_lod1.glb",
+        "bytes": 131796,
+        "sha256": "f517c3e620999ad0ab340317a1fd418fe287cf090dc096286f999808b62821cb"
+      },
+      {
+        "path": "assets/construcoes/modelos/R15_lod2.glb",
+        "bytes": 19376,
+        "sha256": "5200dc4b7a8d932f7e46aa2c75b6f2f6545315bcf16d6767f65ba8aae03845a2"
+      },
+      {
+        "path": "assets/construcoes/texturas/azulejo_arm.jpg",
+        "bytes": 100551,
+        "sha256": "55369cd67c3810fba032538396dd7786f1f79cf0d3a2b56754fbc49ffa34270a"
+      },
+      {
+        "path": "assets/construcoes/texturas/azulejo_diff.jpg",
+        "bytes": 88636,
+        "sha256": "6346b0c6aae972e482ae23b06bde9be62fdc073e7cd49e7270d06e770c6f462e"
+      },
+      {
+        "path": "assets/construcoes/texturas/azulejo_nor.jpg",
+        "bytes": 57289,
+        "sha256": "1d0487afa02cb408d5d649e34c9a43b875bd6104235095712430929284d4b0f4"
+      },
+      {
+        "path": "assets/construcoes/texturas/calcada_arm.jpg",
+        "bytes": 134314,
+        "sha256": "bc8bc1c58c2dc06d42c84ca9a4ab47bdfcd4e713537415832fad69a1c1ca7205"
+      },
+      {
+        "path": "assets/construcoes/texturas/calcada_diff.jpg",
+        "bytes": 237602,
+        "sha256": "de2202dcb5dc89af61a08c68777e9e754a6997790a62dd1262b7f3585d1f6c9d"
+      },
+      {
+        "path": "assets/construcoes/texturas/calcada_nor.jpg",
+        "bytes": 305821,
+        "sha256": "8b47601caa8d622bfe037c4b73b4ac5423a0816424962c1d06ea5c640ca126ed"
+      },
+      {
+        "path": "assets/construcoes/texturas/concreto_arm.jpg",
+        "bytes": 95512,
+        "sha256": "46d66821d19a89008491e6a64177736132ed7cfb6c9bc3400d3a6b9ffe1fb5da"
+      },
+      {
+        "path": "assets/construcoes/texturas/concreto_diff.jpg",
+        "bytes": 129248,
+        "sha256": "ff2c5f97f23ead7f79015711ffe83e2f0a2f71b855280dba128caa22e0efec7c"
+      },
+      {
+        "path": "assets/construcoes/texturas/concreto_nor.jpg",
+        "bytes": 42905,
+        "sha256": "6b244250d4f952559fa58f160ffcb96273bd124bd176bb89d0a3695d67cb8f49"
+      },
+      {
+        "path": "assets/construcoes/texturas/interno_arm.jpg",
+        "bytes": 52992,
+        "sha256": "81c91fa7ff45204e314cef5e08c7372ba3a3dfdb739baa7cd640033d87dc0f96"
+      },
+      {
+        "path": "assets/construcoes/texturas/interno_diff.jpg",
+        "bytes": 196904,
+        "sha256": "9edcb6022c3f67b9847b9e68a2528591b3fb7a7016a4984cd2f1bc23bb013e62"
+      },
+      {
+        "path": "assets/construcoes/texturas/interno_nor.jpg",
+        "bytes": 107857,
+        "sha256": "51c2bfa472984fe9ae9d0cc5df2cad3421893afa3d15d5bf3b630d6b40c331bb"
+      },
+      {
+        "path": "assets/construcoes/texturas/madeira_arm.jpg",
+        "bytes": 41480,
+        "sha256": "4ed820eac7581c4a6b3dba36431a1ed7d43888946126645347bbcf6ed3aa3d53"
+      },
+      {
+        "path": "assets/construcoes/texturas/madeira_diff.jpg",
+        "bytes": 157828,
+        "sha256": "2ead644b536f6075ecf55f731e7693bc8a11143f2f19041cda0ec3849c280880"
+      },
+      {
+        "path": "assets/construcoes/texturas/madeira_nor.jpg",
+        "bytes": 113042,
+        "sha256": "848ffb5c21477ca5622b541c6a4d8e2ef9e0f0bfd73b4207b23cab6c97ff6962"
+      },
+      {
+        "path": "assets/construcoes/texturas/madeira_pintada_arm.jpg",
+        "bytes": 79354,
+        "sha256": "a35af58370fd3ec27c1a8b0e706809aba3a3864d957b6871ad6103436a3b1076"
+      },
+      {
+        "path": "assets/construcoes/texturas/madeira_pintada_diff.jpg",
+        "bytes": 236337,
+        "sha256": "52abaeed83d149d498f05375234ce39949b2ac1325a7ddd49f92fbd889a0f4f7"
+      },
+      {
+        "path": "assets/construcoes/texturas/madeira_pintada_nor.jpg",
+        "bytes": 191961,
+        "sha256": "2263c9961adc391ca33cc53e0e60341a960d67832583a5390a91e4b000ab2cf5"
+      },
+      {
+        "path": "assets/construcoes/texturas/metal_arm.jpg",
+        "bytes": 85557,
+        "sha256": "2625b63f00ac56e454501e35b34daac14ca64ad4ffbf3b474b216f3b20fab582"
+      },
+      {
+        "path": "assets/construcoes/texturas/metal_diff.jpg",
+        "bytes": 129543,
+        "sha256": "ebd51ca135e00fe253ce73972f87c423b74bd3fd8d64978fa1c5e71742aa1cfe"
+      },
+      {
+        "path": "assets/construcoes/texturas/metal_nor.jpg",
+        "bytes": 119368,
+        "sha256": "850abfe3b247665365128572b0a40b8f25d1e5de1c465795b554cba32a700ea2"
+      },
+      {
+        "path": "assets/construcoes/texturas/piso_arm.jpg",
+        "bytes": 115266,
+        "sha256": "b391f64dc3ca3efaf1c2056c685eef920c7fc3a4c3b30149d2ff930bfc68fd48"
+      },
+      {
+        "path": "assets/construcoes/texturas/piso_diff.jpg",
+        "bytes": 173514,
+        "sha256": "83d9f91491d1a8821232bc818c95146847cb3b5f2769106cd99d5ea61cbc73b7"
+      },
+      {
+        "path": "assets/construcoes/texturas/piso_nor.jpg",
+        "bytes": 147847,
+        "sha256": "92114cb68471ba07d451f57d401ffdec7af1918485d05c9ab8eaa7be0700e0f3"
+      },
+      {
+        "path": "assets/construcoes/texturas/reboco_arm.jpg",
+        "bytes": 44673,
+        "sha256": "e2a4a53c488ac1837c13e063f7aada2c50da3c85d92646b5ed0610904a5a578a"
+      },
+      {
+        "path": "assets/construcoes/texturas/reboco_diff.jpg",
+        "bytes": 148432,
+        "sha256": "157c9762800bb5bb98ad428c03e187fe2fb4c8daed39973dedbc853d06519f21"
+      },
+      {
+        "path": "assets/construcoes/texturas/reboco_gasto_arm.jpg",
+        "bytes": 42184,
+        "sha256": "97b1a22aa6f34d11de55b92ed7a528732dbb3ca5e9dd730746569d7df8108abd"
+      },
+      {
+        "path": "assets/construcoes/texturas/reboco_gasto_diff.jpg",
+        "bytes": 187247,
+        "sha256": "b6a7c880f24402cd99394e96df9188a08dabb018b6cb1b754fd23bc3af1ff4f0"
+      },
+      {
+        "path": "assets/construcoes/texturas/reboco_gasto_nor.jpg",
+        "bytes": 107101,
+        "sha256": "5a2c02c3a78b9da9f8a93e22bd4988c87813cfd65f614bad31bb2a0762d0ab5d"
+      },
+      {
+        "path": "assets/construcoes/texturas/reboco_nor.jpg",
+        "bytes": 168945,
+        "sha256": "7b32597041ffbe251c95e9d4ac077ca8e7f6ae3ba903928c1fc67a12041e5f5f"
+      },
+      {
+        "path": "assets/construcoes/texturas/tecido_arm.jpg",
+        "bytes": 39811,
+        "sha256": "72e139054c51aa0f2be6289548c71c22b04a6804cfd9f03507067e70c628145d"
+      },
+      {
+        "path": "assets/construcoes/texturas/tecido_diff.jpg",
+        "bytes": 29833,
+        "sha256": "6ab189c2064c2b8f5c6db79b37f51db6dd9d77d255bffb3071d240af3da5535e"
+      },
+      {
+        "path": "assets/construcoes/texturas/tecido_nor.jpg",
+        "bytes": 146218,
+        "sha256": "cf60be81727f088fa36728e729949311c8bfc1374735603739c7cb1650dcb2d7"
+      },
+      {
+        "path": "assets/construcoes/texturas/telha_arm.jpg",
+        "bytes": 114969,
+        "sha256": "081db4f189cbd65e2fba460a1eb809542221adf02ddabce256225fb039df8f8e"
+      },
+      {
+        "path": "assets/construcoes/texturas/telha_diff.jpg",
+        "bytes": 226014,
+        "sha256": "ce28a0e928b6618257bedb74aa4221bd6f3296a8ce0b04e03f25589a26141382"
+      },
+      {
+        "path": "assets/construcoes/texturas/telha_nor.jpg",
+        "bytes": 252276,
+        "sha256": "c05e693be2ce3a85453feb8008baf1469efc9bdece9a6deb9db6e6c10aac4e8c"
+      },
+      {
+        "path": "assets/construcoes/texturas/tijolo_arm.jpg",
+        "bytes": 181695,
+        "sha256": "efc0b078f1b8a3d78117f5e13859158df0b9aea4c7ad883bcb8a7b3344847223"
+      },
+      {
+        "path": "assets/construcoes/texturas/tijolo_diff.jpg",
+        "bytes": 282869,
+        "sha256": "f96a3c0c7b17dff09dbc605f2d03face61ad68b6290d5622709e97adb5c03cd5"
+      },
+      {
+        "path": "assets/construcoes/texturas/tijolo_nor.jpg",
+        "bytes": 293573,
+        "sha256": "53144650b7ab56bdc0a0c4640d47516eecb8202e7a874803c14ddd7ff5ff4f94"
+      },
+      {
+        "path": "assets/grass-blade.png",
+        "bytes": 31513,
+        "sha256": "5cdc4fb70d4b11880c750b08d26c519806140cf7ccee633aac16499a599b87c4"
+      },
+      {
+        "path": "assets/grass-field.png",
+        "bytes": 1828389,
+        "sha256": "5e8c73f2eaf7bdd2c46172aa2d036032fd9b6d689bca6bd8829ecf752d025c21"
+      },
+      {
+        "path": "assets/map/chunks/-1_-1.glb",
+        "bytes": 549852,
+        "sha256": "679ed2f3039c0dbc4f5ea0246dde803dda8be3ce833ed73a795557d85c67e816"
+      },
+      {
+        "path": "assets/map/chunks/-1_-1_lod1.glb",
+        "bytes": 249452,
+        "sha256": "0e0fca3508105c4ea314bb8e3ebcfd0c7e125c2fdab2386e34908c2f5c1f501d"
+      },
+      {
+        "path": "assets/map/chunks/-1_-2.glb",
+        "bytes": 477504,
+        "sha256": "3ae1862766d4028a5923b87692719a6534e677e8c4814a7421a750141dbeacb8"
+      },
+      {
+        "path": "assets/map/chunks/-1_-2_lod1.glb",
+        "bytes": 242276,
+        "sha256": "975389a6b2af29a9915aeeab1b2ff0183d82524c64d4baf682a0ca748e984aed"
+      },
+      {
+        "path": "assets/map/chunks/-1_-3.glb",
+        "bytes": 474324,
+        "sha256": "a94ced11e05306efb1f2318b9df8e8ac57ec7df768e97eb06194ad9535b345ee"
+      },
+      {
+        "path": "assets/map/chunks/-1_-3_lod1.glb",
+        "bytes": 246156,
+        "sha256": "006554dcc5ff49778dcec5cff5908d9a3729f527417c99c18d88a4c276a7cd07"
+      },
+      {
+        "path": "assets/map/chunks/-1_-4.glb",
+        "bytes": 444060,
+        "sha256": "adde0dd32fa9c0ba0acc388297f545031d740435cf934ed927894fa893a43900"
+      },
+      {
+        "path": "assets/map/chunks/-1_-4_lod1.glb",
+        "bytes": 243636,
+        "sha256": "558fe910de0c6cac02c703c2e04c4e4b8e4f60f335702e96a28439731db1cc7a"
+      },
+      {
+        "path": "assets/map/chunks/-1_0.glb",
+        "bytes": 992892,
+        "sha256": "070ae85bcf758df7224a5db125e81ebb14636f334fd7fb8d4cceea6b7fbd255e"
+      },
+      {
+        "path": "assets/map/chunks/-1_0_lod1.glb",
+        "bytes": 712352,
+        "sha256": "a1468ade9d68e25c0968d6c0489b25172bfc48709b63709f78e279f4da37a05f"
+      },
+      {
+        "path": "assets/map/chunks/-1_1.glb",
+        "bytes": 386568,
+        "sha256": "acacc693e5c1fef173ee0deb629d75243463829bc69ad7846549ed2643af8b09"
+      },
+      {
+        "path": "assets/map/chunks/-1_1_lod1.glb",
+        "bytes": 188680,
+        "sha256": "3d7f3f26c14cd734ed65ec9339a237295cee187b9094a15ac1d2eedbb0a2435d"
+      },
+      {
+        "path": "assets/map/chunks/-1_2.glb",
+        "bytes": 460636,
+        "sha256": "c9b83910a23513165e158486deb25b8bade4a0e14f8bfd8c231ed9349d966256"
+      },
+      {
+        "path": "assets/map/chunks/-1_2_lod1.glb",
+        "bytes": 255768,
+        "sha256": "2d4abfed03b5cd1e4509a98854bdd504a6eb8f2a6cfa27a1df09db674353cb5d"
+      },
+      {
+        "path": "assets/map/chunks/-1_3.glb",
+        "bytes": 451288,
+        "sha256": "4be3599df316d43a48e19265ac007a4e23a555187760ba1be7b444e4b90b1468"
+      },
+      {
+        "path": "assets/map/chunks/-1_3_lod1.glb",
+        "bytes": 245652,
+        "sha256": "2469a34f38da4484bdf479d45d22e80d34486c8d676936a943e4ef44dfd50563"
+      },
+      {
+        "path": "assets/map/chunks/-2_-1.glb",
+        "bytes": 528216,
+        "sha256": "9dbd85591b1b0e3ec0329869606ae6a8bea08c87e9521a14a1d4e50ce4badd4f"
+      },
+      {
+        "path": "assets/map/chunks/-2_-1_lod1.glb",
+        "bytes": 324604,
+        "sha256": "46af340b64ad2fdb99ce3935a644c7203eeddd8468ad893936f94d6b0cc237a5"
+      },
+      {
+        "path": "assets/map/chunks/-2_-2.glb",
+        "bytes": 489924,
+        "sha256": "b97292eb0f66c994eefea95017f8690b76be29a30aeeca62fc987e6852f1fecf"
+      },
+      {
+        "path": "assets/map/chunks/-2_-2_lod1.glb",
+        "bytes": 253556,
+        "sha256": "bbec14cbc145b4c23c5d9b5cd0085688bb1cf0cf2277a7d484922447acb54a08"
+      },
+      {
+        "path": "assets/map/chunks/-2_-3.glb",
+        "bytes": 480760,
+        "sha256": "08b216283639472e9fb4e0cb455d490f6f937c1e1200a81f2879926b25c5f171"
+      },
+      {
+        "path": "assets/map/chunks/-2_-3_lod1.glb",
+        "bytes": 242992,
+        "sha256": "741fd2e11c5b33857990b241c9358df0162803d8eb1fc02269ab5c187644d130"
+      },
+      {
+        "path": "assets/map/chunks/-2_-4.glb",
+        "bytes": 440352,
+        "sha256": "6b2a7a6c8b778cb2cf9592c542f52da11a30a391552f7ced36aaf82d8944af08"
+      },
+      {
+        "path": "assets/map/chunks/-2_-4_lod1.glb",
+        "bytes": 242560,
+        "sha256": "2814756b998a111e85a71b39105cda2d24837204b29c357d0a7cd29e81b07fff"
+      },
+      {
+        "path": "assets/map/chunks/-2_0.glb",
+        "bytes": 445392,
+        "sha256": "556018936fe866e8fdb3013af19b25ac0c69d33a4bcd7a9171fe10e030fcd066"
+      },
+      {
+        "path": "assets/map/chunks/-2_0_lod1.glb",
+        "bytes": 221864,
+        "sha256": "c86512f46eb3d5a166578a7088f427bbae064bc4641cdafa476c9a58e4d120bb"
+      },
+      {
+        "path": "assets/map/chunks/-2_1.glb",
+        "bytes": 533796,
+        "sha256": "ba57d096311d0aec4fdc0ec8214c812e999c5789710bee1b3e9ad361bfc06646"
+      },
+      {
+        "path": "assets/map/chunks/-2_1_lod1.glb",
+        "bytes": 330940,
+        "sha256": "4e31e367c34fdf24c33ac0dbf157c0e9750146ca6d8ef89019596954393e4a5a"
+      },
+      {
+        "path": "assets/map/chunks/-2_2.glb",
+        "bytes": 454996,
+        "sha256": "b9b363a87d3c603a8b8d503b5fd924f44683decb2c86475d08e9752eb4fc153b"
+      },
+      {
+        "path": "assets/map/chunks/-2_2_lod1.glb",
+        "bytes": 253332,
+        "sha256": "2f15fc079fec9ddc21117a06d7c15013b3816ab6bfd058f53c8f663f9ab4da32"
+      },
+      {
+        "path": "assets/map/chunks/-2_3.glb",
+        "bytes": 445116,
+        "sha256": "3542ad950e81bdfce548073c49ea3cfd122d45a59b57c8a75da65c97d0d68fd6"
+      },
+      {
+        "path": "assets/map/chunks/-2_3_lod1.glb",
+        "bytes": 243756,
+        "sha256": "29c6b5673accca762d242348806151af65811510641eed8bb4026e9acb272c19"
+      },
+      {
+        "path": "assets/map/chunks/-3_-1.glb",
+        "bytes": 474900,
+        "sha256": "c49e29a8cbf99279265da7401c27987b8525985b5bdbd44433d1f63474e90c0d"
+      },
+      {
+        "path": "assets/map/chunks/-3_-1_lod1.glb",
+        "bytes": 245244,
+        "sha256": "8d16c4466c098e04b05b3a5710f2651168aab705f158ea5d0db3c2ce64d3b8bb"
+      },
+      {
+        "path": "assets/map/chunks/-3_-2.glb",
+        "bytes": 580660,
+        "sha256": "d00d0d6884edbc28e89880f1134c1407ea8a363c7498d3181a32e72adae80c3e"
+      },
+      {
+        "path": "assets/map/chunks/-3_-2_lod1.glb",
+        "bytes": 338104,
+        "sha256": "53156906746680900bd60a60419efbfa286fc78352480dc1e6e4981a31cbea2b"
+      },
+      {
+        "path": "assets/map/chunks/-3_-3.glb",
+        "bytes": 772012,
+        "sha256": "ad96bcb42c5200e651045e47d8d6f30247b30c760eb989f7f17bccceddca648b"
+      },
+      {
+        "path": "assets/map/chunks/-3_-3_lod1.glb",
+        "bytes": 534768,
+        "sha256": "7276a4f2eb267b9462dab6721b9b3b5234a5f2b80aac32ea4cbd54b2f7fa7682"
+      },
+      {
+        "path": "assets/map/chunks/-3_-4.glb",
+        "bytes": 360192,
+        "sha256": "4e9ba62e09b245ead418ad7b8172d2183a7270981d1180751eb0d92cbf00ee7d"
+      },
+      {
+        "path": "assets/map/chunks/-3_-4_lod1.glb",
+        "bytes": 164420,
+        "sha256": "f9de951f924679d680de1251e1e52967a180a2462bad76ac19ca869d8e86e991"
+      },
+      {
+        "path": "assets/map/chunks/-3_0.glb",
+        "bytes": 631248,
+        "sha256": "9beef25c099127115717d472ad5324e716b1ff6a16a382d46bd4997699474af8"
+      },
+      {
+        "path": "assets/map/chunks/-3_0_lod1.glb",
+        "bytes": 409752,
+        "sha256": "fc2d1c4ed55b48daa19f014b385247c0c6a617506b6bc0f558293e749e62843c"
+      },
+      {
+        "path": "assets/map/chunks/-3_1.glb",
+        "bytes": 372676,
+        "sha256": "9c7117fa6cbc0a72c833008026e56b7dc009290136aa386d3c8fc48662f52f84"
+      },
+      {
+        "path": "assets/map/chunks/-3_1_lod1.glb",
+        "bytes": 176584,
+        "sha256": "0a958fe3bf333de1216deb6a174b888960c1452f83cbaa1fe261f28f20eb384a"
+      },
+      {
+        "path": "assets/map/chunks/-3_2.glb",
+        "bytes": 389888,
+        "sha256": "03f39238e16c07dc618fd25be24d07b1946cf804633cf6e2b19a9fa2b132a338"
+      },
+      {
+        "path": "assets/map/chunks/-3_2_lod1.glb",
+        "bytes": 158008,
+        "sha256": "9e935e892af7f3afb4baf8ae77029f0f49a8cda64b15cbb0649ed4adbfea294f"
+      },
+      {
+        "path": "assets/map/chunks/-3_3.glb",
+        "bytes": 376516,
+        "sha256": "be9b42a0264d3b1a1ad5b71360b7561108491f664240ec1f3287a86728e58f9d"
+      },
+      {
+        "path": "assets/map/chunks/-3_3_lod1.glb",
+        "bytes": 148172,
+        "sha256": "2ccfe426745822be8cfc9e836d33740fdec5a7250781e098227ee4128df19139"
+      },
+      {
+        "path": "assets/map/chunks/-4_-1.glb",
+        "bytes": 477848,
+        "sha256": "956c12fa5599d435330c03f0064cea23027aaab43c6f61e6215d70dfed5a7eff"
+      },
+      {
+        "path": "assets/map/chunks/-4_-1_lod1.glb",
+        "bytes": 246236,
+        "sha256": "b850a66148086c2e2e0f869e8ee469e8f03aa87c55faf6bbe8bcc69881495b6b"
+      },
+      {
+        "path": "assets/map/chunks/-4_-2.glb",
+        "bytes": 473084,
+        "sha256": "5275ccb414851fe050438733accfe3af63565649d3506f6838eb72d5ae170bd5"
+      },
+      {
+        "path": "assets/map/chunks/-4_-2_lod1.glb",
+        "bytes": 242336,
+        "sha256": "09f1d661f9ff2026425b71332d3f626d6564204f16291919cf2985791a207864"
+      },
+      {
+        "path": "assets/map/chunks/-4_-3.glb",
+        "bytes": 390944,
+        "sha256": "8bb16a3652bfb2c00ad160fb618e206816bd39f7b519f236f82392e7f2732b17"
+      },
+      {
+        "path": "assets/map/chunks/-4_-3_lod1.glb",
+        "bytes": 193948,
+        "sha256": "abf95eabf191cb428259c9714c31f598ace513b6c08cb16740eae3d737dc008a"
+      },
+      {
+        "path": "assets/map/chunks/-4_-4.glb",
+        "bytes": 331500,
+        "sha256": "29de9090e6881efb8445dbafdca917b29a57f23b7724804efe7131c661e74397"
+      },
+      {
+        "path": "assets/map/chunks/-4_-4_lod1.glb",
+        "bytes": 48844,
+        "sha256": "8425c8e96c9cec49bcd6825366ce92c039012088e7df191a7909d94514cf554e"
+      },
+      {
+        "path": "assets/map/chunks/-4_0.glb",
+        "bytes": 649944,
+        "sha256": "c246dac6d867d79c27341e0ff00ad2f518047fc6d7a0aa66cf5aeffe33b7382c"
+      },
+      {
+        "path": "assets/map/chunks/-4_0_lod1.glb",
+        "bytes": 422296,
+        "sha256": "05f6fc86c515b19a094b79ebd1bff747683c853222f08d694d08bb3dc2b5fc3a"
+      },
+      {
+        "path": "assets/map/chunks/-4_1.glb",
+        "bytes": 598524,
+        "sha256": "fb55ef71dd3bea8a7f3990a2b7005137298a21aa1283ce7056ed7472f7c815a9"
+      },
+      {
+        "path": "assets/map/chunks/-4_1_lod1.glb",
+        "bytes": 387612,
+        "sha256": "63de01c066ae650b139685aad119b18c870e651847d7a136362d661a17273d27"
+      },
+      {
+        "path": "assets/map/chunks/-4_2.glb",
+        "bytes": 378340,
+        "sha256": "052a9c64320669db27f97140c90a217cc0c61e0e9975b5d916a73285c6ec66de"
+      },
+      {
+        "path": "assets/map/chunks/-4_2_lod1.glb",
+        "bytes": 149656,
+        "sha256": "4b4c7ddb40ab74e36e65d87c9f6b3a421fa1656d0d82277aa9ded17d695b54b7"
+      },
+      {
+        "path": "assets/map/chunks/-4_3.glb",
+        "bytes": 402256,
+        "sha256": "2147cabb10842c158159e62bbc7bf95c66a6aaef57c38bb82a2cab1350a9f424"
+      },
+      {
+        "path": "assets/map/chunks/-4_3_lod1.glb",
+        "bytes": 173848,
+        "sha256": "38e0a9157dd559bb624805118b9ac4e37efd82865ef3b059ce80b981b7795d4e"
+      },
+      {
+        "path": "assets/map/chunks/0_-1.glb",
+        "bytes": 1384120,
+        "sha256": "6b32581517651816f735e4d4a9f86dce54c743db2976e217705b0fb067b13903"
+      },
+      {
+        "path": "assets/map/chunks/0_-1_lod1.glb",
+        "bytes": 829128,
+        "sha256": "eb1294d135a293f3abfe10bb0660d53c48696ebdb1341ccc14ba43b71ad013f6"
+      },
+      {
+        "path": "assets/map/chunks/0_-2.glb",
+        "bytes": 396156,
+        "sha256": "f159247dfce0412e37a0d4897c2c1b1a90d672ffe7e58ea94b4f0846b67741bf"
+      },
+      {
+        "path": "assets/map/chunks/0_-2_lod1.glb",
+        "bytes": 200772,
+        "sha256": "48d728e949179e4b9e41836909776b57fa17213a8604cbcfbfb2f42122ec3b49"
+      },
+      {
+        "path": "assets/map/chunks/0_-3.glb",
+        "bytes": 442316,
+        "sha256": "477eaba34f19ed579cf00617d402fa14359bd7f9bb678bbb929bec7d99039fa5"
+      },
+      {
+        "path": "assets/map/chunks/0_-3_lod1.glb",
+        "bytes": 242984,
+        "sha256": "b7b2437bfbb2c1dac3abb496b3cb3dcc3d7c9596b17679ecac419fd4d0b6c7cf"
+      },
+      {
+        "path": "assets/map/chunks/0_-4.glb",
+        "bytes": 443704,
+        "sha256": "a089d74a904c7ea4c5e47e3ad8ea08186930a5dc5df06ac428534b836ac2d7f8"
+      },
+      {
+        "path": "assets/map/chunks/0_-4_lod1.glb",
+        "bytes": 243564,
+        "sha256": "74b2a63db0ef3e9b9eb600b1fbea837ead3f7232f3e81d20ed321686049759b5"
+      },
+      {
+        "path": "assets/map/chunks/0_0.glb",
+        "bytes": 1368228,
+        "sha256": "578e0d14fca12d109645d370fc0865db0bb284fb9c69c52ea752cf82d425d2aa"
+      },
+      {
+        "path": "assets/map/chunks/0_0_lod1.glb",
+        "bytes": 794744,
+        "sha256": "b9e96ad0ec2b352f85bd762803c8c5c97909dc2633c7253170e3dc10c45b268f"
+      },
+      {
+        "path": "assets/map/chunks/0_1.glb",
+        "bytes": 345724,
+        "sha256": "17cfa78505762df92e993809557b843c55d91f21d9ec24b89cfcd27c3d8469a7"
+      },
+      {
+        "path": "assets/map/chunks/0_1_lod1.glb",
+        "bytes": 150672,
+        "sha256": "813d04595c55a969e84245de875326dc5c1d4fd2fed77c27e1d00bc849618c7d"
+      },
+      {
+        "path": "assets/map/chunks/0_2.glb",
+        "bytes": 455892,
+        "sha256": "06b1e89439ed62f35dd2e6cba7ebc4f77fdbf850335382a719a5a11e37a57606"
+      },
+      {
+        "path": "assets/map/chunks/0_2_lod1.glb",
+        "bytes": 257812,
+        "sha256": "c2d80be84401538fd86ededf884421f96c67beaff17af476a5d045d6e5655583"
+      },
+      {
+        "path": "assets/map/chunks/0_3.glb",
+        "bytes": 441916,
+        "sha256": "f25d7eba48d540decb6dabb3fb2cb1dfa0c71da2660129cbb37471c3a3d9a630"
+      },
+      {
+        "path": "assets/map/chunks/0_3_lod1.glb",
+        "bytes": 242704,
+        "sha256": "b5648db4ecbfe22d7099906a3dddb3c0321132eda991e4dc8af1d16f8ffbf71d"
+      },
+      {
+        "path": "assets/map/chunks/1_-1.glb",
+        "bytes": 926948,
+        "sha256": "3fa55b3742862199c2767333dd6af5ccb32af5d86e6e12946f0f20ead5fd1db0"
+      },
+      {
+        "path": "assets/map/chunks/1_-1_lod1.glb",
+        "bytes": 657504,
+        "sha256": "06aa26dbec29fb7facf06c652ab88ae12ceb81fdf2b8fc891793cfdbe6cbed37"
+      },
+      {
+        "path": "assets/map/chunks/1_-2.glb",
+        "bytes": 331520,
+        "sha256": "c96d6862f3638d60fd60e846128966e71e80e71685f173e3f0fe40b7fd0453cb"
+      },
+      {
+        "path": "assets/map/chunks/1_-2_lod1.glb",
+        "bytes": 48848,
+        "sha256": "b1ea814555a893a728da63891c6f3f294e1b0b73f0680fe10881396644460237"
+      },
+      {
+        "path": "assets/map/chunks/1_-3.glb",
+        "bytes": 477372,
+        "sha256": "e1991e9f5dd185caf48bfe0af4924ccac4dd3136c6327aa914edaef59692842f"
+      },
+      {
+        "path": "assets/map/chunks/1_-3_lod1.glb",
+        "bytes": 243740,
+        "sha256": "a07edd60c35200e5a9a96d178edfc9f14ac2f960a8b8ae187a382d747f637b71"
+      },
+      {
+        "path": "assets/map/chunks/1_-4.glb",
+        "bytes": 479068,
+        "sha256": "9a1fbd3717551c4d6b18832574515c6307c11df4188617d195669b5cd8fdf4d6"
+      },
+      {
+        "path": "assets/map/chunks/1_-4_lod1.glb",
+        "bytes": 244444,
+        "sha256": "e7514b5ca70d94b85116ac64bde4cced3f9461382438121ce1548d45fdeabc64"
+      },
+      {
+        "path": "assets/map/chunks/1_0.glb",
+        "bytes": 962388,
+        "sha256": "372bf5a6b4bc58fbfea180d6bda33a7cbd581048b8cec87fc0f521a962b9f273"
+      },
+      {
+        "path": "assets/map/chunks/1_0_lod1.glb",
+        "bytes": 715984,
+        "sha256": "b54b7433738964fa2fca1704507a9d729f8c19706d2b991039d7f7c46407d547"
+      },
+      {
+        "path": "assets/map/chunks/1_1.glb",
+        "bytes": 358000,
+        "sha256": "9e354374cb12278f4a010b0614e4ce102505a87a4bd8b0b92835dc0f4ad5355a"
+      },
+      {
+        "path": "assets/map/chunks/1_1_lod1.glb",
+        "bytes": 161752,
+        "sha256": "ca33ca7b58d1ce352b7809232783c01e853713d17c63f4c2a313439f7775258e"
+      },
+      {
+        "path": "assets/map/chunks/1_2.glb",
+        "bytes": 407828,
+        "sha256": "3872d0fb117fec40048b82ea90f7e1f502bd8ffb87d89f132bafebb62769e56b"
+      },
+      {
+        "path": "assets/map/chunks/1_2_lod1.glb",
+        "bytes": 211232,
+        "sha256": "4802d766533953bfec139cee18025c247bf68d2c78764ea876405cc089ac72b0"
+      },
+      {
+        "path": "assets/map/chunks/1_3.glb",
+        "bytes": 405924,
+        "sha256": "2717c1d68a56f9b7afc5a5590ed3b957939f65b446f40e55e34cab92a1477d30"
+      },
+      {
+        "path": "assets/map/chunks/1_3_lod1.glb",
+        "bytes": 209420,
+        "sha256": "edb6a3f9e480c07690875313278bac1a70f114d513d5368f1362cf1b69a5d85b"
+      },
+      {
+        "path": "assets/map/chunks/2_-1.glb",
+        "bytes": 514564,
+        "sha256": "2cf804876357c13aa0ad6f76c33028a1dd101e3b548eafc486444faff0828263"
+      },
+      {
+        "path": "assets/map/chunks/2_-1_lod1.glb",
+        "bytes": 294808,
+        "sha256": "130adcbef2e05e3147e3ff1ab92a8c17e9524c79ce46561cf1867b264e680ddc"
+      },
+      {
+        "path": "assets/map/chunks/2_-2.glb",
+        "bytes": 471384,
+        "sha256": "8246bb409fa0c288b1c31bf941d32091af02d3af25178bd429ab44ca031d579d"
+      },
+      {
+        "path": "assets/map/chunks/2_-2_lod1.glb",
+        "bytes": 241228,
+        "sha256": "368735f52f4705617a65cf9a6a175ec03d5bb8574c4b98aa9d79a78e3bac2a13"
+      },
+      {
+        "path": "assets/map/chunks/2_-3.glb",
+        "bytes": 597960,
+        "sha256": "e769ad79e63c97bf57397b5963928d3f9d7cf06080b955f81ce920a24d9c5ce3"
+      },
+      {
+        "path": "assets/map/chunks/2_-3_lod1.glb",
+        "bytes": 367760,
+        "sha256": "362dfbacbc71682595553fc026cbdd4c5298dfadd5b7dc8805676ea52d37c60b"
+      },
+      {
+        "path": "assets/map/chunks/2_-4.glb",
+        "bytes": 429980,
+        "sha256": "961ed7f8aa6057aa0f33760cd29331d498f8396bb5d6c2cbe3d8a3aec506b421"
+      },
+      {
+        "path": "assets/map/chunks/2_-4_lod1.glb",
+        "bytes": 200764,
+        "sha256": "ec8fbc1dbdee4196329fc1b01db73071cce3e91ffe8d0128d198fe1f5ad73416"
+      },
+      {
+        "path": "assets/map/chunks/2_0.glb",
+        "bytes": 444828,
+        "sha256": "c63cb96c399d2c2facfe8d45c66a66e3e6ff007de43a2349d68e306b0ebc6022"
+      },
+      {
+        "path": "assets/map/chunks/2_0_lod1.glb",
+        "bytes": 243920,
+        "sha256": "a62591897e596fc388dded9c92a4c41f847d6b80fe3e048714f79c7a2a588cd1"
+      },
+      {
+        "path": "assets/map/chunks/2_1.glb",
+        "bytes": 446420,
+        "sha256": "4d315e1edbcae3eb14978d820a05c60f75ff6518029119a045e26ddfefad0972"
+      },
+      {
+        "path": "assets/map/chunks/2_1_lod1.glb",
+        "bytes": 244228,
+        "sha256": "64b12ec69a33de285702d2f4e9ac8fa34bac72b1c985d0f780800ea5e1e40b61"
+      },
+      {
+        "path": "assets/map/chunks/2_2.glb",
+        "bytes": 385740,
+        "sha256": "04abbf124455d7200266bf94be70a84bee58cf77e34053a91cdec0af7ad99972"
+      },
+      {
+        "path": "assets/map/chunks/2_2_lod1.glb",
+        "bytes": 189732,
+        "sha256": "fe289f08a74b22ccf5918e6c48503f658e6faf4717eab5f185892a64010d6c80"
+      },
+      {
+        "path": "assets/map/chunks/2_3.glb",
+        "bytes": 372328,
+        "sha256": "2a23840e460a9e15f61b2722cd86975d80af56f04c97134667937f8df8682b0c"
+      },
+      {
+        "path": "assets/map/chunks/2_3_lod1.glb",
+        "bytes": 175748,
+        "sha256": "be4359f89486f8d0262dc1f0711aecb48fa6623c06ac25cc396c3f1396853549"
+      },
+      {
+        "path": "assets/map/chunks/3_-1.glb",
+        "bytes": 702160,
+        "sha256": "7e7a7edb79b8dfede9a2afc3da7bc078f4db292f62608fe186b0eb35ec4c71b3"
+      },
+      {
+        "path": "assets/map/chunks/3_-1_lod1.glb",
+        "bytes": 472844,
+        "sha256": "a364b8be6bcd14f420673c15511fd982e88b81b82fcada431db9dc9b21cadb34"
+      },
+      {
+        "path": "assets/map/chunks/3_-2.glb",
+        "bytes": 480924,
+        "sha256": "b2eae0511a568cf0a6c74d350f099ec19c6c8e394f8bff850f3739b40969f6ba"
+      },
+      {
+        "path": "assets/map/chunks/3_-2_lod1.glb",
+        "bytes": 244824,
+        "sha256": "3d72a93d8d01d5f286b1bc6149ba80d62c2f481823604bcd931d9dd47997ebd4"
+      },
+      {
+        "path": "assets/map/chunks/3_-3.glb",
+        "bytes": 456960,
+        "sha256": "786f3eba371d0fe9ef34ab281b203ee4b7b4d8f22fd412c6b90e7285c0053a95"
+      },
+      {
+        "path": "assets/map/chunks/3_-3_lod1.glb",
+        "bytes": 227676,
+        "sha256": "2c3f034fcf72859366742c81974eaf9b2530f4fb28bbacd320965f0b08caaa04"
+      },
+      {
+        "path": "assets/map/chunks/3_-4.glb",
+        "bytes": 391188,
+        "sha256": "56308b2a55b824d56cb877d8cbee4715c2f0e8a39a1e09bcc98ba90ac9e2fff6"
+      },
+      {
+        "path": "assets/map/chunks/3_-4_lod1.glb",
+        "bytes": 162892,
+        "sha256": "89d2b54172e8f15f07d65a444da92cdc1316737d37361b1ac57572c40f0e2a8f"
+      },
+      {
+        "path": "assets/map/chunks/3_0.glb",
+        "bytes": 454624,
+        "sha256": "c2c44e5c62a39e49dce7e73ad3ea3d3eec8b10875165c2e815a7044fe6a599cd"
+      },
+      {
+        "path": "assets/map/chunks/3_0_lod1.glb",
+        "bytes": 246444,
+        "sha256": "d1cd55ac8e9685aff3de8d08dd17012ef649fe49cddccf502be4011e333f63e0"
+      },
+      {
+        "path": "assets/map/chunks/3_1.glb",
+        "bytes": 453924,
+        "sha256": "467658e31abeb5a338f2a64ba3a5930eed00d9e566a0659385eba6f74956232b"
+      },
+      {
+        "path": "assets/map/chunks/3_1_lod1.glb",
+        "bytes": 246176,
+        "sha256": "f33d918ed407454550ce03d3abf910dadd1bd3d60d056df1153b0481aa0aae05"
+      },
+      {
+        "path": "assets/map/chunks/3_2.glb",
+        "bytes": 440016,
+        "sha256": "59ed42b46f3282b832c8c23000dc149aca23e95802152b0e0837562687ea29de"
+      },
+      {
+        "path": "assets/map/chunks/3_2_lod1.glb",
+        "bytes": 241816,
+        "sha256": "2cc94e5cf8ace3634e4064d81ab2b695a775506f667807e94a599bbef375f7de"
+      },
+      {
+        "path": "assets/map/chunks/3_3.glb",
+        "bytes": 427368,
+        "sha256": "7762b1cb316a1cb6e48a112e028b527d3ed8acac3a244e5aaf151893a09c6921"
+      },
+      {
+        "path": "assets/map/chunks/3_3_lod1.glb",
+        "bytes": 229932,
+        "sha256": "6bb88c1ba9812eb28b73664e2bc8a275e358323bf2943cc357f6c38675336c04"
+      },
+      {
+        "path": "assets/map/manifest.json",
+        "bytes": 28062,
+        "sha256": "1600db52552f02c5e1b242b3ece912d6e4691122c8aac56ac9f7218d66272baa"
+      },
+      {
+        "path": "assets/map/minimap.jpg",
+        "bytes": 227555,
+        "sha256": "3a07f6f2465846590409ac15ffc87019015d1cee00417715aaf33861c11e80ee"
+      },
+      {
+        "path": "assets/map/vias/-1_-1.glb",
+        "bytes": 333716,
+        "sha256": "0d845c6c5a7baad43748061c6dc73d01678ffe914bb53fdbd56334c7f97af2e8"
+      },
+      {
+        "path": "assets/map/vias/-1_-1_lod1.glb",
+        "bytes": 44136,
+        "sha256": "6dcd482d0fa9359d7b5568c3b62337ce3b96815d78c5c0fbce8c34f462afb5b4"
+      },
+      {
+        "path": "assets/map/vias/-1_-2.glb",
+        "bytes": 3600,
+        "sha256": "1cc380e6d92e3ed448caa1d9a3ac54b01b2ec715a168324a0ad01778189a4877"
+      },
+      {
+        "path": "assets/map/vias/-1_-2_lod1.glb",
+        "bytes": 3600,
+        "sha256": "1cc380e6d92e3ed448caa1d9a3ac54b01b2ec715a168324a0ad01778189a4877"
+      },
+      {
+        "path": "assets/map/vias/-1_0.glb",
+        "bytes": 353172,
+        "sha256": "253f5a9ba09470060c5a65e54fffa28b713e77054b8120f1cfe5df7d58e3eaa5"
+      },
+      {
+        "path": "assets/map/vias/-1_0_lod1.glb",
+        "bytes": 54436,
+        "sha256": "ec8360c960b537c04fb046bf59d3ed15dcb5863cc44e6c33b5872e9469aeb235"
+      },
+      {
+        "path": "assets/map/vias/-1_1.glb",
+        "bytes": 80628,
+        "sha256": "29f8425d126f69efc00ee520e461c6081579e38c8d6a3e1333f421d4b130bfd2"
+      },
+      {
+        "path": "assets/map/vias/-1_1_lod1.glb",
+        "bytes": 7780,
+        "sha256": "6cdd93ec80384c15a18c52d435a31acb53b37715eb6b9aea533c8cd2681aef73"
+      },
+      {
+        "path": "assets/map/vias/-1_2.glb",
+        "bytes": 3136,
+        "sha256": "788b4ecd1a2f621b43c7180b3c2fc31c45b29758740403d4cc2a519529c6cf64"
+      },
+      {
+        "path": "assets/map/vias/-1_2_lod1.glb",
+        "bytes": 3136,
+        "sha256": "788b4ecd1a2f621b43c7180b3c2fc31c45b29758740403d4cc2a519529c6cf64"
+      },
+      {
+        "path": "assets/map/vias/-2_-2.glb",
+        "bytes": 13268,
+        "sha256": "88875ad5875c71984ff1257cf3ed27afaa2cc32965cc272943349e108907d25a"
+      },
+      {
+        "path": "assets/map/vias/-2_-2_lod1.glb",
+        "bytes": 13268,
+        "sha256": "88875ad5875c71984ff1257cf3ed27afaa2cc32965cc272943349e108907d25a"
+      },
+      {
+        "path": "assets/map/vias/-2_-3.glb",
+        "bytes": 47732,
+        "sha256": "47b5e0aa7537c1487d23e8d8e02187f646e0f0d5b29937cbce5be09492014405"
+      },
+      {
+        "path": "assets/map/vias/-2_-3_lod1.glb",
+        "bytes": 7328,
+        "sha256": "e144f2f0c686d41e835f8bf6908809276b99a05a701588edd643162dc4b0cb52"
+      },
+      {
+        "path": "assets/map/vias/-2_0.glb",
+        "bytes": 7344,
+        "sha256": "046797ed41239db1cf7b54db62af836b977b2294a6d6175836218d1d17ab7925"
+      },
+      {
+        "path": "assets/map/vias/-2_0_lod1.glb",
+        "bytes": 7344,
+        "sha256": "046797ed41239db1cf7b54db62af836b977b2294a6d6175836218d1d17ab7925"
+      },
+      {
+        "path": "assets/map/vias/-2_1.glb",
+        "bytes": 23328,
+        "sha256": "e8c36034ed3ad6324905149945d49f07924fc1cbfcd49f51ff043f7afb7e987d"
+      },
+      {
+        "path": "assets/map/vias/-2_1_lod1.glb",
+        "bytes": 8140,
+        "sha256": "99455bd2bbd6b64c654bb798bf89c597d8ea136046f21c05cbcc426bb2909b92"
+      },
+      {
+        "path": "assets/map/vias/-2_2.glb",
+        "bytes": 3548,
+        "sha256": "1cd3a91f04723ddc46ee1847079368904b1c4d8dfb3ceba2a2382025786a00e5"
+      },
+      {
+        "path": "assets/map/vias/-2_2_lod1.glb",
+        "bytes": 3548,
+        "sha256": "1cd3a91f04723ddc46ee1847079368904b1c4d8dfb3ceba2a2382025786a00e5"
+      },
+      {
+        "path": "assets/map/vias/-3_-1.glb",
+        "bytes": 5072,
+        "sha256": "61c75d491db0cc705c79b25b95e4527f83f3fabea4866e4712210928b6d33917"
+      },
+      {
+        "path": "assets/map/vias/-3_-1_lod1.glb",
+        "bytes": 5072,
+        "sha256": "61c75d491db0cc705c79b25b95e4527f83f3fabea4866e4712210928b6d33917"
+      },
+      {
+        "path": "assets/map/vias/-3_-2.glb",
+        "bytes": 23212,
+        "sha256": "7c579b97bdc9ca340d23a8fa74bbd18de66a28dccfdfa60e8d4e8076e4fc6cad"
+      },
+      {
+        "path": "assets/map/vias/-3_-2_lod1.glb",
+        "bytes": 3796,
+        "sha256": "1efd843425d82b8d36129ab194063370f09a03de61e1dad306451ec9e3a25582"
+      },
+      {
+        "path": "assets/map/vias/-3_-3.glb",
+        "bytes": 115320,
+        "sha256": "26fd29abed7eaa41d3ba0ac617a335f9f8513ade16c65b21adb4dca0a66c652e"
+      },
+      {
+        "path": "assets/map/vias/-3_-3_lod1.glb",
+        "bytes": 18816,
+        "sha256": "b4f2aa703cfc56c28a7a043d8310d2dfa52a856deaeb0f2fe7a7ba048724dda2"
+      },
+      {
+        "path": "assets/map/vias/-3_0.glb",
+        "bytes": 44440,
+        "sha256": "57154bfe22272fffebae957f15af8df8311ddbe9a90950c94dd5d846932ce152"
+      },
+      {
+        "path": "assets/map/vias/-3_0_lod1.glb",
+        "bytes": 7924,
+        "sha256": "9f7889f776b92ff7702e60d295ad15a003b19141cc53dd005b39b5fa8ddb6ec6"
+      },
+      {
+        "path": "assets/map/vias/-3_1.glb",
+        "bytes": 57492,
+        "sha256": "f55f5089e3f992cb8220180b1e1fed17ac4a7aaaa618ffac14145699881a174d"
+      },
+      {
+        "path": "assets/map/vias/-3_1_lod1.glb",
+        "bytes": 7860,
+        "sha256": "59c57083801ba7f856c1fb285555b4f08f93029165f0d0c02f41fad913be4660"
+      },
+      {
+        "path": "assets/map/vias/-3_2.glb",
+        "bytes": 4904,
+        "sha256": "04d415689d71afd79bff9fd703a4add3ed8b892257ceeb3c14a1e432c09c088b"
+      },
+      {
+        "path": "assets/map/vias/-3_2_lod1.glb",
+        "bytes": 4904,
+        "sha256": "04d415689d71afd79bff9fd703a4add3ed8b892257ceeb3c14a1e432c09c088b"
+      },
+      {
+        "path": "assets/map/vias/-4_-1.glb",
+        "bytes": 3136,
+        "sha256": "05746fbf33845cfb87c380b65e6e3cee8fe66a9d9850edd1accc7f73a1f91617"
+      },
+      {
+        "path": "assets/map/vias/-4_-1_lod1.glb",
+        "bytes": 3136,
+        "sha256": "05746fbf33845cfb87c380b65e6e3cee8fe66a9d9850edd1accc7f73a1f91617"
+      },
+      {
+        "path": "assets/map/vias/-4_0.glb",
+        "bytes": 33360,
+        "sha256": "59706ad1c0008eb3e73692167f18daa75d98e040845b1ed6462f53365f81d029"
+      },
+      {
+        "path": "assets/map/vias/-4_0_lod1.glb",
+        "bytes": 4468,
+        "sha256": "9f480987b581f758ced0d5950cfab1423a9d83d49408d89396ebeb0e9c859f9c"
+      },
+      {
+        "path": "assets/map/vias/-4_1.glb",
+        "bytes": 52696,
+        "sha256": "1dc60602271cacd8b89b7215759a326d4007b7bacadc837df4851a7acc82eb0b"
+      },
+      {
+        "path": "assets/map/vias/-4_1_lod1.glb",
+        "bytes": 4224,
+        "sha256": "1b9a94ece62e8145e8781994ae2305afcf3774a2d2fd9ee349ec57f45ff5b222"
+      },
+      {
+        "path": "assets/map/vias/0_-1.glb",
+        "bytes": 463500,
+        "sha256": "f76bbf5afde9a78abc2853a1354a5469a283aaba7be52d4a452ad32e21325660"
+      },
+      {
+        "path": "assets/map/vias/0_-1_lod1.glb",
+        "bytes": 91924,
+        "sha256": "cde541428dd102bf27b36483d94bc965bab369d99aa36b7152b62dfa4eb35079"
+      },
+      {
+        "path": "assets/map/vias/0_-2.glb",
+        "bytes": 46100,
+        "sha256": "dfad07bdaf9048e8af3c7a269ddb9ba404d487297c382d72b123285280bb4459"
+      },
+      {
+        "path": "assets/map/vias/0_-2_lod1.glb",
+        "bytes": 18940,
+        "sha256": "6aa1750a18774e25d68df4624943399595ffda4363a8508c76e43dc935d36465"
+      },
+      {
+        "path": "assets/map/vias/0_-3.glb",
+        "bytes": 5136,
+        "sha256": "36e536f66cd6bc14e0e17432b834a17f75f27c0da82cd683aef73dc5c17b18a3"
+      },
+      {
+        "path": "assets/map/vias/0_-3_lod1.glb",
+        "bytes": 5136,
+        "sha256": "36e536f66cd6bc14e0e17432b834a17f75f27c0da82cd683aef73dc5c17b18a3"
+      },
+      {
+        "path": "assets/map/vias/0_0.glb",
+        "bytes": 457316,
+        "sha256": "36ed643ae62ddb23a2c110c6a41e074eb6e95223160f05880e414c81a6d5b23b"
+      },
+      {
+        "path": "assets/map/vias/0_0_lod1.glb",
+        "bytes": 90176,
+        "sha256": "8702ae090e19f1902c5a54c9e84831c4333013fa9679738844478638ff5895de"
+      },
+      {
+        "path": "assets/map/vias/0_1.glb",
+        "bytes": 241336,
+        "sha256": "1ee49aede6dd11f0e69e20af3e74debf106693be000371413c6b0ee903522c7a"
+      },
+      {
+        "path": "assets/map/vias/0_1_lod1.glb",
+        "bytes": 22968,
+        "sha256": "7aadda660816f057946d04e4b6467420cd1d8e0f725922323cdd7301bb45b299"
+      },
+      {
+        "path": "assets/map/vias/1_-1.glb",
+        "bytes": 469440,
+        "sha256": "22d0008fb1d5998a186efa132285c6d67a2b234cdd4a9a2fb2b71a190fc7c293"
+      },
+      {
+        "path": "assets/map/vias/1_-1_lod1.glb",
+        "bytes": 66028,
+        "sha256": "af8ccacaada5efd04aa374618d32505dcf276849147bfd4c8249028cf6976f46"
+      },
+      {
+        "path": "assets/map/vias/1_-2.glb",
+        "bytes": 73616,
+        "sha256": "7dc5e3cc4600163f52b9f9a8a9ab4b5c5902232fca0e450d9032e3022918d996"
+      },
+      {
+        "path": "assets/map/vias/1_-2_lod1.glb",
+        "bytes": 22808,
+        "sha256": "d2d20fe1d64566dc383c7c3f9c65bc6bfeb3d52dc4844630af28949ab0b1124c"
+      },
+      {
+        "path": "assets/map/vias/1_-3.glb",
+        "bytes": 3556,
+        "sha256": "6bb89276a0d2d9375c62facb820ea565a372cfbf4ffcae064406d26f66d951de"
+      },
+      {
+        "path": "assets/map/vias/1_-3_lod1.glb",
+        "bytes": 3556,
+        "sha256": "6bb89276a0d2d9375c62facb820ea565a372cfbf4ffcae064406d26f66d951de"
+      },
+      {
+        "path": "assets/map/vias/1_0.glb",
+        "bytes": 455616,
+        "sha256": "e2a963377f756521518eb683db2861c122a2910f2ded43af789b36df36d14fbb"
+      },
+      {
+        "path": "assets/map/vias/1_0_lod1.glb",
+        "bytes": 65244,
+        "sha256": "27d70a67f6bdc65a6bf1804ef23089a0eb917fb23ab23af436baa0ae3f3bebed"
+      },
+      {
+        "path": "assets/map/vias/1_1.glb",
+        "bytes": 78048,
+        "sha256": "0ff6e6e45f86ed1add4ea87758560835a315627ed60adede769f5b6b8fec76e7"
+      },
+      {
+        "path": "assets/map/vias/1_1_lod1.glb",
+        "bytes": 11304,
+        "sha256": "04e753550f5f0fa00f9f9519ded4988c4278106b3ff96f160efbcbc1ab4a6548"
+      },
+      {
+        "path": "assets/map/vias/2_-1.glb",
+        "bytes": 59912,
+        "sha256": "51df789b81bf773c56117c48d5ecba62667716319b6e406fbc9b58731c4f03f8"
+      },
+      {
+        "path": "assets/map/vias/2_-1_lod1.glb",
+        "bytes": 12956,
+        "sha256": "0b5b96adcef69b59362476d838e1bd3765757b982a10212e73369bcb14f16dcc"
+      },
+      {
+        "path": "assets/map/vias/2_-2.glb",
+        "bytes": 34032,
+        "sha256": "4cd7c5fb9bf513b2c48d055766984cb4f10c2c9960e507abcbda3934f0bdfa5f"
+      },
+      {
+        "path": "assets/map/vias/2_-2_lod1.glb",
+        "bytes": 4732,
+        "sha256": "0daf79ededafd38340bedea3b935a58ebceaf4b1d4e5869b082dfe869484fc93"
+      },
+      {
+        "path": "assets/map/vias/2_0.glb",
+        "bytes": 34704,
+        "sha256": "b74a78aa11036f5f62c614f5307b03b67b6155ea924091cf9002f3bb3197c9a9"
+      },
+      {
+        "path": "assets/map/vias/2_0_lod1.glb",
+        "bytes": 15036,
+        "sha256": "5fa7ff508b7b3e6cdb3058281f61f272d1a3329314cf1f8499b04e05e84bb7f3"
+      },
+      {
+        "path": "assets/map/vias/2_1.glb",
+        "bytes": 4348,
+        "sha256": "1c037e92116f5e6ff515723c6ba49ff7858ee8533120a2651940446dfde80d88"
+      },
+      {
+        "path": "assets/map/vias/2_1_lod1.glb",
+        "bytes": 4348,
+        "sha256": "1c037e92116f5e6ff515723c6ba49ff7858ee8533120a2651940446dfde80d88"
+      },
+      {
+        "path": "assets/map/vias/3_0.glb",
+        "bytes": 111748,
+        "sha256": "54a027a37237451a3e4ab11e1d554fd8a5758cf4cd17bd984847eecb1326e99e"
+      },
+      {
+        "path": "assets/map/vias/3_0_lod1.glb",
+        "bytes": 27280,
+        "sha256": "1d6344fcf1955d099d732232c1677667dfb10d45722cc04421c925521bb0f97a"
+      },
+      {
+        "path": "assets/map/vias/vias.json",
+        "bytes": 29645,
+        "sha256": "dbed35d18f15849bdfa0837b7af75792dd870aaf9d04c92fc66c1f0683f6d3bd"
+      },
+      {
+        "path": "assets/models/akm_aluminium_double_mag_JOGO.glb",
+        "bytes": 6179700,
+        "sha256": "70b58a1912c3e4d3f55cd34fb5d9b21a681f011566ec7c3214db0b8f8b7625b9"
+      },
+      {
+        "path": "assets/models/akm_reload_animation_JOGO.glb",
+        "bytes": 10377980,
+        "sha256": "1892da9d7f82c17b81620cc58a009be57aa4345e828b8b4286c532505c5262c2"
+      },
+      {
+        "path": "assets/models/animated_shotgun_JOGO.glb",
+        "bytes": 13448008,
+        "sha256": "792c7c5e93ab2a950127d29427aaca942634ee1be613326804aca7fcc9a2bbfc"
+      },
+      {
+        "path": "assets/models/awm_rifle_JOGO.glb",
+        "bytes": 6987604,
+        "sha256": "ace9a001bfd4c492e420948938151dd7998eb0f95fcd6756a17d49b340d5fd2a"
+      },
+      {
+        "path": "assets/models/beretta_92_fs_JOGO.glb",
+        "bytes": 5554520,
+        "sha256": "8b05bb4ff8b1ee9975fc6b01acedc16a826635ba6b7d43271b59c17042a69eaf"
+      },
+      {
+        "path": "assets/models/beretta_pmx_pmxs_comune_JOGO.glb",
+        "bytes": 9294124,
+        "sha256": "e759bc824ef6794c4e5d7a6e650dc2cb88cade1b1868529ae90a61be279064e4"
+      },
+      {
+        "path": "assets/models/carabina_com_maos_fp.glb",
+        "bytes": 5578584,
+        "sha256": "a5507f9808206d2f41bec6562309c37ff74f3011915e78a749fb0923807d1952"
+      },
+      {
+        "path": "assets/models/carabina_fp.glb",
+        "bytes": 2085388,
+        "sha256": "ac3daf74b30f70a38432c3ccdc8c1fabf28aa8e134762b58d56c37d13a65b687"
+      },
+      {
+        "path": "assets/models/catalog.json",
+        "bytes": 51767,
+        "sha256": "633bc2ed16c05a1f5548717bf91d630d534ffa0a741ddf0964fb8718506c79fe"
+      },
+      {
+        "path": "assets/models/chainsaw_JOGO.glb",
+        "bytes": 13165576,
+        "sha256": "27cd2e09e89699f305ae1e7b2becdf7f67768985a6f0e675521f35c210be480e"
+      },
+      {
+        "path": "assets/models/first-person_arm__hand_-_fingerless_gloves_JOGO.glb",
+        "bytes": 4887112,
+        "sha256": "3cf206d3fc89196b9b9ff99c94a7c709e3b1ade624648678d94c6278bcf37267"
+      },
+      {
+        "path": "assets/models/g17_gen_5_handgun__olight_-_nsw_police_force_JOGO.glb",
+        "bytes": 18215484,
+        "sha256": "d8541343985d77412a877b1928593beb1338095e36dc6ac00608cb1c25539701"
+      },
+      {
+        "path": "assets/models/half-life_2_rtx_shotgun_spas-12_JOGO.glb",
+        "bytes": 6911444,
+        "sha256": "35d67bdfcf8c0316b7e4d8d8f718deffc4fe20992ebd5825cde3a51c50f3000e"
+      },
+      {
+        "path": "assets/models/hecu_marines_alternate_JOGO.glb",
+        "bytes": 8728520,
+        "sha256": "a00312879b8657759c18d22ee110fe12df504bbae0f714394ed4a4067727c0e3"
+      },
+      {
+        "path": "assets/models/importados-drive/bolt_action_rifle_7_62_4k_JOGO.glb",
+        "bytes": 3566260,
+        "sha256": "45ed32f23d54866aee9a71685a312d3f81f420409406e5cba86d1b690627fbdb"
+      },
+      {
+        "path": "assets/models/importados-drive/service_pistol_4k_JOGO.glb",
+        "bytes": 78838548,
+        "sha256": "d3fc8860786a8e8add89e4d54f39d16f7cd72b3f714c9b3429b750a691a45642"
+      },
+      {
+        "path": "assets/models/land_rover_defender_milicija_JOGO.glb",
+        "bytes": 2124944,
+        "sha256": "0a5e0c86f75c06e8adb741662e35fc21a8ea9a3f4dd05b115cf08be7324cc69c"
+      },
+      {
+        "path": "assets/models/lmg_JOGO.glb",
+        "bytes": 7111584,
+        "sha256": "0e2ba456b37a1dfd351d6a6709195e2c2b93dc202e4fc3438b53b801a418700c"
+      },
+      {
+        "path": "assets/models/low-poly_hk_g3_JOGO.glb",
+        "bytes": 1496752,
+        "sha256": "e37497470ec5da25e935012b5018e074261ef4d1a9199892fc3d088e0eca2e5e"
+      },
+      {
+        "path": "assets/models/low-poly_q_honey_badger_JOGO.glb",
+        "bytes": 1764400,
+        "sha256": "c01a865419580685938350439975e937ab2aec1fc07d6b1f8b15414abe041b40"
+      },
+      {
+        "path": "assets/models/low-poly_rpk-16_JOGO.glb",
+        "bytes": 1680104,
+        "sha256": "38560462f8cd61ddb47837228394d820b8c633f852917425602d7dcc0c512c03"
+      },
+      {
+        "path": "assets/models/m4_-_fps_weapon_animations_pack_v.1_JOGO.glb",
+        "bytes": 8218648,
+        "sha256": "0cda74af882a4c5ca77185e0554de8baeaed2f0657f7908c627625e2db57d8a2"
+      },
+      {
+        "path": "assets/models/military_tactical_gloves_-_multicam_hard_knuckle_JOGO.glb",
+        "bytes": 6455964,
+        "sha256": "158ab13247ca09aa5d563a9665452c357da6b77d57c93233330f831c8eacc4cd"
+      },
+      {
+        "path": "assets/models/modern_tactical_vest__plate_carrier_JOGO.glb",
+        "bytes": 1189372,
+        "sha256": "fb04f0abb0486b5b47d6e720b8aa60d3b7b126da02ac8163b310a0a82c298530"
+      },
+      {
+        "path": "assets/models/mosin_rifle.glb",
+        "bytes": 990212,
+        "sha256": "badb2f72b3f37d41d08c5aab44e88168b143683552dd19e357bf1aaa139c9ba6"
+      },
+      {
+        "path": "assets/models/pack_de_armas_JOGO.glb",
+        "bytes": 730568,
+        "sha256": "379307ef2a610beffd84d7fda6207d9b675eafb939bfccc76337755e69a945bb"
+      },
+      {
+        "path": "assets/models/pistol_43_tactical__fps_animations_JOGO.glb",
+        "bytes": 8224036,
+        "sha256": "27dd0acbaaca9d5d5ae00bec71ac07082015394325da3cebf6d36f53edf4d496"
+      },
+      {
+        "path": "assets/models/romero_shotgun_JOGO.glb",
+        "bytes": 11225068,
+        "sha256": "bede7356f3d513eb03f6459dfbf52579ec3240b4e28afb88f900f6ef93b3c624"
+      },
+      {
+        "path": "assets/models/soldado.glb",
+        "bytes": 3914956,
+        "sha256": "ae45021059fd12e4e20d494ade4fb2dc1b91de28c664e8eccf7563294b0386b8"
+      },
+      {
+        "path": "assets/models/svd_63_-_dragunov_JOGO.glb",
+        "bytes": 9728916,
+        "sha256": "edd2483f63cb94813b32bf0a95983fa5670b33204695b7d5a213bada01cf5435"
+      },
+      {
+        "path": "assets/models/tactical_combat_gloves_3d_model_JOGO.glb",
+        "bytes": 1194328,
+        "sha256": "b30ce904386f6a129d791bdf21cdc7ae62cf09ed239cc7515775b5fbda9dfd64"
+      },
+      {
+        "path": "assets/models/thumbs/Barrel_01_4k_JOGO.jpg",
+        "bytes": 10796,
+        "sha256": "1d43acf2a28cd7cbc83c55427f94154968dc93c57fdd5346a3cbeddead2b842d"
+      },
+      {
+        "path": "assets/models/thumbs/Barrel_02_4k_JOGO.jpg",
+        "bytes": 7134,
+        "sha256": "be0a4979509207617ab775e9780cc06f1784cd082852e91a3b0ce6043b7beb3f"
+      },
+      {
+        "path": "assets/models/thumbs/Drill_01_4k_JOGO.jpg",
+        "bytes": 8454,
+        "sha256": "3a5ad6b1a5db724625a7f0e947b5df8c00f4d290a025bee4dfd63f208f3bd181"
+      },
+      {
+        "path": "assets/models/thumbs/akm_aluminium_double_mag_JOGO.jpg",
+        "bytes": 6624,
+        "sha256": "34bcda28b60b0902a629c375792a17cf7d14766a8e01db534f9c4f3421df8084"
+      },
+      {
+        "path": "assets/models/thumbs/akm_reload_animation_JOGO.jpg",
+        "bytes": 2825,
+        "sha256": "a409c2ac48649fee89078ee1c88b1322da50f78e62dfa4c4bd3d4136b0b591e2"
+      },
+      {
+        "path": "assets/models/thumbs/ammo_box_4k_JOGO.jpg",
+        "bytes": 3742,
+        "sha256": "1e76ec5a14115ca3f33cc07128e1b6b75c449ee22694f5f794414fc8424592e5"
+      },
+      {
+        "path": "assets/models/thumbs/animated_shotgun_JOGO.jpg",
+        "bytes": 2599,
+        "sha256": "a23d869012811fb72717170fe11b4824572c8bff0d1135b5d6d5eebda0ae2c78"
+      },
+      {
+        "path": "assets/models/thumbs/awm_rifle_JOGO.jpg",
+        "bytes": 4420,
+        "sha256": "6b4707a94307486bddfdb3f684d0878cadd72e3edc03c6963f723b27cc12ab69"
+      },
+      {
+        "path": "assets/models/thumbs/beretta_92_fs_JOGO.jpg",
+        "bytes": 5644,
+        "sha256": "04ab980b0d5367c35ecf14f018566dbb0484a8f11447b100a2db3e03eb0c58a0"
+      },
+      {
+        "path": "assets/models/thumbs/beretta_pmx_pmxs_comune_JOGO.jpg",
+        "bytes": 4776,
+        "sha256": "ae23974287259870abbb814bbcc7ab0b22d8c2e7ec0954b40f6db12c0cd43802"
+      },
+      {
+        "path": "assets/models/thumbs/bolt_action_rifle_7_62_4k_JOGO.jpg",
+        "bytes": 4535,
+        "sha256": "b1324198eca084d452bcb44c69664b3e0150cf0a209a18c086ee743a63c1f6b7"
+      },
+      {
+        "path": "assets/models/thumbs/bolt_cutters_01_4k.blend_1_bolt_cutters_01_4k_JOGO.jpg",
+        "bytes": 3598,
+        "sha256": "8ab2758f476d75bb08536129d9402ad75935dcbef66269dc96df651cdc8ba80a"
+      },
+      {
+        "path": "assets/models/thumbs/bolt_cutters_01_4k_JOGO.jpg",
+        "bytes": 3598,
+        "sha256": "8ab2758f476d75bb08536129d9402ad75935dcbef66269dc96df651cdc8ba80a"
+      },
+      {
+        "path": "assets/models/thumbs/cannon_01_4k_JOGO.jpg",
+        "bytes": 5585,
+        "sha256": "9ea5788202a40d0912320a2da17a1f34cc377165e6802f313e454ab8bc5c2d4c"
+      },
+      {
+        "path": "assets/models/thumbs/carabina_com_maos_fp.jpg",
+        "bytes": 4322,
+        "sha256": "9b77ea75eb53110d655b34070ff2d7e31cb2b7769f610b65bf22a08b5650d604"
+      },
+      {
+        "path": "assets/models/thumbs/carabina_fp.jpg",
+        "bytes": 4899,
+        "sha256": "e886ca8a550ed6a923b4bafff4954900f759ca969d4ca333896705ef9681ef3d"
+      },
+      {
+        "path": "assets/models/thumbs/chainsaw_JOGO.jpg",
+        "bytes": 5275,
+        "sha256": "05e11793b10da40094a249562b65aa6a9b8f3578f945b6318e17d0aa95e7d820"
+      },
+      {
+        "path": "assets/models/thumbs/fern_02_4k_JOGO.jpg",
+        "bytes": 4897,
+        "sha256": "a920aa90ec701b55ad1a0b9c25e0dba77310d03d5d971b0d2e6b98e56f8b79fd"
+      },
+      {
+        "path": "assets/models/thumbs/fir_tree_01_A_JOGO.jpg",
+        "bytes": 4262,
+        "sha256": "e2dd3fa1a7086e715d0c866871dc565b9dcf69b778936f0288e9cf39b9eca381"
+      },
+      {
+        "path": "assets/models/thumbs/fir_tree_01_B_JOGO.jpg",
+        "bytes": 6819,
+        "sha256": "16db7c1d29a3bd70a8b301d61b759816fcfb6b86e440a98149e6d0a854a89a1c"
+      },
+      {
+        "path": "assets/models/thumbs/fir_tree_01_C_JOGO.jpg",
+        "bytes": 4722,
+        "sha256": "073ce09fe746b94556f90f522ec3817c9b3d2943d1c16bb383950457f0c60f80"
+      },
+      {
+        "path": "assets/models/thumbs/first-person_arm__hand_-_fingerless_gloves_JOGO.jpg",
+        "bytes": 8500,
+        "sha256": "95e40a9eae880d3a95d535d1de5df5b6e5e5e394b0a88a0daac77aa49c7691a9"
+      },
+      {
+        "path": "assets/models/thumbs/g17_gen_5_handgun__olight_-_nsw_police_force_JOGO.jpg",
+        "bytes": 5787,
+        "sha256": "4ebeb2a5cd16f9a0ab670f6721bf40c8e8ddec8e09e2c8f68159a2a008cc8db2"
+      },
+      {
+        "path": "assets/models/thumbs/half-life_2_rtx_shotgun_spas-12_JOGO.jpg",
+        "bytes": 3954,
+        "sha256": "b0a47d45fab6289229bf57396090d129de9d2300327a527f5d1a667257a8e194"
+      },
+      {
+        "path": "assets/models/thumbs/handsaw_wood_4k_JOGO.jpg",
+        "bytes": 4424,
+        "sha256": "938c598b07818ab566f8322777d15c55f34c8e77a5cb440385142b94be2d907f"
+      },
+      {
+        "path": "assets/models/thumbs/hatchet_4k.blend_1_hatchet_4k_JOGO.jpg",
+        "bytes": 3826,
+        "sha256": "48cdd98560a77d51f77d80eeeec18270ed49a1c96f7fb85268b3ddc0a122414e"
+      },
+      {
+        "path": "assets/models/thumbs/hatchet_4k.blend_OK_hatchet_4k_JOGO.jpg",
+        "bytes": 3826,
+        "sha256": "48cdd98560a77d51f77d80eeeec18270ed49a1c96f7fb85268b3ddc0a122414e"
+      },
+      {
+        "path": "assets/models/thumbs/hatchet_4k_JOGO.jpg",
+        "bytes": 3826,
+        "sha256": "48cdd98560a77d51f77d80eeeec18270ed49a1c96f7fb85268b3ddc0a122414e"
+      },
+      {
+        "path": "assets/models/thumbs/hecu_marines_alternate_JOGO.jpg",
+        "bytes": 4685,
+        "sha256": "cf9227bd62f58ab5dd690b82d7018a64210b519a391fa3dcf959aa9c74565c88"
+      },
+      {
+        "path": "assets/models/thumbs/industrial_caged_sconce_4k_JOGO.jpg",
+        "bytes": 6285,
+        "sha256": "88aaf386c49e9f01aa88a20321e9968a2e284217ed1a9430ca29cc1a47e2ba35"
+      },
+      {
+        "path": "assets/models/thumbs/land_rover_defender_milicija_JOGO.jpg",
+        "bytes": 9787,
+        "sha256": "d8620025bbf3be24512e6b6289bf80ff0cb510f3d10d2b9788ec6752e7392dc0"
+      },
+      {
+        "path": "assets/models/thumbs/lmg_JOGO.jpg",
+        "bytes": 4433,
+        "sha256": "835b8d68616295ac681f22626bc6dd5535a3b71653e5d25d49412a4d1dd492af"
+      },
+      {
+        "path": "assets/models/thumbs/low-poly_hk_g3_JOGO.jpg",
+        "bytes": 4351,
+        "sha256": "a6f1afc7c7c9dae2a21d7bef01245d28ec74de3fd39d7c0b38b6e8919da05503"
+      },
+      {
+        "path": "assets/models/thumbs/low-poly_q_honey_badger_JOGO.jpg",
+        "bytes": 5681,
+        "sha256": "d7787260ec4ec0349b7332f856e8a3d1a3204b86564b3143c7938c1f63b6f08a"
+      },
+      {
+        "path": "assets/models/thumbs/low-poly_rpk-16_JOGO.jpg",
+        "bytes": 3956,
+        "sha256": "ad6734fb37d0bce83febe5e9a5ae0503a832d8b643ea0f77494e302bce36ef78"
+      },
+      {
+        "path": "assets/models/thumbs/lubricant_spray_4k_JOGO.jpg",
+        "bytes": 12067,
+        "sha256": "4d410af96fc4d262220e7df4644930901eafe72cae8ee63f86001bbc74f18483"
+      },
+      {
+        "path": "assets/models/thumbs/m4_-_fps_weapon_animations_pack_v.1_JOGO.jpg",
+        "bytes": 5568,
+        "sha256": "c24b412f97feb59192d9ada2be22e0829d0cccdce2f74421281f242a059587a5"
+      },
+      {
+        "path": "assets/models/thumbs/metal_detector_4k_JOGO.jpg",
+        "bytes": 3961,
+        "sha256": "340b7ec3ba1bd7920e447ba920a98a105ee70f3b47af30d9d771a148e8b7c90a"
+      },
+      {
+        "path": "assets/models/thumbs/metal_jerrycan_4k_JOGO.jpg",
+        "bytes": 10777,
+        "sha256": "d3ae0518203064d346ff0cfbb7904cfb991e97311e36a2125ca0214fcdb51c4d"
+      },
+      {
+        "path": "assets/models/thumbs/metal_tool_chest_4k_JOGO.jpg",
+        "bytes": 10009,
+        "sha256": "c7291526a7b39f920a208d88efca7c07d96027c080a2338d7ce2b90fe739bc4a"
+      },
+      {
+        "path": "assets/models/thumbs/military_tactical_gloves_-_multicam_hard_knuckle_JOGO.jpg",
+        "bytes": 11108,
+        "sha256": "51413a18fee9ff3e9b719653620d9ca432d17925e79865c1244000974de19df6"
+      },
+      {
+        "path": "assets/models/thumbs/modern_tactical_vest__plate_carrier_JOGO.jpg",
+        "bytes": 10622,
+        "sha256": "9b07e5ef91ae47d73069590d24ca6c6f5ad580b07e24208da58eccd7a343b35e"
+      },
+      {
+        "path": "assets/models/thumbs/mosin_rifle.jpg",
+        "bytes": 3807,
+        "sha256": "1069c0753829237fdbd76ef4899548c381edcd760823c39af50f83a95dec4223"
+      },
+      {
+        "path": "assets/models/thumbs/moss_01_4k_JOGO.jpg",
+        "bytes": 5160,
+        "sha256": "47c51d590b610dbb1b38f2d26d2ea26e8302cbc59658eb2ebdc74f2b796c7c8f"
+      },
+      {
+        "path": "assets/models/thumbs/pack_de_armas_JOGO.jpg",
+        "bytes": 4782,
+        "sha256": "0039f9225a56339a356cc71b91e3e8a844156f4762a8b09194ab71353da79d06"
+      },
+      {
+        "path": "assets/models/thumbs/picke_dirty_01_4k_JOGO.jpg",
+        "bytes": 3269,
+        "sha256": "9879ae7be14f38541751fa2a13b93c5f230703e34206435a8d774f2aafe79e87"
+      },
+      {
+        "path": "assets/models/thumbs/pine_tree_01_A_JOGO.jpg",
+        "bytes": 9084,
+        "sha256": "5f25553fd0b9c1d841c5c2cff8b17c2d4f9d4cc9bd2ee49509ee602090d6c3fb"
+      },
+      {
+        "path": "assets/models/thumbs/pine_tree_01_B_JOGO.jpg",
+        "bytes": 9847,
+        "sha256": "9a3868b85ea60be80562628c01b06a3ed270d739c3fe2ba54a9418645b1182c2"
+      },
+      {
+        "path": "assets/models/thumbs/pine_tree_01_C_JOGO.jpg",
+        "bytes": 4036,
+        "sha256": "c3bf92d17b236d3500604f790ae6fe9443ae0b1ab78ce445f67b78f550624d03"
+      },
+      {
+        "path": "assets/models/thumbs/pistol_43_tactical__fps_animations_JOGO.jpg",
+        "bytes": 2808,
+        "sha256": "cefdf3d392b07e2b1581f15594c5edf8cbb9ab75aa40cdc6d9db3cfa9b8f2d61"
+      },
+      {
+        "path": "assets/models/thumbs/red_brick_floor_4k_JOGO.jpg",
+        "bytes": 8044,
+        "sha256": "84b0801319b5ce0ff46d96900ff35251ee56100e63b18c303c431f7d5a0de259"
+      },
+      {
+        "path": "assets/models/thumbs/romero_shotgun_JOGO.jpg",
+        "bytes": 3744,
+        "sha256": "7853f8877e9513dc77f79e98abe4c50ace1982a836be0ca3fed6e83bef808323"
+      },
+      {
+        "path": "assets/models/thumbs/rusted_hacksaw_4k_JOGO.jpg",
+        "bytes": 5220,
+        "sha256": "f27ed462b15f81e5761535107f01e5f36eacc513c1f0f1c790d07774a9854901"
+      },
+      {
+        "path": "assets/models/thumbs/rusted_spade_01_4k_JOGO.jpg",
+        "bytes": 2982,
+        "sha256": "a1ce5f48bd51efbf6a39c9e7a351613c04197dea9fcacb7f56b78ca3864ef987"
+      },
+      {
+        "path": "assets/models/thumbs/seadogs_compass_4k_JOGO.jpg",
+        "bytes": 5225,
+        "sha256": "82e9093ebfe0d9cbcf1c6bdd8e1a696a9210121c31ed814b72aed47b7e299215"
+      },
+      {
+        "path": "assets/models/thumbs/security_camera_02_4k_JOGO.jpg",
+        "bytes": 5522,
+        "sha256": "ea09d3bc594c0756162e9e9b33cd6b03f6de3cebd598beb0ea10d74066e60320"
+      },
+      {
+        "path": "assets/models/thumbs/service_pistol_4k_JOGO.jpg",
+        "bytes": 6679,
+        "sha256": "55c48fcc9c5fea52e8ba282ff2397190fb0625d2cf389597300a56367ff942cd"
+      },
+      {
+        "path": "assets/models/thumbs/sledgehammer_01_4k_JOGO.jpg",
+        "bytes": 3246,
+        "sha256": "852c1818b465e177018100029efb806b880b16a81339743b78e78ba9319ffad1"
+      },
+      {
+        "path": "assets/models/thumbs/soldado.jpg",
+        "bytes": 3704,
+        "sha256": "4ec923d356acf31630520483c8c983eac6cbcdd460f59229fc7dbaf024553701"
+      },
+      {
+        "path": "assets/models/thumbs/spray_paint_bottles_4k_JOGO.jpg",
+        "bytes": 11705,
+        "sha256": "590589ea2c8a1bf05df70cb3b66505c20d6ae8bbfd2512904b2d5b2b1b3f5cb0"
+      },
+      {
+        "path": "assets/models/thumbs/stick_grenade_4k_JOGO.jpg",
+        "bytes": 3621,
+        "sha256": "2232b6466bb0e442b8c5c101c0173d020ea1c40076fe482fb9d262f8459cee85"
+      },
+      {
+        "path": "assets/models/thumbs/svd_63_-_dragunov_JOGO.jpg",
+        "bytes": 3969,
+        "sha256": "2878e9a4d3de0fcacd94fa0ca48eeb534efae43d9471b2184d08670d4326fa22"
+      },
+      {
+        "path": "assets/models/thumbs/tactical_combat_gloves_3d_model_JOGO.jpg",
+        "bytes": 7436,
+        "sha256": "7c1cc75c2ed623d762d9900da6e76fc0e417ae550594b01d29e28baafdccc40f"
+      },
+      {
+        "path": "assets/models/thumbs/tool_cart_4k_JOGO.jpg",
+        "bytes": 10688,
+        "sha256": "2e17b2ca449f707f5889177c199e57e0601f0200e58191fb4982399e087dd8f3"
+      },
+      {
+        "path": "assets/models/thumbs/tree_small_02_A_JOGO.jpg",
+        "bytes": 7024,
+        "sha256": "0bdf844225e263b2ce30c88522f70a85164036f48c971d2b671631f9473229f2"
+      },
+      {
+        "path": "assets/models/thumbs/tree_small_02_B_JOGO.jpg",
+        "bytes": 7053,
+        "sha256": "de29b30a2740b70f7cc70ff42fa9ab48ef70734941f9f0c791cd1f8d65885566"
+      },
+      {
+        "path": "assets/models/thumbs/tree_small_02_C_JOGO.jpg",
+        "bytes": 10632,
+        "sha256": "04121151633c804a1ca92d74490be5de7f6a20a475128f2e2bc1780c06780909"
+      },
+      {
+        "path": "assets/models/thumbs/vintage_binocular_4k_JOGO.jpg",
+        "bytes": 8249,
+        "sha256": "df81cce0e269f27d086a33ebcd71c5103ec69586f6cdd806b633947a8d1abf8f"
+      },
+      {
+        "path": "assets/models/thumbs/vintage_lighter_4k_JOGO.jpg",
+        "bytes": 5155,
+        "sha256": "c1b048cd668cf80f50273b8af76e6f61769d27b06d79189f5bc7ffde29de9f0c"
+      },
+      {
+        "path": "assets/models/thumbs/wine_barrel_01_4k_JOGO.jpg",
+        "bytes": 9517,
+        "sha256": "753a34d4e939f128f67b9029500cae7db9e712739e3b6bdd1b9e2e6dd252b854"
+      },
+      {
+        "path": "assets/models/thumbs/wooden_axe_02_4k_JOGO.jpg",
+        "bytes": 3661,
+        "sha256": "cdc4066a4239f6b830c4bee725e96e6b7adc8365959a39857ab8d3939aada253"
+      },
+      {
+        "path": "assets/mosin_rifle.glb",
+        "bytes": 990212,
+        "sha256": "badb2f72b3f37d41d08c5aab44e88168b143683552dd19e357bf1aaa139c9ba6"
+      },
+      {
+        "path": "assets/moveis/A04.glb",
+        "bytes": 42952,
+        "sha256": "652882f062d5ffedf2e12a7a68e4b709f0592c321b119fb4dd14a45dbdeeede5"
+      },
+      {
+        "path": "assets/moveis/A07.glb",
+        "bytes": 133812,
+        "sha256": "446c67f7f22b1edaa7e3c355e75edefe7001158ac43fa165fc70fba564167939"
+      },
+      {
+        "path": "assets/moveis/D01.glb",
+        "bytes": 21244,
+        "sha256": "7c28738dc68dbfb240bd0509389ba2bea2a589827ad2b9c196e052662532d116"
+      },
+      {
+        "path": "assets/moveis/D02.glb",
+        "bytes": 12244,
+        "sha256": "953808825558887eb9c9767d6c7715c7c8208b63a8b545499f9d1ba4dba1b509"
+      },
+      {
+        "path": "assets/moveis/D03.glb",
+        "bytes": 62120,
+        "sha256": "e21d2edc18767c3dfd50e4aa48a99b68c49dd69d1e4a608e0d98f1e870fb9878"
+      },
+      {
+        "path": "assets/moveis/D04.glb",
+        "bytes": 20792,
+        "sha256": "7f6b384315d98d1246d801a071ce2697e2119a2f81c5f043f2cec44a614a4783"
+      },
+      {
+        "path": "assets/moveis/D05.glb",
+        "bytes": 15540,
+        "sha256": "119e31327859e46e99a1b99a7e33cf73ece505f4313f90f49405e96bf57ebc15"
+      },
+      {
+        "path": "assets/moveis/D06.glb",
+        "bytes": 17008,
+        "sha256": "25b4d281dc7e980a9b24b43752423546222bae170cd065415144bcea85426e54"
+      },
+      {
+        "path": "assets/moveis/D07.glb",
+        "bytes": 17796,
+        "sha256": "21ce24c79db4369d9d75c60743fd002b02bf02954402f1574ec81abb587a9b65"
+      },
+      {
+        "path": "assets/moveis/D08.glb",
+        "bytes": 25312,
+        "sha256": "4261e177f9f81aa3fd5fdf10dbd6cb7c38b9e3f08a24d40f08c27de80bf913d7"
+      },
+      {
+        "path": "assets/moveis/D09.glb",
+        "bytes": 21000,
+        "sha256": "224acbafd9223b77e86527ae47950fd6a30c57a79dc9593ecd0eedcad2cdc4d2"
+      },
+      {
+        "path": "assets/moveis/D10.glb",
+        "bytes": 38520,
+        "sha256": "faaeefb1e3fa722cd7d39eeeb7b918801af3ebd0a82d07e883f0643ef0042f08"
+      },
+      {
+        "path": "assets/moveis/D10_a.glb",
+        "bytes": 21860,
+        "sha256": "c6feb0a83c556774fb98dd4719268f053fe577e212572671e48f282a9998252d"
+      },
+      {
+        "path": "assets/moveis/D10_s.glb",
+        "bytes": 41404,
+        "sha256": "64b0d5b6f7ff99df76a205719f880eae12b6b34d44b464015ec9da8085cb4257"
+      },
+      {
+        "path": "assets/moveis/D11.glb",
+        "bytes": 53888,
+        "sha256": "f6b7ea8f7044191723aa593b00b756468919659c6de2f9a83640af003d224ef9"
+      },
+      {
+        "path": "assets/moveis/G01.glb",
+        "bytes": 71240,
+        "sha256": "d57b40ebfc0b124225150b0fc3d88ff0f6db135b3dfebbcd96481bab05377e13"
+      },
+      {
+        "path": "assets/moveis/G02.glb",
+        "bytes": 51988,
+        "sha256": "1d6cdc75b7de4c604fe486dd278682edd3a6aaa0a30efd344a6651bd024a9f6e"
+      },
+      {
+        "path": "assets/moveis/G02_r.glb",
+        "bytes": 51196,
+        "sha256": "1796f4323a031d94f609a672cfd0cc282c2a152943a3a4e195590922cc52dbd1"
+      },
+      {
+        "path": "assets/moveis/G03.glb",
+        "bytes": 32168,
+        "sha256": "475d7fefca9b3bb31113ec086bf94e97e5158059ceda05276f22106c40f0c2be"
+      },
+      {
+        "path": "assets/moveis/G04.glb",
+        "bytes": 25520,
+        "sha256": "eb5cd9cdf521a778a732cd733a84a469d3922cddc1967b2b696e9aad9bcd040a"
+      },
+      {
+        "path": "assets/moveis/G05.glb",
+        "bytes": 35268,
+        "sha256": "509875229c1f2ebd6f58a83c15a1807c08d571ed9112518db64a3d860d6dc4ed"
+      },
+      {
+        "path": "assets/moveis/G06.glb",
+        "bytes": 36036,
+        "sha256": "edf05c3940c926730b9fae64623e3ad8964c5bc6acca3636e7e6a484c9d113b1"
+      },
+      {
+        "path": "assets/moveis/G07.glb",
+        "bytes": 75532,
+        "sha256": "2c771916fc121eca515470cd6f859ad3e8ec1e7b3ea49e3b46baa4a7d02ae8b7"
+      },
+      {
+        "path": "assets/moveis/G08.glb",
+        "bytes": 21516,
+        "sha256": "1c05f9684ea1feeedb45d516221242e0344b02ba6997c5899355d19a70a623d9"
+      },
+      {
+        "path": "assets/moveis/G09.glb",
+        "bytes": 23104,
+        "sha256": "3bfaefd023ed05ff88729fda7db9b399efcd1216f57fe8e017a1b87122521a33"
+      },
+      {
+        "path": "assets/moveis/K01.glb",
+        "bytes": 32304,
+        "sha256": "9177c09b393c724ee7b7b15f8a3fa989fde06d4e11e358cab1f3ead9ae7c1761"
+      },
+      {
+        "path": "assets/moveis/K02.glb",
+        "bytes": 38304,
+        "sha256": "1a907d541086f3336de1d5729ddcdf1970fd1f375a016ceefd01da6e41a73683"
+      },
+      {
+        "path": "assets/moveis/K02_r.glb",
+        "bytes": 38328,
+        "sha256": "4dcfb0f0cf89cdb16ee9b894b012e2dfac6365a4a62ff0361939be7d37b743d8"
+      },
+      {
+        "path": "assets/moveis/K03.glb",
+        "bytes": 52876,
+        "sha256": "99ac8b52eae53d55a42c79fa2b599ea67db016bf55016ae4a58645cbeac009d9"
+      },
+      {
+        "path": "assets/moveis/K04.glb",
+        "bytes": 21032,
+        "sha256": "88be2a686471f81e5821527535f19f2efecb8eff93ba10729329e777e79b0b10"
+      },
+      {
+        "path": "assets/moveis/K04_r.glb",
+        "bytes": 28384,
+        "sha256": "8d0596df66f3cc23a61d4908d07ea0a57a77c7a5a592e20a430fac6c1817a086"
+      },
+      {
+        "path": "assets/moveis/K05.glb",
+        "bytes": 43584,
+        "sha256": "58515254a03a1f99710ae4b1078f3b5efa7eef670876d740d7c97ebf8009fda4"
+      },
+      {
+        "path": "assets/moveis/K06.glb",
+        "bytes": 31156,
+        "sha256": "ed8dc64e20c8162b7a89efb764f80b61a7721495f888bc7562c76af3412ac32f"
+      },
+      {
+        "path": "assets/moveis/K07.glb",
+        "bytes": 44416,
+        "sha256": "3ab5eb7d07edb4f2cddbd3f2d9dd0937676636725354f79fe5344e61f67b40d3"
+      },
+      {
+        "path": "assets/moveis/K08.glb",
+        "bytes": 23364,
+        "sha256": "c4e08d9eef5e290ee979e436b7eaabbd6b79c6e9b11f1439338750df9ca54165"
+      },
+      {
+        "path": "assets/moveis/K09.glb",
+        "bytes": 65036,
+        "sha256": "f3e3c85335d91c1861761a19cbef016c71425e4233380b2605fd0e28366ca478"
+      },
+      {
+        "path": "assets/moveis/K10.glb",
+        "bytes": 35832,
+        "sha256": "9707f85c73d0249b99382b73cdcd2826900d380db7c7657cde68a619699262ac"
+      },
+      {
+        "path": "assets/moveis/K11.glb",
+        "bytes": 11596,
+        "sha256": "56a18b2bff1e375cbab373cccfae5980d81bfbaaea64b2ef059b5d04619a11a9"
+      },
+      {
+        "path": "assets/moveis/L01.glb",
+        "bytes": 43364,
+        "sha256": "8798ee09b5886213484c6c93f462558b5618f9787894bd9d0501125c0d375e01"
+      },
+      {
+        "path": "assets/moveis/L02.glb",
+        "bytes": 104288,
+        "sha256": "3629f8bf6d3d5848c6ad0f8f2f3f3b0256bc5ad5e00d71d51d2f2a3f4f90b950"
+      },
+      {
+        "path": "assets/moveis/L02_r.glb",
+        "bytes": 87148,
+        "sha256": "385ef68edc7f2d55711db5f666ea8ca25620e01acd2c449169dca3497c024db0"
+      },
+      {
+        "path": "assets/moveis/L03.glb",
+        "bytes": 23016,
+        "sha256": "ce2ef5e8cf0c47abe39481bd40be7792565fb133a3b1cba4ad8a063a7b341744"
+      },
+      {
+        "path": "assets/moveis/L04.glb",
+        "bytes": 59060,
+        "sha256": "8d70df6c984e8f37127ef3aa5b4adce084d6dcaa42671338a0aa291bcc689dac"
+      },
+      {
+        "path": "assets/moveis/L05.glb",
+        "bytes": 28280,
+        "sha256": "f69a2fc9db209fe90658f2d116dc0be86223ab361fffa6928cda530b88200772"
+      },
+      {
+        "path": "assets/moveis/L06.glb",
+        "bytes": 92740,
+        "sha256": "46c3131f7293e4c66afc64e3a95a072ee3313b6350e7fb81ef854591c0f9c9e0"
+      },
+      {
+        "path": "assets/moveis/L07.glb",
+        "bytes": 14484,
+        "sha256": "7add17da15391f19147c68ed223d4dd9c9cef1532e2eb772b00439079e813a1d"
+      },
+      {
+        "path": "assets/moveis/L08.glb",
+        "bytes": 61764,
+        "sha256": "6d166817bb428a2a63ea4a133073f2fddec8e04b20b330f335bf47bbada31c2c"
+      },
+      {
+        "path": "assets/moveis/L08_r.glb",
+        "bytes": 57612,
+        "sha256": "a2709fd5df6f4000266ab731aa328b7bc318876024c1b6057d99a69f3c3f6689"
+      },
+      {
+        "path": "assets/moveis/L09.glb",
+        "bytes": 55164,
+        "sha256": "7e77941fe2e780d551166d11de01258b184228d1dc58cf82341c2514ecd1f697"
+      },
+      {
+        "path": "assets/moveis/L10.glb",
+        "bytes": 34532,
+        "sha256": "5e44c9bab930be2374b40e31312291aa5beba0e1294ae7cb254ec0c58ab1776d"
+      },
+      {
+        "path": "assets/moveis/L11.glb",
+        "bytes": 51868,
+        "sha256": "98117f968faf6dd0cb36c0e028ff23e37916b3a329556e2761f3b7265d9d029f"
+      },
+      {
+        "path": "assets/moveis/L12.glb",
+        "bytes": 37612,
+        "sha256": "d33c80e5438f0662decb4b0a9f575f8633984730fd1977bba5604a2c14875175"
+      },
+      {
+        "path": "assets/moveis/O01.glb",
+        "bytes": 57016,
+        "sha256": "c51484880c9ab97bb322c0ba70ba4444bd2ba3fa56d1fdf924bdd45bef367dab"
+      },
+      {
+        "path": "assets/moveis/O02.glb",
+        "bytes": 22732,
+        "sha256": "579394bdc2864b5ffb7a474946d08449e62c7710c6c114d09188905b13d94d82"
+      },
+      {
+        "path": "assets/moveis/O03.glb",
+        "bytes": 44544,
+        "sha256": "458eda66173d91814251a36149365058d0eafc895f6beab864c1f1302d76dbb0"
+      },
+      {
+        "path": "assets/moveis/O03_r.glb",
+        "bytes": 57000,
+        "sha256": "4a02f937406a088dad970044cd3c01d2036512678b6fc770e5cef2ac7718cc4d"
+      },
+      {
+        "path": "assets/moveis/O09.glb",
+        "bytes": 26312,
+        "sha256": "46e1289613dd8aca0125ed2a22cbb084ee6e66b41052d58cbdd6d7004740d193"
+      },
+      {
+        "path": "assets/moveis/O11.glb",
+        "bytes": 47952,
+        "sha256": "620c801ee13659299c78d975fb4916db8c2bfe40f506dd48c8349a03b8118b61"
+      },
+      {
+        "path": "assets/moveis/Q01.glb",
+        "bytes": 40424,
+        "sha256": "540ce4e69dc8af8a013eb0a5bb09de529ecf414d13c7a37542c55238b00d17cf"
+      },
+      {
+        "path": "assets/moveis/Q02.glb",
+        "bytes": 39392,
+        "sha256": "0c1c2ff94c61efef475e257bcd1926b7f122069f2e6eeb6df4ce13980d018bf3"
+      },
+      {
+        "path": "assets/moveis/Q03.glb",
+        "bytes": 76340,
+        "sha256": "cf65028331f9881a476627971e291fecf70467110a268e4fa7afb284914f092f"
+      },
+      {
+        "path": "assets/moveis/Q05.glb",
+        "bytes": 28080,
+        "sha256": "5e04a600d9307cc024253d8e97e1ea12c6e1b775c772f2e4c6868601aabfa0fd"
+      },
+      {
+        "path": "assets/moveis/Q05_r.glb",
+        "bytes": 58916,
+        "sha256": "233c2f7b3246918d339b8b2e5e0fb148d178d267900182d8f0466d52c5a1db95"
+      },
+      {
+        "path": "assets/moveis/Q06.glb",
+        "bytes": 37364,
+        "sha256": "304b6e79c165a1f4ce5152ea4e2692bbccc532c25351b3c5d2640338f2b32b06"
+      },
+      {
+        "path": "assets/moveis/Q06_r.glb",
+        "bytes": 68200,
+        "sha256": "083a3161f1653a3991ecb1695e452d96aad4f27640ce5355da6579a5d98f0063"
+      },
+      {
+        "path": "assets/moveis/Q07.glb",
+        "bytes": 63032,
+        "sha256": "6dc797b16fc008d0bee0828836f251b75a72b18714437599ca2bbe95c4512032"
+      },
+      {
+        "path": "assets/moveis/Q07_r.glb",
+        "bytes": 80496,
+        "sha256": "20250e86b644d0cedbafe612682edc2e22ccf986d198cae784ae00bd59bd9e6f"
+      },
+      {
+        "path": "assets/moveis/Q08.glb",
+        "bytes": 44304,
+        "sha256": "eef246c6ef59e3765b23bac49a56b9097f81776d681ccb5cba3db76defb681cd"
+      },
+      {
+        "path": "assets/moveis/Q10.glb",
+        "bytes": 14748,
+        "sha256": "dc1d2644c8efe6fef73c1badb3d93cb540b7cde0b21b9ecd340d5220faf762c6"
+      },
+      {
+        "path": "assets/moveis/Q11.glb",
+        "bytes": 22948,
+        "sha256": "5dec98f521d12d949bc9c11852bccda44f59a894cb0ca9c7c7b7257ce09e1091"
+      },
+      {
+        "path": "assets/moveis/Q11_r.glb",
+        "bytes": 34328,
+        "sha256": "956dadee8a749a1a0ca2b57bdbee7b677c94f9c456d54e5766f89129003e3e0b"
+      },
+      {
+        "path": "assets/moveis/S01.glb",
+        "bytes": 41400,
+        "sha256": "ae2750bd658763b677c27a485323515759543fa05a6198189c7063429dd77ad0"
+      },
+      {
+        "path": "assets/moveis/S02.glb",
+        "bytes": 37308,
+        "sha256": "f63759b3fbd675a086b24817c1dd409160be59c6af951ef1f13229646d47a4bb"
+      },
+      {
+        "path": "assets/moveis/S03.glb",
+        "bytes": 46932,
+        "sha256": "bd073cc6bce260abc494d80cef9b42a372d73c147686c51d0d5cfe62ba1b16f6"
+      },
+      {
+        "path": "assets/moveis/S04.glb",
+        "bytes": 28084,
+        "sha256": "1552f457ae4e89554b484b59b6c41585630fcfc31808d0cb3b49bf1e098cac36"
+      },
+      {
+        "path": "assets/moveis/S05.glb",
+        "bytes": 83752,
+        "sha256": "dcd8c78baeda54d5ef8f139555155e541bbec2968c2add837b41403f72e09bd1"
+      },
+      {
+        "path": "assets/moveis/S06.glb",
+        "bytes": 82080,
+        "sha256": "41e7aa0ecfa1d1d05e6bb140009ea934b0b1fdd61fce162dde322a35a187c139"
+      },
+      {
+        "path": "assets/moveis/S07.glb",
+        "bytes": 4412,
+        "sha256": "e73cd0e75d0830c622d814f4551c4c9543a847bc264214ce351fb2902d4e1fc1"
+      },
+      {
+        "path": "assets/moveis/S08.glb",
+        "bytes": 11320,
+        "sha256": "4a8b60f9b7dc97a8b5905f45dcaef7f62f48e08db13a34f73afa15842f118997"
+      },
+      {
+        "path": "assets/moveis/S09.glb",
+        "bytes": 24428,
+        "sha256": "2db022405d5e7065d962ed56e87d21b9ab74a200bbf52fb8385b268cb26dff9e"
+      },
+      {
+        "path": "assets/moveis/S10.glb",
+        "bytes": 52804,
+        "sha256": "b7beb363c0866dd23df27a0017f1150c70330fabd0969754c32d987ed8e24b17"
+      },
+      {
+        "path": "assets/moveis/W01.glb",
+        "bytes": 21744,
+        "sha256": "e148e663401f5c6627bbe767519f76fccec5c4177e82ece90c24bb2de01ef9ef"
+      },
+      {
+        "path": "assets/moveis/W02.glb",
+        "bytes": 16944,
+        "sha256": "bacf9da8596dc1817eac455a9f668c6c4675e187dc55a79afee5eef602477350"
+      },
+      {
+        "path": "assets/moveis/W03.glb",
+        "bytes": 26304,
+        "sha256": "cba9c8ef4ff01eca8d011277c8021a4aac9ce3140e7226e734415ab31f88737d"
+      },
+      {
+        "path": "assets/moveis/W04.glb",
+        "bytes": 15892,
+        "sha256": "1fd51340626331d493cecf50cbaf7b76ba0bd7907f42d33714794bee07a0701d"
+      },
+      {
+        "path": "assets/moveis/W05.glb",
+        "bytes": 25076,
+        "sha256": "0b750336e63254613838ddb0f0f9927dfadfd8315a5b4c6b8dc7476c027ed319"
+      },
+      {
+        "path": "assets/moveis/W06.glb",
+        "bytes": 19996,
+        "sha256": "4daf948c34ab84c3c91b7cf653fa336d93581f21799439d602047ffd9d1cc83f"
+      },
+      {
+        "path": "assets/moveis/moveis.json",
+        "bytes": 42752,
+        "sha256": "d1114c2c37fcd1d2a9c167ac19c8a9beeb0eb7e073a382e64ebc4bc62f6a3962"
+      },
+      {
+        "path": "assets/soldado.glb",
+        "bytes": 3914956,
+        "sha256": "ae45021059fd12e4e20d494ade4fb2dc1b91de28c664e8eccf7563294b0386b8"
+      },
+      {
+        "path": "assets/soldado_animado.glb",
+        "bytes": 5680452,
+        "sha256": "0e32e278f82742fa7ef98cd05c34769d1351b507186373aa016e58c21b61141a"
+      },
+      {
+        "path": "assets/terrain/asphalt_albedo.jpg",
+        "bytes": 38291,
+        "sha256": "8f614f5825a98e0248a088bea437e8c572ef7e7e91333899d12064bacf7f7054"
+      },
+      {
+        "path": "assets/terrain/detail_normal.jpg",
+        "bytes": 77527,
+        "sha256": "7974b399a152aefc10fc860984cf8d30b6caaa6ffcaabe6bc29efcd867d2b275"
+      },
+      {
+        "path": "assets/terrain/dirt_albedo.jpg",
+        "bytes": 32774,
+        "sha256": "e6001250feefc38074585dc2ac348a18e1f08e0a53c87de2b55fc521fcee9f5f"
+      },
+      {
+        "path": "assets/terrain/door_wood.jpg",
+        "bytes": 29488,
+        "sha256": "49f32efae5c85d5cf4d3b25b768884d18e1bcb5b10458a689c3bbd2496693099"
+      },
+      {
+        "path": "assets/terrain/grass_albedo.jpg",
+        "bytes": 50408,
+        "sha256": "add252f78255733d046ba4acf9ee3fd1c126619ad035f2928bce95ca6f1d27c4"
+      },
+      {
+        "path": "assets/terrain/grass_tuft.png",
+        "bytes": 108090,
+        "sha256": "5348255327e723ad5f7821beca5ee5b7b16f83d0c387097cc1c2ac3aeb2a3fa1"
+      },
+      {
+        "path": "assets/terrain/macro_noise.png",
+        "bytes": 69238,
+        "sha256": "3a3b22477e84471c871646654e6e83ea7fad815268faafaa368a981a1d8f61be"
+      },
+      {
+        "path": "assets/terrain/rock_albedo.jpg",
+        "bytes": 37112,
+        "sha256": "4122ee6188800da88d2157408ea89827d56848a1c728fe3a9336250ca0ab59d0"
+      },
+      {
+        "path": "assets/terrain/sand_albedo.jpg",
+        "bytes": 56647,
+        "sha256": "80cf4c57825bb88f56eb42c5edc38e38ca937f005f9a3199f451e7284484510b"
+      },
+      {
+        "path": "assets/ui/silhuetas/akm.png",
+        "bytes": 1025,
+        "sha256": "af3c256aad78f68fbf7f42d888625fc23cc20b23343ac465a92ea949b66224b7"
+      },
+      {
+        "path": "assets/ui/silhuetas/animated_shotgun.png",
+        "bytes": 596,
+        "sha256": "902f9249a5773bf06446fed4b8ac3c44d576e37f9f2a396873d962e2ce282931"
+      },
+      {
+        "path": "assets/ui/silhuetas/awm.png",
+        "bytes": 4242,
+        "sha256": "7ad7d21a6938fbd0c9657379984bee6795ea0d497590248880308caea45e0cf7"
+      },
+      {
+        "path": "assets/ui/silhuetas/beretta92.png",
+        "bytes": 3222,
+        "sha256": "b36e8a0435c413148b88dcc4a05e857e3c9a0dba18d7ca5da6434eb9b515f4a6"
+      },
+      {
+        "path": "assets/ui/silhuetas/beretta_pmx.png",
+        "bytes": 6051,
+        "sha256": "503e4f2cfa9907a371e3256217bb73b362d91190ea52bcc81dbd93b1a7dde81c"
+      },
+      {
+        "path": "assets/ui/silhuetas/bolt_action.png",
+        "bytes": 2631,
+        "sha256": "6347d982485bfef09c2bd80c89d133f59f1ef328367c1569e6e829203f40956e"
+      },
+      {
+        "path": "assets/ui/silhuetas/carabina.png",
+        "bytes": 5248,
+        "sha256": "58a79aba1c4fd9564554770a67618363a8dab1be189d4a8ee95191dd7cfd6faf"
+      },
+      {
+        "path": "assets/ui/silhuetas/g17.png",
+        "bytes": 3203,
+        "sha256": "a0d43ce798d9de1d1ce6fdf6768771a6d0587389e49b30aca901809792563f13"
+      },
+      {
+        "path": "assets/ui/silhuetas/hk_g3.png",
+        "bytes": 3529,
+        "sha256": "818d209da3581bd79cccfabbb7b045077edf4375e29463c22054ab1ce8d6d65d"
+      },
+      {
+        "path": "assets/ui/silhuetas/honey_badger.png",
+        "bytes": 4385,
+        "sha256": "d09cb0ffd7bf22a87367b51695af7007bc5415939b6497c0f1d160273d195698"
+      },
+      {
+        "path": "assets/ui/silhuetas/lmg.png",
+        "bytes": 4419,
+        "sha256": "abbf60ba65e4d4561775d7f86656d256feb8c046787d1ae0cfe4108317132081"
+      },
+      {
+        "path": "assets/ui/silhuetas/m4.png",
+        "bytes": 5650,
+        "sha256": "aefb53904654f2d58343d3b1e7652ec220acef0a0767f2e6e01dc8c69726a124"
+      },
+      {
+        "path": "assets/ui/silhuetas/mosin.png",
+        "bytes": 2992,
+        "sha256": "87e416b715e16d0557007a9478431e8e99216fc1171c45ac12b74c77fd5a60b3"
+      },
+      {
+        "path": "assets/ui/silhuetas/pistol.png",
+        "bytes": 3537,
+        "sha256": "b0245c69058a11b2c17cee98a2cb77f1d7fa6b67be48df0c118f001a520f9201"
+      },
+      {
+        "path": "assets/ui/silhuetas/romero.png",
+        "bytes": 3582,
+        "sha256": "dfcf35cc6c71250bbe90001c992b8063eb42dd179d7cb7f0ffda47998a404092"
+      },
+      {
+        "path": "assets/ui/silhuetas/rpk16.png",
+        "bytes": 4922,
+        "sha256": "ce2214558c92cace0dae9335bc761304ced47408e95f1bfa1e33240ba75bb8a5"
+      },
+      {
+        "path": "assets/ui/silhuetas/service_pistol.png",
+        "bytes": 3943,
+        "sha256": "07b722f8d6169aab8ba577223762c8cd69d29491073f02fd9b757464c3cd230d"
+      },
+      {
+        "path": "assets/ui/silhuetas/spas12.png",
+        "bytes": 3067,
+        "sha256": "9cf0d36792567d11026c798ea90f275250afe85151ab169257c8ee21f088574d"
+      },
+      {
+        "path": "assets/ui/silhuetas/svd.png",
+        "bytes": 5632,
+        "sha256": "53be518de58741933107a413825ff7538524a3d1ce87b5fdfe5b2e45c01ef1a3"
+      },
+      {
+        "path": "assets/vegetation/Bark_NormalTree.png",
+        "bytes": 3894788,
+        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603"
+      },
+      {
+        "path": "assets/vegetation/Bark_NormalTree_Normal.png",
+        "bytes": 4384496,
+        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2"
+      },
+      {
+        "path": "assets/vegetation/Bush_Common.bin",
+        "bytes": 91800,
+        "sha256": "a5e1a773c8ba78fd9c05a8b342131eba4879302a8fddd2c5186cab9ee1ef4966"
+      },
+      {
+        "path": "assets/vegetation/Bush_Common.gltf",
+        "bytes": 2101,
+        "sha256": "77811fca92610cb254713d3d49d5029ab6cf13050c3afb61aa942786a7b2ca90"
+      },
+      {
+        "path": "assets/vegetation/CommonTree_1.bin",
+        "bytes": 491576,
+        "sha256": "9dd689e84e1aa2f5b08db8def591254d582783c73737af54ba0d89b3e549c3ae"
+      },
+      {
+        "path": "assets/vegetation/CommonTree_1.gltf",
+        "bytes": 3869,
+        "sha256": "b51cdea6545edb51d102dd6c27caafe62aa75e3c328ac8f9039f4e7bfd690bfa"
+      },
+      {
+        "path": "assets/vegetation/CommonTree_2.bin",
+        "bytes": 423024,
+        "sha256": "a273d69de31a675a9d7e3eb3c43f804aef2d1b031692111b9e76eb3b0b686d0c"
+      },
+      {
+        "path": "assets/vegetation/CommonTree_2.gltf",
+        "bytes": 3866,
+        "sha256": "67160975f0ac991b4a2ffb2add4ab4037b5e9c1bef9f66dac5235fcf0ba9bd52"
+      },
+      {
+        "path": "assets/vegetation/Fern_1.bin",
+        "bytes": 11448,
+        "sha256": "5e92b87a27f81a69fe15347a533df3c77d567b48298dceeef43168ccb7c22853"
+      },
+      {
+        "path": "assets/vegetation/Fern_1.gltf",
+        "bytes": 2058,
+        "sha256": "d41915cffe9dbbde1ae88be381eb9c60f7caa2274511436cc78fe4de627468ab"
+      },
+      {
+        "path": "assets/vegetation/Grass.png",
+        "bytes": 33605,
+        "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd"
+      },
+      {
+        "path": "assets/vegetation/Grass_Common_Tall.bin",
+        "bytes": 14076,
+        "sha256": "d7422b9360dd644f4095ac77a00dfa5d1f1078af71ebf18865a28ef031651379"
+      },
+      {
+        "path": "assets/vegetation/Grass_Common_Tall.gltf",
+        "bytes": 2025,
+        "sha256": "783466c838163bf7da44e10675ace3851b8c9fb83322387125df7a080b05cd70"
+      },
+      {
+        "path": "assets/vegetation/Grass_Wispy_Tall.bin",
+        "bytes": 29492,
+        "sha256": "a46e091f39958242a96722ea331efa8d7fb055c6e24d21aea6b0ac091a7b1b66"
+      },
+      {
+        "path": "assets/vegetation/Grass_Wispy_Tall.gltf",
+        "bytes": 2023,
+        "sha256": "a05e3ac05e43abbdb89c5b61134e367c7d33e285ff8d2a6e0a40180cb335af0b"
+      },
+      {
+        "path": "assets/vegetation/Leaves.png",
+        "bytes": 2586432,
+        "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5"
+      },
+      {
+        "path": "assets/vegetation/Leaves_NormalTree_C.png",
+        "bytes": 158796,
+        "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3"
+      },
+      {
+        "path": "assets/vegetation/Leaves_TwistedTree_C.png",
+        "bytes": 70353,
+        "sha256": "0e459b56b14c0e81b1b7cf3d1e8c6f0bb71790eb6c46bb02a76a922d8df646ea"
+      },
+      {
+        "path": "assets/vegetation/PathRocks_Diffuse.png",
+        "bytes": 811732,
+        "sha256": "85a04abb2c136fee53b376daf3b7d7f96fdf3966de0258dff6fe2b24da792b23"
+      },
+      {
+        "path": "assets/vegetation/Pebble_Round_1.bin",
+        "bytes": 10160,
+        "sha256": "f3dacef3243ccaaad7df2beb5c72574a38fb3eae45357e1b5e2b40200d51c375"
+      },
+      {
+        "path": "assets/vegetation/Pebble_Round_1.gltf",
+        "bytes": 1850,
+        "sha256": "9f6261c81134915e73cf35eb4e37076238fd1e79434515ac686d15cbd1f779ab"
+      },
+      {
+        "path": "assets/vegetation/Plant_1_Big.bin",
+        "bytes": 16560,
+        "sha256": "aed5d27bb5a06e0e174d927e6c9850d8567f1b72820d2150323ca9374c3336bc"
+      },
+      {
+        "path": "assets/vegetation/Plant_1_Big.gltf",
+        "bytes": 2075,
+        "sha256": "8c22e28d1ad79f3967c0022265b1d09319a3d82cbf14238de0cc77b5fe7e370a"
+      },
+      {
+        "path": "assets/vegetation/Rock_Medium_1.bin",
+        "bytes": 13284,
+        "sha256": "ea79527d4c2b3bdb7a28bf589bf0c1fd96d192a4d0738636753911dd58681e99"
+      },
+      {
+        "path": "assets/vegetation/Rock_Medium_1.gltf",
+        "bytes": 1831,
+        "sha256": "5d1ab1fa03218f4a908728ed0eabe6486344a7e4f510b0d3d6f837fd1d011bd8"
+      },
+      {
+        "path": "assets/vegetation/Rocks_Diffuse.png",
+        "bytes": 2517398,
+        "sha256": "b813696df6081f469a127092eb0ce45cc39d56f3ccc0699152bfcd3804810b48"
+      },
+      {
+        "path": "assets/vegetation/catalog.json",
+        "bytes": 453,
+        "sha256": "3606f53419570a07343f67f21e4f6553f24068ed2699988289f8be0f05e53064"
+      },
+      {
+        "path": "assets/viewmodel/acoes.json",
+        "bytes": 34347,
+        "sha256": "927e3eb6e10d39806a609fdb901132f683dd208ee46dfc6dee080c2425ac2bf7"
+      },
+      {
+        "path": "assets/viewmodel/armas.json",
+        "bytes": 12326,
+        "sha256": "3daf536e855e7e4fc668b09a287a25f18d8ad292c963e750cea4650392187949"
+      },
+      {
+        "path": "assets/viewmodel/carabina_com_maos_fp.glb",
+        "bytes": 5578584,
+        "sha256": "a5507f9808206d2f41bec6562309c37ff74f3011915e78a749fb0923807d1952"
+      },
+      {
+        "path": "assets/viewmodel/carabina_fp.glb",
+        "bytes": 2085388,
+        "sha256": "ac3daf74b30f70a38432c3ccdc8c1fabf28aa8e134762b58d56c37d13a65b687"
+      },
+      {
+        "path": "assets/viewmodel/maos_fp.glb",
+        "bytes": 3493364,
+        "sha256": "9685f8dd6efbc0880230e1bef9502627095a92c242322bbdc49bf104f02ca514"
+      },
+      {
+        "path": "assets/viewmodel/viewmodel.json",
+        "bytes": 252,
+        "sha256": "8847db8960f656a2fb322a8901308967929fe318be1fd4ee55997692878be9fd"
+      },
+      {
+        "path": "build-placement.js",
+        "bytes": 4460,
+        "sha256": "ea74385a8b301cd25b357c9b125de5dee2f4e79382cba18bba7c0b4449355c24"
+      },
+      {
+        "path": "build-repository.js",
+        "bytes": 1721,
+        "sha256": "982400eecbe31734c9b0725e3a9e0af38204798e27a401b81c7f02adf4bfe624"
+      },
+      {
+        "path": "data/island_of_varzea/asset_catalog.json",
+        "bytes": 1035,
+        "sha256": "bfa58d9687a106e06d4150ef1aea6427c2aade1dd22e8c4c94741d7754d4f602"
+      },
+      {
+        "path": "data/island_of_varzea/loot_tables.json",
+        "bytes": 410,
+        "sha256": "f31346f81064e24aa2c5945b57751dbccae58b69a951813d58c8c390360d83f7"
+      },
+      {
+        "path": "data/island_of_varzea/map_manifest.json",
+        "bytes": 1190,
+        "sha256": "3aac0f0ec7c2575fd2c7e42bbfb5d783b6066740f011d36b0eb6eb88c549e185"
+      },
+      {
+        "path": "data/island_of_varzea/poi.json",
+        "bytes": 7660,
+        "sha256": "6849530dbc2b2896674d2c061264323d3a283b7107037dc739ecb703d9dede6b"
+      },
+      {
+        "path": "data/island_of_varzea/roads.json",
+        "bytes": 7398,
+        "sha256": "ec49b9537c370f6b8ed3cd3f9b72347bcdc691216112515afa05eb7982855995"
+      },
+      {
+        "path": "data/island_of_varzea/sectors.json",
+        "bytes": 26867,
+        "sha256": "78367a399aed09598b833548d609220baf277a7753840f3e09b9a6e2b77f3d40"
+      },
+      {
+        "path": "data/island_of_varzea/spawn_rules.json",
+        "bytes": 772,
+        "sha256": "f62e6dbfa83e1324b193d159e70990ac560b4e8bff797fc3f1b01000303805be"
+      },
+      {
+        "path": "data/region_1km/region_manifest.json",
+        "bytes": 1589,
+        "sha256": "bd847d5bf52371d168d8b889063b766357f3da0a943881adf04a7d4f0f004779"
+      },
+      {
+        "path": "index.html",
+        "bytes": 320294,
+        "sha256": "4c4e176bc0dd60cc37ced090da3c4a9cfdab4c5676040ddd90091aed0a9ed0a4"
+      },
+      {
+        "path": "inventory/backpack-ui.js",
+        "bytes": 34828,
+        "sha256": "9c54efa3a6cc36e213390a7d8a449eb394cfdeb269e82e702bd01f07788c149e"
+      },
+      {
+        "path": "inventory/backpack.js",
+        "bytes": 17983,
+        "sha256": "d8f360bd91e254d75dfd9a7439120a29c6240296d84567d047cfa966b5c1789e"
+      },
+      {
+        "path": "island-map.js",
+        "bytes": 28052,
+        "sha256": "29c666dea22b54e53b9a96fac99cd8b1c50e3be1ea73de207d0b39787a3b4388"
+      },
+      {
+        "path": "local-save.js",
+        "bytes": 11262,
+        "sha256": "a6dee6a6c83e0fc75d51e893c0a20b9715aaf42670b6fb599dff8143e2d36962"
+      },
+      {
+        "path": "physics/obb.js",
+        "bytes": 4883,
+        "sha256": "b505647faeeca25a8e2209336e90bea066019e00a4ee229e34a1b95915d1174d"
+      },
+      {
+        "path": "physics/structure.js",
+        "bytes": 3763,
+        "sha256": "d2549d0d414c753bf26ef7dac64c126ed15d51a51fb73cbae71948a08c4812c3"
+      },
+      {
+        "path": "physics/volumes.js",
+        "bytes": 1756,
+        "sha256": "040331981102e2f2ed05317b75b88d64bedc50fa2645753effd051cbe51705e6"
+      },
+      {
+        "path": "region-architecture.js",
+        "bytes": 22862,
+        "sha256": "e1380293913edf9ce56b800d8213177b5ad7e45760a3b8b0cc84e9c04528ea43"
+      },
+      {
+        "path": "region-terrain.js",
+        "bytes": 18312,
+        "sha256": "afc23761e1c518ea8d17db31608d9405e08c1545b80996a1fab1553bd2667236"
+      },
+      {
+        "path": "release-info.js",
+        "bytes": 1504,
+        "sha256": "9d3fd374ba8a6843e1189fe86004d6c5b873c342ba38ff36c9278135749c1d8d"
+      },
+      {
+        "path": "render/graphics.js",
+        "bytes": 22591,
+        "sha256": "c67760960ff7efd3cf3cae4a279aa3dbc41fb135ae0a5846935fbe21a5de3e89"
+      },
+      {
+        "path": "vendor/three/LICENSE",
+        "bytes": 1081,
+        "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+      },
+      {
+        "path": "vendor/three/build/three.module.min.js",
+        "bytes": 670681,
+        "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+      },
+      {
+        "path": "vendor/three/examples/jsm/environments/RoomEnvironment.js",
+        "bytes": 3735,
+        "sha256": "e21f41b7ef2016f2984a5d27850b42dffa797a6a194a138e288b06576d765a7b"
+      },
+      {
+        "path": "vendor/three/examples/jsm/libs/meshopt_decoder.module.js",
+        "bytes": 24850,
+        "sha256": "01f48524f4bac6141eaba07e94cc36e7ee56f311796fa6117c159842941b0468"
+      },
+      {
+        "path": "vendor/three/examples/jsm/loaders/GLTFLoader.js",
+        "bytes": 108522,
+        "sha256": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
+      },
+      {
+        "path": "vendor/three/examples/jsm/objects/Sky.js",
+        "bytes": 6819,
+        "sha256": "eacd17d5debec3b909d1208304d70024a59c38c58b6533fcd4711f8a6a0b63bc"
+      },
+      {
+        "path": "vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+        "bytes": 4651,
+        "sha256": "d234e578618fa816955ebdc059c049c577e203e650e33cf22bde3f232c29e669"
+      },
+      {
+        "path": "vendor/three/examples/jsm/postprocessing/MaskPass.js",
+        "bytes": 2231,
+        "sha256": "328cf7db0da5d9be83ffe39d54b01d5ac1fddf108cc98182ddbb056f5c8b537f"
+      },
+      {
+        "path": "vendor/three/examples/jsm/postprocessing/OutputPass.js",
+        "bytes": 2398,
+        "sha256": "13817fc7a87f662d29d2c5e00f44d3a4588c9afac4a372de0cacb0e44e368ffd"
+      },
+      {
+        "path": "vendor/three/examples/jsm/postprocessing/Pass.js",
+        "bytes": 1706,
+        "sha256": "b3c6128340eaa37e40a6a2f1b738e894c855239417d50959759b34a2b5e89f92"
+      },
+      {
+        "path": "vendor/three/examples/jsm/postprocessing/RenderPass.js",
+        "bytes": 1915,
+        "sha256": "1c90c085312871c4bcdccfcf519499c6276dd503363fcf7cb7f703add45cf4a2"
+      },
+      {
+        "path": "vendor/three/examples/jsm/postprocessing/ShaderPass.js",
+        "bytes": 1576,
+        "sha256": "3b28a1ee27e0eb96c0eab137a1f442ccf127a926904eced2d51e125ec44af781"
+      },
+      {
+        "path": "vendor/three/examples/jsm/postprocessing/UnrealBloomPass.js",
+        "bytes": 12406,
+        "sha256": "8f09315c0cec117a0ca2494d3e3586035b3c4323d6dcb037537cc51b04c3cdba"
+      },
+      {
+        "path": "vendor/three/examples/jsm/shaders/CopyShader.js",
+        "bytes": 571,
+        "sha256": "4e3346db194db56a596cd074e9bdb39fb5eb52040c333e0d29dc4eb1324d3b1d"
+      },
+      {
+        "path": "vendor/three/examples/jsm/shaders/FXAAShader.js",
+        "bytes": 8477,
+        "sha256": "e25c46db03ac2420d9291ff202112464cc9cf5114efc8477cc0a59c65653d4aa"
+      },
+      {
+        "path": "vendor/three/examples/jsm/shaders/LuminosityHighPassShader.js",
+        "bytes": 1192,
+        "sha256": "3d841cc594a0c1767d1b0185720b32761a0133c5f1b70b56658e28f2fb9b7900"
+      },
+      {
+        "path": "vendor/three/examples/jsm/shaders/OutputShader.js",
+        "bytes": 1393,
+        "sha256": "53a52e430c27bc36ceaab8ae90a2b4af7b02672d7ee4b29d6ba3c28e09c92c2a"
+      },
+      {
+        "path": "vendor/three/examples/jsm/utils/BufferGeometryUtils.js",
+        "bytes": 31906,
+        "sha256": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+      },
+      {
+        "path": "vendor/three/examples/jsm/utils/SkeletonUtils.js",
+        "bytes": 8007,
+        "sha256": "83748c5072a5ce96e9d68d8efda908a1f1a06c0b5fd2618edc3e54a361a8fd5b"
+      },
+      {
+        "path": "weapons/ballistics.js",
+        "bytes": 18686,
+        "sha256": "eee0d6e9ccfbe82ae286ae9bcc74361f4ba195d9d3b0da981fb8cacb2483533a"
+      },
+      {
+        "path": "weapons/fp-actions.js",
+        "bytes": 6655,
+        "sha256": "355ac97a5c4fac30cee26bc265ecac273fee7f3cb8a3fa6c1e1d7da4b769f180"
+      },
+      {
+        "path": "weapons/fp-arsenal.js",
+        "bytes": 61036,
+        "sha256": "04fbdced328ecde6325d616b39fe5e590346ff81e243f08f5069abed0b7a2359"
+      },
+      {
+        "path": "weapons/viewmodel.js",
+        "bytes": 11328,
+        "sha256": "28162a532984cc2221f2af34165ddc754523e474184d0165a6d8072191a9a740"
+      },
+      {
+        "path": "world/construcoes.js",
+        "bytes": 15136,
+        "sha256": "4a09a176dd3e1d25157df4a4f12ba0a6f1b38576ba8b5c0096349a04d8e57312"
+      },
+      {
+        "path": "world/map-chunks.js",
+        "bytes": 31362,
+        "sha256": "099d943c00b7e3d54ef7ff8ab23f387a20edfd06376bef520e66c623a1343d8c"
+      },
+      {
+        "path": "world/map-doors.js",
+        "bytes": 7217,
+        "sha256": "82379058a9abb33eccee8c63ef9c657352e3e4031186ab4d52129a92d13fe016"
+      },
+      {
+        "path": "world/mountain-relief.js",
+        "bytes": 9094,
+        "sha256": "6bac961c845d3dd6494c91a8e84962cce056e56ce5cdaa8bb1c5f19b02ddb367"
+      },
+      {
+        "path": "world/moveis.js",
+        "bytes": 13283,
+        "sha256": "a669a1677d021c27e848e2a1d86a841342846c1a70db52eb769d4d1ee45043c9"
+      },
+      {
+        "path": "world/near-grass.js",
+        "bytes": 5814,
+        "sha256": "bb8cc254d7f84e399363f5de13cd5293bfe7bcecbd93ce48bcb1c168e9e070e7"
+      },
+      {
+        "path": "world/terrain.js",
+        "bytes": 10696,
+        "sha256": "90fc35738eefd299f6f927ff0360b30c91a13763b5fe4586add6f0097d7b2829"
+      },
+      {
+        "path": "world/vegetation.js",
+        "bytes": 20713,
+        "sha256": "c5437dd4a1f6ad4246f3f30c6b4750c0b908c46550bdceb131f7b5f580ddfcfc"
+      },
+      {
+        "path": "world/vias.js",
+        "bytes": 8275,
+        "sha256": "316040e57f89c2a31d212615fc695784bafbd7d442d6eb51ac0ee951641349e7"
+      }
+    ],
+    "bytes": 432729204
+  },
+  "packs": [
+    {
+      "id": "modelos-opcionais",
+      "title": "Modelos opcionais da biblioteca",
+      "files": [
+        {
+          "path": "assets/models/importados-drive/Barrel_01_4k_JOGO.glb",
+          "bytes": 57372024,
+          "sha256": "3cd81a1cfbf73465bb1bd4ee25ef7d6ea661f0ab87a12d3efdfae1683da6839a"
+        },
+        {
+          "path": "assets/models/importados-drive/Barrel_02_4k_JOGO.glb",
+          "bytes": 59758840,
+          "sha256": "c08b7b0ad2ff26ef14af091235253afc312f7dc42548ad9f73010cf308f42c78"
+        },
+        {
+          "path": "assets/models/importados-drive/Drill_01_4k_JOGO.glb",
+          "bytes": 74547612,
+          "sha256": "58b64cd461336c3bf0d4c63a8733efec2c023105ee3830fc212cb2550d363eff"
+        },
+        {
+          "path": "assets/models/importados-drive/ammo_box_4k_JOGO.glb",
+          "bytes": 53515008,
+          "sha256": "45a2eb4722385d2b33e241eb7ed3e8bf3be45dfc704f572f43b3ac13a0ab1975"
+        },
+        {
+          "path": "assets/models/importados-drive/bolt_cutters_01_4k.blend_1_bolt_cutters_01_4k_JOGO.glb",
+          "bytes": 96492180,
+          "sha256": "33450e2876d5363bbf546f14d4f31e84b75baef6335451b243d7ae6bbab7f031"
+        },
+        {
+          "path": "assets/models/importados-drive/bolt_cutters_01_4k.blend_OK_bolt_cutters_01_4k_JOGO.glb",
+          "bytes": 96492688,
+          "sha256": "5a0bf485bb6b3eb64e90cffa2545ff3a27472f8d946936f360e2f678c329b46d"
+        },
+        {
+          "path": "assets/models/importados-drive/bolt_cutters_01_4k_JOGO.glb",
+          "bytes": 96492180,
+          "sha256": "33450e2876d5363bbf546f14d4f31e84b75baef6335451b243d7ae6bbab7f031"
+        },
+        {
+          "path": "assets/models/importados-drive/cannon_01_4k_JOGO.glb",
+          "bytes": 98059992,
+          "sha256": "281fda0f556992a132de7d55988b5c9e10a4cc6e4cc0c7af603d122770a857b0"
+        },
+        {
+          "path": "assets/models/importados-drive/fern_02_4k_JOGO.glb",
+          "bytes": 45939776,
+          "sha256": "86163db760befff2fc4d355f44a3f7abc0b4fb8265fdc2fbf96fb885f47c4509"
+        },
+        {
+          "path": "assets/models/importados-drive/fir_tree_01_A_JOGO.glb",
+          "bytes": 47205864,
+          "sha256": "1906207991b21ced0ff54fe2e4b8d994f70f6afbd986efb621b6d7bff94e2e2c"
+        },
+        {
+          "path": "assets/models/importados-drive/fir_tree_01_B_JOGO.glb",
+          "bytes": 31922472,
+          "sha256": "b5bfd04620a58c203a518ea7b751559ac87c5c38b2abdd8cd21ba04b2811ddb0"
+        },
+        {
+          "path": "assets/models/importados-drive/fir_tree_01_C_JOGO.glb",
+          "bytes": 185104,
+          "sha256": "b97bdf5bc58ae413bcbc07db2da8ad0af4a67fd027156b552d24abbbb225b133"
+        },
+        {
+          "path": "assets/models/importados-drive/handsaw_wood_4k_JOGO.glb",
+          "bytes": 71472784,
+          "sha256": "12c15d804f751b366eac82162f85d555af5e6fea65d4b677e72280e49c45facb"
+        },
+        {
+          "path": "assets/models/importados-drive/hatchet_4k.blend_1_hatchet_4k_JOGO.glb",
+          "bytes": 86840400,
+          "sha256": "2323738231dafc3b3276d7cedd5c92fb10da573efdbc76ae9601da4c995fe7d2"
+        },
+        {
+          "path": "assets/models/importados-drive/hatchet_4k.blend_OK_hatchet_4k_JOGO.glb",
+          "bytes": 86840400,
+          "sha256": "2323738231dafc3b3276d7cedd5c92fb10da573efdbc76ae9601da4c995fe7d2"
+        },
+        {
+          "path": "assets/models/importados-drive/hatchet_4k_JOGO.glb",
+          "bytes": 86840400,
+          "sha256": "2323738231dafc3b3276d7cedd5c92fb10da573efdbc76ae9601da4c995fe7d2"
+        },
+        {
+          "path": "assets/models/importados-drive/industrial_caged_sconce_4k_JOGO.glb",
+          "bytes": 76726692,
+          "sha256": "e77f5fc962d0ed0904ffd9eade92dd5959e116a8a6a7fbd90774f7d01c5a77af"
+        },
+        {
+          "path": "assets/models/importados-drive/lubricant_spray_4k_JOGO.glb",
+          "bytes": 41002200,
+          "sha256": "5dab260e469ac60fcb67af21e50879559b2df003ec0e9c95fe66bcd50b806284"
+        },
+        {
+          "path": "assets/models/importados-drive/metal_detector_4k_JOGO.glb",
+          "bytes": 71233976,
+          "sha256": "19cd4c2924aa492ef629817b9b9427a6dc1723c65014c3c6fb4457c55d0041fe"
+        },
+        {
+          "path": "assets/models/importados-drive/metal_jerrycan_4k_JOGO.glb",
+          "bytes": 101506412,
+          "sha256": "6383696eeba4dda76d8f9858e1d95f959752c5c70d2bd7c9109cef4c243d49f0"
+        },
+        {
+          "path": "assets/models/importados-drive/metal_tool_chest_4k_JOGO.glb",
+          "bytes": 81001312,
+          "sha256": "e537ad613d6e9bb418113e636c09d839fd8a1bd94cb80f14af51203a390c5981"
+        },
+        {
+          "path": "assets/models/importados-drive/moss_01_4k_JOGO.glb",
+          "bytes": 58645928,
+          "sha256": "c51a9fa2c2bf9c72e4714d0c6e9a159fccb06a1c71417ecfcf6e7e164f1f0713"
+        },
+        {
+          "path": "assets/models/importados-drive/picke_dirty_01_4k_JOGO.glb",
+          "bytes": 71218096,
+          "sha256": "cf061718f59fa5652dce573723fdbc3c3e1b9aacbbaa74a9e7cb560e342f0b46"
+        },
+        {
+          "path": "assets/models/importados-drive/pine_tree_01_A_JOGO.glb",
+          "bytes": 98915868,
+          "sha256": "8ebdb1dea1dca4b9ef87ce2d7b7d4abee80102d6f9caa27e880f248067f2f232"
+        },
+        {
+          "path": "assets/models/importados-drive/pine_tree_01_B_JOGO.glb",
+          "bytes": 52558320,
+          "sha256": "fa1b0e0261cf8a27f5bca21070cf0bdbf497aba46c5cc2fc6d60b6576907d110"
+        },
+        {
+          "path": "assets/models/importados-drive/pine_tree_01_C_JOGO.glb",
+          "bytes": 69540,
+          "sha256": "6a13f6392675f3ee14bd03e51abef07d33b72a415fa472720f9e5abdc40e8c22"
+        },
+        {
+          "path": "assets/models/importados-drive/red_brick_floor_4k_JOGO.glb",
+          "bytes": 89715688,
+          "sha256": "cb339f5e988c56c23e6972a976a9b060564991a370bcab4c4b96ae25ffaba899"
+        },
+        {
+          "path": "assets/models/importados-drive/rusted_hacksaw_4k_JOGO.glb",
+          "bytes": 76261484,
+          "sha256": "275bdb9586483388b6c890bb1592e4f9e8e80136e6f54942169a8ecd270b4870"
+        },
+        {
+          "path": "assets/models/importados-drive/rusted_spade_01_4k_JOGO.glb",
+          "bytes": 83302232,
+          "sha256": "1ace813db137638fbf87d93b2060d29b74911406197e75c5e6f38a61281e74b0"
+        },
+        {
+          "path": "assets/models/importados-drive/seadogs_compass_4k_JOGO.glb",
+          "bytes": 64999288,
+          "sha256": "1288b77ad41fe80bb9b66c532330e1545c61ffb3104f790b19c24a9c35254759"
+        },
+        {
+          "path": "assets/models/importados-drive/security_camera_02_4k_JOGO.glb",
+          "bytes": 98491280,
+          "sha256": "0dcb6bff148d3062a25780a69a692da4ae4d499fbd37dac3c30e767155685732"
+        },
+        {
+          "path": "assets/models/importados-drive/service_pistol_4k.blend_1_service_pistol_4k_JOGO.glb",
+          "bytes": 78838548,
+          "sha256": "d3fc8860786a8e8add89e4d54f39d16f7cd72b3f714c9b3429b750a691a45642"
+        },
+        {
+          "path": "assets/models/importados-drive/sledgehammer_01_4k_JOGO.glb",
+          "bytes": 66276396,
+          "sha256": "331ab395d95418454ced25a0db38ad864b67c772d987614c4ed5b93bdc5a91be"
+        },
+        {
+          "path": "assets/models/importados-drive/spray_paint_bottles_4k_JOGO.glb",
+          "bytes": 64664140,
+          "sha256": "5b5dee36857c9f96fdc97daca24481217eb4c882e0587ea86d40612152ff8627"
+        },
+        {
+          "path": "assets/models/importados-drive/stick_grenade_4k_JOGO.glb",
+          "bytes": 80753216,
+          "sha256": "0e5574f09bde486bf1912b8313bf25cc65233ee27653d1e988371540541a3d63"
+        },
+        {
+          "path": "assets/models/importados-drive/tool_cart_4k_JOGO.glb",
+          "bytes": 1291944,
+          "sha256": "d9745369cfb1cec2add781980d3a17171a468f58b59a42acf32fd6e2dcbfa485"
+        },
+        {
+          "path": "assets/models/importados-drive/tree_small_02_A_JOGO.glb",
+          "bytes": 823940,
+          "sha256": "29c9492c00516fad5e763576e29f6c7ce3a1cb3a5400af637034bb4b25c716c2"
+        },
+        {
+          "path": "assets/models/importados-drive/tree_small_02_B_JOGO.glb",
+          "bytes": 371856,
+          "sha256": "706686a143b519c526851dc46bea109d65378158b95d9954c00965de87dfb5b1"
+        },
+        {
+          "path": "assets/models/importados-drive/tree_small_02_C_JOGO.glb",
+          "bytes": 60526360,
+          "sha256": "f7ddd27af5d151bf3dc356fc174d3c225b344cb32d5605d554ab0c4c02a6e40c"
+        },
+        {
+          "path": "assets/models/importados-drive/vintage_binocular_4k.blend_1_vintage_binocular_4k_JOGO.glb",
+          "bytes": 72866704,
+          "sha256": "754356171a63b9477804d458b5813fff2c143cfc39d0bfe5661691ea64410830"
+        },
+        {
+          "path": "assets/models/importados-drive/vintage_binocular_4k_JOGO.glb",
+          "bytes": 72866704,
+          "sha256": "754356171a63b9477804d458b5813fff2c143cfc39d0bfe5661691ea64410830"
+        },
+        {
+          "path": "assets/models/importados-drive/vintage_lighter_4k_JOGO.glb",
+          "bytes": 79457680,
+          "sha256": "8ffdf8e1eb4938208e3eb2554e57dcdfd57ff383ce02ad13d0cb137f478f35bf"
+        },
+        {
+          "path": "assets/models/importados-drive/wine_barrel_01_4k_JOGO.glb",
+          "bytes": 76300776,
+          "sha256": "8238509e5aae8399105aa9b988b6522d44f0915af2636b0579bf4c688c29e18a"
+        },
+        {
+          "path": "assets/models/importados-drive/wooden_axe_02_4k_JOGO.glb",
+          "bytes": 91804472,
+          "sha256": "04620c24d215bfd057528ce1e3114b026b7de99c1373d02c051a30b3869a3383"
+        }
+      ],
+      "bytes": 2902468776
+    }
+  ]
+}
