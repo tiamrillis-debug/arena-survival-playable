@@ -2,7 +2,8 @@
 // Prepara a cópia do site que vai para o GitHub Pages (o repositório fica intacto,
 // com os modelos originais; só a cópia publicada é aligeirada).
 // - Armas do arsenal + mãos (lista ARMAS): teto de textura 2K, texturas em WebP,
-//   geometria comprimida com Meshopt (o loader do jogo já registra o decoder) e
+//   geometria comprimida com Meshopt (o loader do jogo já registra o decoder; as
+//   mãos ficam fora do Meshopt — ver SEM_MESHOPT abaixo) e
 //   decimação das 5 armas de geometria excessiva para ~20 mil triângulos.
 //   Antes: 19 armas = 196 MiB servidos quase como estão (a pistola de serviço,
 //   75 MiB com textura 4K, era a única alcançada pelo limiar antigo de 20 MB).
@@ -59,6 +60,12 @@ const ARMAS = [
   ['assets/viewmodel/maos_fp.glb'],
 ];
 const armaPaths = new Set(ARMAS.map(([rel]) => path.join(site, rel)));
+// Mãos fora do Meshopt: a quantização tira as posições locais de metros
+// (viram -1..1 e a escala real vai para o nó), e o arsenal reescreve a
+// geometria da manga assumindo metros locais — o raio do braço saía 3x
+// maior e a bola do cotovelo cobria a tela ao sacar qualquer arma (bug
+// da 1.54.0). Mãos só com textura 2K + WebP: 3,33 MiB -> ~1,43 MiB.
+const SEM_MESHOPT = new Set(['assets/viewmodel/maos_fp.glb']);
 
 const drive = path.join(models, 'importados-drive');
 let removed = 0;
@@ -93,7 +100,7 @@ for (const [rel, ratio] of ARMAS) {
       step(file, ['simplify', '--ratio', String(ratio), '--error', '0.003']);
     }
     step(file, ['webp', '--quality', '90']);
-    step(file, ['meshopt', '--quantization-volume', 'scene']);
+    if (!SEM_MESHOPT.has(rel)) step(file, ['meshopt', '--quantization-volume', 'scene']);
   } catch (error) {
     fs.renameSync(backup, file);
     throw new Error(`falha ao aligeirar ${rel}: ${error.message}`);

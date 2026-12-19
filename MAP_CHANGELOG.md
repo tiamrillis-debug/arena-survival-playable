@@ -1,3 +1,9 @@
+## 1.55.1 — 19/12/2026
+
+### Correção: câmera dentro do corpo ao sacar arma
+
+- **Mãos fora da compressão Meshopt na publicação:** na 1.54.0 as mãos foram quantizadas junto com as armas e o jogo, que ajusta a manga/braço assumindo as medidas locais do modelo em metros, calculava um braço 3× maior — ao sacar qualquer arma, a bola do cotovelo cobria a tela. Agora as mãos publicadas só passam por teto de textura 2K e WebP (3,33 MB → ~1,5 MB), sem quantização; as 19 armas seguem leves como na 1.54.0 e nenhum código do jogo mudou.
+
 ## 1.55.0 — 19/12/2026
 
 ### Desempenho: casas e blocos do mapa leves no site publicado
