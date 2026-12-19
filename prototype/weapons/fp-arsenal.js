@@ -477,7 +477,10 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     const {arm, sleeve, upper, ball} = info;
     upper.visible = ball.visible = arm.visible;
     if (!arm.visible) return;
-    camera.updateMatrixWorld(true); arm.updateMatrixWorld(true);
+    // Fase E (CPU): so a cadeia de pais da manga/camera, sem atravessar a
+    // subarvore maos+arma 2x por quadro (um bendArm por braco).
+    camera.updateWorldMatrix(true, false); camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
+    sleeve.updateWorldMatrix(true, false);
     sleeve.localToWorld(bE.set(0, ARM.fore, 0));
     // Cotovelo colado no olho (antebraço vindo para a câmera): não desenha o braço de cima.
     if (bU.copy(bE).applyMatrix4(camera.matrixWorldInverse).length() < (armCfg.minElbow ?? .3)) { upper.visible = ball.visible = false; return; }
@@ -917,7 +920,9 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     u.uDay.value = day;
     if (u.uActive.value <= 0) return false;
     // Onde a ocular está em relação ao olho (para a sombra da ocular).
-    root.updateMatrixWorld(true);
+    // Fase E (CPU): getWorldPosition sobe so a cadeia de pais da lente;
+    // sem updateMatrixWorld(true) da raiz inteira a cada quadro de luneta.
+    camera.updateWorldMatrix(true, false); camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
     sc.lens.getWorldPosition(lensPos); camera.worldToLocal(lensPos);
     const dist = Math.max(.01, -lensPos.z), angR = sc.options.lens / dist;
     u.uOffset.value.set(lensPos.x / dist / angR, lensPos.y / dist / angR);

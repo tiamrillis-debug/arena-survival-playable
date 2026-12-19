@@ -13,9 +13,25 @@ export function createPerformanceDiagnostics({renderer, getState = () => ({})} =
   let currentStages = Object.create(null), contextLost = 0, contextRestored = 0;
   let inputEvents = 0, inputCoalesced = 0, framesWithoutInput = 0, inputSinceFrame = false, frameHadInput = false, lastInputEventAt = 0;
   let longTaskCount = 0, longTaskTotal = 0, longTaskMax = 0, longTaskObserver = null;
-  const gl = renderer?.getContext?.(), gpuExt = gl?.getExtension?.('EXT_disjoint_timer_query_webgl2');
+  // Fase A (CPU): extensao de GPU timer so e pedida ao ligar o painel;
+  // desligado, nada aqui toca o contexto WebGL (custo ~zero).
+  let gl = null, gpuExt = null, gpuChecked = false;
+  const ensureGpu = () => {
+    if (gpuChecked) return;
+    gpuChecked = true;
+    try { gl = renderer?.getContext?.() || null; gpuExt = gl?.getExtension?.('EXT_disjoint_timer_query_webgl2') || null; } catch { gl = null; gpuExt = null; }
+  };
   const gpuTimes = [];
   let gpuQuery = null;
+  // Fase A (CPU): calls/triangulos por passada. graphics.render() zera
+  // renderer.info no inicio, entao a luneta (renderizada antes, no index)
+  // sumia da conta. O index fotografa info antes/depois do passe principal:
+  // luneta = foto pre-principal menos o principal do quadro anterior;
+  // principal = foto pos (inclui sombra/overlay/pos, que vivem dentro de
+  // graphics.render e nao da para separar daqui).
+  const scopeCallSamples = [], mainCallSamples = [], scopeTriSamples = [], mainTriSamples = [];
+  let lastPostInfo = null, pendingScopeInfo = {calls: 0, triangles: 0};
+  let lastFrameScope = {calls: 0, triangles: 0}, lastFrameMain = {calls: 0, triangles: 0};
   const startedAt = new Date().toISOString();
 
   const push = (list, value) => { if (Number.isFinite(value)) { list.push(value); if (list.length > LIMIT) list.shift(); } };
@@ -79,8 +95,26 @@ export function createPerformanceDiagnostics({renderer, getState = () => ({})} =
     if (!stageSamples.has(name)) stageSamples.set(name, []);
     push(stageSamples.get(name), elapsed);
   };
+  const noteDuration = (name, ms) => {
+    if (!enabled || !Number.isFinite(ms) || ms < 0) return;
+    if (!stageSamples.has(name)) stageSamples.set(name, []);
+    push(stageSamples.get(name), ms);
+  };
+  const snapshotInfo = phase => {
+    if (!enabled || !renderer?.info?.render) return;
+    const r = renderer.info.render;
+    if (phase === 'preMain') {
+      if (lastPostInfo) pendingScopeInfo = {calls: Math.max(0, r.calls - lastPostInfo.calls), triangles: Math.max(0, r.triangles - lastPostInfo.triangles)};
+    } else if (phase === 'postMain') {
+      lastFrameScope = pendingScopeInfo; pendingScopeInfo = {calls: 0, triangles: 0};
+      lastFrameMain = {calls: r.calls, triangles: r.triangles};
+      lastPostInfo = {calls: r.calls, triangles: r.triangles};
+      push(scopeCallSamples, lastFrameScope.calls); push(mainCallSamples, lastFrameMain.calls);
+      push(scopeTriSamples, lastFrameScope.triangles); push(mainTriSamples, lastFrameMain.triangles);
+    }
+  };
   const endFrame = () => { if (enabled && frameStart) frameStart = 0; };
-  const toggle = value => { enabled = value == null ? !enabled : !!value; if (enabled) observeLongTasks(); else { previousFrame = 0; stopLongTasks(); } return enabled; };
+  const toggle = value => { enabled = value == null ? !enabled : !!value; if (enabled) { ensureGpu(); observeLongTasks(); const r = renderer?.info?.render; lastPostInfo = r ? {calls: r.calls, triangles: r.triangles} : null; } else { previousFrame = 0; stopLongTasks(); } return enabled; };
   const stats = () => {
     pollGpu();
     const info = renderer?.info || {};
@@ -100,7 +134,8 @@ export function createPerformanceDiagnostics({renderer, getState = () => ({})} =
       longTasks: {count: longTaskCount, totalMs: round(longTaskTotal), maxMs: round(longTaskMax)},
       environment: {visibility: document.visibilityState, orientation: screen.orientation?.type || (innerWidth >= innerHeight ? 'landscape' : 'portrait'), dpr: devicePixelRatio || 1, refreshRateReportedHz: null, preset: state.preset || state.quality || null, presetLabel: state.presetLabel || null, qualityMode: state.qualityMode || null, pixelRatio: state.pixelRatio ?? renderer?.getPixelRatio?.() ?? null, temperatureC: null},
       stages: stage,
-      renderer: {calls: render.calls || 0, triangles: render.triangles || 0, points: render.points || 0, lines: render.lines || 0, geometries: memory.geometries || 0, textures: memory.textures || 0, programs: info.programs?.length ?? null},
+      renderer: {calls: lastFrameScope.calls + lastFrameMain.calls || render.calls || 0, triangles: lastFrameScope.triangles + lastFrameMain.triangles || render.triangles || 0, scopeCalls: lastFrameScope.calls, mainCalls: lastFrameMain.calls, scopeTriangles: lastFrameScope.triangles, mainTriangles: lastFrameMain.triangles, points: render.points || 0, lines: render.lines || 0, geometries: memory.geometries || 0, textures: memory.textures || 0, programs: info.programs?.length ?? null},
+      passes: {scope: {callsP50: round(percentile(scopeCallSamples, .5), 0), callsP95: round(percentile(scopeCallSamples, .95), 0), trianglesP95: round(percentile(scopeTriSamples, .95), 0), samples: scopeCallSamples.length}, main: {callsP50: round(percentile(mainCallSamples, .5), 0), callsP95: round(percentile(mainCallSamples, .95), 0), trianglesP95: round(percentile(mainTriSamples, .95), 0), samples: mainCallSamples.length}},
       memory: performance.memory ? {usedMB: round(performance.memory.usedJSHeapSize / 1048576), totalMB: round(performance.memory.totalJSHeapSize / 1048576), limitMB: round(performance.memory.jsHeapSizeLimit / 1048576)} : null,
       context: {lost: contextLost, restored: contextRestored}, state,
     };
@@ -108,7 +143,7 @@ export function createPerformanceDiagnostics({renderer, getState = () => ({})} =
   const panel = () => {
     const s = stats(), f = s.frameMs, u = s.updateMs, r = s.renderMs, mem = s.memory?.usedMB == null ? 'n/d' : `${s.memory.usedMB} MB`;
     const stageText = Object.entries(s.stages).sort((a, b) => b[1].p95 - a[1].p95).map(([name, value]) => `${name} ${value.p95}ms`).join(' · ');
-    return `PRESET ${s.environment.presetLabel || s.environment.preset || 'n/d'}${s.environment.qualityMode ? ` (${s.environment.qualityMode})` : ''} · PIXEL RATIO ${s.environment.pixelRatio ?? 'n/d'}<br>FPS p50 ${s.fps} · FRAME p50/p95/p99 ${f.p50}/${f.p95}/${f.p99}ms<br>CPU p50/p95 ${u.p50}/${u.p95}ms · RENDER ${r.p50}/${r.p95}ms · GPU ${s.gpuMs.available ? `${s.gpuMs.p50}/${s.gpuMs.p95}ms` : 'n/d'}<br>INPUT ${s.input.events} ev · callback p95 ${s.input.callbackMs.p95}ms · handler p95 ${s.input.handlerMs.p95}ms · evento→frame/render p95 ${s.input.eventToFrameMs.p95}/${s.input.eventToRenderMs.p95}ms<br>LONG TASKS ${s.longTasks.count} · máx ${s.longTasks.maxMs}ms · frames sem input ${s.input.framesWithoutInput}<br>CALLS ${s.renderer.calls} · TRI ${s.renderer.triangles} · GEO ${s.renderer.geometries} · TEX ${s.renderer.textures}<br>MEMÓRIA ${mem}${stageText ? `<br>${stageText}` : ''}<br><small>F4 exporta JSON · contexto perdido/restaurado ${s.context.lost}/${s.context.restored}</small>`;
+    return `PRESET ${s.environment.presetLabel || s.environment.preset || 'n/d'}${s.environment.qualityMode ? ` (${s.environment.qualityMode})` : ''} · PIXEL RATIO ${s.environment.pixelRatio ?? 'n/d'}<br>FPS p50 ${s.fps} · FRAME p50/p95/p99 ${f.p50}/${f.p95}/${f.p99}ms<br>CPU p50/p95 ${u.p50}/${u.p95}ms · RENDER ${r.p50}/${r.p95}ms · GPU ${s.gpuMs.available ? `${s.gpuMs.p50}/${s.gpuMs.p95}ms` : 'n/d'}<br>INPUT ${s.input.events} ev · callback p95 ${s.input.callbackMs.p95}ms · handler p95 ${s.input.handlerMs.p95}ms · evento→frame/render p95 ${s.input.eventToFrameMs.p95}/${s.input.eventToRenderMs.p95}ms<br>LONG TASKS ${s.longTasks.count} · máx ${s.longTasks.maxMs}ms · frames sem input ${s.input.framesWithoutInput}<br>CALLS ${s.renderer.calls} (luneta ${s.renderer.scopeCalls} · principal ${s.renderer.mainCalls}) · TRI ${s.renderer.triangles} (luneta ${s.renderer.scopeTriangles}) · GEO ${s.renderer.geometries} · TEX ${s.renderer.textures}<br>MEMÓRIA ${mem}${stageText ? `<br>${stageText}` : ''}<br><small>F4 exporta JSON · contexto perdido/restaurado ${s.context.lost}/${s.context.restored}</small>`;
   };
   const exportJson = async () => {
     const text = JSON.stringify(stats(), null, 2);
@@ -124,5 +159,5 @@ export function createPerformanceDiagnostics({renderer, getState = () => ({})} =
   };
   const noteContextLost = () => { contextLost++; };
   const noteContextRestored = () => { contextRestored++; previousFrame = 0; };
-  return {beginFrame, beginUpdate, endUpdate, beginRender, endRender, beginGpu, endGpu, cancelFrame, mark, endFrame, noteInput, toggle, isEnabled: () => enabled, stats, panel, exportJson, noteContextLost, noteContextRestored};
+  return {beginFrame, beginUpdate, endUpdate, beginRender, endRender, beginGpu, endGpu, cancelFrame, mark, noteDuration, snapshotInfo, endFrame, noteInput, toggle, isEnabled: () => enabled, stats, panel, exportJson, noteContextLost, noteContextRestored};
 }

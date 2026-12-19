@@ -380,6 +380,10 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
       gltf.scene.updateMatrixWorld(true);
       gltf.scene.traverse(o => {
         if (!o.isMesh) return;
+        // Fase C: instanciados do bloco (arvores INST_ etc.) com bounding
+        // sphere das instancias calculada ja na carga: frustum culling vale
+        // desde o 1o quadro, sem depender do calculo preguicoso do render.
+        if (o.isInstancedMesh && o.computeBoundingSphere) o.computeBoundingSphere();
         const name = o.name || o.parent?.name || '';
         if (COLLIDER_NAME.test(name)) { o.visible = false; o.castShadow = false; return; }
         o.receiveShadow = true;
@@ -414,7 +418,15 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
       if (chunk.group) { root.remove(chunk.group); disposeObject(chunk.group); }
       chunk.group = gltf.scene; chunk.group.name = `bloco ${chunk.id} LOD${lod}`; root.add(chunk.group);
       setDoors(chunk, lod === 0 && chunk.doorSpecs ? buildDoors(chunk.doorSpecs, chunk.group, chunk.id, new URL('../terrain/door_wood.jpg', baseUrl).href) : null);
-      chunk.lod = lod; chunk.state = 'ready'; chunksVersion++;
+      // Fase F: chunksVersion so sobe quando o bloco completo (LOD0) entra
+      // ou sai: e ele que dispara rebuild da grama de perto, indice de
+      // prompts/loot e cache de altura dos bots, e nada disso muda com um
+      // bloco longe (LOD1, so visual) chegando/saindo. Efeito colateral
+      // conhecido: o cache de alvos de tiro (index.html, chaveado nesta
+      // versao) so passa a incluir/excluir o visual longe na proxima
+      // mudanca de bloco perto; perto do jogador nada muda.
+      if (lod === 0 || chunk.lod === 0) chunksVersion++;
+      chunk.lod = lod; chunk.state = 'ready';
       applyEnvironmentIntensity(chunk.group);
     } catch (error) {
       console.warn('[mapa] falha ao carregar bloco', chunk.id, error);
@@ -552,7 +564,9 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
   function unloadChunk(chunk) {
     setDoors(chunk, null); chunk.doorSpecs = null;
     if (chunk.group) { root.remove(chunk.group); disposeObject(chunk.group); }
-    chunk.group = null; chunk.lod = -1; chunk.state = 'idle'; chunksVersion++;
+    // Fase F: descarregar bloco longe nao muda grama/loot/altura (ver loadChunk).
+    if (chunk.lod === 0) chunksVersion++;
+    chunk.group = null; chunk.lod = -1; chunk.state = 'idle';
     chunk.heights = null; chunk.water = null; chunk.mask = null; chunk.groundColor = null; chunk.loot = []; setColliders(chunk, []);
   }
 

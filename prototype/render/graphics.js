@@ -20,6 +20,24 @@ export const QUALITY_PRESETS = Object.freeze({
 });
 export const QUALITY_ORDER = ['auto', 'low', 'medium', 'high'];
 
+// Fase B (GPU/pós, sem perda visual perceptível) — constantes reversíveis:
+// resolução dinâmica só no AUTO do mapa (preset explícito não muda), com o
+// scale aplicado DEPOIS do teto de DPR para funcionar em DPR=1; piso 0,85×
+// e teto absoluto de pixels do drawing buffer.
+const ADAPTIVE_MIN_SCALE = .85;
+const ADAPTIVE_MAX_PIXELS = 2_800_000;
+const ADAPTIVE_SLOW_FRAME_MS = 19;   // EMA do delta real entre frames (rAF)
+const ADAPTIVE_FAST_FRAME_MS = 17.5; // banda de histerese: entre 17,5 e 19 segura
+const ADAPTIVE_FAST_SUBMIT_MS = 11;  // subir exige folga também na submissão
+// Sombra sob demanda: teto de ~25 Hz quando algo se moveu e refresh ocioso
+// de 10 Hz, porque casters móveis (bots, portas, streaming) não são
+// rastreados neste módulo — sem ele a sombra deles congelaria parado.
+const SHADOW_MIN_INTERVAL_MS = 40;
+const SHADOW_IDLE_INTERVAL_MS = 100;
+// O UnrealBloomPass já reduz pela metade no setSize; entregar metade do
+// tamanho do composer deixa o mip0 a 1/4 linear (1/16 dos pixels).
+const BLOOM_RESOLUTION_SCALE = .5;
+
 // Ciclo de dia e noite do mapa: o jogador mora no servidor, então a hora corre.
 // Um dia inteiro dura DAY_MINUTES minutos reais; o sol nasce às 6h no leste,
 // passa ao sul ao meio-dia e se põe às 18h no oeste.
@@ -28,6 +46,9 @@ const DEFAULT_HOUR = 9;
 const SUN_MAX_ELEVATION = 62;
 // A luz e o céu são refeitos quando o sol anda mais que isto (graus).
 const SKY_REFRESH_DEGREES = 2.5;
+// PMREM/IBL é o spike caro: refeito a cada ~5° de rotação do sol (~40 s,
+// era ~20 s). Neblina/grade continuam no ritmo de 2,5° acima.
+const ENV_REFRESH_DEGREES = 5;
 const SKY_GAIN = .52;
 const NIGHT_FOG_COLOR = 0x080b12;
 // Cor provisória até a amostragem do horizonte do céu, feita no primeiro uso do mapa.
@@ -35,10 +56,18 @@ const MAP_FOG_COLOR = 0xb3c3c6;
 const MAP_FOG_DENSITY = .00045;
 
 // Correção de cor original: contraste, saturação, lift/gain e vinheta.
+// Com uApplyOutput=1 este passe também faz o trabalho do OutputPass, na
+// mesma ordem e com as mesmas fórmulas do Three (ACESFilmicToneMapping com
+// exposição, depois LinearTosRGB), eliminando um passe fullscreen; a única
+// diferença é não passar pelo render target HalfFloat intermediário
+// (quantização < 1/1024, invisível). Se tone mapping/colorspace do renderer
+// não forem ACES/sRGB, buildComposer mantém OutputPass + grade separados.
 const GradeShader = {
   name: 'ArenaGradeShader',
   uniforms: {
     tDiffuse: {value: null},
+    uApplyOutput: {value: 0},
+    uExposure: {value: 1},
     uContrast: {value: 1.06},
     uSaturation: {value: 1.04},
     uLift: {value: new THREE.Vector3(0, 0, 0)},
@@ -46,8 +75,11 @@ const GradeShader = {
     uVignette: {value: .26}
   },
   vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  fragmentShader: `uniform sampler2D tDiffuse;uniform float uContrast,uSaturation,uVignette;uniform vec3 uLift,uGain;varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse;uniform float uApplyOutput,uExposure,uContrast,uSaturation,uVignette;uniform vec3 uLift,uGain;varying vec2 vUv;
+    vec3 acesToneMap(vec3 color){color*=uExposure;return clamp((color*(2.51*color+0.03))/(color*(2.43*color+0.59)+0.14),0.0,1.0);}
+    vec3 linearToSrgb(vec3 color){return mix(pow(color,vec3(0.41666))*1.055-0.055,color*12.92,vec3(lessThanEqual(color,vec3(0.0031308))));}
     void main(){vec4 c=texture2D(tDiffuse,vUv);vec3 col=c.rgb;
+      if(uApplyOutput>.5)col=linearToSrgb(acesToneMap(col));
       col=col*uGain+uLift*(1.0-col);
       float l=dot(col,vec3(.2126,.7152,.0722));col=mix(vec3(l),col,uSaturation);
       col=(col-.5)*uContrast+.5;
@@ -114,7 +146,7 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
   skyUniforms.mieDirectionalG.value = .8;
   addSkyGain(sky.material, SKY_GAIN);
   // Hora do dia (0-24) e direção do sol para essa hora.
-  let hour = DEFAULT_HOUR, daySpeed = 1, lastTick = performance.now(), lastSkyHour = null;
+  let hour = DEFAULT_HOUR, daySpeed = 1, lastTick = performance.now(), lastSkyHour = null, lastEnvHour = null;
   const sunDirection = new THREE.Vector3();
   const sunAngles = h => {
     const dayPhase = ((h - 6) / 12) * Math.PI; // 0 no nascer, π no pôr
@@ -176,7 +208,14 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
   const roomEnvironment = () => roomEnv || (roomEnv = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture);
 
   let quality = 'medium', preset = QUALITY_PRESETS.medium, mode = 'training';
-  let adaptiveScale = 1, slowFrames = 0, fastFrames = 0, lastShadowX = NaN, lastShadowY = NaN, lastShadowZ = NaN, lastShadowHour = NaN;
+  let adaptiveScale = 1, frameEma = 0, submitEma = 0, slowMs = 0, fastMs = 0, lastFrameAt = 0, adaptiveCooldownUntil = 0;
+  let lastShadowX = NaN, lastShadowY = NaN, lastShadowZ = NaN, lastShadowHour = NaN;
+  let shadowPending = true, lastShadowRenderAt = 0;
+  const pendingShadowSnap = new THREE.Vector3();
+  const resetAdaptiveTiming = () => {
+    frameEma = submitEma = slowMs = fastMs = lastFrameAt = 0;
+    adaptiveCooldownUntil = performance.now() + 1000;
+  };
   let composer = null, gradePass = null, fxaaPass = null, bloomPass = null;
   // Cena por cima do mundo (mãos e arma em primeira pessoa): depth limpo, FOV próprio.
   let overlay = null;
@@ -211,11 +250,22 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
     composer.addPass(new RenderPass(scene, camera));
     composer.addPass(new OverlayPass());
     if (preset.bloom) {
+      // strength .16/threshold .92: brilho sutil só nos highlights; mip0 a
+      // 1/4 linear (ver BLOOM_RESOLUTION_SCALE) não muda o visual percebido.
       bloomPass = new UnrealBloomPass(new THREE.Vector2(size.x / 2, size.y / 2), .16, .45, .92);
+      const bloomSetSize = bloomPass.setSize.bind(bloomPass);
+      bloomPass.setSize = (width, height) => bloomSetSize(
+        Math.max(1, Math.round(width * BLOOM_RESOLUTION_SCALE)),
+        Math.max(1, Math.round(height * BLOOM_RESOLUTION_SCALE)));
       composer.addPass(bloomPass);
     }
-    composer.addPass(new OutputPass());
     gradePass = new ShaderPass(GradeShader);
+    // Fundir Output+Grade só quando a fórmula replicada é a vigente.
+    const fuseOutput = renderer.toneMapping === THREE.ACESFilmicToneMapping
+      && renderer.outputColorSpace === THREE.SRGBColorSpace;
+    if (!fuseOutput) composer.addPass(new OutputPass());
+    gradePass.uniforms.uApplyOutput.value = fuseOutput ? 1 : 0;
+    gradePass.uniforms.uExposure.value = renderer.toneMappingExposure;
     composer.addPass(gradePass);
     if (preset.fxaa) { fxaaPass = new ShaderPass(FXAAShader); composer.addPass(fxaaPass); }
     applyGrade();
@@ -279,9 +329,12 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
     // O céu físico ainda brilha avermelhado com o sol abaixo do horizonte; à noite ele quase apaga.
     skyUniforms.skyGain.value = SKY_GAIN * (1 - .95 * THREE.MathUtils.smoothstep(nightFactor, .15, .95));
     stars.visible = nightFactor > .05; stars.material.opacity = nightFactor * .9;
+    if (force || lastEnvHour === null || Math.abs(sunAngleDelta(hour, lastEnvHour)) > ENV_REFRESH_DEGREES) {
+      lastEnvHour = hour;
+      if (preset.envMap) scene.environment = mapEnvironment(true);
+    }
     if (force || lastSkyHour === null || Math.abs(sunAngleDelta(hour, lastSkyHour)) > SKY_REFRESH_DEGREES) {
       lastSkyHour = hour;
-      if (preset.envMap) scene.environment = mapEnvironment(true);
       try { fogTarget.copy(sampleHorizon(true)); } catch (error) { fogTarget.set(MAP_FOG_COLOR); }
       // À noite o horizonte amostrado fica preto; a neblina vira um azul-escuro.
       fogTarget.lerp(nightFog, THREE.MathUtils.smoothstep(nightFactor, .3, .9));
@@ -313,6 +366,8 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
     }
     applyShadowFrustum();
     renderer.shadowMap.needsUpdate = true;
+    shadowPending = true;
+    resetAdaptiveTiming();
     applyEnvIntensity();
     applyGrade();
     applyResolution();
@@ -322,9 +377,12 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
     quality = QUALITY_ORDER.includes(requested) ? requested : 'auto';
     preset = QUALITY_PRESETS[resolveQuality(quality)];
     renderer.shadowMap.enabled = preset.shadows;
-    // Sombra sob demanda: so redesenha quando a camera da sombra se move (update()).
+    // Sombra sob demanda com teto de taxa (ver render()): nada de redesenho
+    // incondicional em frames alternados.
     renderer.shadowMap.autoUpdate = false;
     renderer.shadowMap.needsUpdate = true;
+    shadowPending = true;
+    resetAdaptiveTiming();
     sun.castShadow = preset.shadows;
     scene.traverse(object => { if (object.material) { const list = Array.isArray(object.material) ? object.material : [object.material]; list.forEach(m => { m.needsUpdate = true; }); } });
     applyShadowFrustum();
@@ -335,8 +393,18 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
   }
 
   function applyResolution(rebuild = true) {
-    const ratio = preset.pixelRatio[mode === 'map' ? 'map' : 'training'] * (quality === 'auto' && mode === 'map' ? adaptiveScale : 1);
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, ratio));
+    const baseRatio = preset.pixelRatio[mode === 'map' ? 'map' : 'training'];
+    // Dinâmica só no AUTO do mapa (inclusive quando o AUTO resolve ALTO no
+    // PC); preset explícito e treinamento mantêm o comportamento anterior.
+    // O scale multiplica DEPOIS do teto min(DPR, preset): antes ele entrava
+    // antes do min() e em DPR=1 não reduzia pixel nenhum.
+    const dynamic = quality === 'auto' && mode === 'map';
+    let ratio = Math.min(devicePixelRatio || 1, baseRatio) * (dynamic ? adaptiveScale : 1);
+    if (dynamic) {
+      const cssPixels = Math.max(1, innerWidth * innerHeight);
+      ratio = Math.min(ratio, Math.sqrt(ADAPTIVE_MAX_PIXELS / cssPixels));
+    }
+    renderer.setPixelRatio(ratio);
     renderer.setSize(innerWidth, innerHeight);
     if (rebuild) resize();
   }
@@ -362,32 +430,72 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
       const r = preset.shadowRadius, texel = (2 * r) / preset.shadowMapSize;
       snap.set(Math.round(camera.position.x / texel) * texel, Math.round(camera.position.y / texel) * texel, Math.round(camera.position.z / texel) * texel);
     } else snap.copy(camera.position);
+    // Só marca pendência: a transformada do sol só muda junto do redesenho
+    // (render), senão a câmera da sombra amostaria o mapa velho deslocado.
     const shadowMoved = snap.x !== lastShadowX || snap.y !== lastShadowY || snap.z !== lastShadowZ || Math.abs(hour - lastShadowHour) > .02;
-    if (shadowMoved) {
-      lastShadowX = snap.x; lastShadowY = snap.y; lastShadowZ = snap.z; lastShadowHour = hour;
-      lightOffset.copy(lightDirection).multiplyScalar(300);
-      sun.position.copy(snap).add(lightOffset);
-      sun.target.position.copy(snap);
-      sun.target.updateMatrixWorld();
-      renderer.shadowMap.needsUpdate = true;
-    }
+    if (shadowMoved) { pendingShadowSnap.copy(snap); shadowPending = true; }
   }
 
-  let pipelineWarningShown = false, shadowFrame = 0;
+  // Quem sabe que um caster se mexeu (futuro: bots perto no index) pode
+  // pedir redesenho; o teto de taxa continua valendo.
+  function markShadowDirty() { shadowPending = true; }
+
+  function scheduleShadow(nowMs) {
+    if (!preset.shadows) return;
+    const interval = shadowPending ? SHADOW_MIN_INTERVAL_MS : SHADOW_IDLE_INTERVAL_MS;
+    if (!renderer.shadowMap.needsUpdate && nowMs - lastShadowRenderAt < interval) return;
+    if (mode === 'map') {
+      lightOffset.copy(lightDirection).multiplyScalar(300);
+      sun.position.copy(pendingShadowSnap).add(lightOffset);
+      sun.target.position.copy(pendingShadowSnap);
+      sun.target.updateMatrixWorld();
+      lastShadowX = pendingShadowSnap.x; lastShadowY = pendingShadowSnap.y; lastShadowZ = pendingShadowSnap.z; lastShadowHour = hour;
+    }
+    renderer.shadowMap.needsUpdate = true;
+    shadowPending = false;
+    lastShadowRenderAt = nowMs;
+  }
+
+  // Resolução dinâmica pelo tempo de frame real (delta entre renders ≈ rAF),
+  // não só pela submissão: gargalo de GPU aparece no delta. Subir exige
+  // também submissão barata, porque a 60 Hz o delta nunca cai abaixo de
+  // 16,7 ms mesmo com folga. Histerese, passos de 0,025 (0,05 se estiver
+  // perdendo metade dos frames) e cooldown evitam oscilação.
+  function updateAdaptiveScale(renderStart) {
+    const nowMs = performance.now();
+    if (quality !== 'auto' || mode !== 'map') { lastFrameAt = nowMs; return; }
+    const frameMs = lastFrameAt ? nowMs - lastFrameAt : 0;
+    lastFrameAt = nowMs;
+    if (!(frameMs > 0 && frameMs < 250)) { slowMs = fastMs = 0; return; } // hitch/troca de aba não pune
+    const sample = Math.min(frameMs, 50), submitMs = Math.min(nowMs - renderStart, 50);
+    frameEma = frameEma ? frameEma + (sample - frameEma) * .08 : sample;
+    submitEma = submitEma ? submitEma + (submitMs - submitEma) * .08 : submitMs;
+    if (nowMs < adaptiveCooldownUntil) { slowMs = fastMs = 0; return; }
+    if (frameEma > ADAPTIVE_SLOW_FRAME_MS) { slowMs += frameMs; fastMs = 0; }
+    else if (frameEma <= ADAPTIVE_FAST_FRAME_MS && submitEma < ADAPTIVE_FAST_SUBMIT_MS) { fastMs += frameMs; slowMs = 0; }
+    else slowMs = fastMs = 0;
+    if (slowMs >= 600 && adaptiveScale > ADAPTIVE_MIN_SCALE) {
+      adaptiveScale = Math.max(ADAPTIVE_MIN_SCALE, +(adaptiveScale - (frameEma > 27 ? .05 : .025)).toFixed(3));
+    } else if (fastMs >= 3000 && adaptiveScale < 1) {
+      adaptiveScale = Math.min(1, +(adaptiveScale + .025).toFixed(3));
+    } else return;
+    slowMs = fastMs = 0;
+    adaptiveCooldownUntil = nowMs + 1000;
+    applyResolution();
+  }
+
+  let pipelineWarningShown = false;
   function render() {
     renderer.info.reset();
     const renderStart = performance.now();
     try {
       update();
-      // Shadow map em quadros alternados: metade do custo, sombra nao congela.
-      if (preset.shadows && (shadowFrame++ % 2 === 0)) renderer.shadowMap.needsUpdate = true;
+      scheduleShadow(performance.now());
+      // Exposição muda com o ciclo dia/noite (update acima); o passe fundido
+      // precisa do valor vigente, como o OutputPass lia a cada render.
+      if (gradePass) gradePass.uniforms.uExposure.value = renderer.toneMappingExposure;
       if (composer) composer.render(); else { renderer.render(scene, camera); renderOverlay(); }
-      if (quality === 'auto' && mode === 'map') {
-        const elapsed = performance.now() - renderStart;
-        if (elapsed > 24) { slowFrames++; fastFrames = 0; } else if (elapsed < 15) { fastFrames++; slowFrames = Math.max(0, slowFrames - 1); } else { slowFrames = Math.max(0, slowFrames - 1); fastFrames = Math.max(0, fastFrames - 1); }
-        if (slowFrames >= 45 && adaptiveScale > .78) { adaptiveScale = Math.max(.78, adaptiveScale - .05); slowFrames = 0; applyResolution(); }
-        else if (fastFrames >= 180 && adaptiveScale < 1) { adaptiveScale = Math.min(1, adaptiveScale + .025); fastFrames = 0; applyResolution(); }
-      }
+      updateAdaptiveScale(renderStart);
     } catch (error) {
       // Um erro em céu/IBL/pós-processamento não pode deixar o jogo inteiro
       // com um canvas preto. Desliga o pipeline opcional e renderiza a cena
@@ -410,7 +518,7 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
 
   if (!sun.target.parent) scene.add(sun.target);
   return {
-    setMode, setQuality, resize, render, applyResolution, setOverlay, lights: {sun, hemi}, setTimeOfDay, setMapFogDensity,
+    setMode, setQuality, resize, render, applyResolution, setOverlay, markShadowDirty, lights: {sun, hemi}, setTimeOfDay, setMapFogDensity,
     get timeOfDay() { return hour; }, get clockLabel() { return clockLabel(); }, get isNight() { return nightFactor > .5; }, get daylight() { return .12 + .88 * (1 - nightFactor); },
     get daySpeed() { return daySpeed; }, set daySpeed(v) { daySpeed = Math.max(0, Number(v) || 0); },
     get quality() { return quality; },

@@ -1,3 +1,15 @@
+## 1.58.0 — 19/12/2026
+
+### Desempenho: plano robusto de CPU sem perda visual (fases A a F)
+
+- **Casas do anel médio desenhadas juntas:** casas repetidas entre 45 e 160 m viram um desenho por material (antes cada uma custava 6–12 chamadas); perto, interior, porta e loot iguais. Casa longe dentro de bloco perto usa o nível leve, vidro/interior fora do desenho distante e casa média não projeta mais sombra fora do alcance útil.
+- **Resolução dinâmica corrigida:** no AUTO ela agora reduz de verdade sob carga (antes não reduzia pixel nenhum em telas comuns), com piso de 0,85× e teto de pixels; preset explícito não muda. Sombra redesenhada sob demanda com teto de taxa, correção de cor e saída fundidas num passe só, brilho (bloom) mais barato e ambiente refeito com metade da frequência.
+- **Colisão do jogador enxuta:** consultas só olham colisores ao alcance, altura do terreno uma vez por ponto, empurrão sem alocar memória e nada recalculado com o jogador parado — equivalência testada (50 mil verificações sintéticas + 12 mil em cena realista, sem divergência de comportamento).
+- **Bots, arma na mão e HUD:** animação de bot a 40–70 m a ~18 Hz, arma na mão sem travessia forçada da cena, coleta de loot por índice espacial e HUD sem escrita repetida.
+- **Painel de desempenho sem lacunas:** chamadas da luneta separadas das principais, tempo de carga de bloco, tempo de GPU incluindo a luneta e luneta com teto de 448² em todos os presets.
+- **Streaming sem pico:** posicionar casa não atravessa mais a cena inteira por casa, bloco longe não reconstrói a grama e interiores/LOD atualizam em ritmo escalonado.
+- Sem itens de custo visual (distâncias, MSAA, sombra e texturas iguais). Validação local com testes de equivalência e sintaxe; sem medição de CPU/FPS em aparelho nesta entrega — o reteste no PC (Gerenciador de Tarefas + painel) e no celular é o veredito.
+
 ## 1.57.0 — 19/12/2026
 
 ### Interface: botões de arma do PC no mesmo visual do celular
