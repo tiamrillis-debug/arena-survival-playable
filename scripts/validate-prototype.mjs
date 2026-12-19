@@ -65,7 +65,7 @@ check(html.includes("if(itemId==='mosin')corpse.bot.rifle.visible=false"), 'saqu
 check(html.includes("moveX=moveY=0;lookPointer=null;if(typeof stickId!=='undefined')stickId=null"), 'releaseHeldControls não invalida a captura do joystick');
 check(html.includes("$('fire').addEventListener('pointerdown',e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId)"), 'botão de disparo não captura o ponteiro touch');
 check(html.includes("$('run').addEventListener('pointerdown',e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId)"), 'botão de corrida não captura o ponteiro touch');
-check(html.includes('const botMeshes=[],environmentMeshes=[]') && html.includes('return [...environmentMeshes,...botMeshes]') && html.includes("from './weapons/ballistics.js'"), 'linha de tiro não considera obstáculos do cenário');
+check(html.includes('const botMeshes=[],environmentMeshes=[]') && html.includes('bulletTargetCache=[...environmentMeshes,...botMeshes]') && html.includes('bulletTargetVersion=chunksV') && html.includes("from './weapons/ballistics.js'"), 'linha de tiro não considera obstáculos do cenário');
 check(html.includes('function cancelReload()') && html.includes('reloadTimer=setTimeout'), 'recarga não possui cancelamento seguro');
 check(fs.readFileSync(savePath,'utf8').includes('SAVE_BACKUP_KEY'), 'save local não possui backup rotativo');
 check(html.includes('function updatePerformance') && html.includes('renderer?.info?.render?.calls'), 'instrumentação de desempenho não está presente');
