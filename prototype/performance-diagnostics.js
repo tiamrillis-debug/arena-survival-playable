@@ -8,9 +8,11 @@ const percentile = (values, p) => {
 const round = (value, digits = 2) => Number(Number(value || 0).toFixed(digits));
 
 export function createPerformanceDiagnostics({renderer, getState = () => ({})} = {}) {
-  const frameTimes = [], updateTimes = [], renderTimes = [], stageSamples = new Map();
+  const frameTimes = [], updateTimes = [], renderTimes = [], inputCallbackTimes = [], inputHandlerTimes = [], inputToFrameTimes = [], inputToRenderTimes = [], stageSamples = new Map();
   let enabled = false, previousFrame = 0, frameStart = 0, updateStart = 0, renderStart = 0;
   let currentStages = Object.create(null), contextLost = 0, contextRestored = 0;
+  let inputEvents = 0, inputCoalesced = 0, framesWithoutInput = 0, inputSinceFrame = false, frameHadInput = false, lastInputEventAt = 0;
+  let longTaskCount = 0, longTaskTotal = 0, longTaskMax = 0, longTaskObserver = null;
   const gl = renderer?.getContext?.(), gpuExt = gl?.getExtension?.('EXT_disjoint_timer_query_webgl2');
   const gpuTimes = [];
   let gpuQuery = null;
@@ -20,11 +22,15 @@ export function createPerformanceDiagnostics({renderer, getState = () => ({})} =
   const beginFrame = now => {
     if (!enabled) return;
     if (previousFrame) push(frameTimes, now - previousFrame);
+    frameHadInput = inputSinceFrame;
+    if (!frameHadInput) framesWithoutInput++;
+    else push(inputToFrameTimes, performance.now() - lastInputEventAt);
+    inputSinceFrame = false;
     previousFrame = now; frameStart = now; currentStages = Object.create(null);
   };
   const beginUpdate = () => { if (enabled) updateStart = performance.now(); };
   const endUpdate = () => { if (enabled && updateStart) push(updateTimes, performance.now() - updateStart); };
-  const beginRender = () => { if (enabled) renderStart = performance.now(); };
+  const beginRender = () => { if (enabled) { renderStart = performance.now(); if (frameHadInput) push(inputToRenderTimes, renderStart - lastInputEventAt); } };
   const endRender = () => { if (enabled && renderStart) push(renderTimes, performance.now() - renderStart); };
   const cancelFrame = () => { updateStart = 0; renderStart = 0; frameStart = 0; };
   const pollGpu = () => {
@@ -42,6 +48,30 @@ export function createPerformanceDiagnostics({renderer, getState = () => ({})} =
     try { gpuQuery = gl.createQuery(); gl.beginQuery(gpuExt.TIME_ELAPSED_EXT, gpuQuery); } catch { gpuQuery = null; }
   };
   const endGpu = () => { if (enabled && gl && gpuExt && gpuQuery) { try { gl.endQuery(gpuExt.TIME_ELAPSED_EXT); } catch {} } };
+  const eventTime = value => {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return performance.now();
+    return n > performance.timeOrigin ? n - performance.timeOrigin : n;
+  };
+  const noteInput = (timestamp, handlerMs, coalesced = 1) => {
+    if (!enabled) return;
+    const now = performance.now();
+    inputEvents++; inputCoalesced += Math.max(1, Number(coalesced) || 1); inputSinceFrame = true; lastInputEventAt = eventTime(timestamp);
+    push(inputCallbackTimes, Math.max(0, now - lastInputEventAt));
+    push(inputHandlerTimes, Math.max(0, Number(handlerMs) || 0));
+  };
+  const observeLongTasks = () => {
+    if (longTaskObserver || !globalThis.PerformanceObserver) return;
+    try {
+      if (!PerformanceObserver.supportedEntryTypes?.includes('longtask')) return;
+      longTaskObserver = new PerformanceObserver(list => {
+        if (!enabled) return;
+        for (const entry of list.getEntries()) { longTaskCount++; longTaskTotal += entry.duration; longTaskMax = Math.max(longTaskMax, entry.duration); }
+      });
+      longTaskObserver.observe({type: 'longtask', buffered: true});
+    } catch { longTaskObserver = null; }
+  };
+  const stopLongTasks = () => { longTaskObserver?.disconnect?.(); longTaskObserver = null; };
   const mark = (name, start) => {
     if (!enabled || !Number.isFinite(start)) return;
     const elapsed = performance.now() - start;
@@ -50,7 +80,7 @@ export function createPerformanceDiagnostics({renderer, getState = () => ({})} =
     push(stageSamples.get(name), elapsed);
   };
   const endFrame = () => { if (enabled && frameStart) frameStart = 0; };
-  const toggle = value => { enabled = value == null ? !enabled : !!value; if (!enabled) previousFrame = 0; return enabled; };
+  const toggle = value => { enabled = value == null ? !enabled : !!value; if (enabled) observeLongTasks(); else { previousFrame = 0; stopLongTasks(); } return enabled; };
   const stats = () => {
     pollGpu();
     const info = renderer?.info || {};
@@ -66,6 +96,9 @@ export function createPerformanceDiagnostics({renderer, getState = () => ({})} =
       updateMs: {p50: round(percentile(updateTimes, .5)), p95: round(percentile(updateTimes, .95)), samples: updateTimes.length},
       renderMs: {p50: round(percentile(renderTimes, .5)), p95: round(percentile(renderTimes, .95)), samples: renderTimes.length},
       gpuMs: {p50: round(percentile(gpuTimes, .5)), p95: round(percentile(gpuTimes, .95)), samples: gpuTimes.length, available: !!gpuExt},
+      input: {events: inputEvents, coalesced: inputCoalesced, framesWithoutInput, callbackMs: {p50: round(percentile(inputCallbackTimes, .5), 3), p95: round(percentile(inputCallbackTimes, .95), 3)}, handlerMs: {p50: round(percentile(inputHandlerTimes, .5), 3), p95: round(percentile(inputHandlerTimes, .95), 3)}, eventToFrameMs: {p50: round(percentile(inputToFrameTimes, .5), 3), p95: round(percentile(inputToFrameTimes, .95), 3), samples: inputToFrameTimes.length}, eventToRenderMs: {p50: round(percentile(inputToRenderTimes, .5), 3), p95: round(percentile(inputToRenderTimes, .95), 3), samples: inputToRenderTimes.length}},
+      longTasks: {count: longTaskCount, totalMs: round(longTaskTotal), maxMs: round(longTaskMax)},
+      environment: {visibility: document.visibilityState, orientation: screen.orientation?.type || (innerWidth >= innerHeight ? 'landscape' : 'portrait'), dpr: devicePixelRatio || 1, refreshRateReportedHz: null, preset: state.quality || state.preset || null, temperatureC: null},
       stages: stage,
       renderer: {calls: render.calls || 0, triangles: render.triangles || 0, points: render.points || 0, lines: render.lines || 0, geometries: memory.geometries || 0, textures: memory.textures || 0, programs: info.programs?.length ?? null},
       memory: performance.memory ? {usedMB: round(performance.memory.usedJSHeapSize / 1048576), totalMB: round(performance.memory.totalJSHeapSize / 1048576), limitMB: round(performance.memory.jsHeapSizeLimit / 1048576)} : null,
@@ -75,7 +108,7 @@ export function createPerformanceDiagnostics({renderer, getState = () => ({})} =
   const panel = () => {
     const s = stats(), f = s.frameMs, u = s.updateMs, r = s.renderMs, mem = s.memory?.usedMB == null ? 'n/d' : `${s.memory.usedMB} MB`;
     const stageText = Object.entries(s.stages).map(([name, value]) => `${name} ${value.p95}ms`).join(' · ');
-    return `FPS p50 ${s.fps} · FRAME p50/p95/p99 ${f.p50}/${f.p95}/${f.p99}ms<br>CPU p50/p95 ${u.p50}/${u.p95}ms · RENDER ${r.p50}/${r.p95}ms · GPU ${s.gpuMs.available ? `${s.gpuMs.p50}/${s.gpuMs.p95}ms` : 'n/d'}<br>CALLS ${s.renderer.calls} · TRI ${s.renderer.triangles} · GEO ${s.renderer.geometries} · TEX ${s.renderer.textures}<br>MEMÓRIA ${mem}${stageText ? `<br>${stageText}` : ''}<br><small>F4 exporta JSON · contexto perdido/restaurado ${s.context.lost}/${s.context.restored}</small>`;
+    return `FPS p50 ${s.fps} · FRAME p50/p95/p99 ${f.p50}/${f.p95}/${f.p99}ms<br>CPU p50/p95 ${u.p50}/${u.p95}ms · RENDER ${r.p50}/${r.p95}ms · GPU ${s.gpuMs.available ? `${s.gpuMs.p50}/${s.gpuMs.p95}ms` : 'n/d'}<br>INPUT ${s.input.events} ev · callback p95 ${s.input.callbackMs.p95}ms · handler p95 ${s.input.handlerMs.p95}ms · evento→frame/render p95 ${s.input.eventToFrameMs.p95}/${s.input.eventToRenderMs.p95}ms<br>LONG TASKS ${s.longTasks.count} · máx ${s.longTasks.maxMs}ms · frames sem input ${s.input.framesWithoutInput}<br>CALLS ${s.renderer.calls} · TRI ${s.renderer.triangles} · GEO ${s.renderer.geometries} · TEX ${s.renderer.textures}<br>MEMÓRIA ${mem}${stageText ? `<br>${stageText}` : ''}<br><small>F4 exporta JSON · contexto perdido/restaurado ${s.context.lost}/${s.context.restored}</small>`;
   };
   const exportJson = () => {
     const blob = new Blob([JSON.stringify(stats(), null, 2)], {type: 'application/json'});
@@ -83,5 +116,5 @@ export function createPerformanceDiagnostics({renderer, getState = () => ({})} =
   };
   const noteContextLost = () => { contextLost++; };
   const noteContextRestored = () => { contextRestored++; previousFrame = 0; };
-  return {beginFrame, beginUpdate, endUpdate, beginRender, endRender, beginGpu, endGpu, cancelFrame, mark, endFrame, toggle, isEnabled: () => enabled, stats, panel, exportJson, noteContextLost, noteContextRestored};
+  return {beginFrame, beginUpdate, endUpdate, beginRender, endRender, beginGpu, endGpu, cancelFrame, mark, endFrame, noteInput, toggle, isEnabled: () => enabled, stats, panel, exportJson, noteContextLost, noteContextRestored};
 }
