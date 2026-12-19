@@ -267,6 +267,33 @@ export function createConstrucoes(catalog, baseUrl) {
     return tints[key] || null;
   }
 
+  // Interior (Fase 2): malhas só de material interno não desenham vistas de
+  // longe/fora da casa (antes o interior completo desenhava da rua) e nunca
+  // projetam sombra. Voltam a aparecer ao aproximar, com histerese.
+  const interiorMeshes = [];
+  let interiorClock = 0, interiorX = Infinity, interiorZ = Infinity;
+  function registerInteriors(obj, x, z) {
+    obj.traverse(o => {
+      if (!o.isMesh) return;
+      const names = o.userData.baseMaterials || [];
+      if (!names.length || !names.every(n => n === 'interno')) return;
+      o.castShadow = false;
+      interiorMeshes.push({mesh: o, root: obj, x, z, shown: true});
+    });
+  }
+  function updateInteriors(position) {
+    const now = performance.now();
+    if (now - interiorClock < 200 && Math.hypot(position.x - interiorX, position.z - interiorZ) < 3) return;
+    interiorClock = now; interiorX = position.x; interiorZ = position.z;
+    for (let i = interiorMeshes.length - 1; i >= 0; i--) {
+      const e = interiorMeshes[i];
+      if (!e.root.parent) { interiorMeshes.splice(i, 1); continue; }
+      const d = Math.hypot(position.x - e.x, position.z - e.z);
+      const show = e.shown ? d < 27 : d < 22;
+      if (show !== e.shown) { e.shown = show; e.mesh.visible = show; }
+    }
+  }
+
   function instance(template, lod, tint) {
     const make = level => {
       const obj = template.visuals[level].clone(true);
@@ -303,6 +330,7 @@ export function createConstrucoes(catalog, baseUrl) {
       obj.position.set(p.x, p.y, p.z);
       obj.rotation.y = p.yaw;
       scene.add(obj);
+      registerInteriors(obj, p.x, p.z);
       if (lod === 0 && api.moveis && template.moveis.length) api.moveis.attach(scene, template.moveis, `${chunk.id}_${(sub.adicao ? 'a' : 's') + sub.index}`, p);
     }
   }
@@ -310,7 +338,7 @@ export function createConstrucoes(catalog, baseUrl) {
   const api = {
     catalog, material, loadTemplate, moveis: null,
     // A cada quadro (posição da câmera): monta e mostra os móveis das casas perto.
-    updateMoveis(position) { api.moveis?.update(position); },
+    updateMoveis(position) { api.moveis?.update(position); updateInteriors(position); },
     // Carrega os modelos que o bloco usa (antes de extrair as colisões).
     async ready(chunkId, lod = 0) { await Promise.all(forChunk(chunkId).filter(s => !s.ocultar).map(s => loadTemplate(s.modelo, lod === 0 ? [0, 1] : [2]).catch(() => null))); },
     hasChunk: id => forChunk(id).length > 0,

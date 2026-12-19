@@ -344,8 +344,70 @@ export function createShotSystem(THREE, scene, {groundY = () => -Infinity, onHit
     finish(p);
   }
 
+
+  // Grade espacial dos alvos (Fase 2): meshes estáticos entram em células de
+  // 32 m pelo círculo envolvente; meshes que se movem (skinned, bots) e os
+  // enormes (chão do bloco) ficam na lista sempre-testada, com rejeição barata
+  // por esfera antes do raycast detalhado. A grade é refeita quando a lista
+  // de alvos muda (cache invalidado por versão dos blocos no jogo).
+  const targetGrids = new WeakMap();
+  let targetStamp = 0;
+  function buildTargetGrid(targets) {
+    const cells = new Map(), always = [];
+    for (const mesh of targets) {
+      const geo = mesh.geometry;
+      if (!geo) { always.push(mesh); continue; }
+      if (!geo.boundingSphere) geo.computeBoundingSphere();
+      const sphere = geo.boundingSphere;
+      const e = mesh.matrixWorld.elements;
+      const scale = Math.max(Math.hypot(e[0], e[1], e[2]), Math.hypot(e[4], e[5], e[6]), Math.hypot(e[8], e[9], e[10])) || 1;
+      const cx = e[12] + sphere.center.x * scale, cz = e[14] + sphere.center.z * scale;
+      const r = sphere.radius * scale;
+      if (mesh.isSkinnedMesh || !(r <= 64)) { always.push(mesh); continue; }
+      for (let i = Math.floor((cx - r) / 32); i <= Math.floor((cx + r) / 32); i++)
+        for (let k = Math.floor((cz - r) / 32); k <= Math.floor((cz + r) / 32); k++) {
+          const key = i + ',' + k;
+          if (!cells.has(key)) cells.set(key, []);
+          cells.get(key).push(mesh);
+        }
+    }
+    return {cells, always};
+  }
+  const nearOut = [];
+  function targetsNearSegment(targets, from, to) {
+    nearOut.length = 0;
+    if (!targets.length) return nearOut;
+    let grid = targetGrids.get(targets);
+    if (!grid) { grid = buildTargetGrid(targets); targetGrids.set(targets, grid); }
+    targetStamp++;
+    const minX = Math.min(from.x, to[0]) - 1, maxX = Math.max(from.x, to[0]) + 1;
+    const minZ = Math.min(from.z, to[2]) - 1, maxZ = Math.max(from.z, to[2]) + 1;
+    for (let i = Math.floor(minX / 32); i <= Math.floor(maxX / 32); i++)
+      for (let k = Math.floor(minZ / 32); k <= Math.floor(maxZ / 32); k++)
+        for (const mesh of grid.cells.get(i + ',' + k) || [])
+          if (mesh.userData.__bulletStamp !== targetStamp) { mesh.userData.__bulletStamp = targetStamp; nearOut.push(mesh); }
+    for (const mesh of grid.always) {
+      // Rejeição barata: esfera envolvente atual contra o segmento (XZ + Y).
+      const geo = mesh.geometry;
+      if (geo && !geo.boundingSphere) geo.computeBoundingSphere();
+      const sphere = geo?.boundingSphere, e = mesh.matrixWorld.elements;
+      if (sphere) {
+        const scale = Math.max(Math.hypot(e[0], e[1], e[2]), Math.hypot(e[4], e[5], e[6]), Math.hypot(e[8], e[9], e[10])) || 1;
+        const cx = e[12] + sphere.center.x * scale, cy = e[13] + sphere.center.y * scale, cz = e[14] + sphere.center.z * scale;
+        const r = sphere.radius * scale + 1;
+        if (cx < minX - r || cx > maxX + r || cz < minZ - r || cz > maxZ + r ||
+            cy < Math.min(from.y, to[1]) - r || cy > Math.max(from.y, to[1]) + r) continue;
+      }
+      nearOut.push(mesh);
+    }
+    return nearOut;
+  }
+
   // Avança um projétil dt segundos (0 = só o primeiro subpasso), testando colisão.
   function advance(p, dt) {
+    // Alvos podem vir como função (cache do jogo invalidado por versão dos
+    // blocos): projétil em voo enxerga bloco recém-carregado.
+    const targets = typeof p.targets === 'function' ? p.targets() : p.targets;
     let remaining = Math.max(dt, SUBSTEP);
     while (remaining > 1e-6) {
       const h = Math.min(SUBSTEP, remaining);
@@ -360,7 +422,10 @@ export function createShotSystem(THREE, scene, {groundY = () => -Infinity, onHit
       raycaster.set(from, dir);
       raycaster.near = 0;
       raycaster.far = len;
-      const hits = p.targets.length ? raycaster.intersectObjects(p.targets, false) : [];
+      // Fase 2: só os alvos perto do segmento entram no raycast (grade
+      // espacial); antes eram todos os meshes da cena, a 120 Hz por projétil.
+      const nearTargets = targetsNearSegment(targets, from, p.pos);
+      const hits = nearTargets.length ? raycaster.intersectObjects(nearTargets, false) : [];
       const hit = hits.find(x => !x.object.userData?.noBulletHit && x.object.visible !== false);
       if (hit) {
         const n = hit.face ? hit.face.normal.clone().transformDirection(hit.object.matrixWorld) : new THREE.Vector3(0, 1, 0);

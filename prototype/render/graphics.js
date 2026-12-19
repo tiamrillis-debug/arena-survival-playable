@@ -102,6 +102,10 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
   sky.name = 'céu físico';
   sky.scale.setScalar(3000);
   sky.frustumCulled = false;
+  // Céu por último entre os opacos (Fase 2): o teste de profundidade descarta
+  // o shader físico atrás de prédios/terreno em vez de pintar a tela toda.
+  sky.renderOrder = 999;
+  sky.userData.noBulletHit = true; // céu não é alvo de tiro
   sky.visible = false;
   const skyUniforms = sky.material.uniforms;
   skyUniforms.turbidity.value = 3.4;
@@ -134,7 +138,7 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
     }
     const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     const points = new THREE.Points(geometry, new THREE.PointsMaterial({color: 0xdfe8ff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0, depthWrite: false, fog: false}));
-    points.name = 'estrelas'; points.frustumCulled = false; points.visible = false;
+    points.name = 'estrelas'; points.frustumCulled = false; points.visible = false; points.renderOrder = 1000;
     return points;
   })();
   scene.add(stars);
@@ -156,30 +160,17 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
     envSky.geometry.dispose(); envSky.material.dispose(); ground.geometry.dispose(); ground.material.dispose();
     return mapEnv;
   };
-  // Amostra a cor do céu logo acima do horizonte, longe do sol, para a neblina
-  // se fundir ao céu sem faixa visível.
+  // Cor do horizonte para a neblina se fundir ao céu (Fase 2): calculada da
+  // elevação do sol, sem renderizar o céu 5x nem ler pixels da GPU de forma
+  // síncrona (readRenderTargetPixels travava o quadro a cada ~20 s).
   let horizonColor = null;
+  const horizonDay = new THREE.Color(MAP_FOG_COLOR), horizonDusk = new THREE.Color(0xc9a17e);
   const sampleHorizon = (rebuild = false) => {
     if (horizonColor && !rebuild) return horizonColor;
-    const target = new THREE.WebGLRenderTarget(8, 8);
-    const probeScene = new THREE.Scene(), probeSky = new Sky(), probeCam = new THREE.PerspectiveCamera(10, 1, .1, 1000);
-    addSkyGain(probeSky.material, SKY_GAIN);
-    for (const key of ['turbidity', 'rayleigh', 'mieCoefficient', 'mieDirectionalG']) probeSky.material.uniforms[key].value = skyUniforms[key].value;
-    probeSky.material.uniforms.sunPosition.value.copy(sunDirection);
-    probeSky.scale.setScalar(500); probeScene.add(probeSky);
-    const sum = new THREE.Vector3(), pixel = new Uint8Array(4), previousTarget = renderer.getRenderTarget(), previousToneMapping = renderer.toneMapping;
-    let count = 0;
-    renderer.toneMapping = THREE.NoToneMapping;
-    for (const offset of [90, 135, 180, 225, 270]) {
-      const azimuth = THREE.MathUtils.degToRad(sunAngles(hour).azimuth + offset);
-      probeCam.lookAt(new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(87), azimuth));
-      renderer.setRenderTarget(target); renderer.render(probeScene, probeCam);
-      renderer.readRenderTargetPixels(target, 4, 4, 1, 1, pixel);
-      if (pixel[0] + pixel[1] + pixel[2] > 30) { sum.x += pixel[0] / 255; sum.y += pixel[1] / 255; sum.z += pixel[2] / 255; count++; }
-    }
-    renderer.setRenderTarget(previousTarget); renderer.toneMapping = previousToneMapping;
-    target.dispose(); probeSky.geometry.dispose(); probeSky.material.dispose();
-    horizonColor = count ? new THREE.Color(sum.x / count, sum.y / count, sum.z / count) : new THREE.Color(NIGHT_FOG_COLOR);
+    const elevation = sunAngles(hour).elevation;
+    const golden = 1 - THREE.MathUtils.smoothstep(elevation, 2, 22);
+    const day = THREE.MathUtils.smoothstep(elevation, -6, 10);
+    horizonColor = horizonDay.clone().lerp(horizonDusk, golden * .8).multiplyScalar(.25 + .75 * day);
     return horizonColor;
   };
   const roomEnvironment = () => roomEnv || (roomEnv = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture);

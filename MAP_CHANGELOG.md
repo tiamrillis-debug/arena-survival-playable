@@ -1,3 +1,15 @@
+## 1.53.0 — 19/12/2026
+
+### Desempenho: CPU e desenho sem perder qualidade gráfica (Fase 2)
+
+- **Colisão só perto de você:** andar, subir, parkour, encostar a arma, bots e linha de vista consultavam milhares de caixas de colisão a cada quadro. Agora usam o índice de células de 32 m e olham só as caixas próximas, e o teste de colisão não cria mais objetos temporários (equivalência conferida em 200 mil casos sintéticos, sem divergência).
+- **Bots longe dormem:** soldado a mais de 150 m não desenha nem anima; entre 70 e 150 m a IA roda poucas vezes por segundo, escalonada; a linha de vista é reaproveitada por ~0,1 s. Perto e em combate, nada muda.
+- **Interior de casa fora do desenho da rua:** paredes internas das construções novas não desenham vistas de longe nem projetam sombra; voltam ao aproximar.
+- **Tiro mais barato:** a balística testa só os alvos perto da trajetória (grade espacial) em vez de todos os meshes da cena a cada subpasso, e a lista de alvos é refeita quando um bloco do mapa carrega ou descarrega — tiro não atravessa mais casa recém-carregada.
+- **Céu e neblina sem engasgo:** o céu físico desenha por último (a placa descarta o que está atrás dos prédios) e a cor da neblina é calculada da hora do sol, sem a leitura síncrona da GPU que travava o quadro a cada ~20 segundos.
+- **Blocos do mapa sem recarregar na fronteira:** histerese de ~30 m no streaming evita recarregar o bloco ao andar na borda entre detalhado e leve.
+- Sem medição de FPS em aparelho físico nesta entrega; a validação foi de código, equivalência e testes do projeto. Merge de estáticos ficou para rodada seguinte, com teste visual.
+
 ## 1.52.0 — 19/12/2026
 
 ### Desempenho: correções rápidas sem perder qualidade gráfica (Fase 1)

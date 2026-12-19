@@ -408,6 +408,35 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
         for (const c of chunk.colliderCells.get(i + ',' + k) || []) if (c.__stamp !== stamp) { c.__stamp = stamp; buildingColliders.push(c); }
     }
   }
+  // Consulta espacial (Fase 2): só as caixas perto do ponto, usando o índice
+  // de células de 32 m que já existe. Antes cada consulta do jogo (andar,
+  // bots, linha de vista, parkour) varria buildingColliders inteira.
+  // As caixas foram indexadas em todas as células do seu círculo envolvente,
+  // então basta olhar as células que o círculo da consulta toca.
+  let queryStamp = 0;
+  function collidersNear(x, z, radius, out = []) {
+    out.length = 0;
+    queryStamp++;
+    const r = Math.max(0, radius || 0);
+    for (const chunk of chunks) {
+      if (!chunk.colliderCells) continue;
+      const [minX, minZ, maxX, maxZ] = chunk.bounds;
+      if (x < minX - r - 40 || x > maxX + r + 40 || z < minZ - r - 40 || z > maxZ + r + 40) continue;
+      for (let i = Math.floor((x - r) / COLLIDER_CELL); i <= Math.floor((x + r) / COLLIDER_CELL); i++)
+        for (let k = Math.floor((z - r) / COLLIDER_CELL); k <= Math.floor((z + r) / COLLIDER_CELL); k++)
+          for (const c of chunk.colliderCells.get(i + ',' + k) || [])
+            if (c.__qstamp !== queryStamp) { c.__qstamp = queryStamp; out.push(c); }
+    }
+    // Entradas que não são do bloco (peças de construção do jogador, portas):
+    // ficam sempre na lista ativa; aqui entram só as que estão perto.
+    for (const c of buildingColliders) {
+      if (c.mapChunk && !c.door) continue;
+      if (c.__qstamp === queryStamp) continue;
+      const reach = Math.hypot(Number(c.w) || 0, Number(c.d) || 0) / 2 + r;
+      if (Math.abs(c.x - x) <= reach && Math.abs(c.z - z) <= reach) { c.__qstamp = queryStamp; out.push(c); }
+    }
+    return out;
+  }
   function setColliders(chunk, colliders) {
     chunk.colliders = colliders; indexColliders(chunk);
     refreshActiveColliders(activeX, activeZ, true);
@@ -440,7 +469,12 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
     const wanted = [];
     for (const chunk of chunks) {
       const dist = distanceTo(chunk, position.x, position.z);
-      const lod = dist < radii.load ? 0 : dist < radii.lod1 && chunk.lod1 ? 1 : dist < radii.lod1 ? 0 : -1;
+      // Histerese (Fase 2): quem já está carregado só troca de nível/descarrega
+      // 30-40 m depois da fronteira, para não recarregar o bloco ao andar na borda.
+      const keep = chunk.state === 'ready' ? 32 : 0;
+      const lod = dist < radii.load + (chunk.lod === 0 ? keep : 0) ? 0
+        : dist < radii.lod1 + (chunk.lod >= 0 ? keep + 8 : 0) && chunk.lod1 ? 1
+        : dist < radii.lod1 + (chunk.lod === 0 ? keep : 0) ? 0 : -1;
       if (lod < 0) { if (dist > radii.unload && chunk.state !== 'idle' && chunk.state !== 'loading') unloadChunk(chunk); else if (dist > radii.unload && chunk.state === 'loading') chunk.state = 'cancel'; continue; }
       if (chunk.state === 'failed') continue;
       if (chunk.state === 'ready' && chunk.lod === lod) continue;
@@ -494,7 +528,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
       return lootCache;
     }, pois: manifest.pois || [], minimapCanvas, spawn, preload, chunks, isBlenderMap: true,
     terrainMask: () => 1, terrainSlope: () => 0, surfaceNormal: () => new THREE.Vector3(0, 1, 0),
-    isWalkable: () => true, poiById: new Map(), sectors: manifest.sectors || null, manifest,
+    isWalkable: () => true, poiById: new Map(), sectors: manifest.sectors || null, manifest, collidersNear,
     region: {colliders: [], updateAmbientVisibility() {}}, architecture: {colliders: [], doors},
     updateWater() {}, updateView, get chunksVersion() { return chunksVersion; },
     setEnvironmentIntensity(value) { envIntensity = value; for (const c of chunks) if (c.group) applyEnvironmentIntensity(c.group); }
