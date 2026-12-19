@@ -797,6 +797,21 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
   }
   function actionsFor(id) { return Object.keys(settingsFor(id).actions || {}); }
 
+  // Pré-carga em segundo plano (kit equipado): constrói as armas uma a uma,
+  // sem travar a entrada no jogo; o primeiro saque não paga mais o download.
+  let preloading = null;
+  function preload(ids) {
+    const fila = [...new Set((ids || []).filter(id => id && config.weapons?.[id] && !built[id]))];
+    if (!fila.length) return preloading || Promise.resolve();
+    preloading = (preloading || Promise.resolve()).then(async () => {
+      for (const id of fila) {
+        if (built[id]) continue;
+        try { await build(id); } catch (error) { console.warn('[arsenal] pré-carga falhou', id, error); }
+      }
+    });
+    return preloading;
+  }
+
   async function setWeapon(id) {
     const my = ++token;
     if (!id) { show(null); return null; }
@@ -939,6 +954,6 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
   }
   function resize() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 
-  return {scopeCamera, scopeTarget, scene, camera, root, rig, mixer, fitGrip, setWeapon, build, trigger, update, syncLighting, resize, settingsFor, renderScope, setOptic, opticsFor, play, hasAction, actionsFor, stopAction: () => actionPlayer.stopAfterCurrent(), cancelAction: () => actionPlayer.cancel(), get acting() { return actionPlayer.playing; }, get actionName() { return actionPlayer.name; }, get actionLibrary() { return actionLibrary; }, opticOf: id => opticChoice[id] || null, hasFixedScope: id => Number(settingsFor(id).scope) > 1,
+  return {scopeCamera, scopeTarget, scene, camera, root, rig, mixer, fitGrip, setWeapon, build, preload, trigger, update, syncLighting, resize, settingsFor, renderScope, setOptic, opticsFor, play, hasAction, actionsFor, stopAction: () => actionPlayer.stopAfterCurrent(), cancelAction: () => actionPlayer.cancel(), get acting() { return actionPlayer.playing; }, get actionName() { return actionPlayer.name; }, get actionLibrary() { return actionLibrary; }, opticOf: id => opticChoice[id] || null, hasFixedScope: id => Number(settingsFor(id).scope) > 1,
     get current() { return current; }, get scopeZoom() { return current?.scopeZoom || 0; }, get hasScope() { return !!current?.scope; }, get hasReflex() { return !!current?.optic?.reflex; }, get scopeActive() { return !!current?.scope && scopeBlend > .55; }, get ready() { return !!current; }};
 }

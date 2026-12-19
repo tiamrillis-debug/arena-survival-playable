@@ -1,3 +1,11 @@
+## 1.54.0 — 19/12/2026
+
+### Desempenho: armas leves no site publicado e kit pré-carregado
+
+- **Armas de 196 MB para ~20 MB no site:** na publicação, as 19 armas e as mãos passam por teto de textura de 2K, texturas em WebP, compressão Meshopt da geometria e decimação das 5 armas de geometria excessiva (SVD, AWM, G17, Beretta PMX e SPAS-12, de 42–81 mil para ~20–24 mil triângulos). A pistola de serviço cai de 75 MB para ~2,5 MB e a G17 de 17 MB para ~1,4 MB. Os modelos originais continuam intactos no repositório; só a cópia publicada é aligeirada.
+- **Limiar de leveza do build de 20 MB para 4 MB:** os demais modelos pesados também têm a textura reduzida na cópia publicada, sem tocar nos originais.
+- **Kit equipado pré-carregado:** as armas dos slots carregam em segundo plano ao abrir o jogo (e ao resetar o kit ou atribuir uma arma a um slot), sem travar a entrada; sacar a arma pela primeira vez não paga mais o download no meio da partida.
+
 ## 1.53.1 — 19/12/2026
 
 ### Correções da Fase 2 (revisão do patch)
