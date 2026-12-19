@@ -8,6 +8,7 @@ on:
       - '.github/workflows/deploy-prototype.yml'
       - 'MAP_CHANGELOG.md'
       - 'scripts/generate-build-info.mjs'
+      - 'scripts/generate-content-manifest.mjs'
       - 'tests/domain/build-info.test.mjs'
       - 'tests/domain/build-placement.test.mjs'
   workflow_dispatch:
@@ -57,6 +58,11 @@ jobs:
         run: |
           rm -rf ./_site && cp -r ./prototype ./_site
           node scripts/pages-light-models.mjs ./_site
+      - name: Generate offline content manifest from published files
+        env:
+          ARENA_BUILD_NUMBER: ${{ github.run_number }}
+          ARENA_COMMIT_SHA: ${{ github.sha }}
+        run: node scripts/generate-content-manifest.mjs ./_site
       - name: Upload prototype
         uses: actions/upload-pages-artifact@v3
         with:
