@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 // Etapa 2 do plano gráfico: vegetação espalhada por regras.
 //
@@ -139,7 +140,7 @@ export async function createVegetation({renderer, mapState, densityAt, quality =
   mapState.root.add(root);
   const terrainHeight = mapState.terrainHeight;
   const base = new URL('./assets/', new URL('../', import.meta.url)).href;
-  const loader = new GLTFLoader();
+  const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder); // Lote 1: decoder registrado (modelos .gltf atuais nao usam; habilita Meshopt futuro sem quebrar)
   const toWorldX = x => x - 5000, toWorldZ = z => 5000 - z;
   let preset = VEG_PRESETS[quality()] || VEG_PRESETS.medium;
 

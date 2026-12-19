@@ -1,3 +1,14 @@
+## 1.59.0 — 19/12/2026
+
+### Desempenho: medir direito (Lote 0) e build/assets leve (Lote 1)
+
+- **Painel de desempenho completo:** versão/build/commit, posição do jogador, bots acordados, escala adaptativa, preset/modo/pixelRatio e DPR corretos, p95/p99 de quadro/update/render/GPU/etapas e orçamento verde/amarelo/vermelho no painel e no JSON exportado (campos nulos fixos fora). Chamadas/triângulos por categoria (casas, blocos, vias, vegetação, móveis, bots, arma na mão) como teto sem frustum culling, atualizado 1×/s só com o painel ligado.
+- **Teste de equivalência versionado:** `tests/equivalencia/cpu-fases.test.mjs` (54.561 verificações de colisão/LOS/altura/mixer contra o código antigo embutido, 0 divergências) — antes vivia fora do repositório.
+- **Biblioteca de modelos leve no site:** pipeline por classe na publicação (textura ≤1K, WebP, Meshopt e decimação com erro máximo de 0,3% acima do teto de triângulos da categoria, nunca em modelo com skin). As árvores importadas que pesavam dezenas de MB num clique (pinheiro A: 99 MB) caem para poucos MB; originais intactos no repositório.
+- **Soldado enxuto:** animações que o jogo não usa fora da cópia publicada (41 → 21 clipes, incluindo os de zumbi), com Meshopt — antes o soldado servido era maior que o original do repositório.
+- **Móveis comprimidos, vegetação em WebP e duplicações fora:** móveis com Meshopt, texturas PNG de vegetação/terreno em WebP nas mesmas dimensões, e Mosin/soldado/carabina servidos uma vez só (a cópia tratada). Guarda em todo o pipeline: se não encolher, mantém o original; modelo da biblioteca acima de 12 MB após o pipeline aborta o deploy.
+- Sem itens de custo visual (distâncias, MSAA, sombra e tetos de textura do jogo iguais; decimação só na biblioteca de construção, com erro limitado). Validação local com pipeline sobre amostras reais e teste de equivalência; sem medição de CPU/FPS em aparelho nesta entrega — o reteste com painel + Gerenciador de Tarefas no mesmo trajeto é o veredito.
+
 ## 1.58.0 — 19/12/2026
 
 ### Desempenho: plano robusto de CPU sem perda visual (fases A a F)
