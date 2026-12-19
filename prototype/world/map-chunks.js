@@ -21,6 +21,11 @@ const SIDEWALK_NAME = /^calcada[_\-. ]/i;
 const MASK_ROAD = 1, MASK_STRUCTURE = 2;
 const HEIGHT_CELL = 1;            // m: resolução da grade de altura extraída do chão
 const MAX_PARALLEL_LOADS = 2;
+// Fase 5 (CPU): no maximo um inicio de carga por updateView. O paralelismo
+// continua 2; so os comecos sao espalhados entre chamadas (o mais perto
+// primeiro), para nao disparar dois parses no mesmo quadro. O preload inicial
+// nao passa por aqui. Reverter: subir para MAX_PARALLEL_LOADS.
+const MAX_LOAD_STARTS_PER_UPDATE = 1;
 
 // Detalhe de perto no chão: a textura do bloco tem ~0,5 m por pixel, então de
 // perto ela é modulada por uma textura de grama repetida a cada 3 m, que some
@@ -107,6 +112,35 @@ function makeGlass(material) {
   material.needsUpdate = true;
 }
 
+// Fase 2 (CPU): o bloco do mapa nunca se move depois de carregado. Congelar a
+// matriz local de cada no evita recalcular matrizes de milhares de nos estaticos
+// a cada renderizacao (principal, sombra, luneta). Filhos dinamicos (portas,
+// moveis) continuam livres: so o pai fica fixo. Ossos ficam de fora por seguranca.
+function freezeStatic(root) {
+  root.traverse(o => { if (o.isBone) return; o.matrixAutoUpdate = false; o.updateMatrix(); });
+}
+
+// Fase 4 (CPU): miudeza/interior/vidro nao projeta sombra perceptivel (o texel
+// da sombra do sol tem ~6-7 cm); fora do shadow pass, sem mudar a imagem.
+const NO_SHADOW_NAME = /(^|[_\-. ])(interior|interno|tapete|rug|quadro|poster|detalhe|miudeza|decoracao|decoração)([_\-. ]|$)/i;
+const NO_SHADOW_MATERIAL = /(^|[_\-. ])(interno|interior)([_\-. ]|$)/i;
+function isTinyMesh(mesh) {
+  const geometry = mesh.geometry; if (!geometry) return false;
+  if (!geometry.boundingBox) geometry.computeBoundingBox();
+  const b = geometry.boundingBox, e = mesh.matrixWorld.elements;
+  const sx = Math.hypot(e[0], e[1], e[2]), sy = Math.hypot(e[4], e[5], e[6]), sz = Math.hypot(e[8], e[9], e[10]);
+  return (b.max.x - b.min.x) * sx <= .12 && (b.max.y - b.min.y) * sy <= .12 && (b.max.z - b.min.z) * sz <= .12;
+}
+
+// Fase 3 (CPU): chave numerica de celula em vez de string "cx,cz" nas consultas
+// quentes (colisores, chunkAt). Fora da faixa +-32768 celulas cai para a string
+// antiga: o Map aceita chaves mistas e o resultado e identico para qualquer entrada.
+function cellKey(cx, cz) {
+  return cx >= -32768 && cx < 32768 && cz >= -32768 && cz < 32768
+    ? (cx + 32768) * 65536 + (cz + 32768)
+    : cx + ',' + cz;
+}
+
 export async function loadMapManifest(url) {
   const response = await fetch(url, {cache: 'no-cache'});
   if (!response.ok) return null;
@@ -139,16 +173,29 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
     const [minX, minZ, maxX, maxZ] = chunk.bounds;
     for (let cx = Math.floor(minX / chunkSize); cx <= Math.floor((maxX - 1e-6) / chunkSize); cx++)
       for (let cz = Math.floor(minZ / chunkSize); cz <= Math.floor((maxZ - 1e-6) / chunkSize); cz++) {
-        const key = cx + ',' + cz; if (!index.has(key)) index.set(key, []); index.get(key).push(chunk);
+        const key = cellKey(cx, cz); if (!index.has(key)) index.set(key, []); index.get(key).push(chunk);
       }
   }
-  const chunkAt = (x, z) => (index.get(Math.floor(x / chunkSize) + ',' + Math.floor(z / chunkSize)) || []).find(c => c.heights && x >= c.bounds[0] && x <= c.bounds[2] && z >= c.bounds[1] && z <= c.bounds[3]);
+  const chunkAt = (x, z) => {
+    const list = index.get(cellKey(Math.floor(x / chunkSize), Math.floor(z / chunkSize)));
+    if (!list) return undefined;
+    for (const c of list) if (c.heights && x >= c.bounds[0] && x <= c.bounds[2] && z >= c.bounds[1] && z <= c.bounds[3]) return c;
+    return undefined;
+  };
 
   // Altura em coordenadas do mundo do jogo (x leste, z sul).
   function worldHeight(x, z) { return sampleGrid(x, z, 'heights', fallbackHeight); }
   // Altura da superfície da água no ponto (ou -Infinity onde não há água).
   function waterLevel(x, z) { return sampleGrid(x, z, 'water', -Infinity); }
-  function waterDepth(x, z) { const level = waterLevel(x, z); return level === -Infinity ? 0 : Math.max(0, level - worldHeight(x, z)); }
+  // Fase 3 (CPU): blocked() chama isto a cada consulta. Bloco sem agua
+  // (chunk.water null) responde 0 so com a busca do bloco, sem amostrar as
+  // grades de agua/altura; com agua, uma busca de bloco serve as duas grades.
+  function waterDepth(x, z) {
+    const chunk = chunkAt(x, z);
+    if (!chunk?.water) return 0;
+    const level = sampleGrid(x, z, 'water', -Infinity, chunk);
+    return level === -Infinity ? 0 : Math.max(0, level - sampleGrid(x, z, 'heights', fallbackHeight, chunk));
+  }
   // Grama no ponto (mundo): 0 onde não nasce (rua, casa, água, fora dos blocos
   // completos); senão a densidade, pela cor do chão, e a cor para tingir o tufo.
   const grassSample = {density: 0, r: 1, g: 1, b: 1};
@@ -170,8 +217,8 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
     grassSample.r = r; grassSample.g = g; grassSample.b = b;
     return grassSample;
   }
-  function sampleGrid(x, z, key, fallback) {
-    const chunk = chunkAt(x, z);
+  function sampleGrid(x, z, key, fallback, knownChunk) {
+    const chunk = knownChunk === undefined ? chunkAt(x, z) : knownChunk;
     if (!chunk || !chunk[key]) return fallback;
     const h = chunk[key], gx = (x - chunk.bounds[0]) / HEIGHT_CELL, gz = (z - chunk.bounds[1]) / HEIGHT_CELL;
     const ix = Math.max(0, Math.min(h.w - 2, Math.floor(gx))), iz = Math.max(0, Math.min(h.d - 2, Math.floor(gz)));
@@ -328,14 +375,21 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
         setColliders(chunk, extracted.colliders);
       } else if (lod !== 0 && chunk.heights) { chunk.heights = null; chunk.water = null; chunk.mask = null; chunk.groundColor = null; chunk.loot = []; chunk.doorSpecs = null; setColliders(chunk, []); }
       if (chunk.state !== 'loading') { disposeObject(gltf.scene); chunk.state = chunk.group ? 'ready' : 'idle'; return; }
+      // Matrizes mundiais uma vez no carregamento: a regra de miudeza abaixo mede
+      // o tamanho real da malha; depois a subarvore estatica e congelada (Fase 2).
+      gltf.scene.updateMatrixWorld(true);
       gltf.scene.traverse(o => {
         if (!o.isMesh) return;
         const name = o.name || o.parent?.name || '';
-        if (COLLIDER_NAME.test(name)) { o.visible = false; return; }
+        if (COLLIDER_NAME.test(name)) { o.visible = false; o.castShadow = false; return; }
         o.receiveShadow = true;
         // Longe (LOD1) nada projeta sombra: a sombra do sol só cobre os arredores do jogador.
         // Vias planas (rua, calcada, ponte) nao projetam sombra util: fora do shadow pass.
-        o.castShadow = lod === 0 && !GROUND_NAME.test(name) && !WATER_NAME.test(name) && !ROAD_NAME.test(name) && !SIDEWALK_NAME.test(name);
+        // Interior/miudeza/vidro (Fase 4) idem: sombra imperceptivel, custo real.
+        const materials = Array.isArray(o.material) ? o.material : [o.material];
+        const noShadow = NO_SHADOW_NAME.test(name) || materials.every(m => NO_SHADOW_MATERIAL.test(m?.name || '') || m?.transparent);
+        o.castShadow = lod === 0 && !noShadow && !GROUND_NAME.test(name) && !WATER_NAME.test(name) && !ROAD_NAME.test(name) && !SIDEWALK_NAME.test(name);
+        if (o.castShadow && !o.isInstancedMesh && isTinyMesh(o)) o.castShadow = false;
         if (GROUND_NAME.test(name)) for (const m of Array.isArray(o.material) ? o.material : [o.material]) addGroundDetail(m, baseUrl);
         // Vidro das janelas: o material do Blender vem opaco (quase preto). Aqui vira
         // vidro transparente dos dois lados, sem sombra, para ver através da janela.
@@ -352,6 +406,10 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
           }
         }
       });
+      // Fase 2: congela o bloco estatico ANTES de construcoes/moveis/portas
+      // entrarem: casas ja nascem congeladas (construcoes.js) e moveis/portas
+      // precisam continuar dinamicos.
+      freezeStatic(gltf.scene);
       construcoes?.applyToChunkVisual(chunk, gltf.scene, lod);
       if (chunk.group) { root.remove(chunk.group); disposeObject(chunk.group); }
       chunk.group = gltf.scene; chunk.group.name = `bloco ${chunk.id} LOD${lod}`; root.add(chunk.group);
@@ -367,9 +425,15 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
   // Portas do bloco: entram na lista de portas do mapa (tecla E / botão PORTA) e
   // a colisão de cada uma entra nas colisões enquanto o bloco está completo.
   const doors = [];
+  // Fase 3 (CPU): entradas que nao sao do bloco (portas, pecas do jogador)
+  // indexadas por celula em extraCells, para collidersNear nao varrer a lista
+  // ativa inteira a cada consulta. extraSyncLength detecta mutacao externa da
+  // lista (push de peca muda o tamanho; setter e setDoors invalidam abaixo).
+  let extraColliders = [], extraCells = new Map(), extraSyncLength = -1;
   function setDoors(chunk, built) {
     for (let i = doors.length - 1; i >= 0; i--) if (doors[i].collider.chunkId === chunk.id) doors.splice(i, 1);
     for (let i = buildingColliders.length - 1; i >= 0; i--) if (buildingColliders[i].chunkId === chunk.id && buildingColliders[i].door) buildingColliders.splice(i, 1);
+    extraSyncLength = -1;
     if (!built) return;
     doors.push(...built.doors); buildingColliders.push(...built.colliders);
   }
@@ -381,19 +445,43 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
   // Entradas que não são do mapa (peças de construção, portas) ficam sempre.
   const COLLIDER_CELL = 32, COLLIDER_NEAR = 2;
   let activeCell = null, activeX = 0, activeZ = 0, stamp = 0;
+  // Fase 3 (CPU): celula -> blocos que tem colisores nela. collidersNear olha
+  // so os blocos das celulas da consulta, em vez de varrer todos os blocos do
+  // mapa a cada chamada. Mantido em setColliders (carga/descarga/troca de LOD).
+  const colliderChunkIndex = new Map();
   function indexColliders(chunk) {
     const cells = new Map();
     for (const c of chunk.colliders) {
       const r = Math.hypot(Number(c.w) || 0, Number(c.d) || 0) / 2;
       for (let cx = Math.floor((c.x - r) / COLLIDER_CELL); cx <= Math.floor((c.x + r) / COLLIDER_CELL); cx++)
         for (let cz = Math.floor((c.z - r) / COLLIDER_CELL); cz <= Math.floor((c.z + r) / COLLIDER_CELL); cz++) {
-          const key = cx + ',' + cz; if (!cells.has(key)) cells.set(key, []); cells.get(key).push(c);
+          const key = cellKey(cx, cz); if (!cells.has(key)) cells.set(key, []); cells.get(key).push(c);
         }
     }
     chunk.colliderCells = cells;
+    chunk.colliderCellKeys = [...cells.keys()];
+  }
+  function rebuildExtraCells() {
+    extraCells = new Map();
+    for (const c of extraColliders) {
+      const r = Math.hypot(Number(c.w) || 0, Number(c.d) || 0) / 2;
+      for (let cx = Math.floor((c.x - r) / COLLIDER_CELL); cx <= Math.floor((c.x + r) / COLLIDER_CELL); cx++)
+        for (let cz = Math.floor((c.z - r) / COLLIDER_CELL); cz <= Math.floor((c.z + r) / COLLIDER_CELL); cz++) {
+          const key = cellKey(cx, cz); if (!extraCells.has(key)) extraCells.set(key, []); extraCells.get(key).push(c);
+        }
+    }
+  }
+  // Ressincroniza o indice de extras se a lista ativa mudou por fora
+  // (peca de construcao entrou via push, por exemplo). Uma varredura so
+  // quando muda; nas consultas seguintes vale o indice.
+  function syncExtraColliders() {
+    if (extraSyncLength === buildingColliders.length) return;
+    extraColliders = buildingColliders.filter(c => !c.mapChunk || c.door);
+    rebuildExtraCells();
+    extraSyncLength = buildingColliders.length;
   }
   function refreshActiveColliders(x, z, force = false) {
-    const cx = Math.floor(x / COLLIDER_CELL), cz = Math.floor(z / COLLIDER_CELL), key = cx + ',' + cz;
+    const cx = Math.floor(x / COLLIDER_CELL), cz = Math.floor(z / COLLIDER_CELL), key = cellKey(cx, cz);
     activeX = x; activeZ = z;
     if (!force && key === activeCell) return;
     activeCell = key; stamp++;
@@ -405,8 +493,10 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
       const [minX, minZ, maxX, maxZ] = chunk.bounds, reach = (COLLIDER_NEAR + 1) * COLLIDER_CELL + 80;
       if (x < minX - reach || x > maxX + reach || z < minZ - reach || z > maxZ + reach) continue;
       for (let i = cx - COLLIDER_NEAR; i <= cx + COLLIDER_NEAR; i++) for (let k = cz - COLLIDER_NEAR; k <= cz + COLLIDER_NEAR; k++)
-        for (const c of chunk.colliderCells.get(i + ',' + k) || []) if (c.__stamp !== stamp) { c.__stamp = stamp; buildingColliders.push(c); }
+        for (const c of chunk.colliderCells.get(cellKey(i, k)) || []) if (c.__stamp !== stamp) { c.__stamp = stamp; buildingColliders.push(c); }
     }
+    // Os extras sao exatamente o keep: indice deles ja sai sincronizado daqui.
+    extraColliders = keep; rebuildExtraCells(); extraSyncLength = buildingColliders.length;
   }
   // Consulta espacial (Fase 2): só as caixas perto do ponto, usando o índice
   // de células de 32 m que já existe. Antes cada consulta do jogo (andar,
@@ -414,31 +504,48 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
   // As caixas foram indexadas em todas as células do seu círculo envolvente,
   // então basta olhar as células que o círculo da consulta toca.
   let queryStamp = 0;
+  // Fase 3 (CPU): mesmo conjunto de antes, sem varrer todos os blocos nem a
+  // lista ativa. Candidatos vem das celulas tocadas pela consulta: blocos via
+  // colliderChunkIndex (com a mesma rejeicao por bounds de antes) e extras via
+  // extraCells (com o mesmo filtro exato de distancia de antes). A ordem dos
+  // itens pode mudar; os chamadores usam qualquer/melhor-por-valor.
   function collidersNear(x, z, radius, out = []) {
     out.length = 0;
     queryStamp++;
     const r = Math.max(0, radius || 0);
-    for (const chunk of chunks) {
-      if (!chunk.colliderCells) continue;
-      const [minX, minZ, maxX, maxZ] = chunk.bounds;
-      if (x < minX - r - 40 || x > maxX + r + 40 || z < minZ - r - 40 || z > maxZ + r + 40) continue;
-      for (let i = Math.floor((x - r) / COLLIDER_CELL); i <= Math.floor((x + r) / COLLIDER_CELL); i++)
-        for (let k = Math.floor((z - r) / COLLIDER_CELL); k <= Math.floor((z + r) / COLLIDER_CELL); k++)
-          for (const c of chunk.colliderCells.get(i + ',' + k) || [])
+    syncExtraColliders();
+    for (let i = Math.floor((x - r) / COLLIDER_CELL); i <= Math.floor((x + r) / COLLIDER_CELL); i++)
+      for (let k = Math.floor((z - r) / COLLIDER_CELL); k <= Math.floor((z + r) / COLLIDER_CELL); k++) {
+        const key = cellKey(i, k);
+        const chunkList = colliderChunkIndex.get(key);
+        if (chunkList) for (const chunk of chunkList) {
+          const [minX, minZ, maxX, maxZ] = chunk.bounds;
+          if (x < minX - r - 40 || x > maxX + r + 40 || z < minZ - r - 40 || z > maxZ + r + 40) continue;
+          const cell = chunk.colliderCells.get(key);
+          if (cell) for (const c of cell)
             if (c.__qstamp !== queryStamp) { c.__qstamp = queryStamp; out.push(c); }
-    }
-    // Entradas que não são do bloco (peças de construção do jogador, portas):
-    // ficam sempre na lista ativa; aqui entram só as que estão perto.
-    for (const c of buildingColliders) {
-      if (c.mapChunk && !c.door) continue;
-      if (c.__qstamp === queryStamp) continue;
-      const reach = Math.hypot(Number(c.w) || 0, Number(c.d) || 0) / 2 + r;
-      if (Math.abs(c.x - x) <= reach && Math.abs(c.z - z) <= reach) { c.__qstamp = queryStamp; out.push(c); }
-    }
+        }
+        const extraList = extraCells.get(key);
+        if (extraList) for (const c of extraList) {
+          if (c.__qstamp === queryStamp) continue;
+          const reach = Math.hypot(Number(c.w) || 0, Number(c.d) || 0) / 2 + r;
+          if (Math.abs(c.x - x) <= reach && Math.abs(c.z - z) <= reach) { c.__qstamp = queryStamp; out.push(c); }
+        }
+      }
     return out;
   }
   function setColliders(chunk, colliders) {
+    if (chunk.colliderCellKeys) for (const key of chunk.colliderCellKeys) {
+      const list = colliderChunkIndex.get(key); if (!list) continue;
+      const at = list.indexOf(chunk); if (at >= 0) list.splice(at, 1);
+      if (!list.length) colliderChunkIndex.delete(key);
+    }
     chunk.colliders = colliders; indexColliders(chunk);
+    for (const key of chunk.colliderCellKeys) {
+      let list = colliderChunkIndex.get(key);
+      if (!list) colliderChunkIndex.set(key, list = []);
+      list.push(chunk);
+    }
     refreshActiveColliders(activeX, activeZ, true);
   }
 
@@ -482,7 +589,11 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
       wanted.push({chunk, lod, dist});
     }
     wanted.sort((p, q) => p.dist - q.dist);
-    for (const item of wanted) { if (loading >= MAX_PARALLEL_LOADS) break; loadChunk(item.chunk, item.lod); }
+    let started = 0;
+    for (const item of wanted) {
+      if (loading >= MAX_PARALLEL_LOADS || started >= MAX_LOAD_STARTS_PER_UPDATE) break;
+      started++; loadChunk(item.chunk, item.lod);
+    }
   }
 
   // Carrega já os blocos em volta do ponto de entrada, para o jogador não cair.
@@ -517,6 +628,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
     },
     set buildingColliders(list) {
       if (list === buildingColliders) return;
+      extraSyncLength = -1;
       const copy = [...list]; buildingColliders.length = 0; for (const c of copy) buildingColliders.push(c);
     },
     // Área do minimapa em coordenadas lógicas (x + 5000, 5000 - z): a imagem cobre exatamente os limites.

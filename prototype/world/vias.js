@@ -56,6 +56,9 @@ export function createVias(config, baseUrl, construcoes) {
     try {
       const gltf = await loader.loadAsync(new URL(file, baseUrl).href);
       gltf.scene.traverse(o => {
+        // Fase 2 (CPU): urbanismo e estatico; matriz congelada ja no carregamento
+        // (os filhos sao reparentados para o bloco sem mudar a matriz local).
+        o.matrixAutoUpdate = false; o.updateMatrix();
         if (!o.isMesh) return;
         // Rua/calcada e chao: nao entra no shadow pass (muros e postes seguem projetando).
         if (/^(road|bridge|estrada|ponte|calcada|ground|terrain|terreno|chao|chão)[_\-. ]/i.test(o.name || '')) o.castShadow = false;

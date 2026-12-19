@@ -275,6 +275,7 @@ export function createConstrucoes(catalog, baseUrl) {
   function registerInteriors(obj, x, z) {
     // Raio da construção: a distância é medida até a borda, não até a
     // origem, para o interior não sumir com o jogador dentro de prédio grande.
+    obj.updateWorldMatrix(true, true);   // matrizes congeladas: mundo correto p/ a caixa
     const box = new THREE.Box3().setFromObject(obj);
     const reach = Number.isFinite(box.min.x) ? Math.hypot(box.max.x - box.min.x, box.max.z - box.min.z) / 2 : 0;
     obj.traverse(o => {
@@ -300,6 +301,51 @@ export function createConstrucoes(catalog, baseUrl) {
     }
   }
 
+  // Miudeza da casa (Fase 4): malha de ate 12 cm em todas as dimensoes nao
+  // projeta sombra perceptivel (texel da sombra ~6-7 cm); fora do shadow pass.
+  function tinyMesh(mesh) {
+    const geometry = mesh.geometry; if (!geometry) return false;
+    if (!geometry.boundingBox) geometry.computeBoundingBox();
+    let sx = 1, sy = 1, sz = 1;
+    for (let p = mesh; p; p = p.parent) { sx *= Math.abs(p.scale.x); sy *= Math.abs(p.scale.y); sz *= Math.abs(p.scale.z); }
+    const b = geometry.boundingBox;
+    return (b.max.x - b.min.x) * sx <= .12 && (b.max.y - b.min.y) * sy <= .12 && (b.max.z - b.min.z) * sz <= .12;
+  }
+
+  // LOD manual escalonado (Fase 2 CPU): sem autoUpdate, o Three nao recalcula a
+  // distancia de centenas de casas a cada renderizacao (principal/sombra/luneta).
+  // A troca e a 45/160 m: reavaliar quando o jogador anda >2 m (ou a cada 500 ms),
+  // um quarto das casas por chamada. Casa recem-montada (pending) e avaliada na
+  // primeira chamada, mesmo com o jogador parado, para nao nascer no nivel errado.
+  const lodEntries = [];
+  let lodPending = 0, lodCursor = 0, lodClock = 0, lodX = Infinity, lodZ = Infinity;
+  function registerLod(group, x, y, z) { lodEntries.push({group, x, y: y || 0, z, pending: true}); lodPending++; }
+  function selectLod(entry, position) {
+    const d = Math.hypot(position.x - entry.x, (position.y ?? entry.y) - entry.y, position.z - entry.z);
+    const levels = entry.group.levels;
+    let chosen = 0;
+    for (let i = 0; i < levels.length; i++) if (d >= levels[i].distance) chosen = i;
+    levels.forEach((level, i) => { level.object.visible = i === chosen; });
+    if (entry.pending) { entry.pending = false; lodPending--; }
+  }
+  function updateLods(position) {
+    if (!lodEntries.length) return;
+    const now = performance.now(), moved = Math.hypot(position.x - lodX, position.z - lodZ);
+    const due = moved > 2 || now - lodClock > 500;
+    if (!due && !lodPending) return;
+    if (due) { lodClock = now; lodX = position.x; lodZ = position.z; }
+    // Poda (bloco descarregado) e pendentes, sempre que ha o que fazer.
+    for (let i = lodEntries.length - 1; i >= 0; i--) {
+      const entry = lodEntries[i];
+      let top = entry.group; while (top.parent) top = top.parent;
+      if (!top.isScene) { if (entry.pending) lodPending--; lodEntries.splice(i, 1); continue; }
+      if (entry.pending) selectLod(entry, position);
+    }
+    if (!due || !lodEntries.length) return;
+    const budget = Math.min(lodEntries.length, Math.max(16, Math.ceil(lodEntries.length / 4)));
+    for (let n = 0; n < budget; n++) selectLod(lodEntries[lodCursor++ % lodEntries.length], position);
+  }
+
   function instance(template, lod, tint) {
     const make = level => {
       const obj = template.visuals[level].clone(true);
@@ -313,14 +359,19 @@ export function createConstrucoes(catalog, baseUrl) {
           o.material = Array.isArray(o.material) ? swapped : swapped[0];
         }
         const glassOnly = (Array.isArray(o.material) ? o.material : [o.material]).every(m => m.transparent);
-        o.castShadow = level < 2 && !glassOnly; o.receiveShadow = true;
+        // Interior e miudeza (Fase 4): sem sombra perceptivel, fora do shadow pass.
+        const base = o.userData.baseMaterials || [];
+        const interiorOnly = base.length > 0 && base.every(n => n === 'interno');
+        o.castShadow = level < 2 && !glassOnly && !interiorOnly && !tinyMesh(o); o.receiveShadow = true;
       });
       return obj;
     };
     const available = [0, 1, 2].filter(level => template.visuals[level]);
     if (lod !== 0 || !available.includes(0)) return make(available[available.length - 1]);
     const group = new THREE.LOD();
-    available.forEach(level => group.addLevel(make(level), template.distances[level] ?? DEFAULT_LOD_DISTANCES[level]));
+    group.autoUpdate = false;   // atualizacao manual escalonada (updateLods)
+    // Nasce so com o nivel 0 visivel; a 1a avaliacao (pending) corrige se longe.
+    available.forEach((level, i) => { const obj = make(level); obj.visible = i === 0; group.addLevel(obj, template.distances[level] ?? DEFAULT_LOD_DISTANCES[level]); });
     return group;
   }
 
@@ -350,7 +401,7 @@ export function createConstrucoes(catalog, baseUrl) {
       });
       inst.instanceMatrix.needsUpdate = true;
       inst.castShadow = false; inst.receiveShadow = true;
-      inst.frustumCulled = false; inst.matrixAutoUpdate = false;
+      inst.frustumCulled = false; inst.matrixAutoUpdate = false; inst.updateMatrix();
       group.add(inst);
     }
     return group.children.length ? group : null;
@@ -376,17 +427,20 @@ export function createConstrucoes(catalog, baseUrl) {
       obj.name = `construção ${sub.modelo} (${sub.alvo})`;
       obj.position.set(p.x, p.y, p.z);
       obj.rotation.y = p.yaw;
+      obj.matrixAutoUpdate = false; obj.updateMatrix();   // casa fixa (Fase 2)
       scene.add(obj);
+      if (obj.isLOD) registerLod(obj, p.x, p.y, p.z);
       registerInteriors(obj, p.x, p.z);
       if (api.moveis && template.moveis.length) api.moveis.attach(scene, template.moveis, `${chunk.id}_${(sub.adicao ? 'a' : 's') + sub.index}`, p);
     }
     for (const {template, tint, placements} of far.values()) {
       const group = placements.length >= 3 ? instanceFar(template, tint, placements) : null;
-      if (group) { group.name = `construções longe ${template.id} ×${placements.length}`; scene.add(group); continue; }
+      if (group) { group.name = `construções longe ${template.id} ×${placements.length}`; group.matrixAutoUpdate = false; group.updateMatrix(); scene.add(group); continue; }
       for (const p of placements) {
         const obj = instance(template, lod, tint);
         obj.position.set(p.x, p.y, p.z);
         obj.rotation.y = p.yaw;
+        obj.matrixAutoUpdate = false; obj.updateMatrix();   // casa fixa (Fase 2)
         scene.add(obj);
         registerInteriors(obj, p.x, p.z);
       }
@@ -396,7 +450,7 @@ export function createConstrucoes(catalog, baseUrl) {
   const api = {
     catalog, material, loadTemplate, moveis: null,
     // A cada quadro (posição da câmera): monta e mostra os móveis das casas perto.
-    updateMoveis(position) { api.moveis?.update(position); updateInteriors(position); },
+    updateMoveis(position) { api.moveis?.update(position); updateInteriors(position); updateLods(position); },
     // Carrega os modelos que o bloco usa (antes de extrair as colisões).
     async ready(chunkId, lod = 0) { await Promise.all(forChunk(chunkId).filter(s => !s.ocultar).map(s => loadTemplate(s.modelo, lod === 0 ? [0, 1] : [2]).catch(() => null))); },
     hasChunk: id => forChunk(id).length > 0,

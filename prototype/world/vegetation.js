@@ -135,6 +135,7 @@ function grassCardGeometry() {
 
 export async function createVegetation({renderer, mapState, densityAt, quality = () => 'medium', seed = 7319, onProgress = () => {}}) {
   const root = new THREE.Group(); root.name = 'vegetação';
+  root.matrixAutoUpdate = false; root.updateMatrix();   // Fase 2: so instanceMatrix muda
   mapState.root.add(root);
   const terrainHeight = mapState.terrainHeight;
   const base = new URL('./assets/', new URL('../', import.meta.url)).href;
@@ -193,6 +194,7 @@ export async function createVegetation({renderer, mapState, densityAt, quality =
         const mesh = new THREE.InstancedMesh(part.geometry, material, 900);
         mesh.count = 0; mesh.frustumCulled = false; mesh.castShadow = preset.shadows; mesh.receiveShadow = true;
         mesh.name = `árvore ${variant} perto`;
+        mesh.matrixAutoUpdate = false; mesh.updateMatrix();
         root.add(mesh); nearMeshes[variant].push({mesh, part});
       }
       const bake = bakeImpostor(renderer, model);
@@ -223,6 +225,7 @@ export async function createVegetation({renderer, mapState, densityAt, quality =
           mesh.setMatrixAt(i, dummy.matrix);
         });
         mesh.instanceMatrix.needsUpdate = true; mesh.computeBoundingSphere(); mesh.name = 'impostores de árvore';
+        mesh.matrixAutoUpdate = false; mesh.updateMatrix();
         root.add(mesh);
       }
     });
@@ -257,6 +260,7 @@ export async function createVegetation({renderer, mapState, densityAt, quality =
   shareNormalBothSides(grassMaterial);
   const grassMesh = new THREE.InstancedMesh(grassCardGeometry(), grassMaterial, 16000);
   grassMesh.count = 0; grassMesh.frustumCulled = false; grassMesh.name = 'tufos de grama';
+  grassMesh.matrixAutoUpdate = false; grassMesh.updateMatrix();
   grassMesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(16000 * 3), 3);
   root.add(grassMesh);
 
@@ -277,6 +281,7 @@ export async function createVegetation({renderer, mapState, densityAt, quality =
       if (spec.wind) addWind(material, spec.wind, 1.5);
       const mesh = new THREE.InstancedMesh(part.geometry, material, 2500);
       mesh.count = 0; mesh.frustumCulled = false; mesh.castShadow = !!spec.shadow && preset.shadows; mesh.receiveShadow = true; mesh.name = spec.file;
+      mesh.matrixAutoUpdate = false; mesh.updateMatrix();
       root.add(mesh); kind.meshes.push({mesh, part});
     }
     smallKinds.push(kind);

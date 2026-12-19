@@ -73,7 +73,7 @@ export function createPerformanceDiagnostics({renderer, getState = () => ({})} =
   };
   const stopLongTasks = () => { longTaskObserver?.disconnect?.(); longTaskObserver = null; };
   const mark = (name, start) => {
-    if (!enabled || !Number.isFinite(start)) return;
+    if (!enabled || !Number.isFinite(start) || start <= 0) return;
     const elapsed = performance.now() - start;
     currentStages[name] = round(elapsed, 3);
     if (!stageSamples.has(name)) stageSamples.set(name, []);
@@ -98,7 +98,7 @@ export function createPerformanceDiagnostics({renderer, getState = () => ({})} =
       gpuMs: {p50: round(percentile(gpuTimes, .5)), p95: round(percentile(gpuTimes, .95)), samples: gpuTimes.length, available: !!gpuExt},
       input: {events: inputEvents, coalesced: inputCoalesced, framesWithoutInput, callbackMs: {p50: round(percentile(inputCallbackTimes, .5), 3), p95: round(percentile(inputCallbackTimes, .95), 3)}, handlerMs: {p50: round(percentile(inputHandlerTimes, .5), 3), p95: round(percentile(inputHandlerTimes, .95), 3)}, eventToFrameMs: {p50: round(percentile(inputToFrameTimes, .5), 3), p95: round(percentile(inputToFrameTimes, .95), 3), samples: inputToFrameTimes.length}, eventToRenderMs: {p50: round(percentile(inputToRenderTimes, .5), 3), p95: round(percentile(inputToRenderTimes, .95), 3), samples: inputToRenderTimes.length}},
       longTasks: {count: longTaskCount, totalMs: round(longTaskTotal), maxMs: round(longTaskMax)},
-      environment: {visibility: document.visibilityState, orientation: screen.orientation?.type || (innerWidth >= innerHeight ? 'landscape' : 'portrait'), dpr: devicePixelRatio || 1, refreshRateReportedHz: null, preset: state.quality || state.preset || null, temperatureC: null},
+      environment: {visibility: document.visibilityState, orientation: screen.orientation?.type || (innerWidth >= innerHeight ? 'landscape' : 'portrait'), dpr: devicePixelRatio || 1, refreshRateReportedHz: null, preset: state.preset || state.quality || null, presetLabel: state.presetLabel || null, qualityMode: state.qualityMode || null, pixelRatio: state.pixelRatio ?? renderer?.getPixelRatio?.() ?? null, temperatureC: null},
       stages: stage,
       renderer: {calls: render.calls || 0, triangles: render.triangles || 0, points: render.points || 0, lines: render.lines || 0, geometries: memory.geometries || 0, textures: memory.textures || 0, programs: info.programs?.length ?? null},
       memory: performance.memory ? {usedMB: round(performance.memory.usedJSHeapSize / 1048576), totalMB: round(performance.memory.totalJSHeapSize / 1048576), limitMB: round(performance.memory.jsHeapSizeLimit / 1048576)} : null,
@@ -107,12 +107,20 @@ export function createPerformanceDiagnostics({renderer, getState = () => ({})} =
   };
   const panel = () => {
     const s = stats(), f = s.frameMs, u = s.updateMs, r = s.renderMs, mem = s.memory?.usedMB == null ? 'n/d' : `${s.memory.usedMB} MB`;
-    const stageText = Object.entries(s.stages).map(([name, value]) => `${name} ${value.p95}ms`).join(' · ');
-    return `FPS p50 ${s.fps} · FRAME p50/p95/p99 ${f.p50}/${f.p95}/${f.p99}ms<br>CPU p50/p95 ${u.p50}/${u.p95}ms · RENDER ${r.p50}/${r.p95}ms · GPU ${s.gpuMs.available ? `${s.gpuMs.p50}/${s.gpuMs.p95}ms` : 'n/d'}<br>INPUT ${s.input.events} ev · callback p95 ${s.input.callbackMs.p95}ms · handler p95 ${s.input.handlerMs.p95}ms · evento→frame/render p95 ${s.input.eventToFrameMs.p95}/${s.input.eventToRenderMs.p95}ms<br>LONG TASKS ${s.longTasks.count} · máx ${s.longTasks.maxMs}ms · frames sem input ${s.input.framesWithoutInput}<br>CALLS ${s.renderer.calls} · TRI ${s.renderer.triangles} · GEO ${s.renderer.geometries} · TEX ${s.renderer.textures}<br>MEMÓRIA ${mem}${stageText ? `<br>${stageText}` : ''}<br><small>F4 exporta JSON · contexto perdido/restaurado ${s.context.lost}/${s.context.restored}</small>`;
+    const stageText = Object.entries(s.stages).sort((a, b) => b[1].p95 - a[1].p95).map(([name, value]) => `${name} ${value.p95}ms`).join(' · ');
+    return `PRESET ${s.environment.presetLabel || s.environment.preset || 'n/d'}${s.environment.qualityMode ? ` (${s.environment.qualityMode})` : ''} · PIXEL RATIO ${s.environment.pixelRatio ?? 'n/d'}<br>FPS p50 ${s.fps} · FRAME p50/p95/p99 ${f.p50}/${f.p95}/${f.p99}ms<br>CPU p50/p95 ${u.p50}/${u.p95}ms · RENDER ${r.p50}/${r.p95}ms · GPU ${s.gpuMs.available ? `${s.gpuMs.p50}/${s.gpuMs.p95}ms` : 'n/d'}<br>INPUT ${s.input.events} ev · callback p95 ${s.input.callbackMs.p95}ms · handler p95 ${s.input.handlerMs.p95}ms · evento→frame/render p95 ${s.input.eventToFrameMs.p95}/${s.input.eventToRenderMs.p95}ms<br>LONG TASKS ${s.longTasks.count} · máx ${s.longTasks.maxMs}ms · frames sem input ${s.input.framesWithoutInput}<br>CALLS ${s.renderer.calls} · TRI ${s.renderer.triangles} · GEO ${s.renderer.geometries} · TEX ${s.renderer.textures}<br>MEMÓRIA ${mem}${stageText ? `<br>${stageText}` : ''}<br><small>F4 exporta JSON · contexto perdido/restaurado ${s.context.lost}/${s.context.restored}</small>`;
   };
-  const exportJson = () => {
-    const blob = new Blob([JSON.stringify(stats(), null, 2)], {type: 'application/json'});
-    const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `arena-performance-${new Date().toISOString().replace(/[:.]/g, '-')}.json`; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  const exportJson = async () => {
+    const text = JSON.stringify(stats(), null, 2);
+    const name = `arena-performance-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
+    // Celular: folha de compartilhamento quando disponível; PC/sem suporte: download.
+    const file = typeof File !== 'undefined' ? new File([text], name, {type: 'application/json'}) : null;
+    if (file && navigator.canShare?.({files: [file]})) {
+      try { await navigator.share({files: [file], title: 'Arena Survival — desempenho'}); return; }
+      catch (error) { if (error?.name === 'AbortError') return; }
+    }
+    const blob = new Blob([text], {type: 'application/json'});
+    const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = name; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   };
   const noteContextLost = () => { contextLost++; };
   const noteContextRestored = () => { contextRestored++; previousFrame = 0; };

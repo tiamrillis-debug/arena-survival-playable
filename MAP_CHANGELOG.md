@@ -1,3 +1,15 @@
+## 1.56.0 — 19/12/2026
+
+### Desempenho: plano de CPU sem perda visual (fases 0 a 5)
+
+- **Painel de desempenho sem F3:** nas configurações (⚙), botões **DESEMPENHO** e **EXPORTAR DESEMPENHO (JSON)** mostram FPS, tempos por sistema (jogador, bots, HUD, streaming, render), preset e resolução interna, no PC e no celular. Desligado por padrão.
+- **Menos trabalho repetido a cada quadro:** o jogo não salva mais o inventário nem reescreve o HUD das armas quando nada mudou; bússola, mira, câmera e minimapa só atualizam quando o valor muda; tarefas secundárias pesadas (minimapa, prompts, vegetação) têm orçamento por quadro, sem atrasar bots e combate; prompts de porta/busca usam índice espacial.
+- **Cena parada não recalcula posição:** blocos do mapa, vias, vegetação e casas têm matrizes fixas; o nível de detalhe das casas é avaliado em ritmo escalonado em vez de a cada quadro.
+- **Colisão e visão dos bots mais baratas:** consultas de colisão com índice numérico sem varrer todos os blocos nem alocar memória; linha de vista dos soldados com uma consulta por checagem (mesmos pontos de amostragem, equivalência testada); animação de bot médio (25–70 m) a 30 Hz.
+- **Sombra enxuta:** interior, vidro e miudezas não projetam mais sombra; sombra de casa, muro, poste e árvore igual.
+- **Streaming sem pico:** inícios de carga de bloco espaçados entre quadros e grama de perto sobe só o trecho usado do buffer.
+- Sem perda visual por construção; itens com custo visual ficaram fora. Validação local com testes de equivalência (colisão/LOS/prompts); sem medição de FPS em aparelho nesta entrega — o painel novo serve para medir no PC e no celular.
+
 ## 1.55.1 — 19/12/2026
 
 ### Correção: câmera dentro do corpo ao sacar arma

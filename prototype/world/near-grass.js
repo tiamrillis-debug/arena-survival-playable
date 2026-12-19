@@ -55,7 +55,11 @@ export function createNearGrass({mapState, textureUrl, quality = () => 'medium',
 
   const mesh = new THREE.InstancedMesh(tuftGeometry(), material, MAX_TUFTS);
   mesh.name = 'grama de perto'; mesh.count = 0; mesh.frustumCulled = false; mesh.castShadow = false; mesh.receiveShadow = true;
+  mesh.matrixAutoUpdate = false; mesh.updateMatrix();   // Fase 2: so as instancias mudam
   mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(MAX_TUFTS * 3), 3);
+  // Fase 5 (CPU): buffers reescritos a cada rebuild; uso dinamico para o driver.
+  mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  mesh.instanceColor.setUsage(THREE.DynamicDrawUsage);
   mapState.root.add(mesh);
 
   const dummy = new THREE.Object3D(), tint = new THREE.Color(), center = new THREE.Vector3(1e9, 0, 1e9);
@@ -87,7 +91,24 @@ export function createNearGrass({mapState, textureUrl, quality = () => 'medium',
         count++;
       }
     }
-    mesh.count = count; mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true;
+    mesh.count = count;
+    markInstanceUpdated(mesh.instanceMatrix, count, 16);
+    markInstanceUpdated(mesh.instanceColor, count, 3);
+  }
+
+  // Fase 5 (CPU): sobe so o trecho usado [0, count) em vez do buffer inteiro
+  // de MAX_TUFTS (matriz ~896 KB + cor ~168 KB a cada rebuild). O rebuild em
+  // si continua inteiro: a ordem/densidade dos tufos depende da posicao, entao
+  // nao ha uma faixa nova isolada para reconstruir sem mudar o visual. A API
+  // de faixa mudou entre versoes do Three; detecta a disponivel e, sem
+  // nenhuma, cai para o upload completo de antes. Mesmo visual: instancias
+  // alem de count nao sao desenhadas.
+  function markInstanceUpdated(attribute, count, itemSize) {
+    const n = count * itemSize;
+    if (attribute.addUpdateRange) attribute.addUpdateRange(0, n);
+    else if (Array.isArray(attribute.updateRanges)) attribute.updateRanges.push({start: 0, count: n});
+    else if (attribute.updateRange) { attribute.updateRange.offset = 0; attribute.updateRange.count = n; }
+    attribute.needsUpdate = true;
   }
 
   function update(position, dt) {
