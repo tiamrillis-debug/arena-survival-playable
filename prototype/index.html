@@ -479,6 +479,36 @@ body.map-overlay-open #mapClose:active { transform: scale(.96); }
   body.inventory-open #weaponQuickSlots, body.map-overlay-open #weaponQuickSlots, body.mobile-settings-open #weaponQuickSlots, body.build-mode #weaponQuickSlots { display: none !important; }
 }
 </style>
+
+<style id="hud-pc-armas">
+/* HUD de armas do PC (19/12/2026): mesma lógica/visual do celular — slots
+   compactos no canto inferior direito (principal maior em cima, dois menores
+   embaixo), fundo escuro translúcido, silhueta branca e munição. Substitui os
+   três cartões laranja gigantes que o CSS base de botão gerava no topo. */
+@media (pointer: fine) {
+  #ammo { display: none !important; }
+  #mapHud { bottom: 196px; }
+  #weaponQuickSlots { display: block !important; position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 6; pointer-events: none; }
+  #weaponQuickSlots button { position: fixed; display: grid !important; grid-template-columns: auto 1fr; grid-template-rows: 1fr; align-items: center; gap: 6px;
+    margin: 0; padding: 4px 10px; border: 1.5px solid #ffffff55; border-radius: 4px; background: linear-gradient(90deg, #0000004d, #00000026); color: #fff;
+    box-shadow: none; pointer-events: auto; font: 800 11px/1 ui-monospace, monospace; letter-spacing: .04em; text-shadow: 0 1px 2px #000; opacity: .72; overflow: hidden; cursor: pointer; }
+  #weaponQuickSlots button:hover { opacity: .95; border-color: #ffffff99; }
+  #weaponQuickSlots button:focus-visible { outline: 2px solid #f2c46a; outline-offset: 2px; opacity: 1; }
+  #weaponQuickSlots button.active { opacity: 1; border-color: #f2c46ad9; background: linear-gradient(90deg, #0000005e, #00000030); }
+  #weaponQuickSlots button.empty { opacity: .35; }
+  #weaponQuickSlots .quickWeaponIcon { grid-row: 1; grid-column: 2; justify-self: end; max-width: 100%; max-height: 100%; height: 100%; object-fit: contain; opacity: .95; }
+  #weaponQuickSlots .quickWeaponIcon[hidden] { display: none; }
+  #weaponQuickSlots .quickWeaponName { display: none; }
+  #weaponQuickSlots .quickWeaponMode { display: block; position: absolute; right: 6px; top: 4px; font-size: 9px; color: #f0d9a8; }
+  #weaponQuickSlots .quickWeaponAmmo { grid-row: 1; grid-column: 1; font-size: 22px; white-space: nowrap; }
+  #weaponQuickSlots button.empty .quickWeaponName { display: block; grid-column: 1 / -1; font-size: 9px; }
+  #weaponQuickSlots button.empty .quickWeaponAmmo { display: none; }
+  #quickWeaponprimary1 { right: 18px; bottom: 98px; width: min(326px, 44vw); height: 80px; padding-top: 14px; }
+  #quickWeaponprimary2 { right: 18px; bottom: 18px; width: min(168px, 23vw); height: 64px; }
+  #quickWeaponsidearm  { right: calc(18px + min(168px, 23vw) + 8px); bottom: 18px; width: min(150px, 20vw); height: 64px; }
+  body.inventory-open #weaponQuickSlots, body.map-overlay-open #weaponQuickSlots, body.mobile-settings-open #weaponQuickSlots, body.build-mode #weaponQuickSlots { display: none !important; }
+}
+</style>
 </head>
 <body>
 <div id="rotate"><div><span>↻</span>GIRE O CELULAR PARA JOGAR NA HORIZONTAL</div></div>

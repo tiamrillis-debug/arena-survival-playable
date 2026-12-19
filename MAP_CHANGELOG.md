@@ -1,3 +1,11 @@
+## 1.57.0 — 19/12/2026
+
+### Interface: botões de arma do PC no mesmo visual do celular
+
+- **Slots compactos no canto inferior direito:** no PC, as armas saem dos três cartões laranja gigantes no topo da tela e passam para a mesma lógica do celular — slot principal maior em cima, dois menores embaixo (pistola e segunda principal), fundo escuro translúcido, silhueta branca da arma, munição e destaque dourado na arma na mão.
+- **Mesma funcionalidade:** teclas 1/2/3 e clique no slot continuam trocando/guardando a arma; a munição segue atualizando só quando muda. A caixa de munição separada do canto sai no PC, porque o slot já mostra a munição, como no celular.
+- **Minimapa reposicionado:** sobe para acima dos slots, sem sobreposição. No celular, nada muda.
+
 ## 1.56.0 — 19/12/2026
 
 ### Desempenho: plano de CPU sem perda visual (fases 0 a 5)
