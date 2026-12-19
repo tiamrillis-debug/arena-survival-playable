@@ -9,6 +9,7 @@
 - **Céu e neblina sem engasgo:** o céu físico desenha por último (a placa descarta o que está atrás dos prédios) e a cor da neblina é calculada da hora do sol, sem a leitura síncrona da GPU que travava o quadro a cada ~20 segundos.
 - **Blocos do mapa sem recarregar na fronteira:** histerese de ~30 m no streaming evita recarregar o bloco ao andar na borda entre detalhado e leve.
 - Sem medição de FPS em aparelho físico nesta entrega; a validação foi de código, equivalência e testes do projeto. Merge de estáticos ficou para rodada seguinte, com teste visual.
+- Correção de publicação: o validador do projeto foi atualizado para o novo cache de alvos (o primeiro deploy da 1.53.0 parou nesse gate).
 
 ## 1.52.0 — 19/12/2026
 
