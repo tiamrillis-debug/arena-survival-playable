@@ -59,7 +59,7 @@ export function createNearGrass({mapState, textureUrl, quality = () => 'medium',
   mapState.root.add(mesh);
 
   const dummy = new THREE.Object3D(), tint = new THREE.Color(), center = new THREE.Vector3(1e9, 0, 1e9);
-  let presetName = null, readyChunks = '';
+  let presetName = null, lastChunkVersion = -1;
 
   function rebuild(position) {
     const preset = PRESETS[presetName] || PRESETS.medium, R = preset.radius;
@@ -94,9 +94,9 @@ export function createNearGrass({mapState, textureUrl, quality = () => 'medium',
     time.value += dt || 0;
     const q = quality();
     // Refaz ao trocar de qualidade, ao andar 3 m ou quando chega um bloco completo novo.
-    const chunks = mapState.chunks.filter(c => c.mask).map(c => c.id).join();
-    if (q !== presetName || chunks !== readyChunks || Math.hypot(position.x - center.x, position.z - center.z) > 3) {
-      presetName = q; readyChunks = chunks; rebuild(position);
+    const chunkVersion = Number(mapState.chunksVersion ?? 0);
+    if (q !== presetName || chunkVersion !== lastChunkVersion || Math.hypot(position.x - center.x, position.z - center.z) > 6) {
+      presetName = q; lastChunkVersion = chunkVersion; rebuild(position);
     }
   }
   return {mesh, update, get count() { return mesh.count; }};

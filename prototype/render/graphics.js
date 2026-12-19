@@ -183,6 +183,7 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
   const roomEnvironment = () => roomEnv || (roomEnv = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture);
 
   let quality = 'medium', preset = QUALITY_PRESETS.medium, mode = 'training';
+  let adaptiveScale = 1, slowFrames = 0, fastFrames = 0, lastShadowX = NaN, lastShadowY = NaN, lastShadowZ = NaN, lastShadowHour = NaN;
   let composer = null, gradePass = null, fxaaPass = null, bloomPass = null;
   // Cena por cima do mundo (mãos e arma em primeira pessoa): depth limpo, FOV próprio.
   let overlay = null;
@@ -337,7 +338,7 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
   }
 
   function applyResolution(rebuild = true) {
-    const ratio = preset.pixelRatio[mode === 'map' ? 'map' : 'training'];
+    const ratio = preset.pixelRatio[mode === 'map' ? 'map' : 'training'] * (quality === 'auto' && mode === 'map' ? adaptiveScale : 1);
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, ratio));
     renderer.setSize(innerWidth, innerHeight);
     if (rebuild) resize();
@@ -364,10 +365,14 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
       const r = preset.shadowRadius, texel = (2 * r) / preset.shadowMapSize;
       snap.set(Math.round(camera.position.x / texel) * texel, Math.round(camera.position.y / texel) * texel, Math.round(camera.position.z / texel) * texel);
     } else snap.copy(camera.position);
-    lightOffset.copy(lightDirection).multiplyScalar(300);
-    sun.position.copy(snap).add(lightOffset);
-    sun.target.position.copy(snap);
-    sun.target.updateMatrixWorld();
+    const shadowMoved = snap.x !== lastShadowX || snap.y !== lastShadowY || snap.z !== lastShadowZ || Math.abs(hour - lastShadowHour) > .02;
+    if (shadowMoved) {
+      lastShadowX = snap.x; lastShadowY = snap.y; lastShadowZ = snap.z; lastShadowHour = hour;
+      lightOffset.copy(lightDirection).multiplyScalar(300);
+      sun.position.copy(snap).add(lightOffset);
+      sun.target.position.copy(snap);
+      sun.target.updateMatrixWorld();
+    }
   }
 
   let pipelineWarningShown = false;
@@ -376,6 +381,12 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
     try {
       update();
       if (composer) composer.render(); else { renderer.render(scene, camera); renderOverlay(); }
+      if (quality === 'auto' && mode === 'map') {
+        const elapsed = performance.now() - renderStart;
+        if (elapsed > 24) { slowFrames++; fastFrames = 0; } else if (elapsed < 15) { fastFrames++; slowFrames = Math.max(0, slowFrames - 1); } else { slowFrames = Math.max(0, slowFrames - 1); fastFrames = Math.max(0, fastFrames - 1); }
+        if (slowFrames >= 45 && adaptiveScale > .78) { adaptiveScale = Math.max(.78, adaptiveScale - .05); slowFrames = 0; applyResolution(); }
+        else if (fastFrames >= 180 && adaptiveScale < 1) { adaptiveScale = Math.min(1, adaptiveScale + .025); fastFrames = 0; applyResolution(); }
+      }
     } catch (error) {
       // Um erro em céu/IBL/pós-processamento não pode deixar o jogo inteiro
       // com um canvas preto. Desliga o pipeline opcional e renderiza a cena
@@ -403,6 +414,6 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
     get daySpeed() { return daySpeed; }, set daySpeed(v) { daySpeed = Math.max(0, Number(v) || 0); },
     get quality() { return quality; },
     get presetName() { return resolveQuality(quality); },
-    get presetLabel() { return preset.label; }
+    get presetLabel() { return preset.label; }, get adaptiveScale() { return adaptiveScale; }
   };
 }

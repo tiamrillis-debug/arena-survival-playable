@@ -311,7 +311,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
   }
 
   const fileFor = (chunk, lod) => lod === 1 && chunk.lod1 ? chunk.lod1 : chunk.file;
-  let loading = 0;
+  let loading = 0, chunksVersion = 0, lastViewAt = 0, lastViewX = Infinity, lastViewZ = Infinity;
   async function loadChunk(chunk, lod) {
     chunk.state = 'loading'; loading++;
     try {
@@ -355,7 +355,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
       if (chunk.group) { root.remove(chunk.group); disposeObject(chunk.group); }
       chunk.group = gltf.scene; chunk.group.name = `bloco ${chunk.id} LOD${lod}`; root.add(chunk.group);
       setDoors(chunk, lod === 0 && chunk.doorSpecs ? buildDoors(chunk.doorSpecs, chunk.group, chunk.id, new URL('../terrain/door_wood.jpg', baseUrl).href) : null);
-      chunk.lod = lod; chunk.state = 'ready';
+      chunk.lod = lod; chunk.state = 'ready'; chunksVersion++;
       applyEnvironmentIntensity(chunk.group);
     } catch (error) {
       console.warn('[mapa] falha ao carregar bloco', chunk.id, error);
@@ -415,7 +415,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
   function unloadChunk(chunk) {
     setDoors(chunk, null); chunk.doorSpecs = null;
     if (chunk.group) { root.remove(chunk.group); disposeObject(chunk.group); }
-    chunk.group = null; chunk.lod = -1; chunk.state = 'idle';
+    chunk.group = null; chunk.lod = -1; chunk.state = 'idle'; chunksVersion++;
     chunk.heights = null; chunk.water = null; chunk.mask = null; chunk.groundColor = null; chunk.loot = []; setColliders(chunk, []);
   }
 
@@ -433,6 +433,9 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
   function updateView(position) {
     refreshActiveColliders(position.x, position.z);
     construcoes?.updateMoveis?.(position);
+    const now = performance.now(), moved = Math.hypot(position.x - lastViewX, position.z - lastViewZ);
+    if (moved < 8 && now - lastViewAt < 120 && loading === 0) return;
+    lastViewAt = now; lastViewX = position.x; lastViewZ = position.z;
     const wanted = [];
     for (const chunk of chunks) {
       const dist = distanceTo(chunk, position.x, position.z);
@@ -488,7 +491,7 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
     terrainMask: () => 1, terrainSlope: () => 0, surfaceNormal: () => new THREE.Vector3(0, 1, 0),
     isWalkable: () => true, poiById: new Map(), sectors: manifest.sectors || null, manifest,
     region: {colliders: [], updateAmbientVisibility() {}}, architecture: {colliders: [], doors},
-    updateWater() {}, updateView,
+    updateWater() {}, updateView, get chunksVersion() { return chunksVersion; },
     setEnvironmentIntensity(value) { envIntensity = value; for (const c of chunks) if (c.group) applyEnvironmentIntensity(c.group); }
   };
 }

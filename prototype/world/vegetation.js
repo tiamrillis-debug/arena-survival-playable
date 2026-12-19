@@ -331,8 +331,8 @@ export async function createVegetation({renderer, mapState, densityAt, quality =
     windUniforms.uTime.value += dt || 0;
     const q = quality();
     if (q !== lastQuality) { lastQuality = q; preset = VEG_PRESETS[q] || VEG_PRESETS.medium; nearCenter.set(1e9, 0, 1e9); smallCenter.set(1e9, 0, 1e9); }
-    if (Math.hypot(cameraPosition.x - nearCenter.x, cameraPosition.z - nearCenter.z) > 4) rebuildNearTrees(cameraPosition);
-    if (Math.hypot(cameraPosition.x - smallCenter.x, cameraPosition.z - smallCenter.z) > SMALL_CELL * .75) rebuildSmall(cameraPosition);
+    if (Math.hypot(cameraPosition.x - nearCenter.x, cameraPosition.z - nearCenter.z) > 8) rebuildNearTrees(cameraPosition);
+    if (Math.hypot(cameraPosition.x - smallCenter.x, cameraPosition.z - smallCenter.z) > SMALL_CELL * 1.5) rebuildSmall(cameraPosition);
   }
   Promise.all([ready, smallReady]).then(() => { nearCenter.set(1e9, 0, 1e9); smallCenter.set(1e9, 0, 1e9); }).catch(error => console.warn('[vegetação] carregamento parcial', error));
   return {root, update, ready, treeCount: trees.length};
