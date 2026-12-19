@@ -57,6 +57,8 @@ export function createVias(config, baseUrl, construcoes) {
       const gltf = await loader.loadAsync(new URL(file, baseUrl).href);
       gltf.scene.traverse(o => {
         if (!o.isMesh) return;
+        // Rua/calcada e chao: nao entra no shadow pass (muros e postes seguem projetando).
+        if (/^(road|bridge|estrada|ponte|calcada|ground|terrain|terreno|chao|chão)[_\-. ]/i.test(o.name || '')) o.castShadow = false;
         const list = Array.isArray(o.material) ? o.material : [o.material];
         const swapped = list.map(m => material((m?.name || '').replace(/^M_/, '').replace(/\.\d+$/, '')));
         o.material = Array.isArray(o.material) ? swapped : swapped[0];

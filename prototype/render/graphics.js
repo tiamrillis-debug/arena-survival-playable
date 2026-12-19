@@ -80,8 +80,10 @@ function addSkyGain(material, gain) {
 export function resolveQuality(mode) {
   if (mode && mode !== 'auto' && QUALITY_PRESETS[mode]) return mode;
   const coarse = matchMedia('(pointer:coarse)').matches;
-  const memory = navigator.deviceMemory || 8, cores = navigator.hardwareConcurrency || 8;
-  if (coarse) return memory <= 3 || cores <= 4 ? 'low' : 'medium';
+  // No celular o AUTO fica no BAIXO (era o preset efetivo do padrao) e so
+  // ajusta a resolucao interna; RAM/nucleos nao medem a GPU do aparelho.
+  // Quem quiser mais qualidade escolhe MEDIO/ALTO explicitamente no botao.
+  if (coarse) return 'low';
   return 'high';
 }
 
@@ -319,6 +321,7 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
       renderer.toneMappingExposure = 1.15;
     }
     applyShadowFrustum();
+    renderer.shadowMap.needsUpdate = true;
     applyEnvIntensity();
     applyGrade();
     applyResolution();
@@ -328,6 +331,9 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
     quality = QUALITY_ORDER.includes(requested) ? requested : 'auto';
     preset = QUALITY_PRESETS[resolveQuality(quality)];
     renderer.shadowMap.enabled = preset.shadows;
+    // Sombra sob demanda: so redesenha quando a camera da sombra se move (update()).
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
     sun.castShadow = preset.shadows;
     scene.traverse(object => { if (object.material) { const list = Array.isArray(object.material) ? object.material : [object.material]; list.forEach(m => { m.needsUpdate = true; }); } });
     applyShadowFrustum();
@@ -372,14 +378,18 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
       sun.position.copy(snap).add(lightOffset);
       sun.target.position.copy(snap);
       sun.target.updateMatrixWorld();
+      renderer.shadowMap.needsUpdate = true;
     }
   }
 
-  let pipelineWarningShown = false;
+  let pipelineWarningShown = false, shadowFrame = 0;
   function render() {
     renderer.info.reset();
+    const renderStart = performance.now();
     try {
       update();
+      // Shadow map em quadros alternados: metade do custo, sombra nao congela.
+      if (preset.shadows && (shadowFrame++ % 2 === 0)) renderer.shadowMap.needsUpdate = true;
       if (composer) composer.render(); else { renderer.render(scene, camera); renderOverlay(); }
       if (quality === 'auto' && mode === 'map') {
         const elapsed = performance.now() - renderStart;

@@ -115,15 +115,34 @@ export function createConstrucoes(catalog, baseUrl) {
     });
   }
 
-  async function loadTemplate(id) {
-    if (templates.has(id)) return templates.get(id);
+  // LOD preguicoso: bloco longe (LOD1) so precisa do visual leve (nivel 2);
+  // bloco perto (LOD0) carrega os niveis 0 e 1. Antes os 3 niveis de todas as
+  // casas do anel de 540 m entravam na memoria ja no spawn (~52 MiB).
+  async function loadTemplate(id, levels = [0, 1]) {
+    const previous = templates.get(id);
+    if (previous) {
+      const template = await previous;
+      const missing = levels.filter(level => !template.visuals[level]);
+      if (!missing.length) return template;
+      const upgrade = loadTemplateLevels(id, template, missing);
+      templates.set(id, upgrade);
+      return upgrade;
+    }
+    const template = {id, colliders: [], loot: [], visuals: [], moveis: [],
+      distances: catalog.modelos[id].distancias || DEFAULT_LOD_DISTANCES};
+    const promise = loadTemplateLevels(id, template, levels);
+    templates.set(id, promise);
+    return promise;
+  }
+
+  async function loadTemplateLevels(id, template, levels) {
     const model = catalog.modelos[id];
     const promise = (async () => {
       const files = model.lods || [`modelos/${id}.glb`, `modelos/${id}_lod1.glb`, `modelos/${id}_lod2.glb`];
-      const scenes = await Promise.all(files.map(f => loader.loadAsync(new URL(f, baseUrl).href).then(g => g.scene)));
-      const colliders = [], loot = [], visuals = [], moveis = [];
+      const scenes = await Promise.all(levels.map(level => loader.loadAsync(new URL(files[level], baseUrl).href).then(g => [level, g.scene])));
+      const colliders = template.colliders, loot = template.loot, visuals = template.visuals, moveis = template.moveis;
       const position = new THREE.Vector3(), quaternion = new THREE.Quaternion(), scale = new THREE.Vector3();
-      scenes.forEach((scene, lod) => {
+      scenes.forEach(([lod, scene]) => {
         scene.updateMatrixWorld(true);
         const visual = new THREE.Group();
         for (const child of [...scene.children]) {
@@ -151,14 +170,12 @@ export function createConstrucoes(catalog, baseUrl) {
           visual.add(child);
         }
         prepareVisual(visual);
-        visuals.push(visual);
+        visuals[lod] = visual;
       });
-      const template = {id, colliders, loot, visuals, moveis, distances: model.distancias || DEFAULT_LOD_DISTANCES};
       resolved.set(id, template);
       return template;
     })();
     promise.catch(error => { console.warn('[construções] modelo indisponível', id, error); templates.delete(id); });
-    templates.set(id, promise);
     return promise;
   }
 
@@ -265,9 +282,10 @@ export function createConstrucoes(catalog, baseUrl) {
       });
       return obj;
     };
-    if (lod !== 0) return make(2);
+    const available = [0, 1, 2].filter(level => template.visuals[level]);
+    if (lod !== 0 || !available.includes(0)) return make(available[available.length - 1]);
     const group = new THREE.LOD();
-    template.visuals.forEach((_, level) => group.addLevel(make(level), template.distances[level] ?? DEFAULT_LOD_DISTANCES[level]));
+    available.forEach(level => group.addLevel(make(level), template.distances[level] ?? DEFAULT_LOD_DISTANCES[level]));
     return group;
   }
 
@@ -278,7 +296,7 @@ export function createConstrucoes(catalog, baseUrl) {
       if (!p) continue;
       if (sub.ocultar) { if (p.node) p.node.visible = false; continue; }
       const template = resolved.get(sub.modelo);
-      if (!template) { if (lod !== 0) loadTemplate(sub.modelo); continue; }
+      if (!template) { loadTemplate(sub.modelo, lod === 0 ? [0, 1] : [2]); continue; }
       if (p.node) p.node.visible = false;
       const obj = instance(template, lod, tintFor(sub));
       obj.name = `construção ${sub.modelo} (${sub.alvo})`;
@@ -294,7 +312,7 @@ export function createConstrucoes(catalog, baseUrl) {
     // A cada quadro (posição da câmera): monta e mostra os móveis das casas perto.
     updateMoveis(position) { api.moveis?.update(position); },
     // Carrega os modelos que o bloco usa (antes de extrair as colisões).
-    async ready(chunkId) { await Promise.all(forChunk(chunkId).filter(s => !s.ocultar).map(s => loadTemplate(s.modelo).catch(() => null))); },
+    async ready(chunkId, lod = 0) { await Promise.all(forChunk(chunkId).filter(s => !s.ocultar).map(s => loadTemplate(s.modelo, lod === 0 ? [0, 1] : [2]).catch(() => null))); },
     hasChunk: id => forChunk(id).length > 0,
     applyToChunkData, applyToChunkVisual
   };

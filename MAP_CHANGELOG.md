@@ -1,3 +1,15 @@
+## 1.52.0 — 19/12/2026
+
+### Desempenho: correções rápidas sem perder qualidade gráfica (Fase 1)
+
+- **Gráficos AUTO no celular:** o botão dizia AUTO (MÉDIO), mas o jogo rodava em BAIXO por dentro — e ciclar até o AUTO ligava o MÉDIO com um erro que desenhava a cena duas vezes por quadro. Agora o AUTO no celular é BAIXO de verdade (o que já rodava), o rótulo mostra o preset real e a resolução adaptativa funciona. MÉDIO/ALTO continuam disponíveis no botão.
+- **Luzes do Treinamento fora do mapa:** as 4 luzes do estande, a lanterna desligada e o clarão do tiro não entram mais no cálculo de luz de cada pixel da Vila Esperança.
+- **Casas carregam só o detalhe necessário:** bloco longe baixa só o modelo leve da casa; bloco perto baixa os níveis detalhado e médio. Antes os três níveis de todas as casas num raio de 540 m entravam na memória já no início.
+- **Sombras mais baratas:** ruas, calçadas e pontes não projetam sombra e o mapa de sombras redesenha em quadros alternados (MÉDIO/ALTO), sem congelar a sombra de quem se move.
+- **Menos carregamento duplicado:** cada arquivo de árvore do Treinamento baixa uma vez só; a lista de pontos de loot do mapa fica em cache.
+- **Bots da Vila dentro da Vila:** os 60 soldados do Mapa agora nascem nos pontos de interesse do mapa em que você está; na Vila Esperança eles não caem mais fora do mapa 2 × 2 km.
+- Sem medição de FPS em aparelho físico nesta entrega; a validação foi de código e testes do projeto.
+
 ## 1.51.0 — 18/12/2026
 
 ### Bots reaparecem ao reentrar no Mapa

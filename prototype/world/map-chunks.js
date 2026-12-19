@@ -311,12 +311,12 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
   }
 
   const fileFor = (chunk, lod) => lod === 1 && chunk.lod1 ? chunk.lod1 : chunk.file;
-  let loading = 0, chunksVersion = 0, lastViewAt = 0, lastViewX = Infinity, lastViewZ = Infinity;
+  let loading = 0, chunksVersion = 0, lootCache = [], lootCacheVersion = -1, lastViewAt = 0, lastViewX = Infinity, lastViewZ = Infinity;
   async function loadChunk(chunk, lod) {
     chunk.state = 'loading'; loading++;
     try {
       const gltf = await loader.loadAsync(new URL(fileFor(chunk, lod), baseUrl).href);
-      if (construcoes?.hasChunk(chunk.id)) await construcoes.ready(chunk.id);
+      if (construcoes?.hasChunk(chunk.id)) await construcoes.ready(chunk.id, lod);
       // Urbanismo: ruas, calçadas e muros novos entram na cena; ruas antigas saem.
       if (vias?.hasChunk(chunk.id)) await vias.apply(chunk, gltf.scene, lod);
       // A grade de altura e as colisões vêm sempre do LOD0 (o detalhado); o LOD1 é só visual.
@@ -334,7 +334,8 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
         if (COLLIDER_NAME.test(name)) { o.visible = false; return; }
         o.receiveShadow = true;
         // Longe (LOD1) nada projeta sombra: a sombra do sol só cobre os arredores do jogador.
-        o.castShadow = lod === 0 && !GROUND_NAME.test(name) && !WATER_NAME.test(name);
+        // Vias planas (rua, calcada, ponte) nao projetam sombra util: fora do shadow pass.
+        o.castShadow = lod === 0 && !GROUND_NAME.test(name) && !WATER_NAME.test(name) && !ROAD_NAME.test(name) && !SIDEWALK_NAME.test(name);
         if (GROUND_NAME.test(name)) for (const m of Array.isArray(o.material) ? o.material : [o.material]) addGroundDetail(m, baseUrl);
         // Vidro das janelas: o material do Blender vem opaco (quase preto). Aqui vira
         // vidro transparente dos dois lados, sem sombra, para ver através da janela.
@@ -487,7 +488,11 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
     // Área do minimapa em coordenadas lógicas (x + 5000, 5000 - z): a imagem cobre exatamente os limites.
     mapView: {minX: limits[0] + 5000, maxX: limits[2] + 5000, minZ: 5000 - limits[3], maxZ: 5000 - limits[1]},
     fogDensity: Number(manifest.fogDensity) || null,
-    get lootPoints() { return chunks.flatMap(c => c.loot || []); }, pois: manifest.pois || [], minimapCanvas, spawn, preload, chunks, isBlenderMap: true,
+    get lootPoints() {
+      // Cache por versao dos blocos: sem reconstruir a lista a cada leitura.
+      if (lootCacheVersion !== chunksVersion) { lootCache = chunks.flatMap(c => c.loot || []); lootCacheVersion = chunksVersion; }
+      return lootCache;
+    }, pois: manifest.pois || [], minimapCanvas, spawn, preload, chunks, isBlenderMap: true,
     terrainMask: () => 1, terrainSlope: () => 0, surfaceNormal: () => new THREE.Vector3(0, 1, 0),
     isWalkable: () => true, poiById: new Map(), sectors: manifest.sectors || null, manifest,
     region: {colliders: [], updateAmbientVisibility() {}}, architecture: {colliders: [], doors},
