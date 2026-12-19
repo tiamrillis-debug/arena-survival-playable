@@ -78,6 +78,14 @@ export function createMoveis(catalog, baseUrl, material) {
         g.dispose();
       });
       ready.set(id, list);
+      // Lote 2 (LRU seguro): as peças em RAM são só arrays; casas já montadas
+      // têm a geometria própria e não dependem deste cache. Teto de peças
+      // residentes: as mais antigas saem e recarregam se uma casa precisar.
+      while (ready.size > 96) {
+        const oldest = ready.keys().next().value;
+        if (oldest === id) break;
+        ready.delete(oldest); pieces.delete(oldest);
+      }
       return list;
     });
     promise.catch(error => { console.warn('[móveis] móvel indisponível', id, error); pieces.delete(id); });

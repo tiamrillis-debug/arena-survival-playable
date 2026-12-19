@@ -426,6 +426,9 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
     applyDayNight(false);
     sky.position.copy(camera.position);
     stars.position.copy(camera.position);
+    // Lote 3: a cena não atualiza matrizes sozinha (ver index.html); céu e
+    // estrelas acompanham a câmera, então a matriz deles é refeita aqui.
+    sky.updateMatrixWorld(); stars.updateMatrixWorld();
     if (preset.shadows) {
       const r = preset.shadowRadius, texel = (2 * r) / preset.shadowMapSize;
       snap.set(Math.round(camera.position.x / texel) * texel, Math.round(camera.position.y / texel) * texel, Math.round(camera.position.z / texel) * texel);
@@ -448,6 +451,7 @@ export function createGraphics({renderer, scene, camera, sun, hemi}) {
       lightOffset.copy(lightDirection).multiplyScalar(300);
       sun.position.copy(pendingShadowSnap).add(lightOffset);
       sun.target.position.copy(pendingShadowSnap);
+      sun.updateMatrixWorld();
       sun.target.updateMatrixWorld();
       lastShadowX = pendingShadowSnap.x; lastShadowY = pendingShadowSnap.y; lastShadowZ = pendingShadowSnap.z; lastShadowHour = hour;
     }

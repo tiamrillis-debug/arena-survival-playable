@@ -1,3 +1,13 @@
+## 1.60.0 — 19/12/2026
+
+### Desempenho: memória de GPU (Lote 2) e submissão (Lote 3) do checklist
+
+- **Texturas de bloco compartilhadas:** cada bloco do mapa embutia as mesmas texturas (telha, tijolo, rebocos, asfalto, atlas de árvores) e cada bloco carregado subia uma cópia própria para a GPU. Agora os blocos dividem um conjunto só, com contagem de referências (libera quando o último bloco que usa descarrega); o chão de cada bloco, que é único, continua próprio. Na amostra medida são ~21 MiB de cópia por bloco a menos na GPU, sem nenhuma mudança visual.
+- **Biblioteca e móveis com teto de residência:** modelos da biblioteca de construção menos usados saem da memória (nunca os que estão colocados, no preview ou equipados) e as peças de móveis em RAM têm teto com recarga sob demanda. Preview de construção libera geometria/material a cada atualização em vez de acumular buffers.
+- **Luneta enxuta:** o alvo de renderização da luneta só é alocado ao mirar pela primeira vez, e grama de perto, interiores e móveis não entram na imagem da luneta (resolução e ritmo da luneta iguais).
+- **Menos travessia de cena:** as matrizes da cena são atualizadas uma vez por quadro em vez de a cada passada (principal, luneta, sombra); blocos longe e fora da vista são desligados inteiros em vez de testados malha a malha; sombra de bot além do alcance da sombra do sol sai do passe de sombra.
+- Sem itens de custo visual (distâncias de streaming/LOD, MSAA, sombra, texturas e resolução da luneta iguais). KTX2, merge completo de blocos/vias, instancing de casas únicas entre blocos e LRU de casas/armas ficaram para rodada própria com teste visual (risco documentado). Validação local com sintaxe, harness de equivalência do compartilhamento/culling e medições estimadas; sem medição de CPU/FPS em aparelho nesta entrega — o reteste com painel + Gerenciador de Tarefas no mesmo trajeto é o veredito.
+
 ## 1.59.0 — 19/12/2026
 
 ### Desempenho: medir direito (Lote 0) e build/assets leve (Lote 1)

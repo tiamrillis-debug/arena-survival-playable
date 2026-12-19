@@ -623,8 +623,19 @@ export function createConstrucoes(catalog, baseUrl) {
     }
   }
 
+  // Lote 3 (luneta enxuta): objetos que não precisam entrar na imagem da
+  // luneta — interior das casas (só aparece a <27 m) e móveis montados
+  // (só a <35 m, nas casas mais perto). Quem chama esconde durante o render
+  // da luneta e religa em seguida; a imagem principal não muda.
+  function scopeHiddenObjects() {
+    const hidden = [];
+    for (const e of interiorMeshes) if (e.mesh.visible) hidden.push(e.mesh);
+    for (const h of api.moveis?.houses || []) if (h.holder.visible) hidden.push(h.holder);
+    return hidden;
+  }
+
   const api = {
-    catalog, material, loadTemplate, moveis: null,
+    catalog, material, loadTemplate, moveis: null, scopeHiddenObjects,
     // A cada quadro (posição da câmera): monta e mostra os móveis das casas perto.
     updateMoveis(position) { api.moveis?.update(position); updateInteriors(position); updateLods(position); },
     // Carrega os modelos que o bloco usa (antes de extrair as colisões).

@@ -100,6 +100,81 @@ function fixRoadMesh(mesh) {
 }
 
 const GLASS_MATERIAL = /vidro|glass|janela_vidro/i;
+
+// Lote 2 (memória GPU): cada bloco .glb embute as MESMAS texturas (telha,
+// tijolo, rebocos, asfalto, atlas de árvores...). Sem compartilhar, cada bloco
+// carregado sobe uma cópia própria para a GPU (~21 MiB por bloco na amostra
+// medida: 12 texturas 512² + atlas 1024², com mipmaps). Aqui o material do
+// bloco é trocado por um compartilhado entre blocos, com a mesma aparência:
+// a chave é nome do material + nome/dimensões/parâmetros de cada textura +
+// propriedades do material. Fica de fora o chão do bloco (textura única por
+// bloco, M_ground_<x>_<z>) e qualquer material já compartilhado (casas, vias,
+// portas). Contagem de referências por bloco: quando o último bloco que usa
+// o material descarrega, ele e as texturas são liberados da GPU.
+const sharedChunkMaterials = new Map();   // chave -> material
+const TEXTURE_SLOTS = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap', 'alphaMap', 'bumpMap', 'displacementMap', 'lightMap', 'envMap', 'specularMap'];
+function sharedMaterialKey(material) {
+  const name = material?.name || '';
+  if (!name || /ground|terreno/i.test(name) || material.userData?.shared) return null;
+  const parts = [name, material.type,
+    material.color?.getHexString?.() || '', material.emissive?.getHexString?.() || '',
+    material.roughness ?? '', material.metalness ?? '', material.opacity ?? '',
+    material.transparent ? 1 : 0, material.side ?? '', material.alphaTest ?? '',
+    material.vertexColors ? 1 : 0, material.flatShading ? 1 : 0, material.envMapIntensity ?? '',
+    material.normalScale?.x ?? '', material.normalScale?.y ?? '', material.bumpScale ?? '',
+    material.aoMapIntensity ?? '', material.emissiveIntensity ?? '', material.metalnessMap ? 1 : 0];
+  for (const slot of TEXTURE_SLOTS) {
+    const texture = material[slot];
+    if (!texture) continue;
+    // Sem nome estável da imagem não há como provar que é a mesma textura.
+    if (!texture.name || /ground|terreno/i.test(texture.name)) return null;
+    const image = texture.image || {};
+    parts.push(slot, texture.name, image.width || 0, image.height || 0,
+      texture.colorSpace || '', texture.wrapS, texture.wrapT, texture.flipY ? 1 : 0,
+      texture.repeat?.x ?? 1, texture.repeat?.y ?? 1, texture.offset?.x ?? 0, texture.offset?.y ?? 0,
+      texture.rotation ?? 0, texture.anisotropy ?? 1, texture.channel ?? 0);
+  }
+  return parts.join('|');
+}
+// Troca os materiais do bloco pelos compartilhados e devolve o conjunto usado
+// (para a contagem de referências no descarte). Idempotente por cena.
+function shareChunkMaterials(sceneRoot) {
+  if (sceneRoot.userData.sharedChunkMaterials) return sceneRoot.userData.sharedChunkMaterials;
+  const used = new Set();
+  sceneRoot.traverse(o => {
+    if (!o.isMesh || !o.material) return;
+    const swap = material => {
+      const key = sharedMaterialKey(material);
+      if (!key) return material;
+      let shared = sharedChunkMaterials.get(key);
+      if (!shared) {
+        shared = material;
+        shared.userData.shared = true;
+        shared.userData.chunkRefs = 0;
+        shared.userData.chunkKey = key;
+        sharedChunkMaterials.set(key, shared);
+      }
+      used.add(shared);
+      return shared;
+    };
+    o.material = Array.isArray(o.material) ? o.material.map(swap) : swap(o.material);
+  });
+  for (const material of used) material.userData.chunkRefs++;
+  sceneRoot.userData.sharedChunkMaterials = used;
+  return used;
+}
+function releaseChunkMaterials(sceneRoot) {
+  const used = sceneRoot.userData.sharedChunkMaterials;
+  if (!used) return;
+  sceneRoot.userData.sharedChunkMaterials = null;
+  for (const material of used) {
+    material.userData.chunkRefs = Math.max(0, (material.userData.chunkRefs || 1) - 1);
+    if (material.userData.chunkRefs > 0) continue;
+    sharedChunkMaterials.delete(material.userData.chunkKey);
+    for (const slot of TEXTURE_SLOTS) material[slot]?.dispose?.();
+    material.dispose();
+  }
+}
 function makeGlass(material) {
   if (material.userData.glass) return;
   material.userData.glass = true;
@@ -366,6 +441,9 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
       if (construcoes?.hasChunk(chunk.id)) await construcoes.ready(chunk.id, lod);
       // Urbanismo: ruas, calçadas e muros novos entram na cena; ruas antigas saem.
       if (vias?.hasChunk(chunk.id)) await vias.apply(chunk, gltf.scene, lod);
+      // Lote 2: materiais/texturas repetidos entre blocos viram compartilhados
+      // (o chão, único por bloco, fica fora; ver shareChunkMaterials).
+      shareChunkMaterials(gltf.scene);
       // A grade de altura e as colisões vêm sempre do LOD0 (o detalhado); o LOD1 é só visual.
       // Só o LOD0 tem chão detalhado, colisões e loot; longe, o bloco é só visual.
       if (lod === 0 && !chunk.heights) {
@@ -575,6 +653,34 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
     object.traverse(o => { (Array.isArray(o.material) ? o.material : o.material ? [o.material] : []).forEach(m => { if (m.isMeshStandardMaterial) m.envMapIntensity = envIntensity * (m.roughness > .85 ? .55 : 1); }); });
   }
 
+  // Lote 3 (submissão): bloco longe (>90 m, fora do alcance da sombra do sol)
+  // e fora do frustum da câmera não entra na travessia de desenho: o grupo
+  // inteiro é desligado em vez de cada malha ser testada/descartada por vez.
+  // Esfera conservadora (meia diagonal do bloco + folga de altura), então
+  // nada visível some; girar a câmera religa no mesmo quadro (chamado antes
+  // de renderizar). A luneta olha na mesma direção com FOV menor, logo o
+  // corte vale para ela também. Colisão/loot/alvos de tiro não usam o
+  // visible do grupo, então o gameplay não muda.
+  const cullFrustum = new THREE.Frustum(), cullMatrix = new THREE.Matrix4(), cullSphere = new THREE.Sphere();
+  function updateChunkCulling(camera) {
+    if (!camera) return;
+    camera.updateMatrixWorld();
+    cullMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    cullFrustum.setFromProjectionMatrix(cullMatrix);
+    for (const chunk of chunks) {
+      if (!chunk.group) continue;
+      const [minX, minZ, maxX, maxZ] = chunk.bounds;
+      const dist = distanceTo(chunk, camera.position.x, camera.position.z);
+      let visible = true;
+      if (dist > 90) {
+        cullSphere.center.set((minX + maxX) / 2, camera.position.y, (minZ + maxZ) / 2);
+        cullSphere.radius = Math.hypot(maxX - minX, maxZ - minZ) / 2 + 40;
+        visible = cullFrustum.intersectsSphere(cullSphere);
+      }
+      if (chunk.group.visible !== visible) chunk.group.visible = visible;
+    }
+  }
+
   function distanceTo(chunk, x, z) {
     const [minX, minZ, maxX, maxZ] = chunk.bounds;
     return Math.hypot(Math.max(minX - x, 0, x - maxX), Math.max(minZ - z, 0, z - maxZ));
@@ -656,12 +762,13 @@ export function createChunkedMap(scene, manifest, {baseUrl, renderer, construcoe
     terrainMask: () => 1, terrainSlope: () => 0, surfaceNormal: () => new THREE.Vector3(0, 1, 0),
     isWalkable: () => true, poiById: new Map(), sectors: manifest.sectors || null, manifest, collidersNear,
     region: {colliders: [], updateAmbientVisibility() {}}, architecture: {colliders: [], doors},
-    updateWater() {}, updateView, get chunksVersion() { return chunksVersion; },
+    updateWater() {}, updateView, updateChunkCulling, get chunksVersion() { return chunksVersion; },
     setEnvironmentIntensity(value) { envIntensity = value; for (const c of chunks) if (c.group) applyEnvironmentIntensity(c.group); }
   };
 }
 
 function disposeObject(object) {
+  releaseChunkMaterials(object);
   object.traverse(o => {
     if (o.isInstancedMesh) o.dispose();   // buffers de instância das casas longe
     if (o.geometry && !o.geometry.userData?.shared) o.geometry.dispose();

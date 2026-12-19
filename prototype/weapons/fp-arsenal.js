@@ -502,7 +502,12 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
   flash.scale.setScalar(.12); flash.visible = false; flash.renderOrder = 3; root.add(flash);
 
   // Imagem da luneta: o mundo renderizado por uma câmera estreita (ver renderScope).
-  const scopeTarget = new THREE.WebGLRenderTarget(512, 512, {type: THREE.HalfFloatType, depthBuffer: true});
+  // Lote 2 (framebuffer): o alvo da luneta só é alocado no primeiro uso
+  // (mirar com luneta), não ao montar a arma. Depois de alocado ele fica:
+  // realocar a cada mira custaria mais do que os ~1,6 MiB que ele ocupa.
+  let scopeTarget = null;
+  const scopePlaceholder = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1);
+  scopePlaceholder.needsUpdate = true;
   const scopeCamera = new THREE.PerspectiveCamera(10, 1, .3, 4000);
   let scopeBlend = 0;
 
@@ -593,7 +598,7 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     let eye = Number(cfg.eyeRelief ?? defaults.eyeRelief ?? .24);
     if (spec) {
       const zoom = Number(spec.zoom) || 1;
-      optic = zoom > 1 ? buildScope(spec.model, scopeTarget) : buildReflex(spec);
+      optic = zoom > 1 ? buildScope(spec.model, scopeTarget || {texture: scopePlaceholder}) : buildReflex(spec);
       Object.assign(optic, {zoom, id: spec.id || 'fixa', reflex: zoom <= 1});
       const m = spec.mount, rail = cfg.rail && typeof cfg.rail === 'object' ? cfg.rail : {};
       const rearZ = Number.isFinite(m.z) ? m.z : Number.isFinite(rail.z) ? rail.z : grip.z - (optic.reflex ? .07 : .02);
@@ -935,7 +940,10 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
     worldCamera.updateMatrixWorld();
     worldCamera.matrixWorld.decompose(scopeCamera.position, scopeCamera.quaternion, scopeCamera.scale);
     scopeCamera.updateMatrixWorld(true);
-    if (scopeTarget.width !== size) scopeTarget.setSize(size, size);
+    if (!scopeTarget) scopeTarget = new THREE.WebGLRenderTarget(size, size, {type: THREE.HalfFloatType, depthBuffer: true});
+    else if (scopeTarget.width !== size) scopeTarget.setSize(size, size);
+    // Lente montada antes da alocação usa placeholder 1x1: religa na textura real.
+    if (sc.lens.material.map !== scopeTarget.texture) { sc.lens.material.map = scopeTarget.texture; sc.lens.material.needsUpdate = true; }
     const prevTarget = renderer.getRenderTarget(), shadows = renderer.shadowMap.autoUpdate, autoClear = renderer.autoClear;
     renderer.shadowMap.autoUpdate = false; renderer.autoClear = true;
     // Objetos presos à câmera do mundo (arma antiga, lanterna...) não entram na imagem da luneta.
@@ -959,6 +967,6 @@ export async function createArsenal({config, loader, baseUrl, resolveModel}) {
   }
   function resize() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 
-  return {scopeCamera, scopeTarget, scene, camera, root, rig, mixer, fitGrip, setWeapon, build, preload, trigger, update, syncLighting, resize, settingsFor, renderScope, setOptic, opticsFor, play, hasAction, actionsFor, stopAction: () => actionPlayer.stopAfterCurrent(), cancelAction: () => actionPlayer.cancel(), get acting() { return actionPlayer.playing; }, get actionName() { return actionPlayer.name; }, get actionLibrary() { return actionLibrary; }, opticOf: id => opticChoice[id] || null, hasFixedScope: id => Number(settingsFor(id).scope) > 1,
+  return {scopeCamera, get scopeTarget() { return scopeTarget; }, scene, camera, root, rig, mixer, fitGrip, setWeapon, build, preload, trigger, update, syncLighting, resize, settingsFor, renderScope, setOptic, opticsFor, play, hasAction, actionsFor, stopAction: () => actionPlayer.stopAfterCurrent(), cancelAction: () => actionPlayer.cancel(), get acting() { return actionPlayer.playing; }, get actionName() { return actionPlayer.name; }, get actionLibrary() { return actionLibrary; }, opticOf: id => opticChoice[id] || null, hasFixedScope: id => Number(settingsFor(id).scope) > 1,
     get current() { return current; }, get scopeZoom() { return current?.scopeZoom || 0; }, get hasScope() { return !!current?.scope; }, get hasReflex() { return !!current?.optic?.reflex; }, get scopeActive() { return !!current?.scope && scopeBlend > .55; }, get ready() { return !!current; }};
 }
